@@ -1,0 +1,117 @@
+<!-- The look of the original pages, for Windows 10. -->
+<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:CallsSettingsApp"
+>
+  <DataTemplate x:Key="WrappedText">
+    <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+  </DataTemplate>
+  <Style x:Key="PageText" TargetType="TextBlock">
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Margin" Value="0,0,0,12" />
+    <Setter Property="MaxWidth" Value="560" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style x:Key="LabelText" TargetType="TextBlock" BasedOn="{StaticResource PageText}">
+    <Setter Property="Margin" Value="0,0,0,6" />
+  </Style>
+  <Style x:Key="ValueText" TargetType="TextBlock">
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="IsTextSelectionEnabled" Value="True" />
+  </Style>
+  <Style x:Key="SecondaryText" TargetType="TextBlock">
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Opacity" Value="0.7" />
+  </Style>
+  <Style x:Key="GroupTitle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+  <Style x:Key="DialogTitle" TargetType="TextBlock" BasedOn="{StaticResource GroupTitle}" />
+  <Style x:Key="EntityGlyph" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="PageCombo" TargetType="ComboBox" BasedOn="{StaticResource DefaultComboBoxStyle}">
+    <Setter Property="l:SettingColumn.Wide" Value="280" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+  <Style x:Key="PageBox" TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+    <Setter Property="l:SettingColumn.Wide" Value="280" />
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+  <Style x:Key="PagePassword" TargetType="PasswordBox" BasedOn="{StaticResource DefaultPasswordBoxStyle}">
+    <Setter Property="l:SettingColumn.Wide" Value="280" />
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+  <Style x:Key="PageButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+    <Setter Property="ContentTemplate" Value="{StaticResource WrappedText}" />
+    <Setter Property="MinWidth" Value="120" />
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+  <Style x:Key="EntityButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="Margin" Value="-12,0,0,8" />
+    <Setter Property="l:SettingColumn.Wide" Value="340" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+  </Style>
+  <Style x:Key="PageLink" TargetType="HyperlinkButton" BasedOn="{StaticResource DefaultHyperlinkButtonStyle}">
+    <Setter Property="ContentTemplate" Value="{StaticResource WrappedText}" />
+    <Setter Property="Padding" Value="0,4" />
+    <Setter Property="Margin" Value="0,0,0,8" />
+  </Style>
+  <Style x:Key="EntityItem" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="12,0" />
+  </Style>
+  <Style x:Key="PageNavigation" TargetType="HyperlinkButton" BasedOn="{StaticResource PageLink}" />
+  <Style x:Key="PageSwitch" TargetType="ToggleSwitch" BasedOn="{StaticResource DefaultToggleSwitchStyle}" />
+  <Style x:Key="EntityList" TargetType="ListView">
+    <Setter Property="Margin" Value="-12,0,0,12" />
+  </Style>
+  <Style x:Key="SettingCard" TargetType="l:SettingRow" />
+  <Style x:Key="PairLine" TargetType="l:SettingLine">
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+  <Style x:Key="ListLine" TargetType="l:SettingLine">
+    <Setter Property="Margin" Value="0,0,0,8" />
+  </Style>
+  <Style x:Key="Section" TargetType="l:SettingColumn">
+    <Setter Property="Margin" Value="0,0,0,20" />
+  </Style>
+  <Style x:Key="Sections" TargetType="ItemsControl">
+    <Setter Property="Margin" Value="0,12,0,0" />
+  </Style>
+  <Style x:Key="LaterGroupTitle" TargetType="TextBlock" BasedOn="{StaticResource GroupTitle}">
+    <Setter Property="Margin" Value="0,20,0,12" />
+  </Style>
+  <Style x:Key="PageTitle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="28" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style x:Key="IconText" TargetType="FontIcon">
+    <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+  </Style>
+  <Style x:Key="TileIcon" TargetType="FontIcon" BasedOn="{StaticResource IconText}">
+    <Setter Property="FontSize" Value="28" />
+    <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+  </Style>
+  <Style x:Key="ListButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+</ResourceDictionary>

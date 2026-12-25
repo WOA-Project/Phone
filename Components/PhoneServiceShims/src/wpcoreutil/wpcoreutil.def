@@ -1,0 +1,6 @@
+LIBRARY wpcoreutil
+EXPORTS
+    BinaryToHexString
+    HexStringToBinary
+    RecursiveCreateDirectory
+    RecursiveRemoveDirectoryEx

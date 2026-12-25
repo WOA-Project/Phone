@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Puts files that a component ships as they are next to what it builds. A project imports this after Microsoft.Cpp.targets.
+  Items: NativeFile, the source, with the metadata TargetPath, its name below the output folder. Without it, the name stays.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="CopyNativeFiles" AfterTargets="Build" Condition="'@(NativeFile)' != ''">
+    <Copy Condition="'%(NativeFile.TargetPath)' == ''" SourceFiles="@(NativeFile)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Copy Condition="'%(NativeFile.TargetPath)' != ''" SourceFiles="@(NativeFile)" DestinationFiles="$(OutDir)%(NativeFile.TargetPath)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

@@ -1,0 +1,7 @@
+printWidth: 100
+endOfLine: crlf
+overrides:
+  - files: "*.xaml"
+    formatter: "xml"
+    tabWidth: 4
+    printWidth: 120

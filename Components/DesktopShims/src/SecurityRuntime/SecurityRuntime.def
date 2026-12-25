@@ -1,0 +1,4 @@
+LIBRARY SecurityRuntime
+EXPORTS
+    FreeTransientObjectSecurityDescriptor = ShimFree
+    QueryTransientObjectSecurityDescriptor = ShimQuery

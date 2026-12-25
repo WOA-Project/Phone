@@ -1,0 +1,5 @@
+LIBRARY "WindowsInternal.ComposableShell.Experiences.ViewHosting.dll"
+EXPORTS
+    DllCanUnloadNow PRIVATE
+    DllGetActivationFactory PRIVATE
+    SetDisplayCallback

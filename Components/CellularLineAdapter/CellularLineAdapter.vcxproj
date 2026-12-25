@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E54DF765-C4F3-5BB3-9014-358A411D5F74}</ProjectGuid>
+    <RootNamespace>CellularLineAdapter</RootNamespace>
+    <ComponentDir>$(MSBuildThisFileDirectory)</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>$([System.String]::Equals('$(Configuration)', 'Debug'))</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <ItemDefinitionGroup>
+    <Link>
+      <ModuleDefinitionFile>src\CellularLineAdapter.def</ModuleDefinitionFile>
+      <AdditionalDependencies>ole32.lib;cfgmgr32.lib;advapi32.lib;user32.lib;shell32.lib;propsys.lib;winmm.lib;wtsapi32.lib;runtimeobject.lib;shlwapi.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Adapter.cpp" />
+    <ClCompile Include="src\Audio.cpp" />
+    <ClCompile Include="src\AudioEndpoints.cpp" />
+    <ClCompile Include="src\AudioFilters.cpp" />
+    <ClCompile Include="src\AudioPolicy.cpp" />
+    <ClCompile Include="src\CallErrors.cpp" />
+    <ClCompile Include="src\CallerId.cpp" />
+    <ClCompile Include="src\Channel.cpp" />
+    <ClCompile Include="src\ChannelCommands.cpp" />
+    <ClCompile Include="src\ChannelState.cpp" />
+    <ClCompile Include="src\ChannelVideo.cpp" />
+    <ClCompile Include="src\Convert.cpp" />
+    <ClCompile Include="src\Dial.cpp" />
+    <ClCompile Include="src\DialPrompts.cpp" />
+    <ClCompile Include="src\Dialogs.cpp" />
+    <ClCompile Include="src\Events.cpp" />
+    <ClCompile Include="src\LineState.cpp" />
+    <ClCompile Include="src\Loader.cpp" />
+    <ClCompile Include="src\Presence.cpp" />
+    <ClCompile Include="src\Recording.cpp" />
+    <ClCompile Include="src\ServiceCodes.cpp" />
+    <ClCompile Include="src\Settings.cpp" />
+    <ClCompile Include="src\Tones.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\Adapter.h" />
+    <ClInclude Include="include\AdapterObjects.h" />
+    <ClInclude Include="include\AudioInternal.h" />
+    <ClInclude Include="include\ChannelInternal.h" />
+    <ClInclude Include="include\Interfaces.h" />
+    <ClInclude Include="include\Layout.h" />
+    <ClInclude Include="include\Line.h" />
+    <ClInclude Include="include\LineHosts.h" />
+    <ClInclude Include="include\RcsPresence.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="res\CellularLineAdapter.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\CellularLineAdapter.def" />
+    <None Include="res\CellularLineAdapter.manifest" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

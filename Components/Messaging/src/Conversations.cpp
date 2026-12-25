@@ -1,0 +1,761 @@
+/*++
+
+Module Name:
+
+    Conversations.cpp
+
+Abstract:
+
+    The list of conversations, its page and the search.
+
+Environment:
+
+    Windows Runtime app, ARM64 (C++/CX)
+
+--*/
+
+#include "Texts.h"
+#include "Tiles.h"
+#include "Views.h"
+
+using WUX::Input::ManipulationCompletedRoutedEventArgs;
+using WUX::Input::ManipulationDeltaRoutedEventArgs;
+
+namespace Microsoft::Apps::Messaging
+{
+namespace Controls
+{
+static int const UndoSeconds = 4;
+
+ConversationList::ConversationList()
+{
+    LOAD(L"ConversationList");
+    Platform::WeakReference weak(this);
+    FollowItems(
+        list,
+        [weak](Entry ^entry)
+        {
+            if (auto self = weak.Resolve<ConversationList>())
+            {
+                self->Prepare(entry);
+            }
+        },
+        &ConversationList::Show);
+    list->ItemsSource = TheInbox()->items;
+    list->SelectionMode = WUXC::ListViewSelectionMode::None;
+    list->ItemClick += ref new WUXC::ItemClickEventHandler(this, &ConversationList::OnItemClick);
+    list->ContextFlyout = nullptr;
+    list->ContextRequested +=
+        ref new WF::TypedEventHandler<WUX::UIElement ^, WUX::Input::ContextRequestedEventArgs ^>(
+            this, &ConversationList::OnContext);
+    list->SelectionChanged += ref new WUXC::SelectionChangedEventHandler(
+        [weak](Object ^, WUXC::SelectionChangedEventArgs ^)
+        {
+            auto self = weak.Resolve<ConversationList>();
+            if (self && self->selectionChanged)
+            {
+                self->selectionChanged();
+            }
+        });
+    m_timer = ref new WUX::DispatcherTimer();
+    m_timer->Interval = WF::TimeSpan{UndoSeconds * 10000000LL};
+    m_timer->Tick += ref new WF::EventHandler<Object ^>(
+        [weak](Object ^sender, Object ^)
+        {
+            safe_cast<WUX::DispatcherTimer ^>(sender)->Stop();
+            if (auto self = weak.Resolve<ConversationList>())
+            {
+                self->EndUndo(false);
+            }
+        });
+    Unloaded += ref new WUX::RoutedEventHandler(
+        [weak](Object ^, RoutedEventArgs ^)
+        {
+            if (auto self = weak.Resolve<ConversationList>())
+            {
+                self->EndUndo(false);
+            }
+        });
+}
+
+void
+ConversationList::OnPart(int id,
+                         Object ^target)
+{
+    if (id == 2)
+    {
+        list = safe_cast<WUXC::ListView ^>(target);
+    }
+}
+
+static void
+SetStyle(WUX::FrameworkElement ^root,
+         wchar_t const *name,
+         wchar_t const *style)
+{
+    if (auto block = Named<WUXC::TextBlock>(root, name))
+    {
+        block->Style = Resource<WUX::Style>(style);
+    }
+}
+
+void
+ConversationList::Show(Entry ^entry)
+{
+    auto item = safe_cast<ConversationItem ^>(entry->item);
+    auto root = entry->root;
+    auto unread = item->data.unread;
+    SetStyle(root, L"DisplayName",
+             unread ? L"ConversationListViewItemUnreadHeaderTextBlockStyle"
+                    : L"ConversationListViewItemHeaderTextBlockStyle");
+    for (auto name : {L"PreviewText", L"RecipientList"})
+    {
+        SetStyle(root, name,
+                 unread ? L"ConversationListViewItemUnreadSubHeaderTextBlockStyle"
+                        : L"ConversationListViewItemSubHeaderTextBlockStyle");
+    }
+    auto several = item->people.size() > 1;
+    PutText(root, L"DisplayName", item->Name());
+    PutText(root, L"RecipientList",
+            several ? FormatCount(L"ConversationItem_RecipientsCountFormat",
+                                  static_cast<unsigned>(item->people.size()))
+                    : L"");
+    PutText(root, L"PreviewText", item->Preview());
+    PutText(root, L"TimeStamp", item->latest.time ? ListTime(item->latest.time) : L"");
+    PutText(root, L"DisplayTime", item->latest.time ? ListTime(item->latest.time) : L"");
+    PutText(root, L"LineAttributionText", item->LineName());
+    if (auto preview = Named<WUXC::TextBlock>(root, L"PreviewText"))
+    {
+        preview->MaxLines = several ? 1 : 2;
+        preview->Foreground = Resource<WUX::Media::Brush>(unread ? L"DefaultLineBrush"
+                                                                 : L"SubheaderPreviewTextBrush");
+    }
+    if (auto line = Named<WUXC::TextBlock>(root, L"LineAttributionText"))
+    {
+        line->Foreground = LineBrush(item->latest.line, L"DefaultLineAttributionBrush");
+    }
+    auto show = [&](wchar_t const *name, bool visible)
+    {
+        if (auto part = Named<WUX::FrameworkElement>(root, name))
+        {
+            part->Visibility = ToVisibility(visible);
+        }
+    };
+    show(L"UnreadIndicator", unread);
+    show(L"CurrentIndicator", item->current && Go().isWide && Go().isWide());
+    show(L"MutedBackgroundEllipse", item->data.muted);
+    if (auto grid = Named<WUXC::Panel>(root, L"PersonPictureGrid"))
+    {
+        for (WUX::UIElement ^part : grid->Children) // the mute sign, it has no name of its own
+        {
+            if (auto icon = dynamic_cast<WUXC::FontIcon ^>(part))
+            {
+                icon->Visibility = ToVisibility(item->data.muted);
+            }
+        }
+    }
+    if (auto picture = Named<PersonPicture>(root, L"PersonPicture"))
+    {
+        picture->Opacity = item->data.muted ? 0 : 1; // it still keeps the place
+        if (several)
+        {
+            picture->ShowGroup();
+        }
+        else
+        {
+            picture->Show(item->people.empty() ? nullptr : item->people[0]->contact);
+        }
+    }
+    auto spoken = Std(item->Representation()) + L", " + item->Preview() + L", " +
+                  (item->latest.time ? ListTime(item->latest.time) : L"");
+    if (item->data.muted)
+    {
+        spoken += L", " + Std(Text(L"ConversationItem_MutedNarratorDescription"));
+    }
+    SetName(entry->container, Str(spoken));
+}
+
+/*++
+
+Routine Description:
+
+    A swipe to the left deletes. The red field behind the item has its own animations in the page.
+
+--*/
+
+void
+ConversationList::Prepare(Entry ^entry)
+{
+    auto root = entry->root;
+    root->ManipulationMode =
+        WUX::Input::ManipulationModes::TranslateX | WUX::Input::ManipulationModes::System;
+    Platform::WeakReference weak(this), row(entry);
+    auto rest = [row]
+    {
+        auto entry = row.Resolve<Entry>();
+        if (!entry)
+        {
+            return;
+        }
+        if (auto indicator = Named<WUXC::Grid>(entry->root, L"DeleteIndicator"))
+        {
+            indicator->Width = 0;
+        }
+    };
+    root->ManipulationDelta += ref new WUX::Input::ManipulationDeltaEventHandler(
+        [weak, row](Object ^, ManipulationDeltaRoutedEventArgs ^args)
+        {
+            auto entry = row.Resolve<Entry>();
+            auto self = weak.Resolve<ConversationList>();
+            if (!entry || !self || self->list->SelectionMode != WUXC::ListViewSelectionMode::None)
+            {
+                return;
+            }
+            auto indicator = Named<WUXC::Grid>(entry->root, L"DeleteIndicator");
+            if (!indicator)
+            {
+                return;
+            }
+            if (auto label = Named<WUXC::TextBlock>(entry->root, L"DeleteIndicatorLabel"))
+            {
+                label->Text = Text(L"ConversationItem_DeleteIndicatorLabel");
+            }
+            auto moved = args->Cumulative.Translation.X * (IsRightToLeft() ? -1 : 1);
+            indicator->Width = (std::max)(0.0f, -moved);
+            args->Handled = true;
+        });
+    root->ManipulationCompleted += ref new WUX::Input::ManipulationCompletedEventHandler(
+        [weak, row, rest](Object ^, ManipulationCompletedRoutedEventArgs ^args)
+        {
+            auto entry = row.Resolve<Entry>();
+            auto self = weak.Resolve<ConversationList>();
+            auto moved = args->Cumulative.Translation.X * (IsRightToLeft() ? -1 : 1);
+            rest();
+            if (entry && self && entry->item && -moved > entry->root->ActualWidth / 3 &&
+                self->list->SelectionMode == WUXC::ListViewSelectionMode::None)
+            {
+                self->Delete({safe_cast<ConversationItem ^>(entry->item)});
+            }
+        });
+    entry->cancel = rest;
+}
+
+void
+ConversationList::OnItemClick(Object ^,
+                              WUXC::ItemClickEventArgs ^args)
+{
+    auto item = dynamic_cast<ConversationItem ^>(args->ClickedItem);
+    if (item && list->SelectionMode == WUXC::ListViewSelectionMode::None)
+    {
+        Go().chat(item->data.id);
+    }
+}
+
+void
+ConversationList::OnContext(WUX::UIElement ^,
+                            WUX::Input::ContextRequestedEventArgs ^args)
+{
+    auto item = dynamic_cast<ConversationItem ^>(ItemUnder(list, args));
+    if (!item || list->SelectionMode != WUXC::ListViewSelectionMode::None)
+    {
+        return;
+    }
+    args->Handled = true;
+    auto at = safe_cast<WUX::FrameworkElement ^>(list->ContainerFromItem(item));
+    WF::Point point;
+    if (!args->TryGetPosition(at, &point))
+    {
+        point = WF::Point{0, static_cast<float>(at->ActualHeight)};
+    }
+    Start(ShowMenu(item, at, point));
+}
+
+Task<void>
+ConversationList::ShowMenu(ConversationItem ^item,
+                           WUX::FrameworkElement ^at,
+                           WF::Point point)
+{
+    auto self = this;
+    self->FindName(L"ConversationListFlyout");
+    auto menu = self->p.Get<WUXC::MenuFlyout>(8);
+    if (!menu)
+    {
+        co_return;
+    }
+    self->m_menuItem = item;
+    self->p.Text(9, Text(item->data.muted ? L"ConversationItem_UnmuteButtonLabel"
+                                          : L"ConversationItem_MuteButtonLabel"));
+    self->p.Text(10, Text(L"ConversationItem_DeleteButtonLabel"));
+    auto one = item->people.size() == 1;
+    self->p.Show(11, one);
+    if (one)
+    {
+        auto person = item->people[0];
+        auto blocked = false;
+        try
+        {
+            blocked = co_await Store().IsBlocked(person->number);
+        }
+        catch (Platform::Exception ^)
+        {
+        }
+        self->p.Text(11, Text(person->contact ? (blocked ? L"MessageItem_UnblockContactLabel"
+                                                         : L"MessageItem_BlockContactLabel")
+                                              : (blocked ? L"MessageItem_UnblockNumberLabel"
+                                                         : L"MessageItem_BlockNumberLabel")));
+    }
+    static wchar_t const hooked[] = L"hooked";
+    auto first = self->p.Get<WUXC::MenuFlyoutItem>(9);
+    if (!first->Tag)
+    {
+        first->Tag = ref new String(hooked);
+        self->p.Click(9, Calls<ConversationList>(self, [](ConversationList ^self)
+                                                 { Start(self->ToggleMute(self->m_menuItem)); }));
+        self->p.Click(10, Calls<ConversationList>(self, [](ConversationList ^self)
+                                                  { self->Delete({self->m_menuItem}); }));
+        self->p.Click(
+            11, Calls<ConversationList>(self,
+                                        [](ConversationList ^self)
+                                        {
+                                            if (!self->m_menuItem->people.empty())
+                                            {
+                                                Start(ToggleBlock(self->m_menuItem->people[0]));
+                                            }
+                                        }));
+    }
+    menu->ShowAt(at, point);
+}
+
+Task<void>
+ConversationList::ToggleMute(ConversationItem ^item)
+{
+    auto mute = !item->data.muted;
+    if (mute && co_await Ask(Text(L"MuteThread_Title"), Text(L"MuteThread_Message"),
+                             Text(L"MuteThread_MuteButton"), Text(L"MuteThread_CancelButton")) !=
+                    WUXC::ContentDialogResult::Primary)
+    {
+        co_return;
+    }
+    co_await Store().Mute(item->data.id, mute);
+}
+
+Task<void>
+ToggleBlock(Recipient ^person)
+{
+    auto blocked = co_await Store().IsBlocked(person->number);
+    auto done = false;
+    try
+    {
+        done = co_await Store().Block(person->number, !blocked);
+    }
+    catch (Platform::Exception ^)
+    {
+    }
+    if (done)
+    {
+        co_return;
+    }
+    auto contact = person->contact != nullptr;
+    co_await Ask(
+        Text(blocked ? (contact ? L"ContactUnblockFailure_Title" : L"NumberUnblockFailure_Title")
+                     : (contact ? L"ContactBlockFailure_Title" : L"NumberBlockFailure_Title")),
+        Text(blocked
+                 ? (contact ? L"ContactUnblockFailure_Message" : L"NumberUnblockFailure_Message")
+                 : (contact ? L"ContactBlockFailure_Message" : L"NumberBlockFailure_Message")),
+        Text(L"BlockFailureWarning_CloseButton"));
+}
+
+/*++
+
+Routine Description:
+
+    Deleted conversations are only hidden until the banner is gone.
+
+--*/
+
+void
+ConversationList::Delete(std::vector<ConversationItem ^> items)
+{
+    EndUndo(false);
+    for (auto item : items)
+    {
+        m_deleted.push_back(item->data.id);
+        TheInbox()->Hide(item->data.id);
+        if (TheInbox()->Current() == item->data.id && Go().list)
+        {
+            Go().list();
+        }
+    }
+    if (!m_deleted.empty())
+    {
+        ShowUndo();
+    }
+}
+
+void
+ConversationList::ShowUndo()
+{
+    auto first = !p.Get<WUXC::Button>(7);
+    FindName(L"UndoDeleteBanner");
+    p.Text(6, Text(L"ConversationPage_UndeleteBannerLabel"));
+    p.Text(7, Text(L"ConversationPage_UndeleteBannerUndoButton"));
+    if (first)
+    {
+        p.Click(7,
+                Calls<ConversationList>(this, [](ConversationList ^self) { self->EndUndo(true); }));
+    }
+    if (auto show = p.Get<WUX::Media::Animation::Storyboard>(4))
+    {
+        show->Begin();
+    }
+    Announce(this, Text(L"ConversationPage_UndeleteBannerLabel"));
+    m_timer->Start();
+}
+
+void
+ConversationList::EndUndo(bool undo)
+{
+    m_timer->Stop();
+    if (m_deleted.empty())
+    {
+        return;
+    }
+    if (auto hide = p.Get<WUX::Media::Animation::Storyboard>(5))
+    {
+        hide->Begin();
+    }
+    auto deleted = std::move(m_deleted);
+    m_deleted.clear();
+    for (auto &id : deleted)
+    {
+        if (undo)
+        {
+            TheInbox()->Unhide(id);
+        }
+        else
+        {
+            Start(Store().DeleteConversation(id));
+        }
+    }
+}
+
+SearchItemList::SearchItemList()
+{
+    LOAD(L"SearchItemList");
+    list->SelectionMode = WUXC::ListViewSelectionMode::None;
+    FollowItems(list, nullptr,
+                [](Entry ^entry)
+                {
+                    auto item = safe_cast<MessageItem ^>(entry->item);
+                    auto person = item->data.incoming     ? item->sender
+                                  : item->data.to.empty() ? nullptr
+                                                          : FindRecipient(item->data.to[0]);
+                    PutText(entry->root, L"DisplayName", person ? person->name : L"");
+                    PutText(entry->root, L"PreviewText", PreviewOf(item->data));
+                    PutText(entry->root, L"DisplayTime", ListTime(item->data.time));
+                });
+}
+
+void
+SearchItemList::OnPart(int id,
+                       Object ^target)
+{
+    if (id == 2)
+    {
+        list = safe_cast<WUXC::ListView ^>(target);
+    }
+}
+} // namespace Controls
+
+namespace Views
+{
+using Windows::System::VirtualKey;
+
+enum
+{
+    PageHeader = 3,
+    NoMessages = 4,
+    List = 5,
+    New = 7,
+    SelectSome = 8,
+    SearchFor = 9,
+    DeleteThem = 10,
+    CancelIt = 11,
+    SelectIcon = 12,
+    SelectAll = 13,
+    DualSim = 14,
+    Blocked = 15,
+    ToSettings = 16,
+    Account = 17,
+    HeaderText = 18,
+};
+
+ConversationPage::ConversationPage()
+{
+    LOAD(L"ConversationPage");
+    m_list = p.Get<ConversationList>(List);
+    for (auto name :
+         {L"AppBarNewButton", L"AppBarSelectButton", L"AppBarSearchButton", L"AppBarDeleteButton",
+          L"AppBarCancelButton", L"AppBarSelectAllButton", L"AppBarSettingsButton"})
+    {
+        FindName(ref new String(name)); // the page puts them off
+    }
+    p.Text(NoMessages, Messaging::Text(L"ConversationPage_NoMessagesLabel"));
+    p.Text(New, Messaging::Text(L"Compose_PageTitle"));
+    p.Text(SelectSome, Messaging::Text(L"AppBar_SelectConversationsButtonLabel"));
+    p.Text(SearchFor, Messaging::Text(L"AppBar_SearchButtonLabel"));
+    p.Text(DeleteThem, Messaging::Text(L"AppBar_DeleteSelectedButtonLabel"));
+    p.Text(CancelIt, Messaging::Text(L"AppBar_CancelButtonLabel"));
+    p.Text(ToSettings, Messaging::Text(L"AppBar_SettingsButtonLabel"));
+    p.Text(Blocked, Messaging::Text(L"AppBar_BlockedMessagesButtonLabel"));
+    p.Show(Blocked, false);
+    p.Show(Account, false);
+    if (auto icon = p.Get<WUXC::FontIcon>(SelectIcon))
+    {
+        icon->Glyph = L"\xE762";
+    }
+    if (auto button = p.Get<WUXC::Button>(New))
+    {
+        WUXC::ToolTipService::SetToolTip(button, Messaging::Text(L"ComposeNewMessage_ToolTip"));
+    }
+    if (auto button = p.Get<WUXC::Button>(SearchFor))
+    {
+        WUXC::ToolTipService::SetToolTip(button, Messaging::Text(L"Search_ToolTip"));
+    }
+    p.Click(New, Calls<ConversationPage>(this, [](ConversationPage ^) { Go().compose({}); }));
+    p.Click(SearchFor, Calls<ConversationPage>(this, [](ConversationPage ^) { Go().search(); }));
+    p.Click(ToSettings, Calls<ConversationPage>(this, [](ConversationPage ^) { Go().settings(); }));
+    p.Click(DualSim, Calls<ConversationPage>(this, [](ConversationPage ^) { Go().tiles(); }));
+    p.Click(SelectSome,
+            Calls<ConversationPage>(this, [](ConversationPage ^self) { self->Select(true); }));
+    p.Click(CancelIt,
+            Calls<ConversationPage>(this, [](ConversationPage ^self) { self->Select(false); }));
+    p.Click(DeleteThem, Calls<ConversationPage>(this, [](ConversationPage ^self)
+                                                { Start(self->DeleteSelected()); }));
+    p.Click(SelectAll,
+            Calls<ConversationPage>(this,
+                                    [](ConversationPage ^self)
+                                    {
+                                        auto list = self->m_list->list;
+                                        if (list->SelectedItems->Size == list->Items->Size)
+                                        {
+                                            list->SelectedItems->Clear();
+                                        }
+                                        else
+                                        {
+                                            list->SelectAll();
+                                        }
+                                    }));
+    Platform::WeakReference weak(this);
+    m_list->selectionChanged = [weak]
+    {
+        if (auto self = weak.Resolve<ConversationPage>())
+        {
+            self->UpdateCommands();
+        }
+    };
+    TheInbox()->PropertyChanged += ref new WUXD::PropertyChangedEventHandler(
+        [weak](Object ^, WUXD::PropertyChangedEventArgs ^)
+        {
+            if (auto self = weak.Resolve<ConversationPage>())
+            {
+                self->UpdateCommands();
+            }
+        });
+    UpdateCommands();
+}
+
+void
+ConversationPage::Select(bool on)
+{
+    m_list->list->SelectionMode =
+        on ? WUXC::ListViewSelectionMode::Multiple : WUXC::ListViewSelectionMode::None;
+    m_list->list->IsItemClickEnabled = !on;
+    Announce(this, Messaging::Text(on ? L"Multiselect_Mode_On_Announcement"
+                                      : L"Multiselect_Mode_Off_Announcement"));
+    UpdateCommands();
+}
+
+void
+ConversationPage::UpdateHeader()
+{
+    auto line = FindLine(TheInbox()->OnlyLine());
+    p.Text(HeaderText, line ? Str(Format(L"ConversationPage_UnlinkedModeHeaderLabel", {line->name}))
+                            : Messaging::Text(L"ConversationPage_HeaderLabel"));
+    p.Text(DualSim,
+           Messaging::Text(TilesLinked() ? L"ConversationPage_Unlink" : L"ConversationPage_Link"));
+}
+
+void
+ConversationPage::UpdateCommands()
+{
+    UpdateHeader();
+    auto list = m_list->list;
+    auto any = TheInbox()->items->Size > 0;
+    auto selecting = list->SelectionMode != WUXC::ListViewSelectionMode::None;
+    auto selected = selecting ? list->SelectedItems->Size : 0;
+    p.Show(NoMessages, !any && TheInbox()->loaded);
+    p.Show(New, !selecting);
+    p.Show(SearchFor, !selecting);
+    p.Show(SelectSome, !selecting && any);
+    p.Show(ToSettings, !selecting);
+    p.Show(DualSim, !selecting && CanUnlinkTiles());
+    p.Show(DeleteThem, selecting);
+    p.Enable(DeleteThem, selected > 0);
+    p.Show(CancelIt, selecting);
+    p.Show(SelectAll, selecting);
+    p.Text(SelectAll, Messaging::Text(selected && selected == list->Items->Size
+                                          ? L"AppBar_UnselectAllButtonLabel"
+                                          : L"AppBar_SelectAllButtonLabel"));
+}
+
+Task<void>
+ConversationPage::DeleteSelected()
+{
+    auto self = this;
+    std::vector<ConversationItem ^> items;
+    for (Object ^each : self->m_list->list->SelectedItems)
+    {
+        items.push_back(safe_cast<ConversationItem ^>(each));
+    }
+    if (items.empty() ||
+        co_await Ask(Messaging::Text(items.size() > 1 ? L"DeleteMultipleThreads_Title"
+                                                      : L"DeleteThread_Title"),
+                     L"", Messaging::Text(L"DeleteThread_DeleteButton"),
+                     Messaging::Text(L"DeleteThread_CancelButton")) !=
+            WUXC::ContentDialogResult::Primary)
+    {
+        co_return;
+    }
+    self->Select(false);
+    self->m_list->Delete(items);
+}
+
+bool
+ConversationPage::GoBack()
+{
+    if (m_list->list->SelectionMode == WUXC::ListViewSelectionMode::None)
+    {
+        return false;
+    }
+    Select(false);
+    return true;
+}
+
+bool
+ConversationPage::OnShortcut(VirtualKey key,
+                             bool control)
+{
+    if (control && key == VirtualKey::N)
+    {
+        Go().compose({});
+        return true;
+    }
+    if (control && (key == VirtualKey::F || key == VirtualKey::E))
+    {
+        Go().search();
+        return true;
+    }
+    return false;
+}
+
+LandingPage::LandingPage()
+{
+    LOAD(L"LandingPage");
+    p.Text(2, Messaging::Text(L"LandingPageText_Text"));
+}
+
+SearchPage::SearchPage()
+{
+    LOAD(L"SearchPage");
+    p.Click(9, Calls<SearchPage>(this, [](SearchPage ^) { Go().back(); }));
+    SetName(p.Get<WUXC::Button>(9), Messaging::Text(L"BackButtonLabel"));
+    p.Show(3, false);
+    p.Show(4, false);
+    //
+    // The text for no results has the words that were searched for in its middle.
+    //
+    auto text = Std(Messaging::Text(L"SearchPage_NoSearchResultsLabel"));
+    auto at = text.find(L"{0}");
+    p.Text(6, Str(Trim(text.substr(0, at))));
+    p.Text(8, Str(at == std::wstring::npos ? L"" : Trim(text.substr(at + 3))));
+
+    auto box = p.Get<WUXC::AutoSuggestBox>(10);
+    box->PlaceholderText = Messaging::Text(L"SearchPage_PlaceholderText");
+    SetName(box, box->PlaceholderText);
+    Platform::WeakReference weak(this);
+    m_timer = ref new WUX::DispatcherTimer();
+    m_timer->Interval = WF::TimeSpan{3000000};
+    m_timer->Tick += ref new WF::EventHandler<Object ^>(
+        [weak](Object ^sender, Object ^)
+        {
+            safe_cast<WUX::DispatcherTimer ^>(sender)->Stop();
+            if (auto self = weak.Resolve<SearchPage>())
+            {
+                Start(self->Search());
+            }
+        });
+    box->TextChanged += ref new WF::TypedEventHandler<WUXC::AutoSuggestBox ^,
+                                                      WUXC::AutoSuggestBoxTextChangedEventArgs ^>(
+        [weak](WUXC::AutoSuggestBox ^, WUXC::AutoSuggestBoxTextChangedEventArgs ^)
+        {
+            if (auto self = weak.Resolve<SearchPage>())
+            {
+                self->m_timer->Start();
+            }
+        });
+    p.Get<SearchItemList>(5)->list->ItemClick += ref new WUXC::ItemClickEventHandler(
+        [](Object ^, WUXC::ItemClickEventArgs ^args)
+        {
+            auto item = safe_cast<MessageItem ^>(args->ClickedItem);
+            Store()
+                .ConversationOf(item->data)
+                .then([](std::wstring id) { Go().chat(id); },
+                      concurrency::task_continuation_context::use_current());
+        });
+    Loaded += ref new WUX::RoutedEventHandler(
+        [weak](Object ^, RoutedEventArgs ^)
+        {
+            if (auto self = weak.Resolve<SearchPage>())
+            {
+                self->p.Get<WUXC::AutoSuggestBox>(10)->Focus(WUX::FocusState::Programmatic);
+            }
+        });
+}
+
+void
+SearchPage::OnNavigatedTo(NavigationEventArgs ^args)
+{
+    if (auto text = As<String>(args->Parameter))
+    {
+        p.Get<WUXC::AutoSuggestBox>(10)->Text = text;
+    }
+}
+
+Task<void>
+SearchPage::Search()
+{
+    auto self = this;
+    auto version = ++self->m_version;
+    auto text = Trim(Std(self->p.Get<WUXC::AutoSuggestBox>(10)->Text));
+    auto results = ref new Platform::Collections::Vector<Object ^>();
+    if (!text.empty())
+    {
+        self->p.Show(3, true);
+        auto found = co_await Store().Search(text, 100);
+        if (version != self->m_version)
+        {
+            co_return;
+        }
+        for (auto &message : found)
+        {
+            results->Append(ref new MessageItem(message, false));
+        }
+    }
+    self->p.Show(3, false);
+    self->p.Text(7, Str(text));
+    self->p.Show(4, !text.empty() && !results->Size);
+    self->p.Get<SearchItemList>(5)->list->ItemsSource = results;
+}
+} // namespace Views
+} // namespace Microsoft::Apps::Messaging

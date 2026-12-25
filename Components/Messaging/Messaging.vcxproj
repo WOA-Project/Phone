@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    The Messaging app of Windows 10, written again in C++/CX. native has the compiled pages, pictures and texts of the original;
+    Package.ps1 puts them into the package.
+  -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{464FA6DB-D1DD-5164-893F-7DAA309E5F40}</ProjectGuid>
+    <RootNamespace>Messaging</RootNamespace>
+    <ComponentDir>$(MSBuildThisFileDirectory)</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>$([System.String]::Equals('$(Configuration)', 'Debug'))</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <PropertyGroup>
+    <TargetName>Messaging</TargetName>
+    <AppContainerApplication>false</AppContainerApplication>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <CompileAsWinRT>true</CompileAsWinRT>
+      <WarningLevel>Level3</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <DisableSpecificWarnings>4453;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <RuntimeLibrary Condition="'$(Configuration)' == 'Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)' != 'Debug'">MultiThreadedDLL</RuntimeLibrary>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalUsingDirectories>$(VCToolsInstallDir)lib\x86\store\references;%(AdditionalUsingDirectories)</AdditionalUsingDirectories>
+      <ForcedUsingFiles>platform.winmd;$(WindowsSdkDir)UnionMetadata\$(WindowsTargetPlatformVersion)\Windows.winmd</ForcedUsingFiles>
+      <PreprocessorDefinitions>WINAPI_FAMILY=WINAPI_FAMILY_APP;__WRL_NO_DEFAULT_LIB__;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/ZW:nostdlib /await:strict /Zc:twoPhase- /bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>WindowsApp.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(VCToolsInstallDir)lib\arm64\store;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreSpecificDefaultLibraries>kernel32.lib;ole32.lib</IgnoreSpecificDefaultLibraries>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+      <AppContainer>true</AppContainer>
+      <GenerateWindowsMetadata>false</GenerateWindowsMetadata>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\App.cpp" />
+    <ClCompile Include="src\AutoSuggest.cpp" />
+    <ClCompile Include="src\BackgroundTasks.cpp" />
+    <ClCompile Include="src\Bindable.cpp" />
+    <ClCompile Include="src\ChatPage.cpp" />
+    <ClCompile Include="src\ComposePage.cpp" />
+    <ClCompile Include="src\ContentList.cpp" />
+    <ClCompile Include="src\Controls.cpp" />
+    <ClCompile Include="src\Conversations.cpp" />
+    <ClCompile Include="src\EmojiTable.cpp" />
+    <ClCompile Include="src\EmoticonPicker.cpp" />
+    <ClCompile Include="src\Host.cpp" />
+    <ClCompile Include="src\Items.cpp" />
+    <ClCompile Include="src\MessageList.cpp" />
+    <ClCompile Include="src\Model.cpp" />
+    <ClCompile Include="src\Notifications.cpp" />
+    <ClCompile Include="src\OtherPages.cpp" />
+    <ClCompile Include="src\PersonPicture.cpp" />
+    <ClCompile Include="src\Places.cpp" />
+    <ClCompile Include="src\Tiles.cpp" />
+    <ClCompile Include="src\ReplyBox.cpp" />
+    <ClCompile Include="src\Rules.cpp" />
+    <ClCompile Include="src\Store.cpp" />
+    <ClCompile Include="src\Texts.cpp" />
+    <ClCompile Include="src\TypeInfo.cpp" />
+    <ClCompile Include="src\ViewParts.cpp" />
+    <ClCompile Include="src\Viewer.cpp" />
+    <ClCompile Include="src\XamlClasses.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\Bindable.h" />
+    <ClInclude Include="include\Chat.h" />
+    <ClInclude Include="include\Controls.h" />
+    <ClInclude Include="include\Emoji.h" />
+    <ClInclude Include="include\Items.h" />
+    <ClInclude Include="include\Model.h" />
+    <ClInclude Include="include\Notifications.h" />
+    <ClInclude Include="include\Pch.h" />
+    <ClInclude Include="include\Places.h" />
+    <ClInclude Include="include\Tiles.h" />
+    <ClInclude Include="include\Texts.h" />
+    <ClInclude Include="include\TypeInfo.h" />
+    <ClInclude Include="include\ViewParts.h" />
+    <ClInclude Include="include\Views.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="package\AppxManifest.xml" />
+    <None Include="native\texts.json" />
+    <None Include="tools\Resources.py" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

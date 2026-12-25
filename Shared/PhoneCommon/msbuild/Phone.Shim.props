@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Settings of a shim: a small DLL without the C runtime and without an entry point. A project imports this after
+  Phone.Cpp.props. The definition file is <name>.<platform>.def if there is one, else <name>.def.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <IgnoreImportLibrary>false</IgnoreImportLibrary>
+    <ShimDefinition>$(MSBuildProjectDirectory)\$(MSBuildProjectName).$(Platform).def</ShimDefinition>
+    <ShimDefinition Condition="!Exists('$(ShimDefinition)')">$(MSBuildProjectDirectory)\$(MSBuildProjectName).def</ShimDefinition>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <SDLCheck></SDLCheck>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ExceptionHandling>false</ExceptionHandling>
+      <OmitFramePointers>true</OmitFramePointers>
+      <OmitDefaultLibName>true</OmitDefaultLibName>
+      <Optimization>MaxSpeed</Optimization>
+    </ClCompile>
+    <Link>
+      <NoEntryPoint>true</NoEntryPoint>
+      <IgnoreAllDefaultLibraries>true</IgnoreAllDefaultLibraries>
+      <AdditionalDependencies>kernel32.lib;pathcch.lib</AdditionalDependencies>
+      <ModuleDefinitionFile>$(ShimDefinition)</ModuleDefinitionFile>
+      <TreatLinkerWarningAsErrors>true</TreatLinkerWarningAsErrors>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AdditionalOptions></AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

@@ -1,0 +1,113 @@
+/*++
+
+Module Name:
+
+    CellManagerRpc.idl
+
+Abstract:
+
+    What CellularAPI.dll asks the service that looks after the modem. Up to build 18911 WwanSvc had
+    this interface, next to its own. The calls and their parameters are those of 18362.
+
+Environment:
+
+    User mode
+
+--*/
+
+import "oaidl.idl";
+
+//
+// RILOPERATORNAMES and RILSYSTEMSELECTIONPREFS_V2 of rilapitypes.h
+//
+typedef struct CELL_OPERATOR_NAMES
+{
+    DWORD cbSize;
+    DWORD dwParams;
+    DWORD dwSystemType;
+    WCHAR wszLongName[32];
+    WCHAR wszShortName[16];
+    WCHAR wszNumName[16];
+    WCHAR wszCountryCode[8];
+} CELL_OPERATOR_NAMES;
+
+typedef [v1_enum] enum CELL_MODE
+{
+    CellModeNone = 0
+} CELL_MODE;
+
+typedef struct CELL_REGISTRATION_PREFERENCES
+{
+    DWORD cbSize;
+    DWORD dwParams;
+    DWORD dwExecutor;
+    DWORD dwSystemTypes;
+    CELL_MODE dwMode;
+    CELL_OPERATOR_NAMES plmnInfo;
+    CELL_MODE dwRoamingMode;
+    DWORD dwAcquisitionOrderSize;
+    DWORD AcquisitionOrder[16];
+} CELL_REGISTRATION_PREFERENCES;
+
+//
+// The meaning of the numbers is in CellManagerServer.cpp
+//
+typedef enum CELL_VALUE
+{
+    CellValueNone = 0
+} CELL_VALUE;
+
+[
+    uuid(de2daf3b-5c16-4613-b204-d810ee629d9e),
+    version(1.0),
+    pointer_default(unique)
+]
+interface CellManagerRpc
+{
+    HRESULT RpcSetPowerState([in] handle_t Binding, [in] GUID Modem, [in] CELL_VALUE State,
+                             [in] CELL_VALUE Reason);
+
+    HRESULT RpcScanForAvailableOperators([in] handle_t Binding, [in] GUID Modem, [in] GUID Can,
+                                         [in] CELL_VALUE SystemType);
+
+    HRESULT RpcSaveRegistrationPreferences([in] handle_t Binding, [in] GUID Modem, [in] GUID Can,
+                                           [in, ref] CELL_REGISTRATION_PREFERENCES *Preferences,
+                                           [in] CELL_VALUE Flags);
+
+    HRESULT RpcGet2GSupportSettings([in] handle_t Binding, [in] GUID Modem, [in] GUID Can,
+                                    [out] BOOL *DisabledByDefault, [out] BOOL *HideHighestSpeed);
+
+    HRESULT RpcInform2GSettingsChanges([in] handle_t Binding, [in] GUID Modem, [in] GUID Can);
+
+    HRESULT RpcSetCanPowerState([in] handle_t Binding, [in] GUID Modem, [in] GUID Can,
+                                [in] BOOL On, [in] CELL_VALUE Reason);
+
+    HRESULT RpcSetLocationUpdateFilterOverride([in] handle_t Binding, [in] GUID Modem,
+                                               [in] BOOL Override);
+
+    HRESULT RpcSetDataAffinityForSlot([in] handle_t Binding, [in] GUID Modem, [in] DWORD Slot);
+
+    HRESULT RpcSetFriendlyName([in] handle_t Binding, [in] GUID Modem,
+                               [in, size_is(IccIdSize)] BYTE *IccId, [in] DWORD IccIdSize,
+                               [in, string] const WCHAR *Name);
+
+    HRESULT RpcArdActivated([in] handle_t Binding, [in] GUID Modem, [in] DWORD Dialog,
+                            [in] DWORD Button);
+
+    HRESULT RpcSavePin([in] handle_t Binding, [in] GUID Modem,
+                       [in, size_is(IccIdSize)] BYTE *IccId, [in] DWORD IccIdSize,
+                       [in] CELL_VALUE KeyReference, [in, string] const char *Pin);
+
+    HRESULT RpcGetMccFromSidNid([in] handle_t Binding, [in] DWORD Sid, [in] DWORD Nid,
+                                [out] DWORD *Mcc);
+
+    HRESULT RpcSwitchToNextCDMANetwork([in] handle_t Binding, [in] GUID Modem, [in] GUID Can,
+                                       [in] CELL_VALUE Request);
+
+    HRESULT RpcUpdateIWLANPreferences([in] handle_t Binding, [in] GUID Modem, [in] GUID Can,
+                                      [in] CELL_VALUE Preference);
+
+    HRESULT RpcSavePSMediaPreferences([in] handle_t Binding, [in] GUID Modem, [in] GUID Can,
+                                      [in, size_is(Size)] BYTE *Preferences, [in] DWORD Size,
+                                      [in] CELL_VALUE Setter);
+}

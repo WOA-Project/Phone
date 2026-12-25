@@ -1,0 +1,6 @@
+<Project>
+  <!-- Has to be known before the SDK is loaded. Without it, obj would be in the source folder. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\build\obj\app\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

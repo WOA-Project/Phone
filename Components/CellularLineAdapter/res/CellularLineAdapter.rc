@@ -1,0 +1,48 @@
+#include <windows.h>
+2 RT_MANIFEST "CellularLineAdapter.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Cellular line provider for current phone service versions"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "CellularLineAdapter"
+            VALUE "OriginalFilename", "CellularLineAdapter.dll"
+            VALUE "ProductVersion", "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+// Texts of PhoneServiceRes.dll that current builds no longer have, as in builds 19041 and 15254.
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+STRINGTABLE
+BEGIN
+    10069 "Your Fixed Dialing Number (FDN) mode doesn't allow a call to this number. Disable FDN mode and try calling again."
+    10070 "Voicemail isn't set up. Enter your voicemail number and try again."
+    10082 "You can use this phone for emergency calls only."
+    10094 "In Emergency Callback Mode"
+    10095 "Cancel this mode to use your device as you normally would."
+    10096 "Cancel mode"
+    10140 "Set"
+    10141 "Cancel"
+    10142 "Set default app?"
+    10143 "Do you want to set %1!s! as your default caller ID app?"
+    50039 "Call over Wi-Fi?"
+    50040 "Can't complete the call over a cellular network. Turn on Wi-Fi calling in Wi-Fi calling settings, then try calling again."
+    50044 "Call over WLAN?"
+    50045 "Can't complete the call over a cellular network. Turn on WLAN calling in WLAN calling settings, then try calling again."
+    50100 "%1 %2"
+    50101 "%1 - conference %2"
+    50102 "Unknown"
+END

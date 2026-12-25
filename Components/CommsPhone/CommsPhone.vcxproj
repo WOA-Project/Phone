@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    The Phone app of Andromeda, written again in C++/CX. native has the compiled pages, pictures and texts of the original; Package.ps1
+    puts them into the package.
+  -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7A097EE3-187E-57FA-A9C0-C57CB8876CD7}</ProjectGuid>
+    <RootNamespace>CommsPhone</RootNamespace>
+    <ComponentDir>$(MSBuildThisFileDirectory)</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>$([System.String]::Equals('$(Configuration)', 'Debug'))</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <PropertyGroup>
+    <TargetName>CallsApp</TargetName>
+    <AppContainerApplication>false</AppContainerApplication>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <CompileAsWinRT>true</CompileAsWinRT>
+      <WarningLevel>Level3</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <DisableSpecificWarnings>4453;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <RuntimeLibrary Condition="'$(Configuration)' == 'Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)' != 'Debug'">MultiThreadedDLL</RuntimeLibrary>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalUsingDirectories>$(VCToolsInstallDir)lib\x86\store\references;%(AdditionalUsingDirectories)</AdditionalUsingDirectories>
+      <ForcedUsingFiles>platform.winmd;$(WindowsSdkDir)UnionMetadata\$(WindowsTargetPlatformVersion)\Windows.winmd</ForcedUsingFiles>
+      <PreprocessorDefinitions>WINAPI_FAMILY=WINAPI_FAMILY_APP;__WRL_NO_DEFAULT_LIB__;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/ZW:nostdlib /Zc:twoPhase- /bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>WindowsApp.lib;xaudio2.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(VCToolsInstallDir)lib\arm64\store;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreSpecificDefaultLibraries>kernel32.lib;ole32.lib</IgnoreSpecificDefaultLibraries>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+      <AppContainer>true</AppContainer>
+      <GenerateWindowsMetadata>false</GenerateWindowsMetadata>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\App.cpp" />
+    <ClCompile Include="src\AppViewModel.cpp" />
+    <ClCompile Include="src\BackgroundTasks.cpp" />
+    <ClCompile Include="src\Bindable.cpp" />
+    <ClCompile Include="src\CallPages.cpp" />
+    <ClCompile Include="src\Controls.cpp" />
+    <ClCompile Include="src\DialerPanel.cpp" />
+    <ClCompile Include="src\DialerViewModel.cpp" />
+    <ClCompile Include="src\FavoritesPanel.cpp" />
+    <ClCompile Include="src\FavoritesViewModel.cpp" />
+    <ClCompile Include="src\HistoryPanel.cpp" />
+    <ClCompile Include="src\HistoryViewModel.cpp" />
+    <ClCompile Include="src\Items.cpp" />
+    <ClCompile Include="src\MainPage.cpp" />
+    <ClCompile Include="src\MainViewModel.cpp" />
+    <ClCompile Include="src\Notifications.cpp" />
+    <ClCompile Include="src\PageParts.cpp" />
+    <ClCompile Include="src\PersonPicture.cpp" />
+    <ClCompile Include="src\Search.cpp" />
+    <ClCompile Include="src\SettingsPanel.cpp" />
+    <ClCompile Include="src\Texts.cpp" />
+    <ClCompile Include="src\TypeInfo.cpp" />
+    <ClCompile Include="src\ViewModelParts.cpp" />
+    <ClCompile Include="src\Voicemail.cpp" />
+    <ClCompile Include="src\VoicemailTrigger.cpp" />
+    <ClCompile Include="src\VoicemailPanel.cpp" />
+    <ClCompile Include="src\VoicePlayer.cpp" />
+    <ClCompile Include="src\VoicemailViewModel.cpp" />
+    <ClCompile Include="src\WindowsPhone.cpp" />
+    <ClCompile Include="src\XamlClasses.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\AppInternal.h" />
+    <ClInclude Include="include\Bindable.h" />
+    <ClInclude Include="include\Controls.h" />
+    <ClInclude Include="include\Notifications.h" />
+    <ClInclude Include="include\Pch.h" />
+    <ClInclude Include="include\Phone.h" />
+    <ClInclude Include="include\Texts.h" />
+    <ClInclude Include="include\TypeInfo.h" />
+    <ClInclude Include="include\ViewHelpers.h" />
+    <ClInclude Include="include\ViewModelHelpers.h" />
+    <ClInclude Include="include\ViewModels.h" />
+    <ClInclude Include="include\Views.h" />
+    <ClInclude Include="include\VoicePlayer.h" />
+    <ClInclude Include="include\Voicemail.h" />
+    <ClInclude Include="include\VoicemailTrigger.h" />
+    <ClInclude Include="include\WindowsPhone.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="package\AppxManifest.xml" />
+    <None Include="native\texts.json" />
+    <None Include="tools\Resources.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\PhoneOm\PhoneOm.vcxproj">
+      <Project>{0D408FB2-0C7E-5740-BC14-8BDE6D2EC6B8}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

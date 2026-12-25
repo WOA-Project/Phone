@@ -1,0 +1,9 @@
+# What the builds make
+build/
+obj/
+.vs/
+*.user
+__pycache__/
+
+# Certificates
+*.pfx

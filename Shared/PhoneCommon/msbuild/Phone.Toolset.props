@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Which compiler and Windows SDK the phone components use. A project imports this before Microsoft.Cpp.Default.props.
+
+  Enterprise WDK 16299 (Visual Studio 2017)   v141, SDK 10.0.16299.0. The released DLLs of the driver package come from it
+  Visual Studio 2022                          v143, SDK 10.0.26100.0
+  Visual Studio 2026                          v145, SDK 10.0.26100.0
+
+  Newer compilers and SDKs can not build for ARM32. Those configurations use v143 and SDK 10.0.17134.0.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PhoneCommonDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\'))</PhoneCommonDir>
+    <PhoneCppVersion>$(VisualStudioVersion.Split('.')[0])</PhoneCppVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PlatformToolset)' == ''">
+    <PlatformToolset Condition="'$(PhoneCppVersion)' == '15'">v141</PlatformToolset>
+    <PlatformToolset Condition="'$(PhoneCppVersion)' == '17'">v143</PlatformToolset>
+    <PlatformToolset Condition="'$(PlatformToolset)' == '' and '$(Platform)' == 'ARM'">v143</PlatformToolset>
+    <PlatformToolset Condition="'$(PlatformToolset)' == ''">v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(WindowsTargetPlatformVersion)' == ''">
+    <WindowsTargetPlatformVersion Condition="'$(PhoneCppVersion)' == '15'">10.0.16299.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(WindowsTargetPlatformVersion)' == '' and '$(Platform)' == 'ARM'">10.0.17134.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(WindowsTargetPlatformVersion)' == ''">10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    <WindowsSDKDesktopARMSupport>true</WindowsSDKDesktopARMSupport>
+    <WindowsSDKDesktopARM64Support>true</WindowsSDKDesktopARM64Support>
+    <!-- Every folder of a component has more than one project. -->
+    <PreferredToolArchitecture Condition="'$(PreferredToolArchitecture)' == ''">x64</PreferredToolArchitecture>
+  </PropertyGroup>
+</Project>

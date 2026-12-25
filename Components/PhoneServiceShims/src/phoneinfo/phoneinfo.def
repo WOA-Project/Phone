@@ -1,0 +1,5 @@
+LIBRARY phoneinfo
+EXPORTS
+    GetPhoneBuildString
+    GetPhoneVersion
+    QueryPhoneInformation

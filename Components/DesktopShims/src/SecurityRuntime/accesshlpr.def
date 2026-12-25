@@ -1,0 +1,5 @@
+; Import library for the API set behind SecurityRuntime.c
+LIBRARY api-ms-win-security-accesshlpr-l1-1-0
+EXPORTS
+    FreeTransientObjectSecurityDescriptor
+    QueryTransientObjectSecurityDescriptor

@@ -1,0 +1,42 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "OemTriggerHelper", "src\OemTriggerHelper\OemTriggerHelper.vcxproj", "{D6C462A8-E911-5A2F-AE08-FB8DE9A9F777}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SecurityRuntime", "src\SecurityRuntime\SecurityRuntime.vcxproj", "{00B18F2E-B1CF-5271-A9FE-4F83E0E79C0D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8A9A997A-CACA-5B5A-B3CF-1FBCB1C460B0}"
+	ProjectSection(SolutionItems) = preProject
+		Build.ps1 = Build.ps1
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|ARM = Debug|ARM
+		Debug|ARM64 = Debug|ARM64
+		Release|ARM = Release|ARM
+		Release|ARM64 = Release|ARM64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D6C462A8-E911-5A2F-AE08-FB8DE9A9F777}.Debug|ARM.ActiveCfg = Debug|ARM
+		{D6C462A8-E911-5A2F-AE08-FB8DE9A9F777}.Debug|ARM.Build.0 = Debug|ARM
+		{D6C462A8-E911-5A2F-AE08-FB8DE9A9F777}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{D6C462A8-E911-5A2F-AE08-FB8DE9A9F777}.Debug|ARM64.Build.0 = Debug|ARM64
+		{D6C462A8-E911-5A2F-AE08-FB8DE9A9F777}.Release|ARM.ActiveCfg = Release|ARM
+		{D6C462A8-E911-5A2F-AE08-FB8DE9A9F777}.Release|ARM.Build.0 = Release|ARM
+		{D6C462A8-E911-5A2F-AE08-FB8DE9A9F777}.Release|ARM64.ActiveCfg = Release|ARM64
+		{D6C462A8-E911-5A2F-AE08-FB8DE9A9F777}.Release|ARM64.Build.0 = Release|ARM64
+		{00B18F2E-B1CF-5271-A9FE-4F83E0E79C0D}.Debug|ARM.ActiveCfg = Debug|ARM64
+		{00B18F2E-B1CF-5271-A9FE-4F83E0E79C0D}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{00B18F2E-B1CF-5271-A9FE-4F83E0E79C0D}.Debug|ARM64.Build.0 = Debug|ARM64
+		{00B18F2E-B1CF-5271-A9FE-4F83E0E79C0D}.Release|ARM.ActiveCfg = Release|ARM64
+		{00B18F2E-B1CF-5271-A9FE-4F83E0E79C0D}.Release|ARM64.ActiveCfg = Release|ARM64
+		{00B18F2E-B1CF-5271-A9FE-4F83E0E79C0D}.Release|ARM64.Build.0 = Release|ARM64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

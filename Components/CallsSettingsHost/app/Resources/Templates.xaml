@@ -1,0 +1,2523 @@
+<!-- The templates of the original pages under their original names, with the same controls, order and value names. -->
+<ResourceDictionary
+  x:Class="CallsSettingsApp.Templates"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:CallsSettingsApp"
+>
+  <l:PageConverter x:Key="C" />
+  <DataTemplate x:Key="PathPart">
+    <TextBlock Text="{Binding Title}" MaxWidth="{Binding Width}" TextWrapping="Wrap" />
+  </DataTemplate>
+
+  <DataTemplate x:Key="SearchSuggestion">
+    <Grid ColumnSpacing="12" Padding="0,8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <FontIcon
+        Glyph="{Binding Glyph}"
+        Style="{StaticResource IconText}"
+        FontSize="16"
+        AutomationProperties.AccessibilityView="Raw"
+      />
+      <TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" />
+    </Grid>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ResourceName">
+    <TextBlock Text="{Binding Converter={StaticResource C}, ConverterParameter=Text}" TextWrapping="Wrap" />
+  </DataTemplate>
+
+  <DataTemplate x:Key="DisplayStringSettingTemplate">
+    <TextBlock
+      Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource PageText}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="PhoneNumberTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        IsTextSelectionEnabled="True"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="DisplayStringNoConverterSettingTemplate">
+    <TextBlock
+      Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource PageText}"
+      Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="CallsDisplayStringTemplate">
+    <TextBlock
+      Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource PageText}"
+      Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="BooleanSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <ToggleSwitch
+        Style="{StaticResource PageSwitch}"
+        Header="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        IsOn="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="BooleanSettingWithProgressTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <ToggleSwitch
+        Style="{StaticResource PageSwitch}"
+        Margin="0,0,0,12"
+        Header="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        IsOn="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+      />
+      <ProgressRing
+        Width="20"
+        Height="20"
+        IsActive="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=True}"
+        Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="StringSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <TextBox
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Text="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageBox}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ActionSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <Button
+        Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Command="{Binding InvokeCommand}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageButton}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <!-- Of this app: opens the app that sets up visual voicemail. -->
+  <DataTemplate x:Key="VoicemailSetupTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Title], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+      />
+      <TextBlock
+        Text="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+      <Button
+        Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Command="{Binding OpenCommand}"
+        Style="{StaticResource PageButton}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MinWidth280ListSettingComboBoxTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <ComboBox
+        ItemsSource="{Binding [PossibleValues]}"
+        SelectedItem="{Binding [Value], Mode=TwoWay}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="HyperLinkLaunchAsFlowSettingTemplate">
+    <HyperlinkButton
+      Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      Command="{Binding OpenCommand}"
+      IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+      Style="{StaticResource PageNavigation}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="MessagingNavigationTemplate">
+    <HyperlinkButton
+      Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      Command="{Binding OpenCommand}"
+      IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+      Style="{StaticResource PageNavigation}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="UriLinkSettingTemplate">
+    <HyperlinkButton
+      Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      Command="{Binding OpenCommand}"
+      Style="{StaticResource PageLink}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="CallsNumberValueTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <TextBox
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Text="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        PlaceholderText="{Binding [Placeholder], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageBox}"
+        InputScope="TelephoneNumber"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CallsListTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <l:SettingLine>
+        <TextBlock
+          Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource LabelText}"
+          Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+        />
+        <ProgressRing
+          Width="20"
+          Height="20"
+          IsActive="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=True}"
+          Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Visible}"
+        />
+      </l:SettingLine>
+      <ComboBox
+        ItemsSource="{Binding [PossibleValues]}"
+        SelectedItem="{Binding [Value], Mode=TwoWay}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CallsListTemplateWithoutProgress">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <ComboBox
+        ItemsSource="{Binding [PossibleValues]}"
+        SelectedItem="{Binding [Value], Mode=TwoWay}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CallsActionSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <Button
+        Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Command="{Binding InvokeCommand}"
+        Style="{StaticResource PageButton}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CallsLaunchSubPageButtonTemplate">
+    <l:SettingColumn Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}">
+      <HyperlinkButton
+        Content="{Binding [Value], Converter={StaticResource C}, ConverterParameter=Text}"
+        Command="{Binding OpenCommand}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageNavigation}"
+      />
+      <TextBlock
+        Text="{Binding [LabelText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [LabelText], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CallsLTEVideoToggleTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <ToggleSwitch
+        Style="{StaticResource PageSwitch}"
+        Margin="0,0,0,12"
+        Header="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        IsOn="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Toggled="OnVideoCallingToggled"
+      />
+      <ProgressRing
+        Width="20"
+        Height="20"
+        IsActive="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=True}"
+        Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CallsTextBoxSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Format:SystemSettings_Calls_TextreplyEditboxHeader}"
+        Style="{StaticResource LabelText}"
+      />
+      <TextBox
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Format:SystemSettings_Calls_TextreplyEditboxHeader}"
+        Text="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageBox}"
+        MaxLength="70"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CallsTextReplyCollectionTemplate">
+    <ItemsControl
+      ItemsSource="{Binding [Value]}"
+      ItemTemplate="{StaticResource CallsTextBoxSettingTemplate}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="MessagingEnterpriseControlledTemplate">
+    <TextBlock
+      Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource PageText}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="MessagingDefaultAppSelectionTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <ComboBox
+        ItemsSource="{Binding [PossibleValues]}"
+        SelectedIndex="{Binding [Value], Mode=TwoWay}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MessagingNumberValueTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <TextBox
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Text="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        PlaceholderText="{Binding [Placeholder], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageBox}"
+        InputScope="TelephoneNumber"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandRoamingTemplate">
+    <l:SettingRow
+      Icon="&#xE774;"
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <ComboBox
+        ItemsSource="{Binding [PossibleRoamingModes]}"
+        SelectedItem="{Binding [RoamingMode], Mode=TwoWay}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      />
+      <TextBlock
+        Text="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CellularListSIMTemplate">
+    <l:SettingColumn Style="{StaticResource Section}">
+      <TextBlock
+        Text="{Binding [SIMSettingTitle], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource GroupTitle}"
+      />
+      <l:SettingRow Style="{StaticResource SettingCard}">
+        <Grid ColumnSpacing="12" Margin="0,0,0,12">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Grid VerticalAlignment="Center">
+            <TextBlock
+              Text="{Binding [BackgroundIcon], Converter={StaticResource C}, ConverterParameter=Glyph}"
+              Style="{StaticResource EntityGlyph}"
+              Opacity="0.4"
+            />
+            <TextBlock
+              Text="{Binding [ForegroundIcon], Converter={StaticResource C}, ConverterParameter=Glyph}"
+              Style="{StaticResource EntityGlyph}"
+            />
+            <TextBlock
+              Text="{Binding [AddOnIcon], Converter={StaticResource C}, ConverterParameter=Glyph}"
+              Style="{StaticResource EntityGlyph}"
+            />
+            <TextBlock
+              Text="{Binding [DualSIMIcon], Converter={StaticResource C}, ConverterParameter=Glyph}"
+              Style="{StaticResource EntityGlyph}"
+              Visibility="{Binding [ShowDualSIMIcon], Converter={StaticResource C}, ConverterParameter=Visible}"
+            />
+          </Grid>
+          <l:SettingColumn Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock
+              Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+              TextWrapping="Wrap"
+            />
+            <TextBlock
+              Text="{Binding [Status], Converter={StaticResource C}, ConverterParameter=Text}"
+              Style="{StaticResource SecondaryText}"
+              Visibility="{Binding [Status], Converter={StaticResource C}, ConverterParameter=HasText}"
+            />
+          </l:SettingColumn>
+          <ToggleSwitch
+            Style="{StaticResource PageSwitch}"
+            IsOn="{Binding [IsSIMOn], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+            IsEnabled="{Binding [IsSIMStatusChangeAllowed], Converter={StaticResource C}, ConverterParameter=True}"
+            Grid.Column="2"
+            MinWidth="0"
+            AutomationProperties.Name="{Binding [SIMStatusLabel], Converter={StaticResource C}, ConverterParameter=Text}"
+            Visibility="{Binding [IsDualSIM], Converter={StaticResource C}, ConverterParameter=Visible}"
+          />
+        </Grid>
+      </l:SettingRow>
+      <ItemsControl
+        ItemsSource="{Binding [RoamingControls]}"
+        ItemTemplate="{StaticResource MobileBroadbandRoamingTemplate}"
+      />
+      <HyperlinkButton
+        Tag="&#xED2A;"
+        l:Texts.Uid="ESimPropertiesButton"
+        Command="{Binding OpenCommand}"
+        CommandParameter="ESim"
+        IsEnabled="{Binding [IsESimPropertiesEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Visibility="{Binding [IsESimPropertiesVisible], Converter={StaticResource C}, ConverterParameter=Visible}"
+        Style="{StaticResource PageNavigation}"
+      />
+      <!-- The desktop build of the DLL always answers False to HasExtendedProperties, which kept this link grey. -->
+      <HyperlinkButton
+        Tag="&#xED2A;"
+        Content="{Binding [SIMSettingLink], Converter={StaticResource C}, ConverterParameter=Text}"
+        Command="{Binding OpenCommand}"
+        CommandParameter="CellularSim"
+        Style="{StaticResource PageNavigation}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CellularListTemplate">
+    <l:SettingColumn>
+      <l:SettingColumn Visibility="{Binding [IsAnySIMValid], Converter={StaticResource C}, ConverterParameter=Visible}">
+        <TextBlock l:Texts.Uid="CellularDataGroupLabel" Style="{StaticResource GroupTitle}" />
+        <l:SettingRow Icon="&#xE870;" Style="{StaticResource SettingCard}">
+          <ToggleSwitch
+            Style="{StaticResource PageSwitch}"
+            Header="{Binding [DataEnabledLabel], Converter={StaticResource C}, ConverterParameter=Text}"
+            IsOn="{Binding [IsDataEnabled], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+            IsEnabled="{Binding [IsDataEnabledAvailable], Converter={StaticResource C}, ConverterParameter=True}"
+          />
+          <TextBlock l:Texts.Uid="CellularDataUsageExplanation" Style="{StaticResource PageText}" />
+        </l:SettingRow>
+      </l:SettingColumn>
+      <l:SettingRow
+        Icon="&#xED2A;"
+        Style="{StaticResource SettingCard}"
+        Visibility="{Binding [IsDualSIM], Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <TextBlock l:Texts.Uid="CellularDataSimLabel" Style="{StaticResource LabelText}" />
+        <ComboBox
+          l:Texts.NameUid="CellularDataSimLabel"
+          ItemsSource="{Binding [SIMList]}"
+          SelectedIndex="{Binding [SelectedDataSIM], Mode=TwoWay}"
+          IsEnabled="{Binding [IsSIMSelectionAvailable], Converter={StaticResource C}, ConverterParameter=True}"
+          ItemTemplate="{StaticResource ResourceName}"
+          Style="{StaticResource PageCombo}"
+        />
+      </l:SettingRow>
+      <l:SettingRow
+        Icon="&#xED2A;"
+        Style="{StaticResource SettingCard}"
+        Visibility="{Binding [IsDssa], Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <TextBlock l:Texts.Uid="CellularDssaLabel" Style="{StaticResource LabelText}" />
+        <ComboBox
+          l:Texts.NameUid="CellularDssaLabel"
+          ItemsSource="{Binding [DssaSimList]}"
+          SelectedItem="{Binding [DssaSelectedSim], Mode=TwoWay}"
+          IsEnabled="{Binding [IsDssaSelectionAvailable], Converter={StaticResource C}, ConverterParameter=True}"
+          ItemTemplate="{StaticResource ResourceName}"
+          Style="{StaticResource PageCombo}"
+        />
+      </l:SettingRow>
+      <ItemsControl
+        ItemsSource="{Binding [Value]}"
+        ItemTemplate="{StaticResource CellularListSIMTemplate}"
+        Style="{StaticResource Sections}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CellularIMSSettingsTitleTemplate">
+    <TextBlock
+      Text="{Binding [TitleDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource GroupTitle}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandSubscriberNumberSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <l:SettingLine Style="{StaticResource PairLine}">
+        <TextBlock
+          l:Texts.Uid="NetworkConnectionSubscriberNumberTextBlock"
+          Style="{StaticResource LabelText}"
+          Margin="0"
+        />
+        <TextBlock
+          Text="{Binding [Value], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource ValueText}"
+        />
+      </l:SettingLine>
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="SimNameTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [SIMNameText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [SIMNameText], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <TextBox
+        AutomationProperties.Name="{Binding [SIMNameText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Text="{Binding [SIMName], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageBox}"
+        MaxLength="16"
+        IsSpellCheckEnabled="False"
+      />
+      <Button
+        l:Texts.Uid="SimNameSaveButtonDescription"
+        Command="{Binding InvokeCommand}"
+        Style="{StaticResource PageButton}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandGeneralActionSettingTemplate">
+    <Button
+      Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      Command="{Binding InvokeCommand}"
+      IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+      Style="{StaticResource PageButton}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandGeneralActionWithLabelSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <Button
+        Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Command="{Binding InvokeCommand}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageButton}"
+      />
+      <TextBlock
+        Text="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandComboxTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <ComboBox
+        ItemsSource="{Binding [PossibleValues]}"
+        SelectedItem="{Binding [Value], Mode=TwoWay}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="NetworkProfileComboxTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <ComboBox
+        ItemsSource="{Binding [PossibleValues]}"
+        SelectedItem="{Binding [Value], Mode=TwoWay}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandLabelTemplate">
+    <TextBlock
+      Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource PageText}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="DataSpeedComboxTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <ComboBox
+        ItemsSource="{Binding [PossibleValues]}"
+        SelectedItem="{Binding [Value], Mode=TwoWay}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      />
+      <TextBlock
+        Text="{Binding [WarningText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [DisplayWarningText], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandNetworkSelectionTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock l:Texts.Uid="NetworkConnectionNetworkSelectionTextBlock" Style="{StaticResource LabelText}" />
+      <CheckBox
+        l:Texts.Uid="NetworkConnectionAutomaticNetworkSelectionCheckBox"
+        IsChecked="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+        IsEnabled="{Binding [IsAutoSelectionEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Margin="0,0,0,12"
+      />
+      <Button
+        l:Texts.Uid="NetworkConnectionSearchNetworkButton"
+        Command="{Binding DialogCommand}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageButton}"
+        CommandParameter="NetworkConnection"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandManualNetworkSelectionDialogTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        l:Texts.Uid="NetworkConnectionSelectNetworkTitleTextBlock"
+        Style="{StaticResource DialogTitle}"
+        Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <TextBlock
+        l:Texts.Uid="NetworkConnectionSearchingForNetworksTitleTextBlock"
+        Style="{StaticResource DialogTitle}"
+        Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <l:SettingLine
+        Margin="0,0,0,12"
+        Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <ProgressRing
+          Width="20"
+          Height="20"
+          IsActive="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=True}"
+        />
+        <TextBlock
+          l:Texts.Uid="NetworkConnectionMobileBroadbandProgressScan"
+          Style="{StaticResource LabelText}"
+          Margin="0"
+        />
+      </l:SettingLine>
+      <ComboBox
+        ItemsSource="{Binding [PossibleNetworks]}"
+        SelectedIndex="{Binding [SelectedNetworkIndex], Mode=TwoWay}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+        Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandActiveNetworkTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <l:SettingLine Style="{StaticResource PairLine}">
+        <TextBlock
+          l:Texts.Uid="NetworkConnectionActiveNetworkTextBlock"
+          Style="{StaticResource LabelText}"
+          Margin="0"
+        />
+        <TextBlock
+          Text="{Binding [NetworkName], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource ValueText}"
+        />
+      </l:SettingLine>
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandUpdateOperatorSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsMOUpdateApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock l:Texts.Uid="NetworkConnectionUpdateOperatorSettingTextBlock" Style="{StaticResource LabelText}" />
+      <Button
+        Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Command="{Binding InvokeCommand}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageButton}"
+      />
+      <l:SettingColumn Visibility="{Binding [IsStateApplicable], Converter={StaticResource C}, ConverterParameter=Visible}">
+        <TextBlock
+          Text="{Binding [State], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageText}"
+        />
+        <TextBlock
+          Text="{Binding [StateTime], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageText}"
+        />
+      </l:SettingColumn>
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MeteredToggleTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        l:Texts.Uid="SystemSettings_Connections_MeteredConnection_Description"
+        Style="{StaticResource PageText}"
+      />
+      <ToggleSwitch
+        Style="{StaticResource PageSwitch}"
+        Header="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        IsOn="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+      />
+      <TextBlock
+        l:Texts.Uid="SystemSettings_Connections_DataUsage_Hyperlink_Set_Description"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <HyperlinkButton
+        l:Texts.Uid="SystemSettings_Connections_DataUsage_Hyperlink_Set"
+        NavigateUri="ms-settings:datausage"
+        Style="{StaticResource PageLink}"
+        Visibility="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <HyperlinkButton
+        l:Texts.Uid="SystemSettings_Connections_DataUsage_Hyperlink_Help"
+        NavigateUri="https://go.microsoft.com/fwlink/?linkid=874993"
+        Style="{StaticResource PageLink}"
+        Visibility="{Binding [IsDisabledByDataPlan], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <HyperlinkButton
+        l:Texts.Uid="SystemSettings_Connections_DataUsage_Hyperlink_Change"
+        NavigateUri="ms-settings:datausage"
+        Style="{StaticResource PageLink}"
+        Visibility="{Binding [IsDisabledByDataPlan], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandIMSVoLTESettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <ToggleSwitch
+        Style="{StaticResource PageSwitch}"
+        Header="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        IsOn="{Binding [IsOn], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+      />
+      <TextBlock
+        Text="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandIMSRegistrationSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [IMSStatus], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+      <l:SettingColumn Visibility="{Binding [IsRegistered], Converter={StaticResource C}, ConverterParameter=Visible}">
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock
+            l:Texts.Uid="NetworkConnectionIMSIdentityTextBlock"
+            Style="{StaticResource LabelText}"
+            Margin="0"
+          />
+          <TextBlock
+            Text="{Binding [IMSIdentity], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock l:Texts.Uid="NetworkConnectionIMSDomainTextBlock" Style="{StaticResource LabelText}" Margin="0" />
+          <TextBlock
+            Text="{Binding [IMSDomain], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+      </l:SettingColumn>
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="DefaultAPNComboxTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+      />
+      <ComboBox
+        ItemsSource="{Binding [PossibleValues]}"
+        SelectedItem="{Binding [Value], Mode=TwoWay}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+        AutomationProperties.Name="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+      />
+      <TextBlock
+        Text="{Binding [DefaultAPNMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="SelectableLabeledStringTemplate">
+    <l:SettingLine
+      Style="{StaticResource ListLine}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        MinWidth="224"
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        TextWrapping="Wrap"
+      />
+      <TextBlock
+        Text="{Binding [Value], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource ValueText}"
+      />
+    </l:SettingLine>
+  </DataTemplate>
+
+  <DataTemplate x:Key="NetworkSettingsListWithCopyTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <ItemsControl
+        ItemsSource="{Binding [Value]}"
+        ItemTemplate="{StaticResource SelectableLabeledStringTemplate}"
+        Margin="0,0,0,12"
+      />
+      <Button
+        l:Texts.Uid="NetworkSettingsListWithCopyTemplateButton"
+        Click="OnCopyList"
+        Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+        Style="{StaticResource PageButton}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="OptionNameTemplate">
+    <TextBlock
+      Text="{Binding [OptionName], Converter={StaticResource C}, ConverterParameter=Text}"
+      TextWrapping="Wrap"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiFailOver">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [WifiFailOverTitle], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource GroupTitle}"
+      />
+      <l:SettingRow Style="{StaticResource SettingCard}">
+        <ComboBox
+          ItemsSource="{Binding [selectOptions]}"
+          SelectedIndex="{Binding [SelectedIndex], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Index}"
+          IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          ItemTemplate="{StaticResource OptionNameTemplate}"
+          Style="{StaticResource PageCombo}"
+          AutomationProperties.Name="{Binding [WifiFailOverTitle], Converter={StaticResource C}, ConverterParameter=Text}"
+        />
+        <TextBlock
+          Text="{Binding [WiFiFailOverDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageText}"
+        />
+        <HyperlinkButton
+          Content="{Binding [HyperLinkTextToDataUsage], Converter={StaticResource C}, ConverterParameter=Text}"
+          Command="{Binding OpenCommand}"
+          Style="{StaticResource PageLink}"
+        />
+      </l:SettingRow>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ActionLinkSettingTemplate">
+    <HyperlinkButton
+      Command="{Binding InvokeCommand}"
+      IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+      Style="{StaticResource PageLink}"
+      Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="SettingsExtensionAppItemTemplate">
+    <l:SettingColumn Style="{StaticResource Section}">
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource GroupTitle}"
+      />
+      <ItemsControl ItemsSource="{Binding [Value]}" ItemTemplate="{StaticResource ActionLinkSettingTemplate}" />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="SettingsExtensionAppListTemplate">
+    <ItemsControl ItemsSource="{Binding [Value]}" ItemTemplate="{StaticResource SettingsExtensionAppItemTemplate}" />
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandLTEAttachInfoTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <TextBlock
+        Text="{Binding [Value], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="AddAPNUseSettingDataBaseTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [APNAdminNotice], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [APNAdminNoticeApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <Button
+        AutomationProperties.Name="{Binding [Title], Converter={StaticResource C}, ConverterParameter=Text}"
+        Command="{Binding OpenCommand}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+        Style="{StaticResource EntityButton}"
+      >
+        <Grid ColumnSpacing="12" Margin="0,8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="&#xE710;" Style="{StaticResource EntityGlyph}" />
+          <l:SettingColumn Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock
+              Text="{Binding [Title], Converter={StaticResource C}, ConverterParameter=Text}"
+              TextWrapping="Wrap"
+            />
+          </l:SettingColumn>
+        </Grid>
+      </Button>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="APNEntityTemplate">
+    <l:SettingColumn>
+      <Grid ColumnSpacing="12" Margin="0,8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock
+          Text="{Binding [ProfileSource], Converter={StaticResource C}, ConverterParameter=Source}"
+          Style="{StaticResource EntityGlyph}"
+        />
+        <l:SettingColumn Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock
+            Text="{Binding [Title], Converter={StaticResource C}, ConverterParameter=Text}"
+            TextWrapping="Wrap"
+          />
+          <TextBlock
+            Text="{Binding [Status], Converter={StaticResource C}, ConverterParameter=Text}"
+            Visibility="{Binding [Status], Converter={StaticResource C}, ConverterParameter=HasText}"
+            Style="{StaticResource SecondaryText}"
+          />
+        </l:SettingColumn>
+      </Grid>
+      <l:SettingLine
+        Margin="0,4,0,0"
+        Visibility="{Binding IsSelected, Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <Button
+          l:Texts.Uid="SettingsApply"
+          DataContext="{Binding [ApplyAction]}"
+          Command="{Binding InvokeCommand}"
+          IsEnabled="{Binding [IsApplyEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageButton}"
+        />
+        <Button
+          Content="{Binding [ConfigButtonDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+          Command="{Binding OpenCommand}"
+          IsEnabled="{Binding [IsConfigEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageButton}"
+          CommandParameter="Apn"
+          Visibility="{Binding [IsConfigApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+        />
+        <Button
+          l:Texts.Uid="SettingsDelete"
+          DataContext="{Binding [DeleteAction]}"
+          Command="{Binding InvokeCommand}"
+          IsEnabled="{Binding [IsDeleteEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageButton}"
+        />
+      </l:SettingLine>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="APNListTemplate">
+    <l:SettingColumn Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}">
+      <TextBlock
+        l:Texts.Uid="NetworkConnectionNoAPNWarning"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [ShowNoAPNWarning], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <ListView
+        ItemsSource="{Binding [Value]}"
+        Style="{StaticResource EntityList}"
+        SelectionMode="Single"
+        SelectionChanged="OnEntrySelected"
+        ItemTemplate="{StaticResource APNEntityTemplate}"
+        ItemContainerStyle="{StaticResource EntityItem}"
+        Visibility="{Binding [ShowNoAPNWarning], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandGenericAPNEditorTemplate">
+    <l:SettingColumn>
+      <TextBlock l:Texts.Uid="NetworkConnectionAPNProfileTextBlock" Style="{StaticResource LabelText}" />
+      <TextBox
+        l:Texts.NameUid="NetworkConnectionAPNProfileTextBlock"
+        Text="{Binding [ProfileName], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageBox}"
+        IsSpellCheckEnabled="False"
+      />
+      <TextBlock l:Texts.Uid="NetworkConnectionAPNTextBlock" Style="{StaticResource LabelText}" />
+      <TextBox
+        l:Texts.NameUid="NetworkConnectionAPNTextBlock"
+        Text="{Binding [APN], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageBox}"
+        IsSpellCheckEnabled="False"
+      />
+      <TextBlock l:Texts.Uid="NetworkConnectionUserNameTextBlock" Style="{StaticResource LabelText}" />
+      <TextBox
+        l:Texts.NameUid="NetworkConnectionUserNameTextBlock"
+        Text="{Binding [UserName], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageBox}"
+        IsSpellCheckEnabled="False"
+      />
+      <TextBlock l:Texts.Uid="NetworkConnectionPasswordTextBlock" Style="{StaticResource LabelText}" />
+      <PasswordBox
+        l:Texts.NameUid="NetworkConnectionPasswordTextBlock"
+        Password="{Binding [Password], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        PlaceholderText="{Binding [PasswordPresence], Converter={StaticResource C}, ConverterParameter=Password}"
+        IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PagePassword}"
+      />
+      <l:SettingColumn Visibility="{Binding [IsAuthHidden], Converter={StaticResource C}, ConverterParameter=Hidden}">
+        <TextBlock l:Texts.Uid="NetworkConnectionAuthenticationTypeTextBlock" Style="{StaticResource LabelText}" />
+        <ComboBox
+          l:Texts.NameUid="NetworkConnectionAuthenticationTypeTextBlock"
+          ItemsSource="{Binding [PossibleAuthenticationTypes]}"
+          SelectedItem="{Binding [AuthenticationType], Mode=TwoWay}"
+          IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+          ItemTemplate="{StaticResource ResourceName}"
+          Style="{StaticResource PageCombo}"
+        />
+      </l:SettingColumn>
+      <l:SettingColumn Visibility="{Binding [IsIPTypeHidden], Converter={StaticResource C}, ConverterParameter=Hidden}">
+        <TextBlock l:Texts.Uid="NetworkConnectionIPTypeTextBlock" Style="{StaticResource LabelText}" />
+        <ComboBox
+          l:Texts.NameUid="NetworkConnectionIPTypeTextBlock"
+          ItemsSource="{Binding [PossibleIPTypes]}"
+          SelectedItem="{Binding [IPType], Mode=TwoWay}"
+          IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+          ItemTemplate="{StaticResource ResourceName}"
+          Style="{StaticResource PageCombo}"
+        />
+      </l:SettingColumn>
+      <CheckBox
+        l:Texts.Uid="NetworkConnectionApplyAsLTEAttachPDNCheckBox"
+        IsChecked="{Binding [IsApplyAsLTEAttachPDN], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+        IsEnabled="{Binding [IsUserProvisionedNonXLATAPN], Converter={StaticResource C}, ConverterParameter=True}"
+        Visibility="{Binding [IsInternetAPN], Converter={StaticResource C}, ConverterParameter=Visible}"
+        Margin="0,0,0,12"
+      />
+      <TextBlock l:Texts.Uid="NetworkConnectionProxyServerTextBlock" Style="{StaticResource LabelText}" />
+      <TextBox
+        l:Texts.NameUid="NetworkConnectionProxyServerTextBlock"
+        Text="{Binding [ProxyServer], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageBox}"
+        IsSpellCheckEnabled="False"
+      />
+      <TextBlock l:Texts.Uid="NetworkConnectionProxyPortTextBlock" Style="{StaticResource LabelText}" />
+      <TextBox
+        l:Texts.NameUid="NetworkConnectionProxyPortTextBlock"
+        Text="{Binding [ProxyPort], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageBox}"
+        IsSpellCheckEnabled="False"
+        InputScope="Number"
+      />
+      <l:SettingColumn Visibility="{Binding [ShowAPNTypeControl], Converter={StaticResource C}, ConverterParameter=Visible}">
+        <TextBlock l:Texts.Uid="NetworkConnectionAPNTypeTextBlock" Style="{StaticResource LabelText}" />
+        <ComboBox
+          l:Texts.NameUid="NetworkConnectionAPNTypeTextBlock"
+          ItemsSource="{Binding [PossibleAPNTypes]}"
+          SelectedItem="{Binding [APNType], Mode=TwoWay}"
+          ItemTemplate="{StaticResource ResourceName}"
+          Style="{StaticResource PageCombo}"
+        />
+      </l:SettingColumn>
+      <l:SettingColumn Visibility="{Binding [IsInternetAPN], Converter={StaticResource C}, ConverterParameter=Hidden}">
+        <TextBlock l:Texts.Uid="NetworkConnectionMMSCTextBlock" Style="{StaticResource LabelText}" />
+        <TextBox
+          l:Texts.NameUid="NetworkConnectionMMSCTextBlock"
+          Text="{Binding [MMSC], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+          IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageBox}"
+          IsSpellCheckEnabled="False"
+        />
+        <TextBlock l:Texts.Uid="NetworkConnectionMMSCPortTextBlock" Style="{StaticResource LabelText}" />
+        <TextBox
+          l:Texts.NameUid="NetworkConnectionMMSCPortTextBlock"
+          Text="{Binding [MMSCPort], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+          IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageBox}"
+          IsSpellCheckEnabled="False"
+          InputScope="Number"
+        />
+        <TextBlock l:Texts.Uid="NetworkConnectionMMSMaxSizeTextBlock" Style="{StaticResource LabelText}" />
+        <TextBox
+          l:Texts.NameUid="NetworkConnectionMMSMaxSizeTextBlock"
+          Text="{Binding [MMSMaxSize], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+          IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageBox}"
+          IsSpellCheckEnabled="False"
+          InputScope="Number"
+        />
+      </l:SettingColumn>
+      <CheckBox
+        l:Texts.Uid="NetworkConnectionApplyWhenSave"
+        IsChecked="{Binding [IsApplyWhenSave], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+        IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+        Margin="0,0,0,12"
+      />
+      <Button
+        l:Texts.Uid="NetworkConnectionSaveButton"
+        Command="{Binding DialogCommand}"
+        IsEnabled="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageButton}"
+        CommandParameter="NetworkConnection"
+        Visibility="{Binding [IsUserProvisionedAPN], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandAPNEditorDialogTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        l:Texts.Uid="NetworkConnectionAPNEditorTextBlock"
+        Style="{StaticResource DialogTitle}"
+        Visibility="{Binding [UpdateResult], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [ErrorMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ShouldShowError], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [SuccessMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ShouldShowError], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="PLMNEntityTemplate">
+    <l:SettingColumn>
+      <Grid ColumnSpacing="12" Margin="0,8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="&#xEC05;" Style="{StaticResource EntityGlyph}" />
+        <l:SettingColumn Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock
+            Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+            TextWrapping="Wrap"
+          />
+        </l:SettingColumn>
+      </Grid>
+      <l:SettingLine
+        Margin="0,4,0,0"
+        Visibility="{Binding IsSelected, Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <Button
+          l:Texts.Uid="SettingsMoveUp"
+          DataContext="{Binding [MoveUpAction]}"
+          Command="{Binding InvokeCommand}"
+          Style="{StaticResource PageButton}"
+        />
+        <Button
+          l:Texts.Uid="NetworkConnectionEditButton"
+          Command="{Binding OpenCommand}"
+          Style="{StaticResource PageButton}"
+          CommandParameter="Plmn"
+        />
+        <Button
+          l:Texts.Uid="SettingsDelete"
+          DataContext="{Binding [DeleteAction]}"
+          Command="{Binding InvokeCommand}"
+          Style="{StaticResource PageButton}"
+        />
+      </l:SettingLine>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="PLMNListTemplate">
+    <ListView
+      ItemsSource="{Binding [Value]}"
+      Style="{StaticResource EntityList}"
+      SelectionMode="Single"
+      SelectionChanged="OnEntrySelected"
+      ItemTemplate="{StaticResource PLMNEntityTemplate}"
+      ItemContainerStyle="{StaticResource EntityItem}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandGenericPLMNEditorTemplate">
+    <l:SettingColumn>
+      <TextBlock l:Texts.Uid="NetworkConnectionMCCTextBlock" Style="{StaticResource LabelText}" />
+      <TextBox
+        l:Texts.NameUid="NetworkConnectionMCCTextBlock"
+        Text="{Binding [MCC], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageBox}"
+        InputScope="Number"
+        MaxLength="3"
+      />
+      <TextBlock l:Texts.Uid="NetworkConnectionMNCTextBlock" Style="{StaticResource LabelText}" />
+      <TextBox
+        l:Texts.NameUid="NetworkConnectionMNCTextBlock"
+        Text="{Binding [MNC], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageBox}"
+        InputScope="Number"
+        MaxLength="3"
+      />
+      <TextBlock l:Texts.Uid="NetworkConnectionRadioTypeTextBlock" Style="{StaticResource LabelText}" />
+      <ComboBox
+        l:Texts.NameUid="NetworkConnectionRadioTypeTextBlock"
+        ItemsSource="{Binding [PossibleRadioTypes]}"
+        SelectedItem="{Binding [RadioType], Mode=TwoWay}"
+        ItemTemplate="{StaticResource ResourceName}"
+        Style="{StaticResource PageCombo}"
+      />
+      <Button
+        l:Texts.Uid="NetworkConnectionSaveButton"
+        Command="{Binding DialogCommand}"
+        Style="{StaticResource PageButton}"
+        CommandParameter="NetworkConnection"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandSavePLMNDialogTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [FinalMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <l:SettingLine
+        Margin="0,0,0,12"
+        Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <ProgressRing
+          Width="20"
+          Height="20"
+          IsActive="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=True}"
+        />
+        <TextBlock
+          l:Texts.Uid="NetworkConnectionSavePLMNInProgressTextBlock"
+          Style="{StaticResource LabelText}"
+          Margin="0"
+        />
+      </l:SettingLine>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandPinSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <Button
+        Content="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Command="{Binding DialogCommand}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageButton}"
+        CommandParameter="SimPinDialog"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="EnableSIMPinDialogTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [Title], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource DialogTitle}"
+      />
+      <TextBlock
+        Text="{Binding [FinalMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [InfoMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ShowInfoMessage], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [EnterPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <PasswordBox
+        Margin="0,0,0,12"
+        Password="{Binding [EnterPIN], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource C}, ConverterParameter=Text}"
+        MaxLength="{Binding [PinLengthMax]}"
+        InputScope="NumericPin"
+        HorizontalAlignment="Stretch"
+        AutomationProperties.Name="{Binding [EnterPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="DisableSIMPinDialogTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [Title], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource DialogTitle}"
+      />
+      <TextBlock
+        Text="{Binding [FinalMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [InfoMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ShowInfoMessage], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [EnterPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <PasswordBox
+        Margin="0,0,0,12"
+        Password="{Binding [EnterPIN], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource C}, ConverterParameter=Text}"
+        MaxLength="{Binding [PinLengthMax]}"
+        InputScope="NumericPin"
+        HorizontalAlignment="Stretch"
+        AutomationProperties.Name="{Binding [EnterPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ChangeSIMPinDialogTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [Title], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource DialogTitle}"
+      />
+      <TextBlock
+        Text="{Binding [FinalMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [InfoMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ShowInfoMessage], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [EnterPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <PasswordBox
+        Margin="0,0,0,12"
+        Password="{Binding [EnterPIN], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource C}, ConverterParameter=Text}"
+        MaxLength="{Binding [PinLengthMax]}"
+        InputScope="NumericPin"
+        HorizontalAlignment="Stretch"
+        AutomationProperties.Name="{Binding [EnterPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <TextBlock
+        Text="{Binding [SIMPINMismatchErrorText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ShouldShowPinMismatchError], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [EnterNewPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <PasswordBox
+        Margin="0,0,0,12"
+        Password="{Binding [EnterNewPIN], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource C}, ConverterParameter=Text}"
+        MaxLength="{Binding [PinLengthMax]}"
+        InputScope="NumericPin"
+        HorizontalAlignment="Stretch"
+        AutomationProperties.Name="{Binding [EnterNewPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <TextBlock
+        Text="{Binding [ConfirmNewPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <PasswordBox
+        Margin="0,0,0,12"
+        Password="{Binding [ConfirmPIN], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource C}, ConverterParameter=Text}"
+        MaxLength="{Binding [PinLengthMax]}"
+        InputScope="NumericPin"
+        HorizontalAlignment="Stretch"
+        AutomationProperties.Name="{Binding [ConfirmNewPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="UnblockSIMPinDialogTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [Title], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource DialogTitle}"
+      />
+      <TextBlock
+        Text="{Binding [UnblockSIMPINNotice], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <TextBlock
+        Text="{Binding [FinalMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [InfoMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ShowInfoMessage], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [EnterPUKText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <PasswordBox
+        Margin="0,0,0,12"
+        Password="{Binding [EnterPIN], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource C}, ConverterParameter=Text}"
+        MaxLength="{Binding [PinLengthMax]}"
+        InputScope="NumericPin"
+        HorizontalAlignment="Stretch"
+        AutomationProperties.Name="{Binding [EnterPUKText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <TextBlock
+        Text="{Binding [SIMPINMismatchErrorText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ShouldShowPinMismatchError], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [EnterNewPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <PasswordBox
+        Margin="0,0,0,12"
+        Password="{Binding [EnterNewPIN], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource C}, ConverterParameter=Text}"
+        MaxLength="{Binding [PinLengthMax]}"
+        InputScope="NumericPin"
+        HorizontalAlignment="Stretch"
+        AutomationProperties.Name="{Binding [EnterNewPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <TextBlock
+        Text="{Binding [ConfirmNewPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <PasswordBox
+        Margin="0,0,0,12"
+        Password="{Binding [ConfirmPIN], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource C}, ConverterParameter=Text}"
+        MaxLength="{Binding [PinLengthMax]}"
+        InputScope="NumericPin"
+        HorizontalAlignment="Stretch"
+        AutomationProperties.Name="{Binding [ConfirmNewPINText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandSimIsDeadSettingTemplate">
+    <TextBlock
+      Text="{Binding [Value], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource PageText}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="SimImportContactsSettingTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+      <Button
+        Content="{Binding [ButtonDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Command="{Binding DialogCommand}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageButton}"
+        CommandParameter="SimImportContactsDialog"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="SimImportContactsDialogTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [Title], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource DialogTitle}"
+      />
+      <TextBlock
+        Text="{Binding [FinalMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [EnterFinalState], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [SaveContactsToText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [IsImportInProgress], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <ComboBox
+        AutomationProperties.Name="{Binding [SaveContactsToText], Converter={StaticResource C}, ConverterParameter=Text}"
+        ItemsSource="{Binding [UniStoreContactLists]}"
+        SelectedIndex="{Binding [SelectedUniStoreContactList], Mode=TwoWay}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageCombo}"
+        Visibility="{Binding [IsImportInProgress], Converter={StaticResource C}, ConverterParameter=Hidden}"
+      />
+      <TextBlock
+        Text="{Binding [InfoMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ShowInfoMessage], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <ProgressBar
+        IsIndeterminate="True"
+        Margin="0,12,0,5"
+        Visibility="{Binding [IsImportInProgress], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [ImportInProgressText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [IsImportInProgress], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandWiFiCallingDialogTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [WiFiCallingDialogText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandWiFiCallingPreferenceSettingTemplate">
+    <l:SettingColumn Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}">
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource GroupTitle}"
+      />
+      <TextBlock
+        l:Texts.Uid="NetworkConnectionWiFiCallingEmergencyCallWarning"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ShowEmergencyCallWarning], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [GenericErrorMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [HasErrorMessage], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [ErrorMessage], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [HasErrorMessage], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <l:SettingRow Style="{StaticResource SettingCard}">
+        <TextBlock l:Texts.Uid="NetworkConnectionWiFiCallingPerference" Style="{StaticResource LabelText}" />
+        <ComboBox
+          l:Texts.NameUid="NetworkConnectionWiFiCallingPerference"
+          ItemsSource="{Binding [PossibleValues]}"
+          SelectedItem="{Binding [Value], Mode=TwoWay}"
+          IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          ItemTemplate="{StaticResource ResourceName}"
+          Style="{StaticResource PageCombo}"
+        />
+        <TextBlock
+          Text="{Binding [ActionDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageText}"
+          Visibility="{Binding [ShowActionDescription], Converter={StaticResource C}, ConverterParameter=Visible}"
+        />
+      </l:SettingRow>
+      <l:SettingRow
+        Style="{StaticResource SettingCard}"
+        Visibility="{Binding [ShowRoamingPreference], Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <TextBlock l:Texts.Uid="NetworkConnectionRoamingWiFiCallingPerference" Style="{StaticResource LabelText}" />
+        <ComboBox
+          l:Texts.NameUid="NetworkConnectionRoamingWiFiCallingPerference"
+          ItemsSource="{Binding [PossibleRoamingValues]}"
+          SelectedItem="{Binding [RoamingValue], Mode=TwoWay}"
+          IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          ItemTemplate="{StaticResource ResourceName}"
+          Style="{StaticResource PageCombo}"
+        />
+        <TextBlock
+          Text="{Binding [RoamingActionDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageText}"
+          Visibility="{Binding [ShowRoamingActionDescription], Converter={StaticResource C}, ConverterParameter=Visible}"
+        />
+      </l:SettingRow>
+      <l:SettingRow
+        Style="{StaticResource SettingCard}"
+        Visibility="{Binding [ShowEmergencyLink], Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <HyperlinkButton
+          l:Texts.Uid="NetworkConnectionWiFiCallingEmergencyAddressHyperlinkButton"
+          Command="{Binding InvokeCommand}"
+          Style="{StaticResource PageLink}"
+        />
+        <TextBlock
+          l:Texts.Uid="NetworkConnectionWiFiCallingEmergencyAddressTextBlock"
+          Style="{StaticResource PageText}"
+        />
+      </l:SettingRow>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiCallingTemplate">
+    <l:SettingColumn>
+      <l:SettingRow Style="{StaticResource SettingCard}">
+        <TextBlock
+          Text="{Binding [WiFiCallingEnableDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageText}"
+        />
+        <ToggleSwitch
+          Style="{StaticResource PageSwitch}"
+          Header="{Binding [WiFiCallingToggleDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+          IsOn="{Binding [IsToggleSwitchOn], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+          IsEnabled="{Binding [IsConfigAvailable], Converter={StaticResource C}, ConverterParameter=True}"
+          Toggled="OnWiFiCallingToggled"
+        />
+        <TextBlock
+          Text="{Binding [WiFiCallingConfirmation], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageText}"
+          Visibility="{Binding [ConnectionActive], Converter={StaticResource C}, ConverterParameter=Visible}"
+        />
+      </l:SettingRow>
+      <HyperlinkButton
+        Tag="&#xE713;"
+        l:Texts.Uid="WiFiCallingConfigLink"
+        Command="{Binding OpenCommand}"
+        CommandParameter="WiFiCallingConfig"
+        IsEnabled="{Binding [IsPropertiesLinkEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageNavigation}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiCallingDialogTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [DialogTitleText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource DialogTitle}"
+      />
+      <l:SettingColumn Visibility="{Binding [WaitingMessageVisibility], Converter={StaticResource C}, ConverterParameter=Visible}">
+        <TextBlock
+          Text="{Binding [WaitingMessageText], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageText}"
+        />
+        <ProgressBar
+          IsIndeterminate="True"
+          Visibility="{Binding [WaitingProgressBarVisibility], Converter={StaticResource C}, ConverterParameter=Visible}"
+        />
+      </l:SettingColumn>
+      <ContentPresenter
+        Content="{Binding}"
+        ContentTemplate="{Binding [WiFiCallingSelectTemplate], Converter={StaticResource C}, ConverterParameter=Template}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiCallingDialogSelectOperatorTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [SelectOperator], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [SelectOperator], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <ComboBox
+        AutomationProperties.Name="{Binding [SelectOperator], Converter={StaticResource C}, ConverterParameter=Text}"
+        ItemsSource="{Binding [AvailableMobileOperators]}"
+        SelectedItem="{Binding [SelectedMobileOperator], Mode=TwoWay}"
+        PlaceholderText="{Binding [MobileOperatorPlaceholder], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageCombo}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiCallingDialogOTPTemplate">
+    <l:SettingColumn Visibility="{Binding [IsOTPTemplateVisible], Converter={StaticResource C}, ConverterParameter=Visible}">
+      <TextBlock
+        Text="{Binding [OTPDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+      <TextBlock
+        Text="{Binding [PasscodeHeader], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+        Visibility="{Binding [PasscodeHeader], Converter={StaticResource C}, ConverterParameter=HasText}"
+      />
+      <TextBox
+        AutomationProperties.Name="{Binding [PasscodeHeader], Converter={StaticResource C}, ConverterParameter=Text}"
+        Text="{Binding [Passcode], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        PlaceholderText="{Binding [PasscodePlaceholder], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageBox}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiCallingDialogConfirmationTemplate">
+    <TextBlock
+      Text="{Binding [WiFiCallingConfMsg], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource PageText}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiCallingSelectPhoneNumbersTemplate">
+    <TextBlock
+      Text="{Binding [PhoneNumbersDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource PageText}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiCallingConfigPropertiesTemplate">
+    <l:SettingColumn>
+      <l:SettingRow Style="{StaticResource SettingCard}">
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock
+            l:Texts.Uid="SystemSettings_WiFiCallingConfig_Properties_PrivatePhoneNumber"
+            Style="{StaticResource LabelText}"
+            Margin="0"
+          />
+          <TextBlock
+            Text="{Binding [PrivatePhoneNumber], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock
+            l:Texts.Uid="SystemSettings_WiFiCallingConfig_Properties_IMSStatus"
+            Style="{StaticResource LabelText}"
+            Margin="0"
+          />
+          <TextBlock
+            Text="{Binding [IMSStatus], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock
+            l:Texts.Uid="SystemSettings_WiFiCallingConfig_Properties_PublicIdentity"
+            Style="{StaticResource LabelText}"
+            Margin="0"
+          />
+          <TextBlock
+            Text="{Binding [PublicIdentity], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock
+            l:Texts.Uid="SystemSettings_WiFiCallingConfig_Properties_PrivateIdentity"
+            Style="{StaticResource LabelText}"
+            Margin="0"
+          />
+          <TextBlock
+            Text="{Binding [PrivateIdentity], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock
+            l:Texts.Uid="SystemSettings_WiFiCallingConfig_Properties_ePDGServer"
+            Style="{StaticResource LabelText}"
+            Margin="0"
+          />
+          <TextBlock
+            Text="{Binding [ePDGServer], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock
+            l:Texts.Uid="SystemSettings_WiFiCallingConfig_Properties_IMSDomain"
+            Style="{StaticResource LabelText}"
+            Margin="0"
+          />
+          <TextBlock
+            Text="{Binding [IMSDomain], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock
+            l:Texts.Uid="SystemSettings_WiFiCallingConfig_Properties_ISDN"
+            Style="{StaticResource LabelText}"
+            Margin="0"
+          />
+          <TextBlock
+            Text="{Binding [ISDN], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock
+            l:Texts.Uid="SystemSettings_WiFiCallingConfig_Properties_IMSI"
+            Style="{StaticResource LabelText}"
+            Margin="0"
+          />
+          <TextBlock
+            Text="{Binding [IMSI], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+      </l:SettingRow>
+      <TextBlock
+        l:Texts.Uid="SystemSettings_WiFiCallingConfig_RemoveConfiguration_Title"
+        Style="{StaticResource LaterGroupTitle}"
+      />
+      <l:SettingRow Style="{StaticResource SettingCard}">
+        <TextBlock
+          l:Texts.Uid="SystemSettings_WiFiCallingConfig_RemoveConfiguration_Description"
+          Style="{StaticResource PageText}"
+        />
+        <Button
+          l:Texts.Uid="SystemSettings_WiFiCallingConfig_RemoveConfiguration_ButtonText"
+          Command="{Binding DialogCommand}"
+          IsEnabled="{Binding [IsRemoveButtonEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageButton}"
+          CommandParameter="WiFiCallingConfigRemoveConfig"
+        />
+      </l:SettingRow>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiCallingRemoveConfigDialogTemplate">
+    <ContentPresenter
+      Content="{Binding}"
+      ContentTemplate="{Binding [RemoveConfigTemplate], Converter={StaticResource C}, ConverterParameter=Template}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiCallingRemoveConfigDefaultTemplate">
+    <l:SettingColumn>
+      <TextBlock l:Texts.Uid="WiFiCallingConfig_RemoveConfig_TextBlock" Style="{StaticResource PageText}" />
+      <ProgressBar
+        IsIndeterminate="True"
+        Visibility="{Binding [ProgressBarVisibility], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="WiFiCallingConfigFriendlyNameTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsFriendlyNameVisible], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [FriendlyNameInfoText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+      <TextBox
+        AutomationProperties.Name="{Binding [FriendlyNameInfoText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Text="{Binding [FriendlyName], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [EditFriendlyName], Converter={StaticResource C}, ConverterParameter=True}"
+        PlaceholderText="{Binding [FriendlyNamePlaceholder], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageBox}"
+      />
+      <Button
+        l:Texts.Uid="WiFiCallingFriendlyNameEditButton"
+        Command="{Binding [FriendlyNameEditButton].InvokeCommand}"
+        Style="{StaticResource PageButton}"
+        Visibility="{Binding [FriendlyNameEditButtonVisibility], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <l:SettingLine
+        Margin="0,0,0,12"
+        Visibility="{Binding [FriendlyNameConfirmationVisibility], Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <Button
+          l:Texts.Uid="WiFiCallingFriendlyNameSaveButton"
+          Command="{Binding InvokeCommand}"
+          Style="{StaticResource PageButton}"
+        />
+        <Button
+          l:Texts.Uid="WiFiCallingFriendlyNameCancelButton"
+          Command="{Binding [FriendlyNameCancelButton].InvokeCommand}"
+          Style="{StaticResource PageButton}"
+        />
+      </l:SettingLine>
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandESimNotificationTemplate">
+    <TextBlock
+      Text="{Binding [ESimNotificationText], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource PageText}"
+      Visibility="{Binding [IsNotificationVisible], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandESimAddProfileTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock l:Texts.Uid="ESimAddProfileDescriptionTextBlock" Style="{StaticResource PageText}" />
+      <Button
+        l:Texts.Uid="ESimAddProfileTextBlock"
+        Command="{Binding DialogCommand}"
+        Style="{StaticResource PageButton}"
+        CommandParameter="SystemSettings_Connections_MobileBroadband_ESim_AddProfileDialog"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandESimAddProfileDialogTemplate">
+    <ContentPresenter
+      Content="{Binding}"
+      ContentTemplate="{Binding [ESimAddProfileTemplate], Converter={StaticResource C}, ConverterParameter=Template}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimDefaultProfileIconTemplate">
+    <TextBlock Text="&#xED2A;" Style="{StaticResource EntityGlyph}" />
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimCustomProfileIconTemplate">
+    <Image
+      Source="{Binding [DisplayProviderIcon], Converter={StaticResource C}, ConverterParameter=Image}"
+      Width="32"
+      Height="32"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimHighResProfileIconTemplate">
+    <Image
+      Source="{Binding [HighResIconFile], Converter={StaticResource C}, ConverterParameter=Image}"
+      Width="32"
+      Height="32"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimProfileItemTemplate">
+    <l:SettingColumn>
+      <ContentPresenter
+        Content="{Binding}"
+        ContentTemplate="{Binding [ProfileIconType], Converter={StaticResource C}, ConverterParameter=Template}"
+        HorizontalAlignment="Left"
+      />
+      <TextBlock
+        Text="{Binding [ProfileTitle], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+      <TextBlock
+        Text="{Binding [ProfileDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+      <TextBlock
+        Text="{Binding [ProfileIccid], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+      <TextBlock
+        Text="{Binding [ProfilePolicyText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [ProfilePolicyVisible], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimAddProfileDialogProfilePage">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [InProgressText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [IsBusy], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <ProgressBar
+        Value="{Binding [ProgressBarValue]}"
+        Visibility="{Binding [IsInstalling], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <ProgressBar
+        IsIndeterminate="True"
+        Visibility="{Binding [IsDownloading], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [DialogTitleText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource DialogTitle}"
+      />
+      <ContentPresenter
+        Content="{Binding}"
+        ContentTemplate="{StaticResource ESimProfileItemTemplate}"
+        Visibility="{Binding [IsProfileReady], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <TextBlock
+        Text="{Binding [ResultText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+        Visibility="{Binding [IsResultNeeded], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <l:SettingColumn Visibility="{Binding [IsConfirmationCodeNeeded], Converter={StaticResource C}, ConverterParameter=Visible}">
+        <TextBlock
+          Text="{Binding [ConfirmationTitleText], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource LabelText}"
+          Visibility="{Binding [ConfirmationTitleText], Converter={StaticResource C}, ConverterParameter=HasText}"
+        />
+        <TextBox
+          AutomationProperties.Name="{Binding [ConfirmationTitleText], Converter={StaticResource C}, ConverterParameter=Text}"
+          Text="{Binding [ConfirmationCode], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageBox}"
+        />
+      </l:SettingColumn>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimAddProfileDialogActivationPage">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [DialogTitleText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource DialogTitle}"
+      />
+      <l:SettingColumn
+        DataContext="{Binding [ESimAddProfileStepActivation]}"
+        Visibility="{Binding [ShowScanner], Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <TextBlock l:Texts.Uid="ESimAddProfileDialogChooseCameraTextBlock" Style="{StaticResource LabelText}" />
+        <ComboBox
+          l:Texts.NameUid="ESimAddProfileDialogChooseCameraTextBlock"
+          ItemsSource="{Binding [PossibleScanners]}"
+          SelectedItem="{Binding [CurrentScanner], Mode=TwoWay}"
+          IsEnabled="{Binding [ScannerListEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageCombo}"
+        />
+        <l:CameraPreview
+          PreviewPower="{Binding [PreviewPower], Converter={StaticResource C}, ConverterParameter=True}"
+          VideoDeviceId="{Binding [VideoDeviceId], Converter={StaticResource C}, ConverterParameter=Text}"
+          Height="240"
+          Margin="0,0,0,12"
+          HorizontalAlignment="Center"
+        />
+      </l:SettingColumn>
+      <TextBlock l:Texts.Uid="ESimAddProfileDialogActivationCodeTextBlock" Style="{StaticResource LabelText}" />
+      <TextBox
+        l:Texts.NameUid="ESimAddProfileDialogActivationCodeTextBlock"
+        Text="{Binding [ActivationCode], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageBox}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimAddProfileDialogAddModePage">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [DialogTitleText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource DialogTitle}"
+      />
+      <RadioButton
+        l:Texts.Uid="ESimAddProfileDialogModeSearch"
+        GroupName="AddMode"
+        IsChecked="{Binding [AddMode], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=False}"
+      />
+      <RadioButton
+        l:Texts.Uid="ESimAddProfileDialogModeManual"
+        GroupName="AddMode"
+        IsChecked="{Binding [AddMode], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimAddProfileDialogMessagePage">
+    <l:SettingColumn>
+      <TextBlock
+        Text="{Binding [DialogTitleText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource DialogTitle}"
+      />
+      <TextBlock
+        Text="{Binding [MessageText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimProfileActionList">
+    <l:SettingLine Margin="0,0,0,12">
+      <Grid Visibility="{Binding [IsProfileEnabled], Converter={StaticResource C}, ConverterParameter=Hidden}">
+        <Button
+          l:Texts.Uid="ESimEnableProfileButton"
+          DataContext="{Binding [EnableAction]}"
+          Command="{Binding InvokeCommand}"
+          IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageButton}"
+        />
+      </Grid>
+      <Grid Visibility="{Binding [IsProfileEnabled], Converter={StaticResource C}, ConverterParameter=Visible}">
+        <Button
+          l:Texts.Uid="ESimDisableProfileButton"
+          DataContext="{Binding [DisableAction]}"
+          Command="{Binding InvokeCommand}"
+          IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageButton}"
+        />
+      </Grid>
+      <Button
+        l:Texts.Uid="ESimEditNicknameButton"
+        DataContext="{Binding [EditNickNameAction]}"
+        Command="{Binding InvokeCommand}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageButton}"
+      />
+      <Button
+        l:Texts.Uid="ESimDeleteProfileButton"
+        DataContext="{Binding [DeleteAction]}"
+        Command="{Binding InvokeCommand}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageButton}"
+      />
+    </l:SettingLine>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimConfirmationTemplate">
+    <l:SettingColumn>
+      <TextBlock
+        DataContext="{Binding [ESimConfirmationTemplate]}"
+        Text="{Binding [ConfirmationText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+      <l:SettingLine Margin="0,0,0,12">
+        <Button
+          l:Texts.Uid="YesButton"
+          Command="{Binding [ESimConfirmationTemplate].InvokeCommand}"
+          IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+          Style="{StaticResource PageButton}"
+        />
+        <Button l:Texts.Uid="NoButton" Command="{Binding InvokeCommand}" Style="{StaticResource PageButton}" />
+      </l:SettingLine>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimEditNicknameTemplate">
+    <l:SettingColumn>
+      <TextBlock l:Texts.Uid="ESimEditNicknameTextBlock" Style="{StaticResource LabelText}" />
+      <TextBox
+        l:Texts.NameUid="ESimEditNicknameTextBlock"
+        Text="{Binding [NewNickName], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        PlaceholderText="{Binding [OldNickName], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageBox}"
+      />
+      <l:SettingLine Margin="0,0,0,12">
+        <Button
+          l:Texts.Uid="NetworkConnectionSaveButton"
+          Command="{Binding [ESimEditNickname].InvokeCommand}"
+          Style="{StaticResource PageButton}"
+        />
+        <Button
+          l:Texts.Uid="NetworkConnectionCancelButton"
+          Command="{Binding InvokeCommand}"
+          Style="{StaticResource PageButton}"
+        />
+      </l:SettingLine>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimProfileEntityTemplate">
+    <l:SettingColumn>
+      <Grid ColumnSpacing="12" Margin="0,8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <ContentPresenter
+          Content="{Binding}"
+          ContentTemplate="{Binding [ESimProfileIconTemplate], Converter={StaticResource C}, ConverterParameter=Template}"
+        />
+        <l:SettingColumn Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock
+            Text="{Binding [Title], Converter={StaticResource C}, ConverterParameter=Text}"
+            TextWrapping="Wrap"
+          />
+          <TextBlock
+            Text="{Binding [Status], Converter={StaticResource C}, ConverterParameter=Text}"
+            Visibility="{Binding [Status], Converter={StaticResource C}, ConverterParameter=HasText}"
+            Style="{StaticResource SecondaryText}"
+          />
+        </l:SettingColumn>
+      </Grid>
+      <l:SettingColumn Visibility="{Binding IsSelected, Converter={StaticResource C}, ConverterParameter=Visible}">
+        <TextBlock
+          Text="{Binding [ESimProfileProviderName], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageText}"
+          Visibility="{Binding [ESimProfileIccIdVisible], Converter={StaticResource C}, ConverterParameter=Visible}"
+        />
+        <l:SettingColumn Visibility="{Binding [ESimProfileIccIdVisible], Converter={StaticResource C}, ConverterParameter=Visible}">
+          <l:SettingLine Style="{StaticResource PairLine}">
+            <TextBlock l:Texts.Uid="ESimIccidNameTextBlock" Style="{StaticResource LabelText}" Margin="0" />
+            <TextBlock
+              Text="{Binding [ESimProfileIccId], Converter={StaticResource C}, ConverterParameter=Text}"
+              Style="{StaticResource ValueText}"
+            />
+          </l:SettingLine>
+        </l:SettingColumn>
+        <TextBlock
+          Text="{Binding [ESimPoliciesText], Converter={StaticResource C}, ConverterParameter=Text}"
+          Style="{StaticResource PageText}"
+          Visibility="{Binding [ESimPoliciesVisible], Converter={StaticResource C}, ConverterParameter=Visible}"
+        />
+        <ContentPresenter
+          Content="{Binding}"
+          ContentTemplate="{Binding [ESimProfileItemStep], Converter={StaticResource C}, ConverterParameter=Template}"
+        />
+      </l:SettingColumn>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandESimProfileListTemplate">
+    <ListView
+      ItemsSource="{Binding [Value]}"
+      Style="{StaticResource EntityList}"
+      SelectionMode="Single"
+      SelectionChanged="OnEntrySelected"
+      ItemTemplate="{StaticResource ESimProfileEntityTemplate}"
+      ItemContainerStyle="{StaticResource EntityItem}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandESimAuthPreference">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <ToggleSwitch
+        Style="{StaticResource PageSwitch}"
+        Header="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        IsOn="{Binding [IsAuthOn], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+      />
+      <TextBlock
+        Text="{Binding [DetailDescription], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandESimInformation">
+    <l:SettingColumn>
+      <l:SettingRow Style="{StaticResource SettingCard}">
+        <Image
+          Source="{Binding [ESimQRCode], Converter={StaticResource C}, ConverterParameter=Image}"
+          Width="150"
+          Height="150"
+          HorizontalAlignment="Left"
+          Margin="0,0,0,12"
+        />
+        <l:SettingLine Style="{StaticResource PairLine}">
+          <TextBlock l:Texts.Uid="ESimIdNameTextBlock" Style="{StaticResource LabelText}" Margin="0" />
+          <TextBlock
+            Text="{Binding [ESimID], Converter={StaticResource C}, ConverterParameter=Text}"
+            Style="{StaticResource ValueText}"
+          />
+        </l:SettingLine>
+      </l:SettingRow>
+    </l:SettingColumn>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandESimSMDPAddress">
+    <l:SettingRow Style="{StaticResource SettingCard}">
+      <TextBlock
+        Text="{Binding [SmdpAddressInfoText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageText}"
+      />
+      <TextBox
+        AutomationProperties.Name="{Binding [SmdpAddressInfoText], Converter={StaticResource C}, ConverterParameter=Text}"
+        Text="{Binding [SmdpAddress], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
+        IsEnabled="{Binding [EditSMDPAddress], Converter={StaticResource C}, ConverterParameter=True}"
+        PlaceholderText="{Binding [SmdpAddressPlaceholder], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource PageBox}"
+      />
+      <Button
+        l:Texts.Uid="ESimSmdpEditButton"
+        Command="{Binding [EditButton].InvokeCommand}"
+        Style="{StaticResource PageButton}"
+        Visibility="{Binding [EditButtonVisibility], Converter={StaticResource C}, ConverterParameter=Visible}"
+      />
+      <l:SettingLine
+        Margin="0,0,0,12"
+        Visibility="{Binding [ConfirmationVisibility], Converter={StaticResource C}, ConverterParameter=Visible}"
+      >
+        <Button
+          l:Texts.Uid="ESimSmdpSaveButton"
+          Command="{Binding InvokeCommand}"
+          Style="{StaticResource PageButton}"
+        />
+        <Button
+          l:Texts.Uid="ESimSmdpCancelButton"
+          Command="{Binding [CancelButton].InvokeCommand}"
+          Style="{StaticResource PageButton}"
+        />
+      </l:SettingLine>
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimMemoryResetDefault">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <HyperlinkButton
+        l:Texts.Uid="ESimMemoryResetHyperlinkButton"
+        Command="{Binding DialogCommand}"
+        CommandParameter="SystemSettings_Connections_MobileBroadband_ESim_ResetDialog"
+        IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
+        Style="{StaticResource PageLink}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MobileBroadbandESimMemoryResetDialogTemplate">
+    <ContentPresenter
+      Content="{Binding}"
+      ContentTemplate="{Binding [ESimMemoryResetStep], Converter={StaticResource C}, ConverterParameter=Template}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimMemoryResetConfirmation">
+    <TextBlock
+      Text="{Binding [ConfirmationText], Converter={StaticResource C}, ConverterParameter=Text}"
+      Style="{StaticResource PageText}"
+    />
+  </DataTemplate>
+
+  <DataTemplate x:Key="ESimMemoryResetInProgress">
+    <l:SettingColumn>
+      <TextBlock l:Texts.Uid="ESimMemoryResetInProgressTextBlock" Style="{StaticResource PageText}" />
+      <ProgressRing IsActive="True" HorizontalAlignment="Left" />
+    </l:SettingColumn>
+  </DataTemplate>
+</ResourceDictionary>

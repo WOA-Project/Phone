@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{00B18F2E-B1CF-5271-A9FE-4F83E0E79C0D}</ProjectGuid>
+    <RootNamespace>SecurityRuntime</RootNamespace>
+    <ComponentDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\..\..\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>$([System.String]::Equals('$(Configuration)', 'Debug'))</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\..\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <Import Project="..\..\..\..\Shared\PhoneCommon\msbuild\Phone.Shim.props" />
+  <ItemDefinitionGroup>
+    <Link>
+      <AdditionalDependencies>$(IntDir)accesshlpr.lib</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="SecurityRuntime.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="accesshlpr.def" />
+    <None Include="SecurityRuntime.def" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <!-- No Windows SDK has an import library for this API set, so one is made from its names. -->
+  <Target Name="BuildAccessHelperLibrary" BeforeTargets="Link" Inputs="accesshlpr.def" Outputs="$(IntDir)accesshlpr.lib">
+    <Exec Command="&quot;$(VCToolsInstallDir)bin\Hostx64\x64\lib.exe&quot; /nologo /MACHINE:ARM64 /DEF:accesshlpr.def &quot;/OUT:$(IntDir)accesshlpr.lib&quot;" />
+  </Target>
+</Project>

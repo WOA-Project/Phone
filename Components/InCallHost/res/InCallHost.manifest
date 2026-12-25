@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity type="win32" name="InCallHost" version="1.0.0.0"/>
+  <file name="WindowsInternal.ComposableShell.Experiences.ViewHosting.dll">
+    <activatableClass name="WindowsInternal.ComposableShell.Experiences.ViewHosting.CommonBindableFunctions" threadingModel="both" xmlns="urn:schemas-microsoft-com:winrt.v1"/>
+    <activatableClass name="WindowsInternal.ComposableShell.Experiences.ViewHosting.Utils" threadingModel="both" xmlns="urn:schemas-microsoft-com:winrt.v1"/>
+    <activatableClass name="WindowsInternal.ComposableShell.Experiences.ViewHosting.ProductShellServiceContainer" threadingModel="both" xmlns="urn:schemas-microsoft-com:winrt.v1"/>
+  </file>
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings><dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness></windowsSettings>
+  </application>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <!-- XAML in a desktop window needs both. -->
+    <application><maxversiontested Id="10.0.18362.0"/><supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/></application>
+  </compatibility>
+</assembly>

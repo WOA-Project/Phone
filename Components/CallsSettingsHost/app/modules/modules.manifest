@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- While this context is active, imports of these two names load the copies in this folder, not the ones in System32. -->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity type="win32" name="CallsSettingsModules" version="1.0.0.0"/>
+  <file name="PhoneOm.dll"/>
+  <file name="PhoneUtil.dll"/>
+</assembly>

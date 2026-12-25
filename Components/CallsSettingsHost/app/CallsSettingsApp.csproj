@@ -1,0 +1,88 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <Platforms>ARM64</Platforms>
+    <PlatformTarget>ARM64</PlatformTarget>
+    <RuntimeIdentifier>win-arm64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
+    <RootNamespace>CallsSettingsApp</RootNamespace>
+    <AssemblyName>CallsSettingsApp</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- PhoneOm.vcxproj has another version of the Windows SDK. -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3851</MSBuildWarningsAsMessages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Has to be the name of the package. -->
+    <ProjectPriIndexName>DuoWOA.PhoneSettings</ProjectPriIndexName>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ComponentDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\'))</ComponentDir>
+    <SharedDir>$([System.IO.Path]::GetFullPath('$(ComponentDir)..\..\Shared\'))</SharedDir>
+    <OutputPath>$(ComponentDir)build\ARM64\$(Configuration)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <TextsDir>$(ComponentDir)build\obj\texts\</TextsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Only built before the app, not referenced as an assembly. -->
+    <ProjectReference Include="$(SharedDir)PhoneOm\PhoneOm.vcxproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
+      <UndefineProperties>TargetFramework;RuntimeIdentifier;SelfContained</UndefineProperties>
+    </ProjectReference>
+  </ItemGroup>
+
+  <!-- The modules folder next to the app: the original DLLs, our PhoneOm.dll and the texts -->
+  <ItemGroup>
+    <TextSource Include="$(ComponentDir)native\resources\**\*;$(ComponentDir)native\search\*" />
+    <TextSource Include="**\*.cs;**\*.xaml;$(ComponentDir)tools\New-Texts.ps1" />
+  </ItemGroup>
+
+  <Target
+    Name="MakeTexts"
+    BeforeTargets="CopyModules"
+    Inputs="@(TextSource)"
+    Outputs="$(TextsDir)out\Search.txt"
+  >
+    <Exec Command="pwsh -NoProfile -ExecutionPolicy Bypass -File &quot;$(ComponentDir)tools\New-Texts.ps1&quot; -Work &quot;$(TextsDir)work&quot; -Output &quot;$(TextsDir)out&quot;" />
+  </Target>
+
+  <Target Name="CopyModules" AfterTargets="Build">
+    <ItemGroup>
+      <Module Include="modules\modules.manifest" />
+      <Module Include="$(ComponentDir)native\*.dll" />
+      <Module Include="$(SharedDir)PhoneCommon\native\Phoneutil.dll" />
+      <Module Include="$(SharedDir)PhoneOm\build\ARM64\$(Configuration)\PhoneOm.dll" />
+      <ModuleText Include="$(TextsDir)out\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Module)" DestinationFolder="$(OutDir)modules" SkipUnchangedFiles="true" />
+    <Copy
+      SourceFiles="@(ModuleText)"
+      DestinationFiles="@(ModuleText->'$(OutDir)modules\%(RecursiveDir)%(Filename)%(Extension)')"
+      SkipUnchangedFiles="true"
+    />
+    <!-- CallsSettings.dll uses the resource manager of the system, which only starts in an unpackaged app that has this file. -->
+    <Copy
+      SourceFiles="$(OutDir)CallsSettingsApp.pri"
+      DestinationFiles="$(OutDir)resources.pri"
+      SkipUnchangedFiles="true"
+    />
+  </Target>
+</Project>

@@ -1,0 +1,8 @@
+LIBRARY ShellChromeAPI
+EXPORTS
+    Shell_IsUnlockedNormal
+    Shell_LaunchSessionByUriEx
+    Shell_RegisterButtonPressCallback
+    Shell_TurnScreenOn
+    Shell_UnregisterButtonPressCallback
+    ?Create@ActionDialog@1Shl@@SAJW4Importance@312@ABUACTION_DIALOG_PARTIAL_SCREEN_CONFIG@12@AAPAV112@@Z = ActionDialogCreate

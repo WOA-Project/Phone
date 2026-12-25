@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Package.ps1 fills in Publisher and Version.
+  The name has to be that of the resource map in resources.pri (ProjectPriIndexName in the project), or the pages and texts
+  aren't found.
+  19041 is the first Windows that can write to the real registry from a package. Older ones redirect the writes of the
+  setting DLLs to a private copy, so they need the app without a package.
+-->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap desktop6 rescap">
+  <Identity Name="DuoWOA.PhoneSettings" Publisher="CN=Placeholder" Version="1.0.0.0" ProcessorArchitecture="arm64" />
+  <Properties>
+    <DisplayName>Phone settings</DisplayName>
+    <PublisherDisplayName>DuoWOA</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
+    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-US" />
+  </Resources>
+  <Applications>
+    <Application Id="App" Executable="CallsSettingsApp.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Phone settings" Description="Phone settings" BackgroundColor="transparent"
+                          Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+    </Application>
+  </Applications>
+  <Capabilities>
+    <!-- The setting DLLs need a normal desktop process. -->
+    <rescap:Capability Name="runFullTrust" />
+    <!-- The app asks for administrator rights, see app.manifest. -->
+    <rescap:Capability Name="allowElevation" />
+    <!-- For the two Virtualization properties above. -->
+    <rescap:Capability Name="unvirtualizedResources" />
+    <!-- Scanning the code of an eSIM. -->
+    <DeviceCapability Name="webcam" />
+  </Capabilities>
+</Package>

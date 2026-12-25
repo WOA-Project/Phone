@@ -1,0 +1,7 @@
+LIBRARY SecRuntime
+EXPORTS
+    CapabilityCheck
+    CreateProcessInChamber
+    CreateTokenFromChamberSid
+    FreeTransientObjectSecurityDescriptor
+    QueryTransientObjectSecurityDescriptor

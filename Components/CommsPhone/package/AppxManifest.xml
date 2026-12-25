@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package IgnorableNamespaces="uap uap3 mp rescap" xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities">
+  <Identity Name="DuoWOA.CommsPhone" Publisher="CN=Placeholder" Version="1.0.0.0" ProcessorArchitecture="arm64" />
+  <Properties>
+    <DisplayName>ms-resource:AppListName</DisplayName>
+    <PublisherDisplayName>DuoWOA</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Resources />
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.17134.0" MaxVersionTested="10.0.17134.0" />
+    <PackageDependency Name="Microsoft.VCLibs.140.00" MinVersion="14.0.33519.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
+  </Dependencies>
+  <Applications>
+    <Application Id="App" Executable="CallsApp.exe" EntryPoint="CallsApp.App">
+      <uap:VisualElements DisplayName="ms-resource:AppListName" Square150x150Logo="Assets\BaseMedTile.png" Square44x44Logo="Assets\BaseAppList.png" Description="ms-resource:AppDescription" BackgroundColor="transparent">
+        <uap:LockScreen Notification="badgeAndTileText" BadgeLogo="Assets\BaseBadge.png" />
+        <uap:DefaultTile Wide310x150Logo="Assets\BaseWideTile.png" Square71x71Logo="Assets\BaseSmallTile.png">
+          <uap:ShowNameOnTiles>
+            <uap:ShowOn Tile="square150x150Logo" />
+            <uap:ShowOn Tile="wide310x150Logo" />
+          </uap:ShowNameOnTiles>
+        </uap:DefaultTile>
+      </uap:VisualElements>
+      <Extensions>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="ms-call" />
+        </uap:Extension>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="tel" />
+        </uap:Extension>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="callto" />
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <uap:Capability Name="phoneCall" />
+    <uap:Capability Name="contacts" />
+    <uap:Capability Name="blockedChatMessages" />
+    <rescap:Capability Name="contactsSystem" />
+    <rescap:Capability Name="phoneCallHistorySystem" />
+    <rescap:Capability Name="phoneCallSystem" />
+    <rescap:Capability Name="userDataSystem" />
+  </Capabilities>
+</Package>

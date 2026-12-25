@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    The original modules of Andromeda 19041 in native are only copied. XAML and the pages look for their files in the resources of
+    the program, so the resources of the module are also there as resources.pri.
+  -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{825B6650-DF53-56A6-AF1E-320E36D55727}</ProjectGuid>
+    <RootNamespace>InCallHost</RootNamespace>
+    <ComponentDir>$(MSBuildThisFileDirectory)</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>$([System.String]::Equals('$(Configuration)', 'Debug'))</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <PropertyGroup>
+    <GenerateManifest>true</GenerateManifest>
+    <EmbedManifest>true</EmbedManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <PreprocessorDefinitions>WINRT_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>windowsapp.lib;user32.lib;gdi32.lib;advapi32.lib;dwmapi.lib;uxtheme.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <AdditionalManifestFiles>res\InCallHost.manifest</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\CallWindows.cpp" />
+    <ClCompile Include="src\Compat.cpp" />
+    <ClCompile Include="src\CompatAudio.cpp" />
+    <ClCompile Include="src\CompatRegistry.cpp" />
+    <ClCompile Include="src\CompatStore.cpp" />
+    <ClCompile Include="src\CompatView.cpp" />
+    <ClCompile Include="src\DataSync.cpp" />
+    <ClCompile Include="src\Dialogs.cpp" />
+    <ClCompile Include="src\Host.cpp" />
+    <ClCompile Include="src\Input.cpp" />
+    <ClCompile Include="src\Links.cpp" />
+    <ClCompile Include="src\Log.cpp" />
+    <ClCompile Include="src\Package.cpp" />
+    <ClCompile Include="src\PageObjects.cpp" />
+    <ClCompile Include="src\Prompt.cpp" />
+    <ClCompile Include="src\SessionSignal.cpp" />
+    <ClCompile Include="src\SimLock.cpp" />
+    <ClCompile Include="src\SimToolkit.cpp" />
+    <ClCompile Include="src\Simulate.cpp" />
+    <ClCompile Include="src\Texts.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\Compat.h" />
+    <ClInclude Include="include\CompatInternal.h" />
+    <ClInclude Include="include\DataSync.h" />
+    <ClInclude Include="include\Dialogs.h" />
+    <ClInclude Include="include\Host.h" />
+    <ClInclude Include="include\Input.h" />
+    <ClInclude Include="include\Links.h" />
+    <ClInclude Include="include\Package.h" />
+    <ClInclude Include="include\Prompt.h" />
+    <ClInclude Include="include\SessionSignal.h" />
+    <ClInclude Include="include\SimLock.h" />
+    <ClInclude Include="include\SimToolkit.h" />
+    <ClInclude Include="include\Simulate.h" />
+    <ClInclude Include="include\Texts.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\InCallHost.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\PhoneOm\PhoneOm.vcxproj">
+      <Project>{0D408FB2-0C7E-5740-BC14-8BDE6D2EC6B8}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="ViewHosting.vcxproj">
+      <Project>{25A67AB1-5CEC-56C0-84D4-F8CA03098301}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <NativeFile Include="native\*.dll;native\*.pri" />
+    <NativeFile Include="native\ShellComponents.Calling.pri">
+      <TargetPath>resources.pri</TargetPath>
+    </NativeFile>
+    <NativeFile Include="native\*.ttf">
+      <TargetPath>Assets\Fonts\%(Filename)%(Extension)</TargetPath>
+    </NativeFile>
+    <NativeFile Include="$(PhoneCommonDir)native\Phoneutil.dll" />
+    <NativeFile Include="$(PhoneCommonDir)..\PhoneOm\build\$(Platform)\$(Configuration)\PhoneOm.dll" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="..\..\Shared\PhoneCommon\msbuild\Phone.Cpp.targets" />
+</Project>

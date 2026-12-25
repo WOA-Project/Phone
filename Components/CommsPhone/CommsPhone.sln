@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CommsPhone", "CommsPhone.vcxproj", "{7A097EE3-187E-57FA-A9C0-C57CB8876CD7}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "PhoneOm", "..\..\Shared\PhoneOm\PhoneOm.vcxproj", "{0D408FB2-0C7E-5740-BC14-8BDE6D2EC6B8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{5489F65A-5D35-5F4D-85C5-4D147FF1ABBF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{46CBB8B0-88D7-54C6-BDEA-F86642FE635C}"
+	ProjectSection(SolutionItems) = preProject
+		Build.ps1 = Build.ps1
+		Package.ps1 = Package.ps1
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|ARM64 = Debug|ARM64
+		Release|ARM64 = Release|ARM64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7A097EE3-187E-57FA-A9C0-C57CB8876CD7}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{7A097EE3-187E-57FA-A9C0-C57CB8876CD7}.Debug|ARM64.Build.0 = Debug|ARM64
+		{7A097EE3-187E-57FA-A9C0-C57CB8876CD7}.Release|ARM64.ActiveCfg = Release|ARM64
+		{7A097EE3-187E-57FA-A9C0-C57CB8876CD7}.Release|ARM64.Build.0 = Release|ARM64
+		{0D408FB2-0C7E-5740-BC14-8BDE6D2EC6B8}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{0D408FB2-0C7E-5740-BC14-8BDE6D2EC6B8}.Debug|ARM64.Build.0 = Debug|ARM64
+		{0D408FB2-0C7E-5740-BC14-8BDE6D2EC6B8}.Release|ARM64.ActiveCfg = Release|ARM64
+		{0D408FB2-0C7E-5740-BC14-8BDE6D2EC6B8}.Release|ARM64.Build.0 = Release|ARM64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{0D408FB2-0C7E-5740-BC14-8BDE6D2EC6B8} = {5489F65A-5D35-5F4D-85C5-4D147FF1ABBF}
+	EndGlobalSection
+EndGlobal
