@@ -33,8 +33,29 @@ KnownPeople()
 
 Routine Description:
 
-    With one SIM the bubbles have the colour of the theme, with more every line has its own. What
-    was sent is paler than what came in, but only in dark: its text is white.
+    The first line has the colours of the theme. Every other one has its own, except in high
+contrast.
+
+--*/
+
+bool
+HasLineColor(std::wstring const &line,
+             Windows::UI::Color &color)
+{
+    auto found = FindLine(line);
+    if (!found || !found->colored || found->id == CurrentLines()[0].id || IsHighContrast())
+    {
+        return false;
+    }
+    color = found->color;
+    return true;
+}
+
+/*++
+
+Routine Description:
+
+    The colour of a line, or a brush of the theme. A sent message is paler than one that came in.
 
 --*/
 
@@ -43,15 +64,15 @@ LineBrush(std::wstring const &line,
           wchar_t const *otherwise,
           bool sent)
 {
-    auto found = FindLine(line);
-    if (CurrentLines().size() < 2 || !found || !found->colored)
+    Windows::UI::Color color;
+    if (!HasLineColor(line, color))
     {
         return Resource<WUX::Media::Brush>(otherwise);
     }
-    auto color = found->color;
-    if (sent && WUX::Application::Current->RequestedTheme == WUX::ApplicationTheme::Dark)
+    if (sent)
     {
-        color.A = static_cast<unsigned char>(255 * 0.4f);
+        auto dark = WUX::Application::Current->RequestedTheme == WUX::ApplicationTheme::Dark;
+        color.A = static_cast<unsigned char>(255 * (dark ? 0.4f : 0.3f));
     }
     return ref new WUX::Media::SolidColorBrush(color);
 }

@@ -128,12 +128,8 @@ ConversationList::Show(Entry ^entry)
     if (auto preview = Named<WUXC::TextBlock>(root, L"PreviewText"))
     {
         preview->MaxLines = several ? 1 : 2;
-        preview->Foreground = Resource<WUX::Media::Brush>(unread ? L"DefaultLineBrush"
-                                                                 : L"SubheaderPreviewTextBrush");
-    }
-    if (auto line = Named<WUXC::TextBlock>(root, L"LineAttributionText"))
-    {
-        line->Foreground = LineBrush(item->latest.line, L"DefaultLineAttributionBrush");
+        preview->Foreground = unread ? LineBrush(item->latest.line, L"DefaultLineBrush")
+                                     : Resource<WUX::Media::Brush>(L"SubheaderPreviewTextBrush");
     }
     auto show = [&](wchar_t const *name, bool visible)
     {

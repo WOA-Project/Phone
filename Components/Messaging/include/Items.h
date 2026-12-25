@@ -194,6 +194,10 @@ PreviewOf(Message const &message);
 std::wstring
 EventText(Message const &message); // empty: it is not about who is in a group
 
+bool
+HasLineColor(std::wstring const &line,
+             Windows::UI::Color &color);
+
 WUX::Media::Brush ^
 LineBrush(std::wstring const &line,
           wchar_t const *otherwise,

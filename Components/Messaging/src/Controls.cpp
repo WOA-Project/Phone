@@ -264,14 +264,8 @@ LineChoice::Properties()
         {L"Color",
          [](Bindable ^o) -> Object ^
          {
-             auto &line = safe_cast<LineChoice ^>(o)->line;
-             if (line.colored)
-             {
-                 return line.color;
-             }
-             auto accent =
-                 Resource<WUX::Media::SolidColorBrush>(L"SystemControlForegroundAccentBrush");
-             return accent->Color;
+             auto brush = LineBrush(safe_cast<LineChoice ^>(o)->line.id, L"DefaultLineBrush");
+             return safe_cast<WUX::Media::SolidColorBrush ^>(brush)->Color;
          }},
     };
     return all;
@@ -329,18 +323,18 @@ void
 LineSwitcher::OnSelection(Object ^,
                           WUXC::SelectionChangedEventArgs ^)
 {
+    //
+    // The send button gets the colour of the line as well.
+    //
+    auto line =
+        safe_cast<WUX::Media::SolidColorBrush ^>(LineBrush(Selected(), L"DefaultLineBrush"));
     if (auto brush = p.Get<WUX::Media::SolidColorBrush>(6))
     {
-        auto choice = dynamic_cast<LineChoice ^>(p.Get<WUXC::ComboBox>(5)->SelectedItem);
-        if (choice && choice->line.colored)
-        {
-            brush->Color = choice->line.color;
-        }
-        else if (auto usual =
-                     Resource<WUX::Media::SolidColorBrush>(L"SystemControlForegroundBaseHighBrush"))
-        {
-            brush->Color = usual->Color;
-        }
+        brush->Color = line->Color;
+    }
+    if (auto send = Resource<WUX::Media::SolidColorBrush>(L"SendButtonEnabledBackgroundBrush"))
+    {
+        send->Color = line->Color;
     }
     if (!m_filling && changed)
     {
