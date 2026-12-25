@@ -992,7 +992,7 @@ class WindowsStore final : public IStore
     IsEmergency(std::wstring number) override
     {
         auto calls = co_await Calls();
-        co_return calls && co_await calls->IsEmergencyPhoneNumberAsync(Str(number));
+        co_return calls &&co_await calls->IsEmergencyPhoneNumberAsync(Str(number));
     }
 
     /*++

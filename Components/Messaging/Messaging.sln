@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Messaging", "Messaging.vcxproj", "{464FA6DB-D1DD-5164-893F-7DAA309E5F40}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Tasks", "Tasks.vcxproj", "{8B0E6C52-3C1D-4E0B-9C57-2F6B1D7A40E3}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{37E3E67E-D0A5-5834-AC50-ACB9F798067A}"
 	ProjectSection(SolutionItems) = preProject
 		Build.ps1 = Build.ps1
@@ -22,6 +24,10 @@ Global
 		{464FA6DB-D1DD-5164-893F-7DAA309E5F40}.Debug|ARM64.Build.0 = Debug|ARM64
 		{464FA6DB-D1DD-5164-893F-7DAA309E5F40}.Release|ARM64.ActiveCfg = Release|ARM64
 		{464FA6DB-D1DD-5164-893F-7DAA309E5F40}.Release|ARM64.Build.0 = Release|ARM64
+		{8B0E6C52-3C1D-4E0B-9C57-2F6B1D7A40E3}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{8B0E6C52-3C1D-4E0B-9C57-2F6B1D7A40E3}.Debug|ARM64.Build.0 = Debug|ARM64
+		{8B0E6C52-3C1D-4E0B-9C57-2F6B1D7A40E3}.Release|ARM64.ActiveCfg = Release|ARM64
+		{8B0E6C52-3C1D-4E0B-9C57-2F6B1D7A40E3}.Release|ARM64.Build.0 = Release|ARM64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

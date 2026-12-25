@@ -53,14 +53,15 @@ namespace Internal
 namespace BackgroundTasks
 {
 public
+
 ref class PreInstalledConfigBackgroundTask sealed : IBackgroundTask
 {
   public:
     virtual void
-    Run(IBackgroundTaskInstance ^instance)
+    Run(IBackgroundTaskInstance ^taskInstance)
     {
         Note(L"first setup");
-        Finish(SetUp(), instance);
+        Finish(SetUp(), taskInstance);
     }
 };
 } // namespace BackgroundTasks
@@ -69,14 +70,15 @@ ref class PreInstalledConfigBackgroundTask sealed : IBackgroundTask
 namespace External
 {
 public
+
 ref class RemovePrivateDataBackgroundTask sealed : IBackgroundTask
 {
   public:
     virtual void
-    Run(IBackgroundTaskInstance ^instance)
+    Run(IBackgroundTaskInstance ^taskInstance)
     {
         Note(L"new version");
-        Finish(RemovePrivateData(), instance);
+        Finish(RemovePrivateData(), taskInstance);
     }
 };
 } // namespace External

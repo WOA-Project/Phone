@@ -78,8 +78,8 @@ MayRunTasks()
 {
     using Status = WAB::BackgroundAccessStatus;
     auto status = co_await WAB::BackgroundExecutionManager::RequestAccessAsync();
-    co_return status != Status::Unspecified && status != Status::DeniedBySystemPolicy &&
-        status != Status::DeniedByUser && static_cast<int>(status) != 3; // the old Denied
+    co_return status != Status::Unspecified &&status != Status::DeniedBySystemPolicy &&status !=
+        Status::DeniedByUser &&static_cast<int>(status) != 3; // the old Denied
 }
 
 static void
@@ -105,8 +105,9 @@ RegisterTasks()
              [] { return ref new WAB::RcsEndUserMessageAvailableTrigger(); });
     Register(TimeZoneTask, []
              { return ref new WAB::SystemTrigger(WAB::SystemTriggerType::TimeZoneChange, false); });
-    Register(ServicingTask, []
-             { return ref new WAB::SystemTrigger(WAB::SystemTriggerType::ServicingComplete, false); });
+    Register(
+        ServicingTask, []
+        { return ref new WAB::SystemTrigger(WAB::SystemTriggerType::ServicingComplete, false); });
     if (!IsSet(IsDefault, false))
     {
         Register(TimerTask, [] { return ref new WAB::TimeTrigger(TimerMinutes, false); });
@@ -122,13 +123,14 @@ WatchLines(bool watch)
     }
     else if (co_await MayRunTasks())
     {
-        Register(LineTask,
-                 []
-                 {
-                     return ref new WAB::PhoneTrigger(
-                         Windows::ApplicationModel::Calls::Background::PhoneTriggerType::LineChanged,
-                         false);
-                 });
+        Register(
+            LineTask,
+            []
+            {
+                return ref new WAB::PhoneTrigger(
+                    Windows::ApplicationModel::Calls::Background::PhoneTriggerType::LineChanged,
+                    false);
+            });
     }
 }
 
