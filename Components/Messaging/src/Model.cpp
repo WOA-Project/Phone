@@ -18,7 +18,6 @@ Environment:
 #include "Texts.h"
 
 using Platform::Collections::Vector;
-using Windows::Storage::ApplicationData;
 
 namespace Microsoft::Apps::Messaging
 {
@@ -26,19 +25,6 @@ Navigation &
 Go()
 {
     return PerWindow<Navigation>();
-}
-
-Object ^
-Setting(wchar_t const *name)
-{
-    return ApplicationData::Current->LocalSettings->Values->Lookup(ref new String(name));
-}
-
-void
-SetSetting(wchar_t const *name,
-           Object ^value)
-{
-    ApplicationData::Current->LocalSettings->Values->Insert(ref new String(name), value);
 }
 
 Inbox ^
@@ -303,7 +289,14 @@ Inbox::OnChange(Change change,
             }
         }
     }
-    if (change != Change::Typing && change != Change::Notice)
+    if (change == Change::Clock)
+    {
+        for (Object ^each : items)
+        {
+            ::Start(safe_cast<ConversationItem ^>(each)->Refresh());
+        }
+    }
+    else if (change != Change::Typing && change != Change::Notice)
     {
         ::Start(Refresh());
     }

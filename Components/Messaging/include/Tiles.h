@@ -51,7 +51,13 @@ std::wstring
 LineOfTile(String ^tile);
 
 //
-// The number of new messages on the tiles.
+// The names of the lines and the number of new messages on the tiles.
+//
+Task<void>
+RefreshTiles();
+
+//
+// Only the number.
 //
 Task<void>
 UpdateBadge();

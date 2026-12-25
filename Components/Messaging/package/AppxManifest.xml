@@ -40,9 +40,20 @@
             <uap:DataFormat>uri</uap:DataFormat>
           </uap:ShareTarget>
         </uap:Extension>
+        <Extension Category="windows.preInstalledConfigTask" EntryPoint="Microsoft.Apps.Messaging.Internal.BackgroundTasks.PreInstalledConfigBackgroundTask" />
+        <Extension Category="windows.updateTask" EntryPoint="Microsoft.Apps.Messaging.External.RemovePrivateDataBackgroundTask" />
       </Extensions>
     </Application>
   </Applications>
+  <Extensions>
+    <Extension Category="windows.activatableClass.inProcessServer">
+      <InProcessServer>
+        <Path>Messaging.Tasks.dll</Path>
+        <ActivatableClass ActivatableClassId="Microsoft.Apps.Messaging.Internal.BackgroundTasks.PreInstalledConfigBackgroundTask" ThreadingModel="both" />
+        <ActivatableClass ActivatableClassId="Microsoft.Apps.Messaging.External.RemovePrivateDataBackgroundTask" ThreadingModel="both" />
+      </InProcessServer>
+    </Extension>
+  </Extensions>
   <Capabilities>
     <Capability Name="internetClientServer" />
     <uap:Capability Name="chat" />
@@ -52,6 +63,7 @@
     <rescap:Capability Name="contactsSystem" />
     <rescap:Capability Name="dualSimTiles" />
     <rescap:Capability Name="smsSend" />
+    <rescap:Capability Name="phoneCallHistory" />
     <DeviceCapability Name="location" />
     <DeviceCapability Name="microphone" />
   </Capabilities>

@@ -284,7 +284,33 @@ Views::Carrier::Update(Message const &message,
     m_existing = existing;
     auto question = message;
     question.time = unanswered;
+    m_emergency = false;
     ::Start(Decide(question, ++m_version));
+    ::Start(LookForEmergency(message.to, m_version));
+}
+
+Task<void>
+Views::Carrier::LookForEmergency(std::vector<std::wstring> people,
+                                 int version)
+{
+    auto self = this;
+    for (auto &number : people)
+    {
+        auto emergency = co_await Store().IsEmergency(number);
+        if (version != self->m_version)
+        {
+            co_return;
+        }
+        if (emergency)
+        {
+            self->m_emergency = true;
+            if (self->changed)
+            {
+                self->changed();
+            }
+            co_return;
+        }
+    }
 }
 
 void

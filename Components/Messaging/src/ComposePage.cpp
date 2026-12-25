@@ -145,8 +145,8 @@ ComposePage::Update()
     m_box->AllowChoice(m_carrier->HasChoice());
     m_box->line = message.line;
     m_box->SetStatus(ComposeStatus(message));
-    m_box->AllowSend(!m_box->IsEmpty() && !m_box->IsBusy() && !m_sending && !message.to.empty() &&
-                     m_people->IsValid());
+    m_box->AllowSend(!m_box->IsEmpty() && !m_sending && !message.to.empty() &&
+                     (m_carrier->IsEmergency() || (!m_box->IsBusy() && m_people->IsValid())));
 }
 
 Task<void>

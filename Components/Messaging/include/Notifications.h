@@ -40,9 +40,4 @@ RemoveMessages(std::wstring const &conversation);
 std::map<std::wstring,
          std::wstring>
 ReadArguments(std::wstring const &text);
-
-void
-RegisterTasks();
-void
-RunTask(Windows::ApplicationModel::Activation::BackgroundActivatedEventArgs ^args);
 } // namespace Microsoft::Apps::Messaging

@@ -16,6 +16,7 @@ Environment:
 
 #include "Notifications.h"
 #include "Sync.h"
+#include "Tasks.h"
 #include "Texts.h"
 #include "Tiles.h"
 #include "TypeInfo.h"
@@ -263,7 +264,7 @@ ref class MessagingApplication sealed : WUX::Application,
             self->m_waiting = nullptr;
             show();
         }
-        RegisterTasks();
+        ::Start(PrepareTasks());
         ::Start(TryStartSync());
         TheInbox()->Listen(self->m_host,
                            [self](Change change, std::wstring const &)
@@ -280,6 +281,14 @@ ref class MessagingApplication sealed : WUX::Application,
         co_await Seen();
         co_await ShowNotices();
         co_await AskNumber();
+    }
+
+    static Task<void>
+    PrepareTasks()
+    {
+        co_await RegisterTasks();
+        co_await EnsureDefault();
+        co_await RemovePrivateData();
     }
 
     static Task<void>

@@ -77,6 +77,9 @@
     <ClCompile Include="src\OtherPages.cpp" />
     <ClCompile Include="src\PersonPicture.cpp" />
     <ClCompile Include="src\Places.cpp" />
+    <ClCompile Include="src\PrivateData.cpp" />
+    <ClCompile Include="src\State.cpp" />
+    <ClCompile Include="src\TaskSetup.cpp" />
     <ClCompile Include="src\Tiles.cpp" />
     <ClCompile Include="src\ReplyBox.cpp" />
     <ClCompile Include="src\Rules.cpp" />
@@ -98,7 +101,9 @@
     <ClInclude Include="include\Notifications.h" />
     <ClInclude Include="include\Pch.h" />
     <ClInclude Include="include\Places.h" />
+    <ClInclude Include="include\State.h" />
     <ClInclude Include="include\Sync.h" />
+    <ClInclude Include="include\Tasks.h" />
     <ClInclude Include="include\Tiles.h" />
     <ClInclude Include="include\Texts.h" />
     <ClInclude Include="include\TypeInfo.h" />

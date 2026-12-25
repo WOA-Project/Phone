@@ -18,11 +18,10 @@ Environment:
 
 --*/
 
-#include "Pch.h"
-#include "Tiles.h"
-#include "Items.h"
-#include "Model.h"
+#include "State.h"
+#include "Tasks.h"
 #include "Texts.h"
+#include "Tiles.h"
 #include <roapi.h>
 #include <windows.ui.notifications.h>
 #include <wrl/client.h>
@@ -122,8 +121,7 @@ KnownLines()
 static bool
 IsLinkedSetting()
 {
-    auto linked = dynamic_cast<Platform::IBox<bool> ^>(Setting(LinkedSetting));
-    return !linked || linked->Value;
+    return IsSet(LinkedSetting, true);
 }
 
 static HSTRING
@@ -159,7 +157,12 @@ CanUnlinkTiles()
 static Task<bool>
 MakeTile()
 {
-    auto first = CurrentLines()[0], second = CurrentLines()[1];
+    auto lines = co_await KnownLines();
+    if (lines.size() < 2)
+    {
+        co_return false;
+    }
+    auto first = lines[0], second = lines[1];
     if (auto tiles = PhoneTiles())
     {
         ComPtr<IDualSimTile> tile;
@@ -241,9 +244,60 @@ LinkTiles(bool link)
     if (done)
     {
         SetSetting(LinkedSetting, link);
-        co_await UpdateBadge();
+        co_await WatchLines(!link);
+        co_await RefreshTiles();
     }
     co_return done;
+}
+
+static Task<void>
+RenameTiles()
+{
+    auto lines = co_await Store().Lines(); // the names may have changed
+    if (lines.size() < 2)
+    {
+        co_return;
+    }
+    if (SecondaryTile::Exists(ref new String(SecondTile)))
+    {
+        auto tile = ref new SecondaryTile(ref new String(SecondTile));
+        tile->DisplayName = NameOfTile(lines[1]);
+        co_await tile->UpdateAsync();
+        co_return;
+    }
+    auto tiles = PhoneTiles();
+    ComPtr<IDualSimTile> tile;
+    if (!tiles || FAILED(tiles->GetTileForSim2(&tile)) || !tile)
+    {
+        co_return;
+    }
+    ComPtr<IInspectable> operation;
+    auto status = tile->put_DisplayName(Handle(NameOfTile(lines[1])));
+    if (SUCCEEDED(status))
+    {
+        status = tile->UpdateAsync(&operation);
+    }
+    co_await Finish(status, operation);
+    operation = nullptr;
+    status = tiles->UpdateDisplayNameForSim1Async(Handle(NameOfTile(lines[0])), &operation);
+    co_await Finish(status, operation);
+}
+
+Task<void>
+RefreshTiles()
+{
+    if (!IsLinkedSetting())
+    {
+        try
+        {
+            co_await RenameTiles();
+        }
+        catch (Platform::Exception ^error)
+        {
+            Note((L"tiles keep their names " + std::to_wstring(error->HResult)).c_str());
+        }
+    }
+    co_await UpdateBadge();
 }
 
 std::wstring

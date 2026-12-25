@@ -56,6 +56,7 @@ $files = [ordered]@{
     'AppxManifest.xml' = "$work\AppxManifest.xml"
     'resources.pri'    = "$work\resources.pri"
     'Messaging.exe'    = "$PSScriptRoot\build\ARM64\$Configuration\Messaging.exe"
+    'Messaging.Tasks.dll' = "$PSScriptRoot\build\ARM64\$Configuration\Messaging.Tasks.dll"
 }
 foreach ($file in Get-ChildItem "$native\files" -Recurse -File)
 {

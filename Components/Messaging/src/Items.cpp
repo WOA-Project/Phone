@@ -29,25 +29,6 @@ KnownPeople()
     return PerWindow<std::map<std::wstring, Recipient ^>>();
 }
 
-std::vector<Line> &
-CurrentLines()
-{
-    return PerWindow<std::vector<Line>>();
-}
-
-Line const *
-FindLine(std::wstring const &id)
-{
-    for (auto &line : CurrentLines())
-    {
-        if (line.id == id)
-        {
-            return &line;
-        }
-    }
-    return nullptr;
-}
-
 /*++
 
 Routine Description:

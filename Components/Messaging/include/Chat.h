@@ -183,6 +183,7 @@ enum class Change
     Lines,
     Typing, // somebody in the conversation started or stopped
     Notice, // from the operator
+    Clock,  // the time zone is another one
     All,
 };
 
@@ -274,6 +275,26 @@ struct IStore
 
     virtual Validation
     Validate(Message const &message) = 0;
+
+    //
+    // Asks Windows to hand new messages to this app. False: there is no line yet. text: takes the
+    // first line for texts instead of the first of all.
+    //
+    virtual Task<bool>
+    BecomeDefault(bool text) = 0;
+    virtual Task<bool>
+    IsEmergency(std::wstring number) = 0;
+
+    //
+    // What Skype left behind when it was a part of this app. Only the calls and contacts that this
+    // app itself wrote are meant. An error: it could not be deleted.
+    //
+    virtual Task<void>
+    DeletePrivateMessages() = 0;
+    virtual Task<void>
+    DeleteOwnCalls() = 0;
+    virtual Task<void>
+    DeleteOwnContacts() = 0;
 
     virtual Task<Person>
     Find(std::wstring number) = 0; // without a contact: only the number

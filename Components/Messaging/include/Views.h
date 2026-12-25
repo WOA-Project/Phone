@@ -141,6 +141,15 @@ ref class Carrier sealed
         return m_able && !m_group;
     }
 
+    //
+    // One of the recipients is an emergency number. Nothing keeps the user from sending then.
+    //
+    bool
+    IsEmergency()
+    {
+        return m_emergency;
+    }
+
     void
     Prefer(bool sms)
     {
@@ -162,6 +171,10 @@ ref class Carrier sealed
     bool m_group = false;
     bool m_existing = false;
     bool m_sms = false;
+    bool m_emergency = false;
+    Task<void>
+    LookForEmergency(std::vector<std::wstring> people,
+                     int version);
     Task<void>
     Decide(Message message,
            int version);

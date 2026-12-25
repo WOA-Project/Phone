@@ -695,6 +695,13 @@ ChatPage::OnChange(Change change,
             ShowTyping();
         }
         break;
+    case Change::Clock:
+        for (Object ^each : m_messages)
+        {
+            auto item = safe_cast<MessageItem ^>(each);
+            item->Set(item->data);
+        }
+        break;
     case Change::Lines:
         m_carrier->Forget();
         UpdateCompose();
@@ -989,7 +996,8 @@ ChatPage::UpdateCompose()
         TellTyping(message.rcs && !m_typed.empty() && !m_sending && !m_loading);
     }
     box->SetStatus(ComposeStatus(message));
-    box->AllowSend(!box->IsEmpty() && !box->IsBusy() && !m_sending && !message.to.empty());
+    box->AllowSend(!box->IsEmpty() && !m_sending && !message.to.empty() &&
+                   (m_carrier->IsEmergency() || !box->IsBusy()));
 }
 
 Task<void>
@@ -997,7 +1005,8 @@ ChatPage::Send()
 {
     auto self = this;
     auto box = self->p.Get<ReplyBox>(Reply);
-    if (!self->m_conversation || self->m_sending || box->IsEmpty() || box->IsBusy())
+    if (!self->m_conversation || self->m_sending || box->IsEmpty() ||
+        (box->IsBusy() && !self->m_carrier->IsEmergency()))
     {
         co_return;
     }

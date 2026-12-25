@@ -973,6 +973,106 @@ class WindowsStore final : public IStore
         return std::move(m_notices);
     }
 
+    Task<bool>
+    BecomeDefault(bool text) override
+    {
+        auto transports = co_await ChatMessageManager::GetTransportsAsync();
+        for (auto transport : transports)
+        {
+            if (!text || transport->TransportKind == WAC::ChatMessageTransportKind::Text)
+            {
+                co_await transport->RequestSetAsNotificationProviderAsync();
+                co_return true;
+            }
+        }
+        co_return false;
+    }
+
+    Task<bool>
+    IsEmergency(std::wstring number) override
+    {
+        auto calls = co_await Calls();
+        co_return calls && co_await calls->IsEmergencyPhoneNumberAsync(Str(number));
+    }
+
+    /*++
+
+    Routine Description:
+
+        The messages of Skype had a transport of the kind Custom.
+
+    --*/
+
+    Task<void>
+    DeletePrivateMessages() override
+    {
+        auto store = co_await ChatMessageManager::RequestStoreAsync();
+        if (!store)
+        {
+            throw ref new Platform::AccessDeniedException();
+        }
+        auto transports = co_await ChatMessageManager::GetTransportsAsync();
+        for (auto transport : transports)
+        {
+            if (transport->TransportKind != WAC::ChatMessageTransportKind::Custom)
+            {
+                continue;
+            }
+            auto ids = ref new Vector<String ^>();
+            ids->Append(transport->TransportId);
+            auto reader = store->GetConversationReader(ids);
+            auto conversations = co_await reader->ReadBatchAsync(INT_MAX);
+            for (auto conversation : conversations)
+            {
+                co_await conversation->DeleteAsync();
+            }
+        }
+    }
+
+    Task<void>
+    DeleteOwnCalls() override
+    {
+        auto store = co_await PhoneCallHistoryManager::RequestStoreAsync(
+            PhoneCallHistoryStoreAccessType::AppEntriesReadWrite);
+        if (!store)
+        {
+            throw ref new Platform::AccessDeniedException();
+        }
+        auto reader = store->GetEntryReader();
+        for (;;)
+        {
+            auto entries = co_await reader->ReadBatchAsync();
+            if (!entries->Size)
+            {
+                break;
+            }
+            co_await store->DeleteEntriesAsync(entries);
+        }
+    }
+
+    Task<void>
+    DeleteOwnContacts() override
+    {
+        auto store = co_await ContactManager::RequestStoreAsync(
+            ContactStoreAccessType::AppContactsReadWrite);
+        auto notes = co_await ContactManager::RequestAnnotationStoreAsync(
+            ContactAnnotationStoreAccessType::AppAnnotationsReadWrite);
+        if (!store || !notes)
+        {
+            throw ref new Platform::AccessDeniedException();
+        }
+        auto lists = co_await store->FindContactListsAsync();
+        for (auto list : lists)
+        {
+            co_await list->DeleteAsync();
+        }
+        auto annotations = co_await notes->FindAnnotationListsAsync();
+        for (auto list : annotations)
+        {
+            co_await list->DeleteAsync();
+        }
+    }
+
   private:
     std::mutex m_guard;
     ChatMessageStore ^m_store;
@@ -1160,6 +1260,16 @@ class WindowsStore final : public IStore
         co_return nullptr;
     }
 
+    Task<PhoneCallStore ^>
+    Calls()
+    {
+        if (!m_calls)
+        {
+            m_calls = co_await PhoneCallManager::RequestStoreAsync();
+        }
+        co_return m_calls;
+    }
+
     Task<ContactStore ^>
     Contacts()
     {
@@ -1182,11 +1292,7 @@ class WindowsStore final : public IStore
     Task<std::vector<Line>>
     AddPhoneLines(std::vector<Line> lines)
     {
-        if (!m_calls)
-        {
-            m_calls = co_await PhoneCallManager::RequestStoreAsync();
-        }
-        auto watcher = m_calls->RequestLineWatcher();
+        auto watcher = (co_await Calls())->RequestLineWatcher();
         auto ids = std::make_shared<std::vector<Platform::Guid>>();
         concurrency::task_completion_event<void> done;
         watcher->LineAdded +=

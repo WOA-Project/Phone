@@ -6,7 +6,8 @@ Module Name:
 
 Abstract:
 
-    The tasks that run without a window: new messages and the answers to them.
+    What the tasks do that Windows starts without a window: new messages and the answers to them,
+    a line that changed, a new version of the app and a new time zone.
 
 Environment:
 
@@ -16,73 +17,13 @@ Environment:
 
 #include "Items.h"
 #include "Notifications.h"
+#include "Sync.h"
+#include "Tasks.h"
 #include "Texts.h"
 #include "Tiles.h"
 
 namespace Microsoft::Apps::Messaging
 {
-namespace WAB = Windows::ApplicationModel::Background;
-
-static wchar_t const *const taskNames[] = {
-    L"ChatMessageNotification",
-    L"ToastNotificationAction",
-    L"ToastNotificationHistoryChanged",
-    L"RcsEndUserMessageAvailable",
-};
-
-static WAB::IBackgroundTrigger ^
-MakeTrigger(wchar_t const *name)
-{
-    if (name == taskNames[0])
-    {
-        return ref new WAB::ChatMessageNotificationTrigger();
-    }
-    if (name == taskNames[1])
-    {
-        return ref new WAB::ToastNotificationActionTrigger();
-    }
-    if (name == taskNames[3])
-    {
-        return ref new WAB::RcsEndUserMessageAvailableTrigger();
-    }
-    return ref new WAB::ToastNotificationHistoryChangedTrigger();
-}
-
-void
-RegisterTasks()
-{
-    std::set<std::wstring> present;
-    try
-    {
-        for (auto registered : WAB::BackgroundTaskRegistration::AllTasks)
-        {
-            present.insert(Std(registered->Value->Name));
-        }
-    }
-    catch (Platform::Exception ^)
-    {
-        return;
-    }
-    for (auto name : taskNames)
-    {
-        if (present.count(name))
-        {
-            continue;
-        }
-        try
-        {
-            auto builder = ref new WAB::BackgroundTaskBuilder();
-            builder->Name = ref new String(name);
-            builder->SetTrigger(MakeTrigger(name));
-            builder->Register();
-        }
-        catch (Platform::Exception ^)
-        {
-            Note(name);
-        } // the lists still follow the messages while the app is open
-    }
-}
-
 static Task<void>
 OnMessage(WAC::ChatMessageNotificationTriggerDetails ^details)
 {
@@ -154,10 +95,90 @@ OnHistory(Windows::UI::Notifications::ToastNotificationHistoryChangedTriggerDeta
     }
 }
 
+/*++
+
+Routine Description:
+
+    Only runs with one tile for each SIM: the name of a line that is new, has another name or
+    another state of the network.
+
+--*/
+
 static Task<void>
-Run(Object ^details)
+OnLine(Windows::ApplicationModel::Calls::Background::PhoneLineChangedTriggerDetails ^details)
 {
-    if (auto message = dynamic_cast<WAC::ChatMessageNotificationTriggerDetails ^>(details))
+    using namespace Windows::ApplicationModel::Calls::Background;
+    if (IsSet(L"IsLinkedMode", true))
+    {
+        co_return;
+    }
+    if (details->ChangeType != PhoneLineChangeKind::Added &&
+        !details->HasLinePropertyChanged(PhoneLineProperties::DisplayName) &&
+        !details->HasLinePropertyChanged(PhoneLineProperties::NetworkState))
+    {
+        Note(L"nothing of the line that the tiles show");
+        co_return;
+    }
+    if (co_await Store().Open())
+    {
+        co_await RefreshTiles();
+    }
+}
+
+/*++
+
+Routine Description:
+
+    The app was updated. The original also switches the sync of messages off here, because its
+    servers were about to go.
+
+--*/
+
+static Task<void>
+OnServiced()
+{
+    try
+    {
+        if (co_await Store().Open())
+        {
+            co_await RefreshTiles();
+        }
+        co_await Windows::ApplicationModel::Background::BackgroundExecutionManager::
+            RequestAccessAsync();
+    }
+    catch (Platform::Exception ^error)
+    {
+        Note((L"after the update " + std::to_wstring(error->HResult)).c_str());
+    }
+    if (Sync().IsPresent())
+    {
+        co_await Sync().SetOn(false);
+    }
+}
+
+static Task<void>
+Run(String ^name,
+    Object ^details)
+{
+    if (name == ref new String(TimerTask))
+    {
+        co_await EnsureDefault();
+    }
+    else if (name == ref new String(ServicingTask))
+    {
+        co_await OnServiced();
+    }
+    else if (name == ref new String(TimeZoneTask))
+    {
+        Store().Tell(Change::Clock, L"");
+    }
+    else if (auto line = dynamic_cast<
+                 Windows::ApplicationModel::Calls::Background::PhoneLineChangedTriggerDetails ^>(
+                 details))
+    {
+        co_await OnLine(line);
+    }
+    else if (auto message = dynamic_cast<WAC::ChatMessageNotificationTriggerDetails ^>(details))
     {
         co_await OnMessage(message);
     }
@@ -184,7 +205,8 @@ RunTask(Windows::ApplicationModel::Activation::BackgroundActivatedEventArgs ^arg
 {
     auto instance = args->TaskInstance;
     auto deferral = instance->GetDeferral();
-    Run(instance->TriggerDetails)
+    Note((L"task " + Std(instance->Task->Name)).c_str());
+    Run(instance->Task->Name, instance->TriggerDetails)
         .then(
             [deferral](Task<void> done)
             {

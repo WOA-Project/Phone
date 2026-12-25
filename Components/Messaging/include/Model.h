@@ -128,10 +128,4 @@ ref class Inbox sealed : Bindable
 
 Inbox ^
 TheInbox();
-
-Object ^
-Setting(wchar_t const *name);
-void
-SetSetting(wchar_t const *name,
-           Object ^value);
 } // namespace Microsoft::Apps::Messaging
