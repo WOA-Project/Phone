@@ -816,8 +816,6 @@ SIMPLE_CONTROL(RecipientListView,
                WUXC::ListView);
 SIMPLE_CONTROL(PhoneNumberListView,
                WUXC::ListView);
-SIMPLE_CONTROL(AccountAppBarButton,
-               WUXC::AppBarButton); // accounts are not used any more
 SIMPLE_CONTROL(MessagingContentDialog,
                WUXC::ContentDialog);
 SIMPLE_CONTROL(ImmersiveMediaTransportControls,
@@ -844,12 +842,40 @@ ref class RcsEndUserMessagePopup sealed : WUXC::ContentDialog, WUXM::IComponentC
     ShowOne(ServiceNotice notice);
 };
 
+//
+// The Microsoft account: shows who is signed in and opens the pane of Windows.
+//
+ref class AccountAppBarButton sealed : WUXC::AppBarButton
+{
+  internal:
+    AccountAppBarButton();
+
+  private:
+    void
+    OnLoaded(Object ^sender,
+             RoutedEventArgs ^args);
+    void
+    Draw();
+};
+
 ref class CloudSyncSettings sealed : ControlBase
 {
   internal:
-    CloudSyncSettings()
-    {
-    }
+    CloudSyncSettings();
+
+  private:
+    bool m_on = false;
+    int m_window = 0;
+    bool m_reading = false;
+
+    void
+    Draw();
+    Task<void>
+    Read();
+    Task<void>
+    SetOn();
+    Task<void>
+    SetWindow();
 };
 
 ref class SearchItemList sealed : ControlBase

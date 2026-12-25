@@ -10,6 +10,8 @@ If your operator offers RCS chat, the app uses it by itself: you see when somebo
 
 You can also start a video call from a conversation, share a place with a small map, pick a skin tone for emoji and have a tile for each SIM.
 
+The settings for syncing messages between your devices are there as well, with your Microsoft account. Microsoft has turned off the servers behind it though, so nothing gets synced.
+
 ## How it works
 
 Microsoft never released this app for ARM64, so the code is rewritten from scratch. The pages, pictures and translations (65 languages) are the original ones.
@@ -22,6 +24,6 @@ Messages go through the SIM card of your device, so the [mobile networking servi
 
 To make an installable package:
 
-    .\Package.ps1 -Certificate <your certificate.pfx> -Version 1.1.0.0
+    .\Package.ps1 -Certificate <your certificate.pfx> -Version 1.2.1.0
 
 The package ends up in `build\package`.

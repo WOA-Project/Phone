@@ -15,6 +15,7 @@ Environment:
 --*/
 
 #include "Notifications.h"
+#include "Sync.h"
 #include "Texts.h"
 #include "Tiles.h"
 #include "TypeInfo.h"
@@ -211,6 +212,8 @@ ref class MessagingApplication sealed : WUX::Application,
         Windows::UI::Core::SystemNavigationManager::GetForCurrentView()->BackRequested +=
             ref new WF::EventHandler<Windows::UI::Core::BackRequestedEventArgs ^>(
                 this, &MessagingApplication::OnBack);
+        Resuming +=
+            ref new WF::EventHandler<Object ^>([](Object ^, Object ^) { ::Start(TryStartSync()); });
         SetNavigation();
         m_waiting = show;
         WUX::Window::Current->Activate();
@@ -261,6 +264,7 @@ ref class MessagingApplication sealed : WUX::Application,
             show();
         }
         RegisterTasks();
+        ::Start(TryStartSync());
         TheInbox()->Listen(self->m_host,
                            [self](Change change, std::wstring const &)
                            {

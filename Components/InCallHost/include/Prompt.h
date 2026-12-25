@@ -19,9 +19,9 @@ Environment:
 #include <winrt/Windows.UI.Xaml.Markup.h>
 
 //
-// Lays it over the page of the call, which has to be the first child of the grid.
+// Puts it into the page of the call.
 //
 void
-AddPrompt(winrt::Windows::UI::Xaml::Controls::Grid const &grid,
+AddPrompt(winrt::Windows::UI::Xaml::UIElement const &callPage,
           winrt::Windows::Foundation::IInspectable const &callModel,
           winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider const &types);

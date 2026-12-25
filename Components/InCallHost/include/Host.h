@@ -33,6 +33,7 @@ Environment:
 #include <winrt/Windows.Devices.Enumeration.h>
 #include <winrt/Windows.Devices.Sensors.h>
 #include <winrt/Windows.Storage.h>
+#include <winrt/Windows.UI.h>
 #include <winrt/Windows.UI.Core.h>
 #include <winrt/Windows.UI.Xaml.h>
 #include <winrt/Windows.UI.Xaml.Controls.h>
@@ -43,6 +44,7 @@ Environment:
 #include <winrt/Windows.UI.Xaml.Markup.h>
 #include <winrt/Windows.UI.Xaml.Media.h>
 #include <windows.ui.xaml.hosting.desktopwindowxamlsource.h>
+#include "ActionDialogs.h"
 #include "Compat.h"
 
 using namespace winrt;
@@ -57,6 +59,10 @@ using Object = Windows::Foundation::IInspectable;
 //
 enum class CallingView : int32_t
 {
+    IncomingCallAnswerable = 1,
+    MinimizedCallProgressExtension = 4,
+    CallProgressFull = 7,
+    VideoIncomingCallAnswerable = 9,
     DesktopIncomingCall = 14,
     DesktopMinimizedCallProgress = 15,
     DesktopCallProgress = 16
@@ -80,6 +86,12 @@ typedef HRESULT(WINAPI *GetFactoryFunction)(HSTRING,
 // The owner of all view models. Which one it is depends on the shell that hosts it; this one brings
 // its own presenters.
 //
+//
+// The number of the desktop shell. It also makes the presenters, which Andromeda (0) expects from its
+// shell. Apart from that the number only decides which view is allowed first, see AllowViews.
+//
+const int composer = 2;
+
 struct CoordinatorStatics : ::IInspectable
 {
     virtual HRESULT __stdcall
@@ -92,10 +104,13 @@ struct CoordinatorStatics : ::IInspectable
 const GUID IID_CoordinatorStatics = {
     0xE71DAB86, 0x3DA8, 0x3728, {0xB9, 0x9C, 0x47, 0x88, 0x95, 0x2F, 0x96, 0xED}};
 
-const int composer = 2;
-
+//
+// Andromeda divides its two screens into eight columns, and gives a page some of them at full height.
+// The desktop places were for the desktop views.
+//
 enum Place
 {
+    Columns,
     BottomRight,
     Center,
     Top
@@ -107,6 +122,9 @@ struct Page
     CallingView View;
     Place Where;
     int Width, Height; // at 96 dpi. The one at the top is as wide as the display.
+    int Column, ColumnSpan;
+    bool Main;  // the call itself. For the desktop view it has a frame.
+    bool Hides; // the page knows itself when it is not the one to show
     HWND Window, Island;
     Hosting::DesktopWindowXamlSource Source{nullptr};
     Object Model{nullptr};
@@ -151,7 +169,33 @@ Set(Object const &object,
 
 extern Object g_coordinator;
 
-extern Page g_pages[3];
+//
+// The views and places are those of the phone, unless the setting asks for those of the desktop.
+//
+extern bool g_desktop;
+
+extern std::vector<Page> g_pages;
+
+//
+// The left and the right screen of the phone. With two displays these are the screens, whatever
+// their size and arrangement. A single one that is wider than high counts as both of them, and a
+// single high one is the right screen, as on the folded phone.
+//
+struct Screens
+{
+    MONITORINFO Left, Right; // the same if there is one display
+    bool Two;                // displays
+    bool Both;               // screens
+};
+
+Screens
+FindScreens();
+
+void
+ChoosePages();
+
+void
+AllowViews();
 
 void
 Reserve(HWND window,
@@ -185,13 +229,15 @@ struct App : ApplicationT<App, IXamlMetadataProvider>
     IXamlType
     GetXamlType(Interop::TypeName const &type)
     {
-        return Types().GetXamlType(type);
+        const IXamlType found = Types().GetXamlType(type);
+        return found || !ActionDialogTypes() ? found : ActionDialogTypes().GetXamlType(type);
     }
 
     IXamlType
     GetXamlType(hstring const &name)
     {
-        return Types().GetXamlType(name);
+        const IXamlType found = Types().GetXamlType(name);
+        return found || !ActionDialogTypes() ? found : ActionDialogTypes().GetXamlType(name);
     }
 
     com_array<XmlnsDefinition>

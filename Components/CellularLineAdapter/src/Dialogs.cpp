@@ -9,14 +9,13 @@ Abstract:
     Texts, messages and the answers to them, as the system dialog adapter of the 19564 service
     had them.
 
-    A service has no desktop. The old one sent a toast of the kind "systemDialog", which the shell
-    of a phone drew as a dialog. Its buttons came back through a COM class to the service, where
-    programs could ask for the answer. On desktop such a toast is only a notification in the
-    corner. So InCallHost.exe, which runs in the session of the user, shows the dialog the way
-    Windows shows its own, such as that for a low battery.
+    A message of the original is a toast of the kind "systemDialog". The shell of a phone draws a
+    dialog from it, desktop Windows a notification in the corner. This follows the phone:
+    InCallHost.exe, in the session of the user, shows the dialog of that shell. The toast is there
+    if InCallHost does not run, or if DesktopNotifications asks for it.
 
-    Without InCallHost it is the toast. Windows still has its registration, but not the class, so
-    this DLL has that.
+    The buttons of both come back through a COM class to the service, where programs can ask for the
+    answer. Windows still has the registration of the toast, but not the class, so this DLL has that.
 
 Environment:
 
@@ -27,11 +26,12 @@ Environment:
 #include "Adapter.h"
 #include <notificationactivationcallback.h>
 #include <roapi.h>
+#include <shellapi.h>
 #include <windows.data.xml.dom.h>
 #include <windows.ui.notifications.h>
+#include <wtsapi32.h>
 #include <wrl/client.h>
 #include <wrl/wrappers/corewrappers.h>
-#include <wtsapi32.h>
 #include "PhoneDialogEvent.h"
 
 using Microsoft::WRL::ComPtr;
@@ -51,6 +51,29 @@ namespace
 const WCHAR notifierId[] = L"Windows.SystemToast.Calling.SystemAlertNotification";
 const WCHAR idPrefix[] =
     L"Global\\SystemDialogActivate_"; // also the name of the event that is set with the answer
+const WCHAR argumentSeparator = L'$';  // between the id and the text of the button
+const WCHAR checkedValue[] = L"Checked", notCheckedValue[] = L"NotChecked";
+const WCHAR settingsScheme[] = L"ms-settings:"; // the links a message has
+const WCHAR telScheme[] = L"tel:";              // then the line, and 1 for a video call
+
+//
+// PH_DIAL_PARAMETERS
+//
+struct DialParameters
+{
+    DWORD Flags[2];
+    const WCHAR *Number;
+    const WCHAR *Name;
+    UINT64 Zero[3];
+    GUID Line;
+    DWORD CallerId, Media; // 1 video
+    UINT64 Rest;
+    const WCHAR *App;
+};
+
+static_assert(sizeof(DialParameters) == 88 && offsetof(DialParameters,
+                                                       Line) == 48,
+              "dial parameters");
 
 struct Payload
 {
@@ -59,13 +82,15 @@ struct Payload
 };
 
 //
-// Waits for InCallHost, or is on the display. Gone when it is answered or not needed any more.
+// Gone when it is answered or not needed any more.
 //
 struct Shown
 {
     std::wstring Id;
     PhoneDialog Dialog;
-    bool Taken;
+    bool Taken; // by a program that asked for it
+    ComPtr<Notifications::IToastNotifier> Notifier;
+    ComPtr<Notifications::IToastNotification> Toast;
 };
 
 struct Pending
@@ -73,8 +98,8 @@ struct Pending
     std::wstring Id, Button;
     void (*Chosen)(const GUID &);
     GUID Line;
-    std::wstring OtherButton;
-    void (*Other)(const GUID &);
+    std::wstring Checkbox;
+    void (*Checked)(const GUID &);
 };
 
 SRWLOCK g_lock = SRWLOCK_INIT;
@@ -112,29 +137,17 @@ Escape(const std::wstring &text)
     return result;
 }
 
-bool
-ActivatorIsRegistered()
-{
-    WCHAR id[40], path[100];
-    StringFromGUID2(CLSID_NotificationActivator, id, ARRAYSIZE(id));
-    swprintf_s(path, L"SOFTWARE\\Classes\\CLSID\\%s\\InprocServer32", id);
-    DWORD size = 0;
-    return !RegGetValueW(HKEY_LOCAL_MACHINE, path, nullptr, RRF_RT_REG_SZ, nullptr, nullptr,
-                         &size) &&
-           size > sizeof(WCHAR);
-}
-
 HRESULT
-ShowToast(const std::wstring &xml)
+ShowToast(const std::wstring &xml,
+          ComPtr<Notifications::IToastNotifier> &notifier,
+          ComPtr<Notifications::IToastNotification> &toast)
 {
     ComPtr<IInspectable> instance;
     ComPtr<Dom::IXmlDocumentIO> io;
     ComPtr<Dom::IXmlDocument> document;
     ComPtr<Notifications::IToastNotificationManagerStatics4> manager;
     ComPtr<Notifications::IToastNotificationManagerForUser> forUser;
-    ComPtr<Notifications::IToastNotifier> notifier;
     ComPtr<Notifications::IToastNotificationFactory> factory;
-    ComPtr<Notifications::IToastNotification> toast;
     ComPtr<ABI::Windows::System::IUser> user;
     auto getUser = reinterpret_cast<HRESULT(STDAPICALLTYPE *)(ABI::Windows::System::IUser **)>(
         PhoneUtilFunction("GetSignedInUserForAppActivation"));
@@ -218,7 +231,7 @@ OpenDialogEvent()
 bool
 ShowInSession(LPCWSTR id)
 {
-    HANDLE event = OpenDialogEvent();
+    HANDLE event = DesktopNotifications() ? nullptr : OpenDialogEvent();
     if (!event)
     {
         return false;
@@ -243,7 +256,7 @@ ShowInSession(LPCWSTR id)
     return false;
 }
 
-struct ShowRequest
+struct ToastRequest
 {
     std::wstring Id;
     PhoneDialog Dialog;
@@ -254,37 +267,119 @@ Show(PTP_CALLBACK_INSTANCE instance,
      void *parameter)
 {
     CallbackMayRunLong(instance);
-    ShowRequest *request = static_cast<ShowRequest *>(parameter);
-    if (!ShowInSession(request->Id.c_str()))
+    ToastRequest *request = static_cast<ToastRequest *>(parameter);
+    if (ShowInSession(request->Id.c_str()))
     {
-        const bool answers = ActivatorIsRegistered();
-        HRESULT apartment = RoInitialize(RO_INIT_MULTITHREADED);
+        delete request;
+        return;
+    }
+    HRESULT apartment = RoInitialize(RO_INIT_MULTITHREADED);
+    {
+        ComPtr<Notifications::IToastNotifier> notifier;
+        ComPtr<Notifications::IToastNotification> toast;
+        HRESULT hr = ShowToast(DialogXml(request->Dialog, request->Id.c_str()), notifier, toast);
+        bool needed = false;
         AcquireSRWLockExclusive(&g_lock);
         for (size_t i = 0; i < g_shown.size(); i++)
         {
-            if (g_shown[i].Id == request->Id)
+            if (g_shown[i].Id != request->Id)
             {
-                g_shown.erase(g_shown.begin() + i);
-                break;
+                continue;
             }
+            if (SUCCEEDED(hr))
+            {
+                g_shown[i].Notifier = notifier;
+                g_shown[i].Toast = toast;
+                needed = true;
+            }
+            else
+            {
+                g_shown.erase(g_shown.begin() + i); // nobody can answer it
+            }
+            break;
         }
         ReleaseSRWLockExclusive(&g_lock);
-        HRESULT hr =
-            ShowToast(DialogXml(request->Dialog, answers ? request->Id.c_str() : nullptr));
         if (FAILED(hr))
         {
             Log("notification: %08lx", hr);
         }
-        if (SUCCEEDED(apartment))
+        else if (!needed)
         {
-            RoUninitialize();
+            notifier->Hide(toast.Get()); // withdrawn in the meantime
         }
+    }
+    if (SUCCEEDED(apartment))
+    {
+        RoUninitialize();
     }
     delete request;
 }
 
+struct HideRequest
+{
+    ComPtr<Notifications::IToastNotifier> Notifier;
+    ComPtr<Notifications::IToastNotification> Toast;
+};
+
+void CALLBACK
+Hide(PTP_CALLBACK_INSTANCE instance,
+     void *parameter)
+{
+    CallbackMayRunLong(instance);
+    HRESULT apartment = RoInitialize(RO_INIT_MULTITHREADED);
+    HideRequest *request = static_cast<HideRequest *>(parameter);
+    request->Notifier->Hide(request->Toast.Get());
+    delete request;
+    if (SUCCEEDED(apartment))
+    {
+        RoUninitialize();
+    }
+}
+
+/*++
+
+Routine Description:
+
+    Dials without asking again. The phone app shows the call.
+
+--*/
+
+void
+DialLink(const std::wstring &link)
+{
+    const size_t number = ARRAYSIZE(telScheme) - 1, line = link.find(channelSeparator),
+                 media =
+                     line == std::wstring::npos ? line : link.find(channelSeparator, line + 1);
+    if (media == std::wstring::npos)
+    {
+        return;
+    }
+    const std::wstring digits = link.substr(number, line - number);
+    DialParameters dial = {};
+    dial.Number = digits.c_str();
+    dial.Media = link[media + 1] == L'1';
+    dial.App = notifierId; // the service wants to know who dials
+    DWORD call = 0;
+    const HMODULE module = LoadLibraryExW(L"PhoneOm.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+    const auto function =
+        module ? reinterpret_cast<HRESULT(WINAPI *)(const DialParameters *, DWORD *)>(
+                     GetProcAddress(module, "PhoneDial"))
+               : nullptr;
+    HRESULT hr = function ? IIDFromString(link.substr(line + 1, media - line - 1).c_str(), &dial.Line)
+                          : HRESULT_FROM_WIN32(ERROR_PROC_NOT_FOUND);
+    if (SUCCEEDED(hr))
+    {
+        hr = function(&dial, &call);
+    }
+    if (FAILED(hr))
+    {
+        Log("not dialled: %08lx", hr);
+    }
+}
+
 //
-// Windows creates this in the session of the user when a button of the toast is pressed.
+// Windows creates this in the session of the user (WpnUserService) when a button of the toast is
+// pressed.
 //
 class Activator : public Object<INotificationActivationCallback>
 {
@@ -311,7 +406,7 @@ class Activator : public Object<INotificationActivationCallback>
         //
         // The id, then the text of the button; see DialogXml.
         //
-        const WCHAR *end = arguments ? wcschr(arguments, L'|') : nullptr;
+        const WCHAR *end = arguments ? wcschr(arguments, argumentSeparator) : nullptr;
         if (!end || (count && !data))
         {
             return E_INVALIDARG;
@@ -332,10 +427,44 @@ class Activator : public Object<INotificationActivationCallback>
         }
         request.Command = ChannelStoreNotification;
         wcscpy_s(request.Text, text.c_str());
-        return CallChannel(request, reply);
+        const HRESULT hr = CallChannel(request, reply);
+        if (hr == S_OK)
+        {
+            reply.Text[ARRAYSIZE(reply.Text) - 1] = 0;
+            if (!wcsncmp(reply.Text, settingsScheme, ARRAYSIZE(settingsScheme) - 1))
+            {
+                ShellExecuteW(nullptr, nullptr, reply.Text, nullptr, nullptr, SW_SHOWNORMAL);
+            }
+            else if (!wcsncmp(reply.Text, telScheme, ARRAYSIZE(telScheme) - 1))
+            {
+                DialLink(reply.Text);
+            }
+        }
+        return hr;
     }
 };
 } // namespace
+
+//
+// Whether messages and calls are shown the way of the desktop. The original goes by the kind of
+// device.
+//
+bool
+DesktopNotifications()
+{
+    return ReadPhoneSetting(L"DesktopNotifications", 0) != 0;
+}
+
+bool
+CallWindowRuns()
+{
+    HANDLE event = OpenDialogEvent();
+    if (event)
+    {
+        CloseHandle(event);
+    }
+    return event != nullptr;
+}
 
 /*++
 
@@ -399,7 +528,8 @@ PhoneText(UINT id,
 
 Routine Description:
 
-    Without an id the buttons only close it.
+    The toast of the original, with the same parts in the same order. Desktop Windows shows the
+    checkbox as a list: the empty entry, or the text of the checkbox.
 
 --*/
 
@@ -412,22 +542,24 @@ DialogXml(const PhoneDialog &dialog,
     {
         xml += L" systemDialogImportance=\"emergency\"";
     }
-    xml += L"><visual><binding template=\"ToastGeneric\"><text>" + Escape(dialog.Title) +
-           L"</text><text>" + Escape(dialog.Text) + L"</text></binding></visual><actions>";
+    xml += L"><visual><binding template=\"ToastText02\"><text id=\"1\">" + Escape(dialog.Title) +
+           L"</text><text id=\"2\">" + Escape(dialog.Text) + L"</text></binding></visual><actions>";
+    if (!dialog.Checkbox.empty())
+    {
+        const std::wstring text = Escape(dialog.Checkbox);
+        xml += L"<input type=\"selection\" id=\"" + text +
+               L"\" hint-selectionType=\"checkbox\" defaultInput=\"" + notCheckedValue +
+               L"\" hint-visible=\"true\"><selection id=\"" + checkedValue + L"\" content=\"" + text +
+               L"\"/><selection id=\"" + notCheckedValue + L"\" content=\"\"/></input>";
+    }
     for (const std::wstring &button : dialog.Buttons)
     {
-        if (!dialog.Link.empty() && &button == &dialog.Buttons[0])
-        {
-            xml += L"<action activationType=\"protocol\" content=\"" + Escape(button) +
-                   L"\" arguments=\"" + Escape(dialog.Link) + L"\"/>";
-            continue;
-        }
-        xml += id ? L"<action activationType=\"background\" content=\"" + Escape(button) +
-                        L"\" arguments=\"" + Escape(id) + L"|" + Escape(button) + L"\"/>"
-                  : L"<action activationType=\"system\" content=\"" + Escape(button) +
-                        L"\" arguments=\"dismiss\"/>";
+        const std::wstring text = Escape(button);
+        xml += L"<action activationType=\"Background\" arguments=\"" + Escape(id) +
+               argumentSeparator + text + L"\" content=\"" + text + L"\"/>";
     }
-    return xml + L"</actions></toast>";
+    return xml + L"</actions><audio src=\"ms-winsoundevent:Notification.Default\" loop=\"false\" "
+                 L"silent=\"false\"/></toast>";
 }
 
 std::wstring
@@ -447,22 +579,22 @@ ShowPhoneDialog(const PhoneDialog &dialog)
     {
         g_shown.erase(g_shown.begin());
     }
-    g_shown.push_back({id, dialog, false});
+    g_shown.push_back({id, dialog, false, nullptr, nullptr});
     if (dialog.Chosen && !dialog.Buttons.empty())
     {
         if (g_pending.size() >= 16)
         {
             g_pending.erase(g_pending.begin());
         }
-        g_pending.push_back({id, dialog.Buttons[0], dialog.Chosen, dialog.Line,
-                             dialog.Other ? dialog.Buttons[1] : std::wstring(), dialog.Other});
+        g_pending.push_back({id, dialog.Buttons[0], dialog.Chosen, dialog.Line, dialog.Checkbox,
+                             dialog.Checked});
     }
     ReleaseSRWLockExclusive(&g_lock);
     if (!ProcessIdToSessionId(GetCurrentProcessId(), &session) || session)
     {
         return id; // only the real service shows it
     }
-    ShowRequest *request = new ShowRequest{id, dialog};
+    ToastRequest *request = new ToastRequest{id, dialog};
     if (!TrySubmitThreadpoolCallback(Show, request, nullptr))
     {
         Log("message: %lu", GetLastError());
@@ -474,11 +606,13 @@ ShowPhoneDialog(const PhoneDialog &dialog)
 void
 WithdrawDialog(LPCWSTR id)
 {
+    HideRequest hide;
     AcquireSRWLockExclusive(&g_lock);
     for (size_t i = g_shown.size(); i-- > 0;)
     {
         if (g_shown[i].Id == id)
         {
+            hide = {g_shown[i].Notifier, g_shown[i].Toast};
             g_shown.erase(g_shown.begin() + i);
         }
     }
@@ -490,6 +624,15 @@ WithdrawDialog(LPCWSTR id)
         }
     }
     ReleaseSRWLockExclusive(&g_lock);
+    if (hide.Toast)
+    {
+        HideRequest *request = new HideRequest(hide);
+        if (!TrySubmitThreadpoolCallback(Hide, request, nullptr))
+        {
+            Log("message stays: %lu", GetLastError());
+            delete request;
+        }
+    }
 }
 
 void
@@ -513,7 +656,8 @@ WithdrawDialogs(void (*chosen)(const GUID &))
 
 HRESULT
 NextDialog(std::wstring &id,
-           std::wstring &content)
+           std::wstring &content,
+           bool *checkbox)
 {
     HRESULT hr = S_FALSE;
     AcquireSRWLockExclusive(&g_lock);
@@ -529,6 +673,14 @@ NextDialog(std::wstring &id,
         for (const std::wstring &button : s.Dialog.Buttons)
         {
             (content += channelSeparator) += button;
+        }
+        if (checkbox)
+        {
+            *checkbox = !s.Dialog.Checkbox.empty();
+            if (*checkbox)
+            {
+                (content += channelSeparator) += s.Dialog.Checkbox;
+            }
         }
         hr = S_OK;
         break;
@@ -616,8 +768,7 @@ StoreNotification(LPCWSTR text,
         if (g_shown[i].Id == payload.Id)
         {
             const PhoneDialog &dialog = g_shown[i].Dialog;
-            if (link && !dialog.Buttons.empty() && (dialog.Buttons[0] == payload.Arguments ||
-                 (dialog.Other && dialog.Buttons[1] == payload.Arguments)))
+            if (link && !dialog.Buttons.empty() && dialog.Buttons[0] == payload.Arguments)
             {
                 *link = dialog.Link;
                 if (!dialog.Link.compare(0, 4, L"tel:"))
@@ -663,13 +814,15 @@ StoreNotification(LPCWSTR text,
     }
     if (pending.Chosen)
     {
-        const bool other = pending.Other && pending.OtherButton == payload.Arguments;
-        if (other)
+        if (pending.Button == payload.Arguments)
         {
-            pending.Other(pending.Line);
-        }
-        if (other || pending.Button == payload.Arguments)
-        {
+            for (size_t i = 2; pending.Checked && i + 1 < parts.size(); i += 2)
+            {
+                if (parts[i] == pending.Checkbox && parts[i + 1] == checkedValue)
+                {
+                    pending.Checked(pending.Line);
+                }
+            }
             pending.Chosen(pending.Line);
         }
         return S_OK;
@@ -742,7 +895,7 @@ Ask(const ChannelRequest &request,
                 parts.back() += *c;
             }
         }
-        if (parts.size() < 3 || parts.size() > 5) // MessageDialog has room for three buttons
+        if (parts.size() < 3 || parts.size() > 5) // up to three buttons
         {
             return E_INVALIDARG;
         }

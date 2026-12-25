@@ -14,6 +14,7 @@ Environment:
 
 --*/
 
+#include "Sync.h"
 #include "Texts.h"
 #include "Tiles.h"
 #include "Views.h"
@@ -509,7 +510,11 @@ ConversationPage::ConversationPage()
     p.Text(ToSettings, Messaging::Text(L"AppBar_SettingsButtonLabel"));
     p.Text(Blocked, Messaging::Text(L"AppBar_BlockedMessagesButtonLabel"));
     p.Show(Blocked, false);
-    p.Show(Account, false);
+    if (Sync().IsPresent())
+    {
+        FindName(L"AppBarAccountButton");
+        p.Show(Account, true);
+    }
     if (auto icon = p.Get<WUXC::FontIcon>(SelectIcon))
     {
         icon->Glyph = L"\xE762";

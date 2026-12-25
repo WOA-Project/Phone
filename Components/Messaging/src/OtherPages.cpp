@@ -14,6 +14,7 @@ Environment:
 
 --*/
 
+#include "Sync.h"
 #include "Texts.h"
 #include "Tiles.h"
 #include "Views.h"
@@ -127,9 +128,10 @@ SettingsPage::SettingsPage()
     p.Text(11, Messaging::Text(L"SettingsPage_Title"));
     p.Text(6, Messaging::Text(L"SettingsPage_SystemSettingsTitle"));
     p.Text(9, Messaging::Text(L"SettingsPage_SystemSettingsText"));
-    for (auto id : {3, 4, 5}) // the accounts and the sync of Skype
+    p.Text(3, Messaging::Text(L"SettingsPage_MessagingHistoryAndSyncTitle"));
+    for (auto id : {3, 4, 5}) // the account and the sync
     {
-        p.Show(id, false);
+        p.Show(id, Sync().IsPresent());
     }
     if (auto back = p.Get<WUXC::Button>(10))
     {

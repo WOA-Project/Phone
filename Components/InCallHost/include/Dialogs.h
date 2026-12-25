@@ -6,7 +6,7 @@ Module Name:
 
 Abstract:
 
-    The dialogs of the phone service, and those of this program.
+    The dialogs of this program itself. The messages of the phone service are in ActionDialogs.h.
 
 Environment:
 
@@ -15,23 +15,22 @@ Environment:
 --*/
 
 #pragma once
-#include <functional>
 #include <string>
 #include <vector>
 
 //
 // Shows the kind of dialog that Windows uses itself, and returns the number of the button, or -1 if
 // it was closed. Without buttons it has the "Close" of Windows. The last button is the one of Esc and
-// Enter. It closes by itself when it is not needed any more.
+// Enter.
 //
 int
 ShowDialog(const std::wstring &title,
            const std::wstring &text,
-           const std::vector<std::wstring> &buttons = {},
-           const std::function<bool()> &needed = nullptr);
+           const std::vector<std::wstring> &buttons = {});
 
 //
-// Shows the dialogs of the phone service from now on, on threads of their own.
+// Current phone services tell only their listeners about two of the errors of a call. From now on
+// the line adapter hears of them too, and shows them.
 //
 void
-WatchPhoneDialogs();
+WatchPhoneErrors();

@@ -118,8 +118,9 @@ ChargesDialog(const GUID &line)
                  text = ReadPhoneText(L"VideoCallingChargesMessage"); // the operator can set these
     dialog.Title = title.empty() ? PhoneText(50034) : title;
     dialog.Text = text.empty() ? PhoneText(50035) : text;
-    dialog.Buttons = {PhoneText(50038), PhoneText(50036), PhoneText(50033)};
-    dialog.Other = StopAsking;
+    dialog.Buttons = {PhoneText(50038), PhoneText(50033)};
+    dialog.Checkbox = PhoneText(50036);
+    dialog.Checked = StopAsking;
     dialog.Line = line;
     return dialog;
 }

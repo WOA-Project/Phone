@@ -173,6 +173,7 @@ class Factory : public Object<LineFactory>
         {
             StartChannel();
         }
+        LeaveCallsToCallWindow();
         hr = m_factory->Initialize(wrapper, audio);
         audio->Release();
         wrapper->Release();

@@ -8,8 +8,9 @@ Abstract:
 
     The question before a call changes to video: "Start video call?", or whether to accept the
     video of the other side. What it shows and does is in the original DLLs
-    (CallProgressDialogViewModel), and so are its texts and styles. Only the few lines of layout
-    were in the shell of the phone, so they are here.
+    (CallProgressDialogViewModel), and so are its texts and styles. The page of 19041 has lost the
+    layout, though. This is the one that 17134 still had: the texts at the bottom of the part with
+    the caller, and a row of two buttons in place of those of the call, which the page hides itself.
 
 Environment:
 
@@ -17,27 +18,12 @@ Environment:
 
 --*/
 
-#include <windows.h>
-#include <unknwn.h>
-#include <inspectable.h>
-#undef GetCurrentTime
-#include <winrt/Windows.ApplicationModel.Resources.Core.h>
-#include <winrt/Windows.Foundation.h>
-#include <winrt/Windows.Foundation.Collections.h>
-#include <winrt/Windows.UI.Xaml.h>
+#include "Host.h"
 #include <winrt/Windows.UI.Xaml.Automation.h>
-#include <winrt/Windows.UI.Xaml.Controls.h>
 #include <winrt/Windows.UI.Xaml.Controls.Primitives.h>
-#include <winrt/Windows.UI.Xaml.Data.h>
-#include <winrt/Windows.UI.Xaml.Markup.h>
 #include "Prompt.h"
 
-using namespace winrt;
-using namespace Windows::UI::Xaml;
 using namespace Windows::UI::Xaml::Controls;
-using Object = Windows::Foundation::IInspectable;
-
-#define CALLING L"WindowsInternal.ComposableShell.Experiences.Calling"
 
 namespace
 {
@@ -60,16 +46,16 @@ struct __declspec(uuid("1daaf9fd-51f6-3e34-b486-af27a7fc18bc")) DialogModel : ::
 };
 
 const wchar_t layout[] = LR"(
-<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Visibility="Collapsed">
-  <Border x:Name="Mask" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Opacity="0.7"/>
-  <StackPanel VerticalAlignment="Bottom" Padding="16,12,16,24" Background="{ThemeResource SystemControlBackgroundChromeMediumBrush}">
-    <StackPanel x:Name="Texts" Margin="0,0,0,16">
-      <TextBlock x:Name="Title" TextWrapping="Wrap"/>
-      <TextBlock x:Name="Body" TextWrapping="Wrap" Margin="0,8,0,0"/>
-    </StackPanel>
-    <Button x:Name="Confirm" HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
-    <Button x:Name="Cancel" HorizontalAlignment="Stretch"/>
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel x:Name="Texts" VerticalAlignment="Bottom" Visibility="Collapsed"
+              Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+              AutomationProperties.AutomationId="CallProgressDialogText">
+    <TextBlock x:Name="Title" Margin="12" TextWrapping="Wrap" AutomationProperties.AutomationId="Title"/>
+    <TextBlock x:Name="Body" Margin="12,0,12,12" TextWrapping="Wrap" AutomationProperties.AutomationId="Body"/>
   </StackPanel>
+  <Button x:Name="Confirm" AutomationProperties.AutomationId="ConfirmButton"/>
+  <Button x:Name="Cancel" AutomationProperties.AutomationId="CancelButton"/>
 </Grid>)";
 
 hstring
@@ -80,7 +66,7 @@ Text(const wchar_t *name)
     const auto map = ResourceManager::Current().MainResourceMap();
     for (const wchar_t *property : {L"/Text", L"/Content", L""})
     {
-        const hstring key = hstring(CALLING L"/resources/") + name + property;
+        const hstring key = hstring(L"WindowsInternal.ComposableShell.Experiences.Calling/resources/") + name + property;
         if (map.HasKey(key))
         {
             if (const auto value = map.GetValue(key, context))
@@ -94,14 +80,17 @@ Text(const wchar_t *name)
 } // namespace
 
 void
-AddPrompt(Grid const &grid,
+AddPrompt(UIElement const &callPage,
           Object const &callModel,
           Markup::IXamlMetadataProvider const &types)
 {
     const auto get = [types](Object const &object, const wchar_t *type, const wchar_t *member)
-    { return types.GetXamlType(hstring(CALLING L".") + type).GetMember(member).GetValue(object); };
+    { return types.GetXamlType(hstring(CALLING) + type).GetMember(member).GetValue(object); };
     const Object model = get(callModel, L"CallProgressViewModel", L"CallProgressDialogViewModel");
-    if (!model)
+    const auto page = callPage.as<FrameworkElement>();
+    const auto rows = page.FindName(L"ExpandedCallProgress").try_as<Grid>();
+    const auto callButtons = page.FindName(L"ButtonGrid").try_as<Grid>();
+    if (!model || !rows || !callButtons)
     {
         return;
     }
@@ -112,26 +101,45 @@ AddPrompt(Grid const &grid,
     const auto prompt = Markup::XamlReader::Load(layout).as<Grid>();
     const auto part = [prompt](const wchar_t *name)
     { return prompt.FindName(name).as<FrameworkElement>(); };
-    const auto resources = grid.Children().GetAt(0).as<FrameworkElement>().Resources();
-    const auto style = [&](const wchar_t *name, const wchar_t *key)
+    const auto texts = part(L"Texts"), title = part(L"Title"), body = part(L"Body"),
+               confirm = part(L"Confirm"), cancel = part(L"Cancel");
+    const auto buttons = Create(L"StretchedRow").as<Panel>();
+    buttons.Margin(callButtons.Margin());
+    buttons.Visibility(Visibility::Collapsed);
+    Automation::AutomationProperties::SetAutomationId(buttons, L"CallProgressDialogButtonGrid");
+    const auto resources = page.Resources();
+    const auto style = [&](FrameworkElement const &element, const wchar_t *key)
     {
         if (const auto found = resources.TryLookup(box_value(key)))
         {
-            part(name).Style(found.as<Style>());
+            element.Style(found.as<Style>());
         }
     };
-    style(L"Title", L"CallProgressDialogTitleTextBlockStyle");
-    style(L"Body", L"CallProgressDialogBodyTextBlockStyle");
-    style(L"Confirm", L"CallProgressDialogConfirmButtonBlockStyle");
-    style(L"Cancel", L"CallProgressDialogCancelButtonBlockStyle");
-    part(L"Title").as<TextBlock>().Text(Text(L"CallProgressDialogTitle"));
-    part(L"Body").as<TextBlock>().Text(Text(L"CallProgressDialogBody"));
-    part(L"Confirm").as<Button>().Content(box_value(Text(L"CallProgressDialogConfirm")));
-    part(L"Confirm").as<Button>().Click([actions](auto &&, auto &&) { actions->Confirm(); });
-    part(L"Cancel").as<Button>().Click([actions](auto &&, auto &&) { actions->Cancel(); });
-    grid.Children().Append(prompt);
+    style(title, L"CallProgressDialogTitleTextBlockStyle");
+    style(body, L"CallProgressDialogBodyTextBlockStyle");
+    style(confirm, L"CallProgressDialogConfirmButtonBlockStyle");
+    style(cancel, L"CallProgressDialogCancelButtonBlockStyle");
+    title.as<TextBlock>().Text(Text(L"CallProgressDialogTitle"));
+    body.as<TextBlock>().Text(Text(L"CallProgressDialogBody"));
+    confirm.as<Button>().Content(box_value(Text(L"CallProgressDialogConfirm")));
+    confirm.as<Button>().Click([actions](auto &&, auto &&) { actions->Confirm(); });
+    cancel.as<Button>().Click([actions](auto &&, auto &&) { actions->Cancel(); });
 
-    const auto update = [get, model, part, prompt]
+    //
+    // In the rows of the page itself: the texts end where the buttons of the call begin.
+    //
+    prompt.Children().Clear();
+    buttons.Children().Append(confirm);
+    buttons.Children().Append(cancel);
+    const int row = Grid::GetRow(callButtons), columns = static_cast<int>(rows.ColumnDefinitions().Size());
+    Grid::SetRow(texts, row - 1);
+    Grid::SetColumnSpan(texts, max(columns, 1));
+    Grid::SetRow(buttons, row);
+    Grid::SetColumnSpan(buttons, max(columns, 1));
+    rows.Children().Append(texts);
+    rows.Children().Append(buttons);
+
+    const auto update = [get, model, texts, buttons, confirm, cancel]
     {
         const auto shown = [&](const wchar_t *member)
         {
@@ -139,12 +147,11 @@ AddPrompt(Grid const &grid,
                        ? Visibility::Visible
                        : Visibility::Collapsed;
         };
-        part(L"Mask").Visibility(shown(L"ButtonMaskVisible"));
-        part(L"Texts").Visibility(shown(L"DialogTextVisible"));
-        part(L"Confirm").Visibility(shown(L"ConfirmButtonVisible"));
-        part(L"Cancel").as<Button>().Content(
+        texts.Visibility(shown(L"DialogTextVisible"));
+        confirm.Visibility(shown(L"ConfirmButtonVisible"));
+        cancel.as<Button>().Content(
             get(model, L"CallProgressDialogViewModel", L"CancelButtonText"));
-        prompt.Visibility(shown(L"IsViewVisible"));
+        buttons.Visibility(shown(L"IsViewVisible"));
     };
     model.as<Data::INotifyPropertyChanged>().PropertyChanged([update](auto &&, auto &&)
                                                              { update(); });

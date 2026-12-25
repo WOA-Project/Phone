@@ -535,9 +535,10 @@ struct PhoneDialog
 {
     std::wstring Title, Text;
     std::vector<std::wstring> Buttons; // the first is the one that does something
+    std::wstring Checkbox;
     bool Emergency = false;
     void (*Chosen)(const GUID &line) = nullptr; // of the first button
-    void (*Other)(const GUID &line) = nullptr;  // of the second, before what the first does
+    void (*Checked)(const GUID &line) = nullptr; // before it, with the checkbox set
     std::wstring Link;                          // the address the first opens. tel: is dialled
     bool Video = false;                         // with a video call
     GUID Line = {};
@@ -569,11 +570,14 @@ void
 WithdrawDialog(LPCWSTR id);
 
 //
-// For InCallHost: the next dialog to show, and whether it is still needed. S_FALSE: no.
+// The next message that no program asked for yet, and whether one still waits for its answer.
+// S_FALSE: no. The text of the checkbox, if there is one, is the last part of the content; without
+// the parameter it is left out.
 //
 HRESULT
 NextDialog(std::wstring &id,
-           std::wstring &content);
+           std::wstring &content,
+           bool *checkbox = nullptr);
 HRESULT
 DialogState(LPCWSTR id);
 std::wstring
@@ -589,6 +593,22 @@ TakeNotification(LPCWSTR id,
                  std::wstring &arguments,
                  std::wstring &inputs,
                  DWORD &count);
+
+//
+// Whether the user wants notifications like on a desktop, and whether InCallHost runs
+//
+bool
+DesktopNotifications();
+bool
+CallWindowRuns();
+
+//
+// CallNotification.cpp: the call window shows an incoming call, instead of Windows
+//
+bool
+CallWindowShows(DWORD call);
+void
+LeaveCallsToCallWindow();
 
 //
 // CallErrors.cpp: why a call did not get through. The numbers are those of the original.

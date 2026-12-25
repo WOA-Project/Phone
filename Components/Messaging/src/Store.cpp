@@ -1024,13 +1024,15 @@ class WindowsStore final : public IStore
     ReadService(WAC::RcsTransport ^transport)
     {
         using WAC::RcsServiceKind;
-        unsigned const missing = 3; // the state of a number that the service does not know
+        unsigned const missing = 3; // the states of a number the service cannot use
+        unsigned const wrong = 4;
         ChatService service;
         auto can = [&](RcsServiceKind kind)
         { return Try([&] { return transport->IsServiceKindSupported(kind); }, false); };
         auto keeps = [&](RcsServiceKind kind)
         { return Try([&] { return transport->IsStoreAndForwardEnabled(kind); }, false); };
-        service.needsNumber = Extended(transport, L"IdentityState", 0) == missing;
+        auto number = Extended(transport, L"IdentityState", 0);
+        service.needsNumber = number == missing || number == wrong;
         service.active = Try([&] { return transport->IsActive; }, false) &&
                          Extended(transport, L"IsRCSEnabled", 1) != 0;
         service.chat = can(RcsServiceKind::Chat);

@@ -46,6 +46,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\ActionDialogs.cpp" />
     <ClCompile Include="src\CallWindows.cpp" />
     <ClCompile Include="src\Compat.cpp" />
     <ClCompile Include="src\CompatAudio.cpp" />
@@ -68,6 +69,7 @@
     <ClCompile Include="src\Texts.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\ActionDialogs.h" />
     <ClInclude Include="include\Compat.h" />
     <ClInclude Include="include\CompatInternal.h" />
     <ClInclude Include="include\DataSync.h" />

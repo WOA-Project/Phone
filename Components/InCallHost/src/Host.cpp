@@ -95,6 +95,8 @@ LoadTexts()
         files.Append(Wait(Windows::Storage::StorageFile::GetFileFromPathAsync(path)));
         Log(L"texts " + language);
     }
+    files.Append(Wait(
+        Windows::Storage::StorageFile::GetFileFromPathAsync(g_folder + L"ShellComponents.pri")));
     if (files.Size())
     {
         Windows::ApplicationModel::Resources::Core::ResourceManager::Current().LoadPriFiles(files);
@@ -136,6 +138,7 @@ Run()
     auto manager = Hosting::WindowsXamlManager::InitializeForCurrentThread();
     SetIslandWindow(
         static_cast<::IUnknown *>(get_abi(Windows::UI::Core::CoreWindow::GetForCurrentThread())));
+    LoadActionDialogs();
     LoadTexts();
 
     WNDCLASSW windowClass = {};
@@ -150,6 +153,8 @@ Run()
     check_hresult(Factory(CALLING L"CallingShellCoordinator")
                       ->QueryInterface(IID_CoordinatorStatics, statics.put_void()));
     check_hresult(statics->GetForComposer(composer, put_abi(g_coordinator)));
+    ChoosePages();
+    AllowViews();
     for (Page &page : g_pages)
     {
         Open(page);
@@ -157,6 +162,21 @@ Run()
     if (!StartStore())
     {
         Log(L"no store");
+    }
+    if (g_test && g_looks.find(L"dialog") != g_looks.npos)
+    {
+        ShowTestDialog();
+    }
+    else if (!g_test)
+    {
+        try
+        {
+            WatchPhoneDialogs();
+        }
+        catch (hresult_error const &e)
+        {
+            Report((std::wstring(L"messages: ") + e.message().c_str()).c_str()); // calls still work
+        }
     }
     Log(L"ready");
 
@@ -172,7 +192,7 @@ Run()
                                                                                        &handled);
             }
         }
-        if (handled)
+        if (handled || TranslateForDialogs(&message))
         {
             continue;
         }
@@ -263,13 +283,23 @@ wWinMain(HINSTANCE,
     //
     LoadLibraryExW((g_folder + L"PhoneUtil.dll").c_str(), nullptr,
                    LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+    DWORD desktop = 0, size = sizeof(desktop);
+    if (g_test)
+    {
+        g_desktop = g_looks.find(L"desktop") != g_looks.npos;
+    }
+    else if (!RegGetValueW(HKEY_LOCAL_MACHINE, L"Software\\Microsoft\\Phone\\Settings",
+                           L"DesktopCallWindows", RRF_RT_REG_DWORD, nullptr, &desktop, &size))
+    {
+        g_desktop = desktop != 0;
+    }
     if (logon)
     {
         SetErrorMode(SEM_FAILCRITICALERRORS);
         RegisterApplicationRestart(L"/logon", RESTART_NO_PATCH | RESTART_NO_REBOOT);
         WatchSimLock();
         WatchSimToolkit();
-        WatchPhoneDialogs();
+        WatchPhoneErrors();
         WatchDataSync();
     }
     UINT code = 0;

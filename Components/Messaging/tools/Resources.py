@@ -116,7 +116,10 @@ def read(tool, bundle_path, output):
         part_pri = os.path.join(work, "part.pri")
         dump = os.path.join(work, "dump.xml")
 
-        main = open_package(bundle, next(name for name in names if name.endswith("_x64.appx")))
+        main = open_package(
+            bundle,
+            next(name for name in names if name.lower().endswith(("_x64.appx", "_arm.appx"))),
+        )
         write_bytes(main_pri, main.read("resources.pri"))
         found.add_pri(main_pri, dump)
 

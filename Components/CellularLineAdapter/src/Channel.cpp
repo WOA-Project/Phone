@@ -253,7 +253,9 @@ Run(HANDLE pipe,
     case ChannelNextDialog:
     {
         std::wstring id, content;
-        HRESULT hr = NextDialog(id, content);
+        bool checkbox = false;
+        HRESULT hr = NextDialog(id, content, &checkbox);
+        reply.A = checkbox;
         Copy(reply.Text, id);
         Copy(reply.Text2, content);
         return hr;

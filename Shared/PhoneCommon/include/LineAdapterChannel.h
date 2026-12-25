@@ -134,9 +134,11 @@ enum ChannelCommand : DWORD
     //
     ChannelGetComponentInfo, // with a line; returns its CellularApiComponentInfo in Text2
     ChannelGetVoiceRoaming,  // with a line; returns A calls are blocked while roaming
-    ChannelNextDialog,       // for InCallHost; returns Text id, Text2 title, text and buttons,
-                             // separated by channelSeparator. S_FALSE: none. No line
-    ChannelDialogState,      // Text id; S_FALSE: the dialog is not needed any more. No line
+    ChannelNextDialog,       // the next message of the service that no program asked for yet;
+                             // returns Text id, Text2 title, text and buttons, separated by
+                             // channelSeparator, A 1 the last part is the text of a checkbox.
+                             // S_FALSE: none. No line
+    ChannelDialogState,      // Text id; S_FALSE: the message is not needed any more. No line
     ChannelAskUpgrade,       // asks whether the held call may end for a video call; returns Text
                              // id for ChannelTakeNotification, Text2 the button that says yes,
                              // which is then in its arguments. No line

@@ -247,13 +247,15 @@ EmoticonPicker::MakeTones()
         tones->Append(ref new PickerTone(i));
     }
     list->ItemsSource = tones;
-    list->ContainerContentChanging += ref new WF::TypedEventHandler<
-        WUXC::ListViewBase ^, WUXC::ContainerContentChangingEventArgs ^>(
-        [](WUXC::ListViewBase ^, WUXC::ContainerContentChangingEventArgs ^args)
-        {
-            args->ItemContainer->FontFamily = ref new WUX::Media::FontFamily(L"Segoe MDL2 Assets");
-            SetName(args->ItemContainer, safe_cast<PickerTone ^>(args->Item)->Representation());
-        });
+    list->ContainerContentChanging +=
+        ref new WF::TypedEventHandler<WUXC::ListViewBase ^,
+                                      WUXC::ContainerContentChangingEventArgs ^>(
+            [](WUXC::ListViewBase ^, WUXC::ContainerContentChangingEventArgs ^args)
+            {
+                args->ItemContainer->FontFamily =
+                    ref new WUX::Media::FontFamily(L"Segoe MDL2 Assets");
+                SetName(args->ItemContainer, safe_cast<PickerTone ^>(args->Item)->Representation());
+            });
     list->ItemClick += ref new WUXC::ItemClickEventHandler(
         [weak](Object ^, WUXC::ItemClickEventArgs ^args)
         {

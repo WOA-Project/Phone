@@ -44,6 +44,7 @@
     <ClCompile Include="src\Convert.cpp" />
     <ClCompile Include="src\Dial.cpp" />
     <ClCompile Include="src\DialPrompts.cpp" />
+    <ClCompile Include="src\CallNotification.cpp" />
     <ClCompile Include="src\Dialogs.cpp" />
     <ClCompile Include="src\Events.cpp" />
     <ClCompile Include="src\LineState.cpp" />

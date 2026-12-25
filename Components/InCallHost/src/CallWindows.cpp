@@ -6,8 +6,8 @@ Module Name:
 
 Abstract:
 
-    The three windows of a call: the incoming call, the call itself, and the small one at the
-    top of the display.
+    The windows of a call: the incoming call, the call itself, and the small one at the top of
+    the display. They have the places and sizes of Andromeda.
 
 Environment:
 
@@ -21,8 +21,6 @@ Environment:
 
 namespace
 {
-Page &g_progress = g_pages[1];
-
 //
 // What the original shell tells the call view when something covers it. Only the covered part
 // matters, at slot 8. If there is one, the call view goes and the small one comes.
@@ -47,6 +45,149 @@ struct Occlusion : implements<Occlusion, ::IInspectable>
         *covered = {0, 0, 1, 1};
         return S_OK;
     }
+};
+
+//
+// Of the original. The storyboards of a page, which it makes and plays itself.
+//
+enum Transition
+{
+    None = 0,
+    IncomingFromRight = 1,
+    IncomingFromLeft,
+    IncomingToRight,
+    IncomingToLeft,
+    IncomingFade,
+    CallNew,
+    CallExpand,
+    CallMinimize,
+    CallEnded,
+    BarFadeIn = 11,
+    BarFadeOut
+};
+
+struct __declspec(uuid("70eba616-2abb-3fd0-88eb-536a9bd36d0e")) ViewTransitioner : ::IInspectable
+{
+    virtual HRESULT __stdcall
+    GetVisibleAnimation(CallingView view,
+                        boolean animate,
+                        Transition *transition) = 0;
+    virtual HRESULT __stdcall
+    GetCollapsedAnimation(CallingView view,
+                          boolean animate,
+                          Transition *transition) = 0;
+    virtual HRESULT __stdcall
+    OnCallEnded() = 0;
+    virtual HRESULT __stdcall
+    OnNewCall() = 0;
+};
+
+//
+// Of Windows.UI.Xaml.dll. Not public, but the same since Windows 10.
+//
+struct __declspec(uuid("06636c29-5a17-458d-8ea2-2422d997a922")) WindowPrivate : ::IInspectable
+{
+    virtual HRESULT __stdcall
+    get_TransparentBackground(boolean *value) = 0;
+    virtual HRESULT __stdcall
+    put_TransparentBackground(boolean value) = 0;
+};
+
+struct __declspec(uuid("564a0f02-9a37-35cb-afe3-bb47e34192cf")) AnimationPlayer : ::IInspectable
+{
+    virtual HRESULT __stdcall
+    SetTransitioner(ViewTransitioner *transitioner) = 0;
+};
+
+//
+// The choice of the original shell.
+//
+struct Transitioner : implements<Transitioner, ViewTransitioner>
+{
+    HRESULT __stdcall
+    GetVisibleAnimation(CallingView view,
+                        boolean animate,
+                        Transition *transition) override
+    {
+        *transition = None;
+        if (!animate)
+        {
+            return S_OK;
+        }
+        if (IsIncoming(view))
+        {
+            *transition = IsOnLeft(view) ? IncomingFromLeft : IncomingFromRight;
+        }
+        else if (view == CallingView::CallProgressFull)
+        {
+            *transition = m_newCall ? CallNew : CallExpand;
+            m_newCall = false;
+        }
+        else
+        {
+            m_newCall = false;
+            *transition = BarFadeIn;
+        }
+        return S_OK;
+    }
+
+    HRESULT __stdcall
+    GetCollapsedAnimation(CallingView view,
+                          boolean animate,
+                          Transition *transition) override
+    {
+        *transition = None;
+        if (!animate)
+        {
+            return S_OK;
+        }
+        if (IsIncoming(view))
+        {
+            const Transition slide = IsOnLeft(view) ? IncomingToLeft : IncomingToRight;
+            *transition = m_newCall ? IncomingFade : slide;
+        }
+        else if (view == CallingView::CallProgressFull)
+        {
+            *transition = m_callEnded ? CallEnded : CallMinimize;
+            m_callEnded = false;
+        }
+        else
+        {
+            m_callEnded = false;
+            *transition = BarFadeOut;
+        }
+        return S_OK;
+    }
+
+    HRESULT __stdcall
+    OnCallEnded() override
+    {
+        m_callEnded = true;
+        return S_OK;
+    }
+
+    HRESULT __stdcall
+    OnNewCall() override
+    {
+        m_newCall = true;
+        return S_OK;
+    }
+
+  private:
+    static bool
+    IsIncoming(CallingView view)
+    {
+        return view == CallingView::IncomingCallAnswerable ||
+               view == CallingView::VideoIncomingCallAnswerable;
+    }
+
+    static bool
+    IsOnLeft(CallingView view)
+    {
+        return view == CallingView::VideoIncomingCallAnswerable;
+    }
+
+    bool m_newCall = false, m_callEnded = false;
 };
 
 void
@@ -132,19 +273,68 @@ LogTree(DependencyObject const &object,
 // free of maximised windows, whose title bars it would cover. If something else has that edge
 // already, those windows are out of the way and the bar lies over it.
 //
-const UINT WM_APPBAR = WM_APP + 2;
+const UINT WM_APPBAR = WM_APP + 2, WM_FOLLOW = WM_APP + 3;
+
+const UINT_PTR TIMER_GONE = 1;
 
 bool g_isBar;
 
 RECT g_strip; // empty: none
 
+/*++
+
+Routine Description:
+
+    The place of a page in the columns. The call has the full height, over the taskbar as well. The
+    incoming call hangs down from the top edge, as far as it has something to show.
+
+--*/
+
+void
+MoveToColumns(Page &page)
+{
+    const int minimumWidth = 360, columnsOfScreen = 4;
+    const Screens screens = FindScreens();
+    const RECT screen = (page.Column < columnsOfScreen ? screens.Left : screens.Right).rcMonitor;
+    const int columns = screens.Both && !screens.Two ? 2 * columnsOfScreen : columnsOfScreen,
+              column = page.Column % columns, all = screen.right - screen.left;
+    RECT place = screen;
+    place.left = screen.left + MulDiv(all, column, columns);
+    place.right = screen.left + MulDiv(all, column + page.ColumnSpan, columns);
+    //
+    // Two displays can differ in scale. Only once the window is on one is its scale known.
+    //
+    if (MonitorFromWindow(page.Window, MONITOR_DEFAULTTONULL) !=
+        MonitorFromRect(&place, MONITOR_DEFAULTTONEAREST))
+    {
+        SetWindowPos(page.Window, nullptr, place.left, place.top, 0, 0,
+                     SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+    }
+    const UINT dpi = GetDpiForWindow(page.Window);
+    //
+    // On a small display three columns are too narrow for the buttons.
+    //
+    const int minimum = min(MulDiv(minimumWidth, dpi, 96), all);
+    place.left = min(place.left, place.right - minimum);
+    if (!page.Main && page.Visible)
+    {
+        const double scale = dpi / 96.0;
+        page.Height = static_cast<int>((place.bottom - place.top) / scale);
+        const int height = ContentHeight(
+            page, static_cast<float>((place.right - place.left) / scale));
+        place.bottom = min(place.bottom, place.top + static_cast<LONG>(ceil(height * scale)));
+    }
+    SetWindowPos(page.Window, nullptr, place.left, place.top, place.right - place.left,
+                 place.bottom - place.top, SWP_NOZORDER | SWP_NOACTIVATE);
+}
+
 void
 MoveBar(Page &page)
 {
+    RECT place = FindScreens().Left.rcMonitor;
+    SetWindowPos(page.Window, nullptr, place.left, place.top, 0, 0,
+                 SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
     const UINT dpi = GetDpiForWindow(page.Window);
-    MONITORINFO monitor = {sizeof(monitor)};
-    GetMonitorInfoW(MonitorFromPoint({}, MONITOR_DEFAULTTOPRIMARY), &monitor);
-    RECT place = monitor.rcMonitor;
     place.bottom =
         place.top +
         (page.Visible
@@ -165,6 +355,11 @@ Move(Page &page)
     if (page.Where == Top)
     {
         MoveBar(page);
+        return;
+    }
+    if (page.Where == Columns)
+    {
+        MoveToColumns(page);
         return;
     }
     const UINT dpi = GetDpiForWindow(page.Window);
@@ -188,11 +383,37 @@ Move(Page &page)
     SetWindowPos(page.Window, nullptr, x, y, width, height, SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
+/*++
+
+Routine Description:
+
+    Shows the window of a page and hides it again. The pages of the phone bring their own animations,
+    and are only gone once these are through.
+
+--*/
+
 void
-Follow(Page &page)
+Follow(Page &page,
+       bool gone = false)
 {
-    const bool visible = unbox_value_or<bool>(
-        Get(page.Model, (std::wstring(page.Type) + L"ViewModel").c_str(), L"IsViewVisible"), false);
+    const auto content = page.Source.Content().as<Controls::Grid>().Children().GetAt(0);
+    const bool visible =
+        page.Hides
+            ? content.Visibility() == Visibility::Visible
+            : unbox_value_or<bool>(Get(page.Model, (std::wstring(page.Type) + L"ViewModel").c_str(),
+                                       L"IsViewVisible"),
+                                   false);
+    //
+    // The bar only fades, and the window has to stay up until that is over. The other pages collapse for
+    // a moment before the animation makes them visible again.
+    //
+    KillTimer(page.Window, TIMER_GONE);
+    if (page.Visible && !visible && !gone && !g_desktop && (page.Hides || content.Opacity() > 0))
+    {
+        const UINT longestFade = 500, moment = 80;
+        SetTimer(page.Window, TIMER_GONE, page.Hides ? moment : longestFade, nullptr);
+        return;
+    }
     if (visible == page.Visible)
     {
         return;
@@ -208,19 +429,102 @@ Follow(Page &page)
         }
         return;
     }
-    //
-    // The small page leaves it to the animations of the original shell to make it visible.
-    //
-    page.Source.Content().as<Controls::Grid>().Children().GetAt(0).Visibility(Visibility::Visible);
+    if (!page.Hides)
+    {
+        content.Visibility(Visibility::Visible);
+    }
     Move(page);
     //
     // An incoming call must not take the keyboard from what the user is doing.
     //
-    ShowWindow(page.Window, page.Where == Center && !g_test ? SW_SHOWNORMAL : SW_SHOWNOACTIVATE);
-    if (page.Where == Center && !g_test)
+    ShowWindow(page.Window, page.Main && !g_test ? SW_SHOWNORMAL : SW_SHOWNOACTIVATE);
+    if (page.Main && !g_test)
     {
         SetForegroundWindow(page.Window);
     }
+}
+
+/*++
+
+Routine Description:
+
+    On the phone the call goes to the bar when an app comes over it, or with the way home. The taskbar,
+    the desktop and what opens from the corner of the display are none of that.
+
+--*/
+
+void CALLBACK
+OnForeground(HWINEVENTHOOK,
+             DWORD,
+             HWND window,
+             LONG object,
+             LONG,
+             DWORD,
+             DWORD)
+{
+    if (object != OBJID_WINDOW || !window)
+    {
+        return;
+    }
+    WCHAR name[64] = {};
+    GetClassNameW(window, name, ARRAYSIZE(name));
+    for (const WCHAR *shell :
+         {L"Shell_TrayWnd", L"Shell_SecondaryTrayWnd", L"Progman", L"WorkerW", L"ControlCenterWindow",
+          L"TopLevelWindowForOverflowXamlIsland", L"ForegroundStaging", L"XamlExplorerHostIslandWindow"})
+    {
+        if (!wcscmp(name, shell))
+        {
+            return;
+        }
+    }
+    DWORD process = 0;
+    GetWindowThreadProcessId(window, &process);
+    if (process == GetCurrentProcessId() || IsIconic(window))
+    {
+        return;
+    }
+    for (Page &page : g_pages)
+    {
+        RECT call, app, both;
+        if (page.Main && page.Visible && GetWindowRect(page.Window, &call) &&
+            SUCCEEDED(DwmGetWindowAttribute(window, DWMWA_EXTENDED_FRAME_BOUNDS, &app, sizeof(app))) &&
+            IntersectRect(&both, &call, &app))
+        {
+            HideCallView();
+        }
+    }
+}
+
+/*++
+
+Routine Description:
+
+    The handle at the bottom of the call was the place to swipe up from. The gesture belonged to the
+    shell. With a mouse a click does it too.
+
+--*/
+
+void
+WireHandle(UIElement const &content)
+{
+    const auto handle =
+        content.as<FrameworkElement>().FindName(L"ExpandedCallProgressGripper").try_as<Controls::Panel>();
+    if (!handle)
+    {
+        return;
+    }
+    handle.Background(Media::SolidColorBrush(Windows::UI::Colors::Transparent())); // to be hit
+    handle.ManipulationMode(Input::ManipulationModes::TranslateY);
+    handle.ManipulationCompleted(
+        [](auto &&, Input::ManipulationCompletedRoutedEventArgs const &e)
+        {
+            const float swipe = 24;
+            if (e.Cumulative().Translation.Y < -swipe)
+            {
+                HideCallView();
+            }
+        });
+    handle.Tapped([](auto &&, auto &&) { HideCallView(); });
 }
 
 void
@@ -278,11 +582,160 @@ WatchProximity(bool on)
 
 } // namespace
 
-Page g_pages[3] = {
-    {L"IncomingCall", CallingView::DesktopIncomingCall, BottomRight, 420, 460},
-    {L"CallProgress", CallingView::DesktopCallProgress, Center, 420, 760},
-    {L"MinimizedCallProgress", CallingView::DesktopMinimizedCallProgress, Top, 0, 96},
-};
+Screens
+FindScreens()
+{
+    std::vector<MONITORINFO> displays;
+    EnumDisplayMonitors(
+        nullptr, nullptr,
+        [](HMONITOR monitor, HDC, LPRECT, LPARAM list) -> BOOL
+        {
+            MONITORINFO info = {sizeof(info)};
+            if (GetMonitorInfoW(monitor, &info))
+            {
+                reinterpret_cast<std::vector<MONITORINFO> *>(list)->push_back(info);
+            }
+            return TRUE;
+        },
+        reinterpret_cast<LPARAM>(&displays));
+
+    Screens screens = {{sizeof(MONITORINFO)}, {sizeof(MONITORINFO)}};
+    GetMonitorInfoW(MonitorFromPoint({}, MONITOR_DEFAULTTOPRIMARY), &screens.Left);
+    screens.Right = screens.Left;
+    RECT primary = screens.Left.rcMonitor;
+    if (g_test && g_looks.find(L"displays") != g_looks.npos)
+    {
+        //
+        // A small one on the left of the main one, and lower.
+        //
+        MONITORINFO second = screens.Left;
+        second.rcMonitor.right = primary.left += (primary.right - primary.left) / 3;
+        second.rcMonitor.top += (primary.bottom - primary.top) / 4;
+        second.rcWork = second.rcMonitor;
+        screens.Left.rcMonitor = screens.Left.rcWork = primary;
+        screens.Right = screens.Left;
+        displays = {screens.Left, second};
+    }
+    //
+    // With more than two, it is the main display and the one closest to it. One beside it comes before
+    // one above or below.
+    //
+    const MONITORINFO *other = nullptr;
+    LONG closest = LONG_MAX;
+    for (const MONITORINFO &display : displays)
+    {
+        const RECT &r = display.rcMonitor;
+        if (EqualRect(&r, &primary))
+        {
+            continue;
+        }
+        const LONG across = max(max(r.left - primary.right, primary.left - r.right), 0),
+                   down = max(max(r.top - primary.bottom, primary.top - r.bottom), 0);
+        const bool beside = r.left >= primary.right || r.right <= primary.left;
+        const LONG distance = across + down + (beside ? 0 : LONG_MAX / 2);
+        if (distance < closest)
+        {
+            closest = distance;
+            other = &display;
+        }
+    }
+    if (!other)
+    {
+        screens.Both = primary.right - primary.left > primary.bottom - primary.top;
+        return screens;
+    }
+    const RECT &r = other->rcMonitor;
+    (r.left < primary.left || (r.left == primary.left && r.top < primary.top) ? screens.Left
+                                                                           : screens.Right) = *other;
+    screens.Two = screens.Both = true;
+    return screens;
+}
+
+std::vector<Page> g_pages;
+
+bool g_desktop;
+
+/*++
+
+Routine Description:
+
+    Andromeda has more views: for a single screen that is on, and for the display on the outside.
+    These are the ones it uses while one thing has all of the display. The bar has the left screen, and
+    the system tray the right one. A single display counts as both, so there it has the whole width.
+
+--*/
+
+void
+ChoosePages()
+{
+    if (g_desktop)
+    {
+        g_pages = {
+            {L"IncomingCall", CallingView::DesktopIncomingCall, BottomRight, 420, 460},
+            {L"CallProgress", CallingView::DesktopCallProgress, Center, 420, 760, 0, 0, true},
+            {L"MinimizedCallProgress", CallingView::DesktopMinimizedCallProgress, Top, 0, 96},
+        };
+        return;
+    }
+    g_pages = {
+        {L"IncomingCall", CallingView::IncomingCallAnswerable, Columns, 0, 0, 4, 4, false, true},
+        {L"IncomingCall", CallingView::VideoIncomingCallAnswerable, Columns, 0, 0, 0, 4, false, true},
+        {L"CallProgress", CallingView::CallProgressFull, Columns, 0, 0, 5, 3, true, true},
+        {L"MinimizedCallProgress", CallingView::MinimizedCallProgressExtension, Top, 0, 200},
+    };
+}
+
+/*++
+
+Routine Description:
+
+    What the shell of the phone gives the coordinator: the views that may show, and the choice of the
+    animations. The desktop views are allowed from the start, and have no animations.
+
+--*/
+
+void
+AllowViews()
+{
+    if (g_desktop)
+    {
+        return;
+    }
+    //
+    // The pages move over what is behind them, so the windows of this thread have no background.
+    //
+    if (const auto window = Window::Current())
+    {
+        if (const auto options = window.try_as<WindowPrivate>())
+        {
+            options->put_TransparentBackground(true);
+        }
+    }
+    const int setViews = 28;
+    auto views = single_threaded_vector<CallingView>();
+    for (const Page &page : g_pages)
+    {
+        views.Append(page.View);
+    }
+    void *coordinator = get_abi(g_coordinator);
+    const auto functions = *static_cast<void ***>(coordinator);
+    check_hresult(reinterpret_cast<HRESULT(__stdcall *)(void *, void *)>(functions[setViews])(
+        coordinator, get_abi(views)));
+
+    //
+    // In this build the coordinator ignores the choice of the animations, so it goes to the player of
+    // the animations directly. All view models have the same one.
+    //
+    com_ptr<AnimationPlayer> player;
+    const Object model = Get(g_coordinator, L"CallingShellCoordinator", L"CallProgressViewModel");
+    const Object transitions = Get(model, L"CallProgressViewModel", L"VisibilityTransitioner");
+    check_hresult(reinterpret_cast<::IUnknown *>(get_abi(transitions))
+                      ->QueryInterface(__uuidof(AnimationPlayer), player.put_void()));
+    static const auto transitioner = make_self<Transitioner>();
+    check_hresult(player->SetTransitioner(transitioner.get()));
+    SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, nullptr, OnForeground, 0, 0,
+                    WINEVENT_OUTOFCONTEXT);
+}
 
 void
 Reserve(HWND window,
@@ -348,14 +801,14 @@ WindowProcedure(HWND window,
         }
         return 0;
     case WM_SYSCOMMAND: // the small view takes the place of the button in the taskbar
-        if (page != &g_progress || ((w & 0xFFF0) != SC_MINIMIZE && (w & 0xFFF0) != SC_CLOSE))
+        if (!page || !page->Main || ((w & 0xFFF0) != SC_MINIMIZE && (w & 0xFFF0) != SC_CLOSE))
         {
             break;
         }
         HideCallView();
         return 0;
     case WM_CLOSE: // nor does closing the window end the call
-        if (page == &g_progress)
+        if (page && page->Main)
         {
             HideCallView();
         }
@@ -391,23 +844,37 @@ WindowProcedure(HWND window,
         }
         return 0;
     case WM_DISPLAYCHANGE:
-        if (page && page->Visible && page->Where != Center)
+        if (page && page->Visible && (!page->Main || !g_desktop))
         {
             PostMessageW(window, WM_APP, 0, 0);
         }
         break;
+    case WM_FOLLOW:
+        if (page)
+        {
+            Follow(*page);
+        }
+        return 0;
+    case WM_TIMER:
+        if (page && w == TIMER_GONE)
+        {
+            KillTimer(window, w);
+            Follow(*page, true);
+            return 0;
+        }
+        break;
     case WM_GETMINMAXINFO:
-        if (page == &g_progress)
+        if (page && page->Main && g_desktop)
         {
             const UINT dpi = GetDpiForWindow(window);
-            reinterpret_cast<MINMAXINFO *>(l)->ptMinTrackSize = {MulDiv(434, dpi, 96),
+            reinterpret_cast<MINMAXINFO *>(l)->ptMinTrackSize = {MulDiv(374, dpi, 96),
                                                                  MulDiv(560, dpi, 96)};
             return 0;
         }
         break;
     case WM_DPICHANGED:
     {
-        if (page && page->Where != Center)
+        if (page && (!page->Main || !g_desktop))
         {
             PostMessageW(window, WM_APP, 0, 0);
             return 0;
@@ -418,7 +885,7 @@ WindowProcedure(HWND window,
         return 0;
     }
     case WM_MOUSEACTIVATE:
-        if (page && page->Where != Center)
+        if (page && !page->Main)
         {
             return MA_NOACTIVATE;
         }
@@ -436,19 +903,27 @@ WindowProcedure(HWND window,
 void
 Open(Page &page)
 {
-    const bool main = page.Where == Center;
-    page.Window =
-        CreateWindowExW(main ? 0 : WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
-                        L"InCallHost", L"", main ? WS_OVERLAPPEDWINDOW : WS_POPUP, CW_USEDEFAULT, 0,
-                        100, 100, nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
+    const bool main = page.Main, frame = main && g_desktop;
+    DWORD extended = 0;
+    if (!frame)
+    {
+        extended = WS_EX_TOPMOST | WS_EX_TOOLWINDOW | (main ? 0 : WS_EX_NOACTIVATE);
+    }
+    if (!g_desktop)
+    {
+        extended |= WS_EX_NOREDIRECTIONBITMAP; // the pages slide in, over what is behind them
+    }
+    page.Window = CreateWindowExW(extended, L"InCallHost", L"", frame ? WS_OVERLAPPEDWINDOW : WS_POPUP,
+                                  frame ? CW_USEDEFAULT : 0, 0, 100, 100, nullptr, nullptr,
+                                  GetModuleHandleW(nullptr), nullptr);
     check_bool(page.Window != nullptr);
     //
     // For windows without a frame. Windows 10 does not know these.
     //
-    const DWORD corners = page.Where == Top ? 1 : 2,
+    const DWORD corners = !frame && page.Where != BottomRight ? 1 : 2,
                 noBorder = 0xFFFFFFFE; // DWMWCP_DONOTROUND, DWMWCP_ROUND
     DwmSetWindowAttribute(page.Window, 33, &corners, sizeof(corners));
-    if (page.Where == Top)
+    if (corners == 1)
     {
         DwmSetWindowAttribute(page.Window, 34, &noBorder, sizeof(noBorder));
     }
@@ -465,24 +940,46 @@ Open(Page &page)
     const std::wstring model = std::wstring(page.Type) + L"ViewModel";
     page.Model = Get(g_coordinator, L"CallingShellCoordinator", model.c_str());
     auto content = Create(page.Type).as<UIElement>();
+    if (page.Hides)
+    {
+        content.Visibility(Visibility::Collapsed);
+    }
     Set(content, page.Type, L"ViewModel", page.Model);
     Set(content, page.Type, L"View", box_value(page.View));
-    const std::wstring background =
-        L"<Grid xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" Background=\"{ThemeResource ApplicationPageBackgroundThemeBrush}\"/>";
-    auto grid = XamlReader::Load(background).as<Controls::Grid>();
+    Controls::Grid grid;
+    if (g_desktop)
+    {
+        grid = XamlReader::Load(
+                   L"<Grid xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" "
+                   L"Background=\"{ThemeResource ApplicationPageBackgroundThemeBrush}\"/>")
+                   .as<Controls::Grid>();
+    }
     grid.Children().Append(content);
     //
     // The pages for the desktop hide themselves for a video call, as the phone had others for that.
-    // Here there are only these.
+    // With those there are only these.
     //
     content.RegisterPropertyChangedCallback(
         UIElement::VisibilityProperty(),
         [&page](DependencyObject const &sender, DependencyProperty const &)
         {
             const auto element = sender.as<UIElement>();
-            if (page.Visible && element.Visibility() == Visibility::Collapsed)
+            if (page.Hides)
+            {
+                PostMessageW(page.Window, WM_FOLLOW, 0, 0);
+            }
+            else if (page.Visible && element.Visibility() == Visibility::Collapsed)
             {
                 element.Visibility(Visibility::Visible);
+            }
+        });
+    content.RegisterPropertyChangedCallback(
+        UIElement::OpacityProperty(),
+        [&page](DependencyObject const &sender, DependencyProperty const &)
+        {
+            if (page.Where == Top && sender.as<UIElement>().Opacity() <= 0)
+            {
+                PostMessageW(page.Window, WM_FOLLOW, 0, 0);
             }
         });
     grid.Loaded([content](auto &&, auto &&) { WireInput(content, g_app->Types()); });
@@ -498,9 +995,10 @@ Open(Page &page)
     {
         grid.FlowDirection(FlowDirection::RightToLeft);
     }
-    if (page.Where == Center)
+    if (main)
     {
-        AddPrompt(grid, page.Model, g_app->Types());
+        AddPrompt(content, page.Model, g_app->Types());
+        WireHandle(content);
     }
     page.Source.Content(grid);
     const HWND window = page.Window;
@@ -509,7 +1007,7 @@ Open(Page &page)
                             { SetFrameColor(window, sender.ActualTheme()); });
     const WTA_OPTIONS noIcon = {WTNCA_NODRAWICON | WTNCA_NOSYSMENU,
                                 WTNCA_NODRAWICON | WTNCA_NOSYSMENU};
-    if (main)
+    if (frame)
     {
         SetWindowThemeAttribute(page.Window, WTA_NONCLIENT, const_cast<WTA_OPTIONS *>(&noIcon),
                                 sizeof(noIcon));
@@ -523,11 +1021,11 @@ Open(Page &page)
             {
                 Follow(page);
             }
-            else if (page.Where != Center && page.Visible)
+            else if (!page.Main && page.Visible)
             {
                 PostMessageW(window, WM_APP, 0, 0);
             }
-            if (page.Where == Center && (name == L"CallIdentifier" || name.empty()))
+            if (page.Main && (name == L"CallIdentifier" || name.empty()))
             {
                 SetWindowTextW(
                     window, unbox_value_or<hstring>(
