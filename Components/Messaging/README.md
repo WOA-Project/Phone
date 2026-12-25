@@ -24,6 +24,6 @@ Messages go through the SIM card of your device, so the [mobile networking servi
 
 To make an installable package:
 
-    .\Package.ps1 -Certificate <your certificate.pfx> -Version 1.3.0.0
+    .\Package.ps1 -Certificate <your certificate.pfx> -Version 1.3.0.1
 
 The package ends up in `build\package`.
