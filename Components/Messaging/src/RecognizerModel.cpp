@@ -127,11 +127,13 @@ class Unpacker
   public:
     Unpacker(Bytes const &from,
              size_t at)
-        : m_from(from), m_at(at)
+        : m_from(from),
+          m_at(at)
     {
     }
 
-    Bytes Run();
+    Bytes
+    Run();
 
   private:
     using Chance = unsigned short;
@@ -142,7 +144,10 @@ class Unpacker
         std::vector<Chance> chances;
         int bits;
 
-        explicit Tree(int count) : chances(size_t{1} << count, Even), bits(count)
+        explicit Tree(int count)
+            : chances(size_t{1} << count,
+                      Even),
+              bits(count)
         {
         }
     };
@@ -387,8 +392,7 @@ Bytes
 ReadFile(std::wstring const &path)
 {
     Bytes bytes;
-    auto file =
-        CreateFile2(path.c_str(), GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING, nullptr);
+    auto file = CreateFile2(path.c_str(), GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING, nullptr);
     if (file == INVALID_HANDLE_VALUE)
     {
         return bytes;
@@ -411,11 +415,13 @@ class Loader
   public:
     Loader(Bytes const &bytes,
            Model &model)
-        : m_from(bytes), m_model(model)
+        : m_from(bytes),
+          m_model(model)
     {
     }
 
-    void Run();
+    void
+    Run();
 
   private:
     std::wstring const &
@@ -435,11 +441,16 @@ class Loader
         return numbers;
     }
 
-    Splitter ReadSplitter();
-    void ReadPredicates();
-    void ReadRules();
-    Feature ReadFeature();
-    void ReadDetectors();
+    Splitter
+    ReadSplitter();
+    void
+    ReadPredicates();
+    void
+    ReadRules();
+    Feature
+    ReadFeature();
+    void
+    ReadDetectors();
 
     Stream m_from;
     Model &m_model;
@@ -473,6 +484,7 @@ Loader::ReadPredicates()
         std::vector<int> texts;
         int flags;
     };
+
     std::vector<Words> all(m_from.Count());
     for (auto &words : all)
     {
@@ -602,8 +614,7 @@ Loader::ReadDetectors()
         detector.index = i;
         for (auto predicate : Numbers())
         {
-            detector.predicates.push_back(
-                &m_model.predicates.at(static_cast<size_t>(predicate)));
+            detector.predicates.push_back(&m_model.predicates.at(static_cast<size_t>(predicate)));
         }
         detector.rule = &m_model.rules.at(static_cast<size_t>(m_from.Number()));
         m_from.Number();
@@ -758,9 +769,8 @@ Model::Open(std::wstring const &path,
         Loader(body, *model).Run();
         return model;
     }
-    catch (std::exception const &e)
+    catch (std::exception const &)
     {
- fprintf(stderr,"DBG %s\n", e.what());
         return nullptr;
     }
 }

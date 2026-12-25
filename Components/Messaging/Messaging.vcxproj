@@ -81,6 +81,31 @@
     <ClCompile Include="src\State.cpp" />
     <ClCompile Include="src\TaskSetup.cpp" />
     <ClCompile Include="src\Tiles.cpp" />
+    <ClCompile Include="src\Recognizer.cpp">
+      <CompileAsWinRT>false</CompileAsWinRT>
+      <ForcedUsingFiles></ForcedUsingFiles>
+      <AdditionalOptions></AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\RecognizerMatch.cpp">
+      <CompileAsWinRT>false</CompileAsWinRT>
+      <ForcedUsingFiles></ForcedUsingFiles>
+      <AdditionalOptions></AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\RecognizerModel.cpp">
+      <CompileAsWinRT>false</CompileAsWinRT>
+      <ForcedUsingFiles></ForcedUsingFiles>
+      <AdditionalOptions></AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\RecognizerText.cpp">
+      <CompileAsWinRT>false</CompileAsWinRT>
+      <ForcedUsingFiles></ForcedUsingFiles>
+      <AdditionalOptions></AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\RecognizerValue.cpp">
+      <CompileAsWinRT>false</CompileAsWinRT>
+      <ForcedUsingFiles></ForcedUsingFiles>
+      <AdditionalOptions></AdditionalOptions>
+    </ClCompile>
     <ClCompile Include="src\ReplyBox.cpp" />
     <ClCompile Include="src\Rules.cpp" />
     <ClCompile Include="src\Store.cpp" />
@@ -101,6 +126,8 @@
     <ClInclude Include="include\Notifications.h" />
     <ClInclude Include="include\Pch.h" />
     <ClInclude Include="include\Places.h" />
+    <ClInclude Include="include\Recognizer.h" />
+    <ClInclude Include="include\RecognizerModel.h" />
     <ClInclude Include="include\State.h" />
     <ClInclude Include="include\Sync.h" />
     <ClInclude Include="include\Tasks.h" />

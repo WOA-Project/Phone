@@ -572,7 +572,9 @@ MessageItem::AppendText(std::wstring const &body)
         Attachment text;
         text.mime = L"text/plain";
         text.text = part.text;
-        contents->Append(ref new ContentItem(text, false, data.incoming));
+        auto item = ref new ContentItem(text, false, data.incoming);
+        item->time = data.time;
+        contents->Append(item);
     }
 }
 

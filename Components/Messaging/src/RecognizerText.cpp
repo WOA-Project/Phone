@@ -79,21 +79,26 @@ class Cutter
   public:
     Cutter(Model const &model,
            std::wstring const &text)
-        : m_model(model), m_text(text)
+        : m_model(model),
+          m_text(text)
     {
     }
 
-    std::vector<Token> Run();
+    std::vector<Token>
+    Run();
 
   private:
-    void Add(int from,
-             int to,
-             int type);
-    void Cut(Piece piece,
-             bool nested);
-    std::vector<Token> Split(Token const &token,
-                             bool nested,
-                             bool &replaces) const;
+    void
+    Add(int from,
+        int to,
+        int type);
+    void
+    Cut(Piece piece,
+        bool nested);
+    std::vector<Token>
+    Split(Token const &token,
+          bool nested,
+          bool &replaces) const;
 
     Model const &m_model;
     std::wstring const &m_text;
@@ -240,12 +245,9 @@ Cutter::Run()
     {
         m_tokens.clear();
         Cut(piece, false);
-        std::stable_sort(m_tokens.begin(), m_tokens.end(),
-                         [](Token const &a, Token const &b)
-                         {
-                             return a.start != b.start ? a.start < b.start
-                                                       : a.text.size() < b.text.size();
-                         });
+        std::stable_sort(
+            m_tokens.begin(), m_tokens.end(), [](Token const &a, Token const &b)
+            { return a.start != b.start ? a.start < b.start : a.text.size() < b.text.size(); });
         auto first = all.size();
         for (auto &token : m_tokens)
         {

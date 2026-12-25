@@ -42,8 +42,10 @@ struct Pattern
     bool anyCase = false;
     mutable std::unique_ptr<std::wregex> compiled;
 
-    std::wregex const &Get() const;
-    bool Matches(std::wstring const &whole) const;
+    std::wregex const &
+    Get() const;
+    bool
+    Matches(std::wstring const &whole) const;
 };
 
 struct Splitter
@@ -145,8 +147,9 @@ struct Window
 
 struct NoCase
 {
-    bool operator()(std::wstring const &a,
-                    std::wstring const &b) const;
+    bool
+    operator()(std::wstring const &a,
+               std::wstring const &b) const;
 };
 
 struct Model
@@ -165,8 +168,9 @@ struct Model
     std::vector<std::map<int, std::vector<int>>> byToken;
     std::map<int, std::vector<Window>> reach;
 
-    static std::unique_ptr<Model> Open(std::wstring const &path,
-                                       Kind kind);
+    static std::unique_ptr<Model>
+    Open(std::wstring const &path,
+         Kind kind);
 };
 
 struct Token
@@ -192,7 +196,8 @@ struct Value
     std::vector<Token const *> tokens;
     int flags = 0;
 
-    std::wstring Text() const;
+    std::wstring
+    Text() const;
 };
 
 struct Range
@@ -253,16 +258,20 @@ class Evaluator
               std::wstring const &text,
               SYSTEMTIME const &now);
 
-    bool Get(Entity *entity,
-             std::wstring const &with,
-             std::wstring &value);
-    bool GetRange(Entity *entity,
-                  std::wstring const &key,
-                  Range &range);
-    static bool Parse(std::wstring const &text,
-                      SYSTEMTIME &time);
-    static Entity *Nearest(Entity *entity,
-                           size_t which);
+    bool
+    Get(Entity *entity,
+        std::wstring const &with,
+        std::wstring &value);
+    bool
+    GetRange(Entity *entity,
+             std::wstring const &key,
+             Range &range);
+    static bool
+    Parse(std::wstring const &text,
+          SYSTEMTIME &time);
+    static Entity *
+    Nearest(Entity *entity,
+            size_t which);
 
   private:
     //
@@ -275,38 +284,48 @@ class Evaluator
         Entity *source = nullptr;
     };
 
-    bool Evaluate(Entity *entity,
-                  std::wstring const &with,
-                  Part &part);
-    bool Translate(Entity *entity,
-                   std::wstring const &with,
-                   size_t &at,
-                   Part &part);
-    bool Key(Entity *entity,
-             std::wstring const &key,
-             size_t at,
+    bool
+    Evaluate(Entity *entity,
+             std::wstring const &with,
              Part &part);
-    bool Simple(Entity *entity,
-                std::wstring const &key,
-                bool value,
-                Part &part);
-    bool Numbered(Entity *entity,
-                  int number,
-                  Part &part);
-    bool Calculate(Entity *entity,
-                   std::wstring const &key,
-                   size_t at,
-                   Part &part);
-    bool Relative(Entity *entity,
-                  std::wstring const &name,
-                  std::wstring &value);
-    bool Format(Entity *entity,
-                std::wstring const &value,
-                std::wstring const &type,
-                std::wstring const &format,
-                std::wstring &result);
-    std::wstring TypeOf(Entity *entity) const;
-    std::wstring Own(Entity *entity) const;
+    bool
+    Translate(Entity *entity,
+              std::wstring const &with,
+              size_t &at,
+              Part &part);
+    bool
+    Key(Entity *entity,
+        std::wstring const &key,
+        size_t at,
+        Part &part);
+    bool
+    Simple(Entity *entity,
+           std::wstring const &key,
+           bool value,
+           Part &part);
+    bool
+    Numbered(Entity *entity,
+             int number,
+             Part &part);
+    bool
+    Calculate(Entity *entity,
+              std::wstring const &key,
+              size_t at,
+              Part &part);
+    bool
+    Relative(Entity *entity,
+             std::wstring const &name,
+             std::wstring &value);
+    bool
+    Format(Entity *entity,
+           std::wstring const &value,
+           std::wstring const &type,
+           std::wstring const &format,
+           std::wstring &result);
+    std::wstring
+    TypeOf(Entity *entity) const;
+    std::wstring
+    Own(Entity *entity) const;
 
     Model const &m_model;
     std::wstring const &m_text;

@@ -299,11 +299,13 @@ ref class AttachedText sealed
 // clang-format on
 
 //
-// Text with links for addresses, mail and phone numbers.
+// Text with links for dates, places, web and mail addresses and phone numbers. time is the one of
+// the message, 0 is now.
 //
 void
 FillText(WUXC::RichTextBlock ^block,
-         std::wstring const &text,
+         std::wstring const &from,
+         long long time,
          WUX::Media::Brush ^foreground);
 
 ref class ConversationList sealed : ControlBase

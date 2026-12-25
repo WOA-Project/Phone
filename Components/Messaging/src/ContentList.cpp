@@ -172,7 +172,7 @@ ContentList::ShowItem(ItemView ^view,
     case 41:
         if (auto block = view->Get<WUXC::RichTextBlock>(41))
         {
-            FillText(block, item->data.text, textBrush);
+            FillText(block, item->data.text, item->time, textBrush);
         }
         break;
     case 40:

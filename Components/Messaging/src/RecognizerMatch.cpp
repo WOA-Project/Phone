@@ -60,13 +60,21 @@ class Matcher
     Matcher(Model const &model,
             std::wstring const &text,
             SYSTEMTIME const &now)
-        : m_model(model), m_text(text), m_tokens(Tokenize(model, text)),
-          m_values(model, text, now), m_here(m_tokens.size()), m_changed(m_tokens.size()),
+        : m_model(model),
+          m_text(text),
+          m_tokens(Tokenize(model,
+                            text)),
+          m_values(model,
+                   text,
+                   now),
+          m_here(m_tokens.size()),
+          m_changed(m_tokens.size()),
           m_dirty(m_tokens.size())
     {
     }
 
-    std::vector<Found> Run();
+    std::vector<Found>
+    Run();
 
   private:
     using Parts = std::vector<Entity *>;
@@ -77,76 +85,104 @@ class Matcher
         return static_cast<int>(m_tokens.size());
     }
 
-    void AddLines();
-    void AddMark(int type,
-                 int at);
-    void FromTokens(int round);
-    void FromEntities();
-    void Rescore();
-    void Spread(bool clear);
+    void
+    AddLines();
+    void
+    AddMark(int type,
+            int at);
+    void
+    FromTokens(int round);
+    void
+    FromEntities();
+    void
+    Rescore();
+    void
+    Spread(bool clear);
 
-    std::unique_ptr<Value> Fits(Predicate const &predicate,
-                                int at) const;
-    bool Fits(Detector const &detector,
-              int at,
-              std::vector<std::unique_ptr<Value>> &values) const;
-    bool Fits(Detector const &detector,
-              int at,
-              Entity *first,
-              Parts &parts) const;
-    Entity *Make(Detector const &detector,
-                 int at);
-    Entity *Make(Detector const &detector,
-                 int at,
-                 Parts const &parts);
+    std::unique_ptr<Value>
+    Fits(Predicate const &predicate,
+         int at) const;
+    bool
+    Fits(Detector const &detector,
+         int at,
+         std::vector<std::unique_ptr<Value>> &values) const;
+    bool
+    Fits(Detector const &detector,
+         int at,
+         Entity *first,
+         Parts &parts) const;
+    Entity *
+    Make(Detector const &detector,
+         int at);
+    Entity *
+    Make(Detector const &detector,
+         int at,
+         Parts const &parts);
 
-    bool Worth(Detector const &detector,
-               int at) const;
-    double Score(Detector const &detector,
-                 int at,
-                 Entity *entity,
-                 bool keep,
-                 Parts const &parts,
-                 std::vector<double> *scores);
-    double Score(Feature const &feature,
-                 int first,
-                 int partFrom,
-                 int partTo,
-                 bool inPart,
-                 Entity *entity,
-                 bool keep);
-    bool IsNear(Neighbour const &near_,
-                int first,
-                int partFrom,
-                int partTo,
-                bool inPart,
-                Entity *entity,
-                bool keep);
-    bool FindPart(Detector const &detector,
-                  Parts const &parts,
-                  int &from,
-                  int &to);
-    static double Total(Entity *entity,
-                        double score);
-    void Update(Entity *entity,
-                bool keep);
+    bool
+    Worth(Detector const &detector,
+          int at) const;
+    double
+    Score(Detector const &detector,
+          int at,
+          Entity *entity,
+          bool keep,
+          Parts const &parts,
+          std::vector<double> *scores);
+    double
+    Score(Feature const &feature,
+          int first,
+          int partFrom,
+          int partTo,
+          bool inPart,
+          Entity *entity,
+          bool keep);
+    bool
+    IsNear(Neighbour const &near_,
+           int first,
+           int partFrom,
+           int partTo,
+           bool inPart,
+           Entity *entity,
+           bool keep);
+    bool
+    FindPart(Detector const &detector,
+             Parts const &parts,
+             int &from,
+             int &to);
+    static double
+    Total(Entity *entity,
+          double score);
+    void
+    Update(Entity *entity,
+           bool keep);
 
-    void Offer(Entity *entity);
-    bool HasValue(Entity *entity);
-    bool Beats(Entity *entity);
-    void Add(Entity *entity);
-    void Mark(Entity *entity);
-    void Remove(Entity *old,
-                Entity *with,
-                bool known);
-    void MoveStart(Entity *entity,
-                   int at);
-    static void MoveEnd(Entity *entity);
+    void
+    Offer(Entity *entity);
+    bool
+    HasValue(Entity *entity);
+    bool
+    Beats(Entity *entity);
+    void
+    Add(Entity *entity);
+    void
+    Mark(Entity *entity);
+    void
+    Remove(Entity *old,
+           Entity *with,
+           bool known);
+    void
+    MoveStart(Entity *entity,
+              int at);
+    static void
+    MoveEnd(Entity *entity);
 
-    void SetPlace(Entity *entity,
-                  Found &found);
-    Entity *Find(Entity *from,
-                 std::wstring const &type) const;
+    void
+    SetPlace(Entity *entity,
+             Found &found);
+    Entity *
+    Find(Entity *from,
+         std::wstring const &type) const;
 
     Model const &m_model;
     std::wstring const &m_text;
@@ -228,8 +264,7 @@ Matcher::Fits(Predicate const &predicate,
         {
             next++;
         }
-        if (Count() - next < left ||
-            (types == TokenPunctuation && m_tokens[next].group > group))
+        if (Count() - next < left || (types == TokenPunctuation && m_tokens[next].group > group))
         {
             return nullptr;
         }
@@ -663,7 +698,7 @@ Matcher::Score(Feature const &feature,
     for (auto &near_ : feature.neighbours)
     {
         auto add = IsNear(near_, first, partFrom, partTo, inPart, entity, keep) ? near_.present
-                                                                               : near_.absent;
+                                                                                : near_.absent;
         score += add;
         open -= add > 0 ? add : 0;
         if (sum && Above(feature.least, open + score))
@@ -811,8 +846,8 @@ Matcher::Update(Entity *entity,
         }
         entity->range.reset();
     }
-    entity->score = Total(entity, Score(*entity->detector, entity->at, entity, keep,
-                                        entity->parts, &entity->featureScores));
+    entity->score = Total(entity, Score(*entity->detector, entity->at, entity, keep, entity->parts,
+                                        &entity->featureScores));
 }
 
 bool
@@ -862,8 +897,8 @@ Matcher::Beats(Entity *entity)
         {
             return false;
         }
-        if (!Above(entity->score, other->score) &&
-            other->first->start == entity->first->start && other->Length() >= entity->Length())
+        if (!Above(entity->score, other->score) && other->first->start == entity->first->start &&
+            other->Length() >= entity->Length())
         {
             return false;
         }
@@ -1347,7 +1382,6 @@ Matcher::Run()
         Spread(true);
     }
 
-if(getenv("DBGE"))for(auto&[t,all]:m_byType)if(t>=0)for(auto e:all){auto&n=m_model.types.at(t).name;std::wstring v;m_values.Get(e,L"",v);fwprintf(stderr,L"  %ls at %d '%.*ls' det %d score %f = %ls\n",n.c_str(),e->at,e->Length(),m_text.c_str()+e->first->start,e->detector->index,e->score,v.c_str());} //DBG
     std::vector<Entity *> results;
     for (auto &[type, all] : m_byType)
     {

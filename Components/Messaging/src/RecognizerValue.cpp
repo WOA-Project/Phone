@@ -110,8 +110,7 @@ std::wstring
 ToText(SYSTEMTIME const &time,
        wchar_t form)
 {
-    auto date =
-        std::to_wstring(time.wYear) + L"-" + Digits(time.wMonth) + L"-" + Digits(time.wDay);
+    auto date = std::to_wstring(time.wYear) + L"-" + Digits(time.wMonth) + L"-" + Digits(time.wDay);
     auto clock = Digits(time.wHour) + L":" + Digits(time.wMinute) + L":" + Digits(time.wSecond);
     return form == L'A' ? clock : form == L'B' ? date : date + L"T" + clock;
 }
@@ -219,8 +218,7 @@ SetDate(int year,
         int day,
         SYSTEMTIME &time)
 {
-    if (year < 1 || year > 9999 || month < 1 || month > 12 || day < 1 ||
-        day > DaysIn(year, month))
+    if (year < 1 || year > 9999 || month < 1 || month > 12 || day < 1 || day > DaysIn(year, month))
     {
         return false;
     }
@@ -229,8 +227,8 @@ SetDate(int year,
     time.wDay = static_cast<WORD>(day);
     static int const shift[] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
     year -= month < 3;
-    time.wDayOfWeek = static_cast<WORD>(
-        (year + year / 4 - year / 100 + year / 400 + shift[month - 1] + day) % 7);
+    time.wDayOfWeek =
+        static_cast<WORD>((year + year / 4 - year / 100 + year / 400 + shift[month - 1] + day) % 7);
     return true;
 }
 
@@ -318,7 +316,9 @@ Trim(std::wstring const &text)
 Evaluator::Evaluator(Model const &model,
                      std::wstring const &text,
                      SYSTEMTIME const &now)
-    : m_model(model), m_text(text), m_now(now)
+    : m_model(model),
+      m_text(text),
+      m_now(now)
 {
     m_names[L"year"] = std::to_wstring(now.wYear);
     m_names[L"month"] = Digits(now.wMonth);
@@ -579,9 +579,9 @@ Evaluator::Key(Entity *entity,
     else if (Digit(key, 0) >= 0 && key[1] == L':' && key.size() == 3 && Digit(key, 2) >= 0)
     {
         auto number = static_cast<size_t>(Digit(key, 0));
-        auto of = !entity->Compound()                                        ? entity
+        auto of = !entity->Compound()                                      ? entity
                   : number < entity->parts.size() && entity->parts[number] ? entity->parts[number]
-                                                                             : nullptr;
+                                                                           : nullptr;
         if (of)
         {
             part.source = of;
@@ -619,8 +619,7 @@ Evaluator::Key(Entity *entity,
         {
             auto of = entity->parts[number];
             std::wstring value;
-            return Get(of, L"", value) &&
-                   Format(of, value, TypeOf(of), key.substr(3), part.text);
+            return Get(of, L"", value) && Format(of, value, TypeOf(of), key.substr(3), part.text);
         }
     }
 
@@ -671,7 +670,7 @@ Evaluator::Simple(Entity *entity,
         if (number >= 0 && key[0] == L'E')
         {
             auto near_ = Nearest(entity, number);
-            return near_ ? whole(near_) : done(false);
+            return near_ ? whole(near_) : done(value);
         }
         if (key[0] == L'P' && number >= 0 &&
             static_cast<size_t>(number) < entity->featureScores.size())
@@ -697,7 +696,7 @@ Evaluator::Simple(Entity *entity,
         }
 
         //
-        // An optional part that is not there leaves its place empty.
+        // A part that is not there leaves its place empty.
         //
         auto of = entity->parts[number];
         return of ? whole(of) : done(value);
@@ -912,8 +911,8 @@ Evaluator::Relative(Entity *entity,
     std::wstring text;
     if (what == L"time")
     {
-        if (entity->parts.size() != 1 || !entity->parts[0] ||
-            !Get(entity->parts[0], L"", text) || !Parse(text, time))
+        if (entity->parts.size() != 1 || !entity->parts[0] || !Get(entity->parts[0], L"", text) ||
+            !Parse(text, time))
         {
             return false;
         }
@@ -948,9 +947,14 @@ Evaluator::Relative(Entity *entity,
             return false;
         }
         all.replace(at, end - 1 - at, L"today");
-        if (!Get(entity, all, text) || !Parse(text, time))
+        if (!Get(entity, all, text))
         {
             return false;
+        }
+        value.clear();
+        if (!Parse(text, time))
+        {
+            return true;
         }
         time.wYear = m_now.wYear;
         time.wMonth = m_now.wMonth;
@@ -1010,8 +1014,8 @@ Evaluator::Format(Entity *entity,
     if (type != DateTime || format.empty())
     {
         result = value;
-        return format.empty() || (type != L"Int32" && type != L"int") ||
-               _wtoi(value.c_str()) || value == L"0";
+        return format.empty() || (type != L"Int32" && type != L"int") || _wtoi(value.c_str()) ||
+               value == L"0";
     }
 
     //

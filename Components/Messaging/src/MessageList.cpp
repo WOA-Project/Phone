@@ -358,7 +358,7 @@ MessageList::ShowItem(Entry ^entry)
         if (textOnly)
         {
             text->Margin = MarginResource(L"MessageItemContentListMargin");
-            FillText(text, item->BodyText(), textBrush);
+            FillText(text, item->BodyText(), item->data.time, textBrush);
         }
     }
     if (!textOnly && waiting)

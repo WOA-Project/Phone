@@ -121,6 +121,7 @@ ref class ContentItem sealed : Bindable
     bool editing;
     bool incoming;
     bool enabled = true;
+    long long time = 0; // of the message
     WUX::Media::ImageSource ^thumbnail;
     std::function<void()> textChanged;
     Place place; // of a Location

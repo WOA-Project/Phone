@@ -15,6 +15,7 @@ Environment:
 --*/
 
 #include "Controls.h"
+#include "Recognizer.h"
 #include "Texts.h"
 
 using WUX::Media::Imaging::BitmapImage;
@@ -108,86 +109,102 @@ struct Link
 
 Routine Description:
 
-    Finds web addresses, mail addresses and phone numbers.
+    Normal form C, so that a letter and its accent count as one.
+
+--*/
+
+static std::wstring
+Compose(std::wstring const &text)
+{
+    if (text.empty())
+    {
+        return text;
+    }
+    auto from = static_cast<int>(text.size());
+    std::wstring composed(size_t{3} * text.size(), L' ');
+    auto length = NormalizeString(NormalizationC, text.data(), from, &composed[0],
+                                  static_cast<int>(composed.size()));
+    if (length <= 0)
+    {
+        return text;
+    }
+    composed.resize(static_cast<size_t>(length));
+    return composed;
+}
+
+/*++
+
+Routine Description:
+
+    Finds what can be opened: web and mail addresses, places, phone numbers and dates. Words like
+    tomorrow are meant from the time of the message.
 
 --*/
 
 static std::vector<Link>
-FindLinks(std::wstring const &text)
+FindLinks(std::wstring const &text,
+          long long time)
 {
-    std::vector<Link> result;
-    for (size_t i = 0; i < text.size();)
+    static Recognizer::Reader const reader(
+        Std(Windows::ApplicationModel::Package::Current->InstalledLocation->Path) + L"\\TEE",
+        Std(Windows::Globalization::ApplicationLanguages::Languages->GetAt(0)));
+
+    SYSTEMTIME universal, when;
+    FILETIME file = {static_cast<DWORD>(time), static_cast<DWORD>(time >> 32)};
+    if (time <= 0 || !FileTimeToSystemTime(&file, &universal) ||
+        !SystemTimeToTzSpecificLocalTime(nullptr, &universal, &when))
     {
-        if (iswspace(text[i]))
+        GetLocalTime(&when);
+    }
+
+    auto escape = [](std::wstring const &part) { return Std(WF::Uri::EscapeComponent(Str(part))); };
+    std::vector<Link> result;
+    for (auto &found : reader.Read(text, when))
+    {
+        std::wstring uri;
+        switch (found.kind)
         {
-            i++;
-            continue;
-        }
-        auto end = i;
-        while (end < text.size() && !iswspace(text[end]))
-        {
-            end++;
-        }
-        auto first = i, last = end;
-        while (first < last && wcschr(L"([{<\"'", text[first]))
-        {
-            first++;
-        }
-        while (last > first && wcschr(L")]}>\"'.,;:!?", text[last - 1]))
-        {
-            last--;
-        }
-        auto word = text.substr(first, last - first);
-        auto starts = [&](wchar_t const *with)
-        { return !_wcsnicmp(word.c_str(), with, wcslen(with)); };
-        auto at = word.find(L'@');
-        if ((starts(L"http://") || starts(L"https://")) && word.size() > 10)
-        {
-            result.push_back({first, word.size(), word});
-        }
-        else if (starts(L"www.") && word.size() > 7)
-        {
-            result.push_back({first, word.size(), L"http://" + word});
-        }
-        else if (at != std::wstring::npos && at > 0 && word.find(L'.', at) > at + 1 &&
-                 word.find(L'.', at) < word.size() - 1)
-        {
-            result.push_back({first, word.size(), L"mailto:" + word});
-        }
-        else if (iswdigit(word.empty() ? L' ' : word[0]) || starts(L"+") || text[i] == L'(')
-        {
-            //
-            // A number may be written in several groups.
-            //
-            auto stop = i;
-            while (stop < text.size() && (iswdigit(text[stop]) || wcschr(L"+()-. ", text[stop])))
+        case Recognizer::Kind::Email:
+            uri = L"mailto:" + found.value;
+            break;
+        case Recognizer::Kind::Url:
+            uri = _wcsnicmp(found.value.c_str(), L"http://", 7) &&
+                          _wcsnicmp(found.value.c_str(), L"https://", 8)
+                      ? L"http://" + found.value
+                      : found.value;
+            break;
+        case Recognizer::Kind::Address:
+            uri = L"bingmaps:?where=" + escape(found.value);
+            break;
+        case Recognizer::Kind::Phone:
+            uri = L"tel:" + found.value;
+            break;
+        case Recognizer::Kind::Event:
+            uri = L"outlookcal:addevent?start=" + found.start;
+            if (!found.subject.empty())
             {
-                stop++;
+                uri += L"&subject=" + escape(found.subject);
             }
-            while (stop > i && !iswdigit(text[stop - 1]))
+            if (!found.location.empty())
             {
-                stop--;
+                uri += L"&location=" + escape(found.location);
             }
-            auto number = text.substr(i, stop - i);
-            auto digits = OnlyDigits(number).size();
-            auto whole = stop == text.size() || !iswalnum(text[stop]);
-            if (whole && digits >= 7 && digits <= 15 && number.find(L"..") == std::wstring::npos)
-            {
-                result.push_back({i, stop - i, L"tel:" + OnlyDigits(number)});
-                end = stop;
-            }
+            break;
         }
-        i = end;
+        Note((L"link " + uri).c_str());
+        result.push_back({found.from, found.length, uri});
     }
     return result;
 }
 
 void
 FillText(WUXC::RichTextBlock ^block,
-         std::wstring const &text,
+         std::wstring const &from,
+         long long time,
          WUX::Media::Brush ^foreground)
 {
     using namespace WUX::Documents;
+    auto text = Compose(from);
     if (foreground)
     {
         block->Foreground = foreground;
@@ -204,7 +221,7 @@ FillText(WUXC::RichTextBlock ^block,
         }
     };
     size_t done = 0;
-    for (auto &link : FindLinks(text))
+    for (auto &link : FindLinks(text, time))
     {
         plain(done, link.from);
         done = link.from + link.length;

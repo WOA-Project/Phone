@@ -64,8 +64,9 @@ class Reader
            std::wstring const &language);
     ~Reader();
 
-    std::vector<Found> Read(std::wstring const &text,
-                            SYSTEMTIME const &now) const;
+    std::vector<Found>
+    Read(std::wstring const &text,
+         SYSTEMTIME const &now) const;
 
   private:
     std::vector<std::unique_ptr<Model>> m_models;

@@ -38,10 +38,8 @@ struct Named
 };
 
 constexpr Named Kinds[] = {
-    {"Email", Kind::Email},
-    {"URL", Kind::Url},
-    {"PostalAddress", Kind::Address},
-    {"PhoneNumber", Kind::Phone},
+    {"Email", Kind::Email},           {"URL", Kind::Url},
+    {"PostalAddress", Kind::Address}, {"PhoneNumber", Kind::Phone},
     {"CalendarEvent", Kind::Event},
 };
 } // namespace
