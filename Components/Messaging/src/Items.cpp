@@ -33,20 +33,27 @@ KnownPeople()
 
 Routine Description:
 
-    With one SIM the bubbles have the colour of the theme, with more every line has its own.
+    With one SIM the bubbles have the colour of the theme, with more every line has its own. What
+    was sent is paler than what came in, but only in dark: its text is white.
 
 --*/
 
 WUX::Media::Brush ^
 LineBrush(std::wstring const &line,
-          wchar_t const *otherwise)
+          wchar_t const *otherwise,
+          bool sent)
 {
     auto found = FindLine(line);
     if (CurrentLines().size() < 2 || !found || !found->colored)
     {
         return Resource<WUX::Media::Brush>(otherwise);
     }
-    return ref new WUX::Media::SolidColorBrush(found->color);
+    auto color = found->color;
+    if (sent && WUX::Application::Current->RequestedTheme == WUX::ApplicationTheme::Dark)
+    {
+        color.A = static_cast<unsigned char>(255 * 0.4f);
+    }
+    return ref new WUX::Media::SolidColorBrush(color);
 }
 
 std::wstring

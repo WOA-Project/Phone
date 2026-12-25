@@ -286,6 +286,33 @@ ref class PassConverter sealed : WUXD::IValueConverter
     }
 };
 
+//
+// The colour of the text of a message that came in or, with the parameter "not", was sent.
+//
+ref class DirectionToColorConverter sealed : WUXD::IValueConverter
+{
+  internal:
+    DirectionToColorConverter()
+    {
+    }
+
+  public:
+    virtual Object ^
+    Convert(Object ^value,
+            WUXI::TypeName,
+            Object ^parameter,
+            String ^);
+
+    virtual Object ^
+    ConvertBack(Object ^value,
+                WUXI::TypeName,
+                Object ^,
+                String ^)
+    {
+        return value;
+    }
+};
+
 // clang-format off
 ref class AttachedText sealed
 {

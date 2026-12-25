@@ -231,6 +231,9 @@ ref class Entry sealed
     std::function<void(Entry ^)> show;
     std::function<void()> cancel; // what a gesture on the item has begun
     bool hooked = false;          // its handlers are there
+    bool hookedSwipe = false;     // the same for the field of a swipe
+    bool swiping = false;         // a finger moves it, or it is about to go
+    bool swiped = false;          // far enough to delete
     bool shownContents = false;
     bool shownTransfer = false;
     void

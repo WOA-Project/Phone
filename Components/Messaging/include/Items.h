@@ -196,5 +196,6 @@ EventText(Message const &message); // empty: it is not about who is in a group
 
 WUX::Media::Brush ^
 LineBrush(std::wstring const &line,
-          wchar_t const *otherwise);
+          wchar_t const *otherwise,
+          bool sent = false);
 } // namespace Microsoft::Apps::Messaging

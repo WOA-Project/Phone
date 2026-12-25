@@ -176,11 +176,67 @@ ConversationList::Show(Entry ^entry)
     SetName(entry->container, Str(spoken));
 }
 
+//
+// How far a finger has to move for the item to be deleted: a third of the item, but no more than
+// this. The field behind the finger starts a little earlier.
+//
+constexpr double SwipeMost = 67.2;
+constexpr double SwipeShare = 0.33;
+constexpr double SwipeStart = 16;
+
+static double
+SwipeNeeded(double width)
+{
+    return (std::min)(width * SwipeShare, SwipeMost);
+}
+
 /*++
 
 Routine Description:
 
-    A swipe to the left deletes. The red field behind the item has its own animations in the page.
+    Puts the red field of a swipe away.
+
+--*/
+
+static void
+EndSwipe(Entry ^entry)
+{
+    if (!entry->swiping)
+    {
+        return; // asking for the field would make it
+    }
+    entry->swiping = entry->swiped = false;
+    entry->container->IsHitTestVisible = true;
+    if (auto indicator = Named<WUXC::Grid>(entry->root, L"DeleteIndicator"))
+    {
+        indicator->Width = 0;
+    }
+}
+
+static void
+PlaySwipe(WUX::FrameworkElement ^indicator,
+          wchar_t const *name,
+          double to)
+{
+    auto story = Named<WUX::Media::Animation::Storyboard>(indicator, name);
+    if (!story)
+    {
+        return;
+    }
+    if (auto move =
+            dynamic_cast<WUX::Media::Animation::DoubleAnimation ^>(story->Children->GetAt(0)))
+    {
+        move->To = ref new Platform::Box<double>(to);
+    }
+    story->Begin();
+}
+
+/*++
+
+Routine Description:
+
+    A finger that moves to the left deletes. The red field behind the item, its line and its
+    animations are in the page.
 
 --*/
 
@@ -191,24 +247,32 @@ ConversationList::Prepare(Entry ^entry)
     root->ManipulationMode =
         WUX::Input::ManipulationModes::TranslateX | WUX::Input::ManipulationModes::System;
     Platform::WeakReference weak(this), row(entry);
-    auto rest = [row]
-    {
-        auto entry = row.Resolve<Entry>();
-        if (!entry)
+    root->SizeChanged += ref new WUX::SizeChangedEventHandler(
+        [row](Object ^, WUX::SizeChangedEventArgs ^args)
         {
-            return;
-        }
-        if (auto indicator = Named<WUXC::Grid>(entry->root, L"DeleteIndicator"))
-        {
-            indicator->Width = 0;
-        }
-    };
-    root->ManipulationDelta += ref new WUX::Input::ManipulationDeltaEventHandler(
-        [weak, row](Object ^, ManipulationDeltaRoutedEventArgs ^args)
+            auto entry = row.Resolve<Entry>();
+            if (!entry)
+            {
+                return;
+            }
+            if (auto info = Named<WUXC::Grid>(entry->root, L"ConversationItemInfoGrid"))
+            {
+                info->Width = (std::max)(0.0, args->NewSize.Width - 4.0);
+            }
+            if (entry->swiping)
+            {
+                Named<WUXC::Grid>(entry->root, L"DeleteIndicator")->MaxWidth =
+                    args->NewSize.Width + SwipeStart;
+            }
+        });
+    root->ManipulationStarted += ref new WUX::Input::ManipulationStartedEventHandler(
+        [weak, row](Object ^, WUX::Input::ManipulationStartedRoutedEventArgs ^args)
         {
             auto entry = row.Resolve<Entry>();
             auto self = weak.Resolve<ConversationList>();
-            if (!entry || !self || self->list->SelectionMode != WUXC::ListViewSelectionMode::None)
+            if (!entry || !self || entry->swiping ||
+                args->PointerDeviceType != Windows::Devices::Input::PointerDeviceType::Touch ||
+                self->list->SelectionMode != WUXC::ListViewSelectionMode::None)
             {
                 return;
             }
@@ -217,28 +281,115 @@ ConversationList::Prepare(Entry ^entry)
             {
                 return;
             }
-            if (auto label = Named<WUXC::TextBlock>(entry->root, L"DeleteIndicatorLabel"))
+            if (auto menu = self->p.Get<WUXC::MenuFlyout>(8))
             {
-                label->Text = Text(L"ConversationItem_DeleteIndicatorLabel");
+                menu->Hide();
             }
-            auto moved = args->Cumulative.Translation.X * (IsRightToLeft() ? -1 : 1);
-            indicator->Width = (std::max)(0.0f, -moved);
-            args->Handled = true;
+            for (auto name : {L"HideDeleteIndicator", L"MoveToBeDeleted", L"MoveNotToBeDeleted"})
+            {
+                if (auto story = Named<WUX::Media::Animation::Storyboard>(indicator, name))
+                {
+                    story->Stop(); // or it holds on to the widths
+                }
+            }
+            indicator->Width = 0;
+            entry->swiping = true;
+            entry->swiped = false;
+            indicator->MaxWidth = entry->root->ActualWidth + SwipeStart;
+            PutText(indicator, L"DeleteIndicatorLabel",
+                    Std(Text(L"ConversationItem_DeleteIndicatorLabel")));
+            if (entry->hookedSwipe)
+            {
+                return;
+            }
+            entry->hookedSwipe = true;
+            if (auto story = Named<WUX::Media::Animation::Storyboard>(indicator, L"AnimateDelete"))
+            {
+                story->Completed += ref new WF::EventHandler<Object ^>(
+                    [weak, row](Object ^sender, Object ^)
+                    {
+                        safe_cast<WUX::Media::Animation::Storyboard ^>(sender)->Stop();
+                        auto entry = row.Resolve<Entry>();
+                        auto self = weak.Resolve<ConversationList>();
+                        if (!entry || !entry->swiping)
+                        {
+                            return;
+                        }
+                        EndSwipe(entry);
+                        if (self && entry->item)
+                        {
+                            self->Delete({safe_cast<ConversationItem ^>(entry->item)});
+                        }
+                    });
+            }
         });
-    root->ManipulationCompleted += ref new WUX::Input::ManipulationCompletedEventHandler(
-        [weak, row, rest](Object ^, ManipulationCompletedRoutedEventArgs ^args)
+    root->ManipulationDelta += ref new WUX::Input::ManipulationDeltaEventHandler(
+        [row](Object ^, ManipulationDeltaRoutedEventArgs ^args)
         {
             auto entry = row.Resolve<Entry>();
-            auto self = weak.Resolve<ConversationList>();
-            auto moved = args->Cumulative.Translation.X * (IsRightToLeft() ? -1 : 1);
-            rest();
-            if (entry && self && entry->item && -moved > entry->root->ActualWidth / 3 &&
-                self->list->SelectionMode == WUXC::ListViewSelectionMode::None)
+            if (!entry || !entry->swiping)
             {
-                self->Delete({safe_cast<ConversationItem ^>(entry->item)});
+                return;
+            }
+            auto indicator = Named<WUXC::Grid>(entry->root, L"DeleteIndicator");
+            auto line = Named<WUX::Shapes::Line>(indicator, L"FillLine");
+            auto width = indicator->Width - args->Delta.Translation.X * (IsRightToLeft() ? -1 : 1);
+            if (width < 0 || args->Position.X > indicator->MaxWidth)
+            {
+                indicator->Width = 0;
+                if (line)
+                {
+                    line->Width = 0;
+                }
+                entry->swiped = false;
+                return;
+            }
+            indicator->Width = width;
+            auto needed = SwipeNeeded(entry->root->ActualWidth);
+            auto before = entry->swiped;
+            entry->swiped = width - SwipeStart > needed;
+            if (entry->swiped != before)
+            {
+                PlaySwipe(indicator, entry->swiped ? L"MoveToBeDeleted" : L"MoveNotToBeDeleted",
+                          entry->swiped ? needed / 2 : needed / 2 + 10);
+            }
+            else if (!entry->swiped && line)
+            {
+                line->Width = width / 2;
             }
         });
-    entry->cancel = rest;
+    root->ManipulationCompleted += ref new WUX::Input::ManipulationCompletedEventHandler(
+        [row](Object ^, ManipulationCompletedRoutedEventArgs ^)
+        {
+            auto entry = row.Resolve<Entry>();
+            if (!entry || !entry->swiping)
+            {
+                return;
+            }
+            auto indicator = Named<WUXC::Grid>(entry->root, L"DeleteIndicator");
+            auto story = Named<WUX::Media::Animation::Storyboard>(
+                indicator, entry->swiped ? L"AnimateDelete" : L"HideDeleteIndicator");
+            if (entry->swiped)
+            {
+                indicator->Width = indicator->MaxWidth;
+                entry->container->IsHitTestVisible = false;
+            }
+            else
+            {
+                entry->swiping = false;
+            }
+            if (story)
+            {
+                story->Begin();
+            }
+        });
+    entry->cancel = [row]
+    {
+        if (auto entry = row.Resolve<Entry>())
+        {
+            EndSwipe(entry);
+        }
+    };
 }
 
 void

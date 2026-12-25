@@ -197,7 +197,7 @@ Classes()
         {L"Microsoft.Apps.Messaging.Controls.BooleanToSkinToneColorConverter", object,
          MAKE(PassConverter)},
         {L"Microsoft.Apps.Messaging.Controls.DirectionToColorConverter", object,
-         MAKE(PassConverter)},
+         MAKE(DirectionToColorConverter)},
         {L"Microsoft.Apps.Messaging.Controls.ComposeHeader", user, MAKE(People::ComposeHeader)},
         CONTROL(RecipientListView, list),
         CONTROL(PhoneNumberListView, list),

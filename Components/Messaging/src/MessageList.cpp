@@ -337,8 +337,9 @@ MessageList::ShowItem(Entry ^entry)
                                                             : L"MessageItemStatusTextBrush");
     if (auto bubble = Named<WUXC::Grid>(root, L"BubbleContainer"))
     {
-        bubble->Background = LineBrush(item->data.line, incoming ? L"DefaultMessageIncomingBrush"
-                                                                 : L"DefaultMessageOutgoingBrush");
+        bubble->Background = LineBrush(
+            item->data.line,
+            incoming ? L"DefaultMessageIncomingBrush" : L"DefaultMessageOutgoingBrush", !incoming);
     }
     if (IsHighContrast())
     {

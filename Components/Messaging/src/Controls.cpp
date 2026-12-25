@@ -70,6 +70,19 @@ ObjectToVisibilityConverter::ConvertBack(Object ^,
 }
 
 Object ^
+DirectionToColorConverter::Convert(Object ^value,
+                                   WUXI::TypeName,
+                                   Object ^parameter,
+                                   String ^)
+{
+    auto flag = dynamic_cast<Platform::IBox<bool> ^>(value);
+    auto incoming = flag && flag->Value;
+    return Resource<WUX::Media::Brush>(incoming != IsInverted(parameter)
+                                           ? L"IncomingMessageItemTextTextBrush"
+                                           : L"MessageItemTextTextBrush");
+}
+
+Object ^
 BooleanInverter::Convert(Object ^value,
                          WUXI::TypeName,
                          Object ^,
