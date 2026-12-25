@@ -4,7 +4,7 @@ The Windows 10 Messaging app, now for ARM64.
 
 <img src="../../Screenshots/messaging.png" alt="The Messaging app">
 
-It has your conversations, group messages, pictures, videos, voice notes, contacts and drawings. You can search, forward and mute, and answer straight from a notification. It works with two SIMs, and other apps can share to it or open a new message with an `sms:` link.
+It has your conversations, group messages, pictures, videos, voice notes, contacts and drawings. You can search, forward and mute, and answer straight from a notification. Dates, addresses, phone numbers and links in a message can be tapped. It works with two SIMs, and other apps can share to it or open a new message with an `sms:` link.
 
 If your operator offers RCS chat, the app uses it by itself: you see when somebody is typing and when your message was read, and you can send bigger files and write in groups. For everybody else it sends normal texts. To choose yourself, hold down the send button.
 
@@ -24,6 +24,6 @@ Messages go through the SIM card of your device, so the [mobile networking servi
 
 To make an installable package:
 
-    .\Package.ps1 -Certificate <your certificate.pfx> -Version 1.2.1.0
+    .\Package.ps1 -Certificate <your certificate.pfx> -Version 1.3.0.0
 
 The package ends up in `build\package`.
