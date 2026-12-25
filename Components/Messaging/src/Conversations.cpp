@@ -138,8 +138,23 @@ ConversationList::Show(Entry ^entry)
             part->Visibility = ToVisibility(visible);
         }
     };
-    show(L"UnreadIndicator", unread);
-    show(L"CurrentIndicator", item->current && Go().isWide && Go().isWide());
+    auto current = item->current && Go().isWide && Go().isWide();
+    show(L"CurrentIndicator", current);
+    if (auto grid = dynamic_cast<WUXC::Grid ^>(root))
+    {
+        grid->Background = Resource<WUX::Media::Brush>(
+            current ? L"SelectedConversationItemBackgroundBrush"
+                    : L"UnselectedConversaionItemBackgroundBrush"); // the name is spelled so
+    }
+    //
+    // The page leaves these to the code. Its mark for unread messages is only for a list of nothing
+    // but pictures.
+    //
+    root->MinHeight = item->LineName().empty() ? 82 : 100;
+    if (auto grid = Named<WUXC::Grid>(root, L"PersonPictureGrid"))
+    {
+        grid->Margin = WUX::Thickness{12, 12, 12, 12};
+    }
     show(L"MutedBackgroundEllipse", item->data.muted);
     if (auto grid = Named<WUXC::Panel>(root, L"PersonPictureGrid"))
     {
