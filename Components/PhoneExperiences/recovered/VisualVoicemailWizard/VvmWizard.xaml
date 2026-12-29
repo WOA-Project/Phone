@@ -1,0 +1,87 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:VisualVoicemail.VisualVoicemailWizard"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="VisualVoicemail.VisualVoicemailWizard.VvmWizard"
+    x:ConnectionId="1">
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <StackPanel>
+            <StackPanel.Resources>
+                <Storyboard x:Key="EnterStoryboard" x:Name="EnterStoryboard" x:ConnectionId="7">
+                    <FadeOutThemeAnimation Storyboard.TargetName="SetupTitle" />
+                    <FadeOutThemeAnimation Storyboard.TargetName="SetupInstructions" />
+                    <FadeOutThemeAnimation Storyboard.TargetName="VvmSkipInstructions" />
+                </Storyboard>
+            </StackPanel.Resources>
+        </StackPanel>
+        <StackPanel>
+            <TextBlock
+                x:Name="SetupTitle"
+                Margin="10,10,0,20"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                x:ConnectionId="6"
+                TextWrapping="Wrap" />
+            <TextBlock
+                x:Uid="/Resources/SetupInstructions"
+                Margin="10,0,10,20"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                AutomationProperties.AutomationId="SetupInstructionsText"
+                TextWrapping="Wrap" />
+            <TextBlock
+                x:Uid="/Resources/VvmSkipInstructions"
+                Margin="10,0,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                AutomationProperties.AutomationId="VvmSkipInstructionsText"
+                TextWrapping="Wrap" />
+        </StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <AppBarButton
+                x:Uid="/Resources/SetupCommand"
+                Width="NaN"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Bottom"
+                x:ConnectionId="2"
+                AutomationProperties.AutomationId="SetupCommandButton"
+                Background="#FF808080" />
+            <AppBarButton
+                x:Uid="/Resources/SkipCommand"
+                Grid.Column="2"
+                Width="NaN"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Bottom"
+                x:ConnectionId="3"
+                AutomationProperties.AutomationId="SkipCommandButton"
+                Background="#FF808080" />
+            <ProgressBar
+                x:Name="VvmProgressBar"
+                Grid.ColumnSpan="3"
+                Margin="40,0,40,0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Center"
+                x:ConnectionId="4"
+                Foreground="#FF0000FF"
+                IsIndeterminate="True"
+                Visibility="Collapsed" />
+            <TextBlock
+                x:Name="VvmWizardWaitMessage"
+                x:Uid="/Resources/VvmWizardWait"
+                Grid.ColumnSpan="3"
+                Margin="0,40,0,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                x:ConnectionId="5"
+                TextWrapping="Wrap"
+                Visibility="Collapsed" />
+        </Grid>
+    </Grid>
+</Page>

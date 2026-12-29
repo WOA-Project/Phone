@@ -1,0 +1,54 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:VisualVoicemail.VisualVoicemailWizard"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="VisualVoicemail.VisualVoicemailWizard.VvmWizardDone">
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <StackPanel>
+            <TextBlock
+                x:Uid="/Resources/SetupDoneTitle"
+                Margin="10,10,0,20"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                TextWrapping="Wrap" />
+            <TextBlock
+                x:Uid="/Resources/SetupDoneInstructions"
+                Margin="10,0,10,20"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                AutomationProperties.AutomationId="SetupDoneInstructionsText"
+                TextWrapping="Wrap" />
+            <TextBlock
+                x:Uid="/Resources/SetupDoneChangeGreetingOrPassword"
+                Margin="10,0,10,20"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                AutomationProperties.AutomationId="SetupDoneChangeGreetingOrPasswordText"
+                TextWrapping="Wrap" />
+            <Button
+                x:Uid="/Resources/callVoicemailButton"
+                Margin="10,0,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                x:ConnectionId="3"
+                AutomationProperties.AutomationId="CallVoicemailButton" />
+        </StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <AppBarButton
+                x:Uid="/Resources/DoneCommand"
+                Width="NaN"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Bottom"
+                x:ConnectionId="2"
+                AutomationProperties.AutomationId="DoneCommandButton"
+                Background="#FF808080" />
+        </Grid>
+    </Grid>
+</Page>

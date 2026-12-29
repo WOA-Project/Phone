@@ -18,13 +18,27 @@ Environment:
 #include "Main.h"
 #include "Audio Syncing Controller.h"
 #include "Data Management Controller.h"
-#include "RILInit.h"
 #include "Utilities.h"
+#include "ModemWait.h" // CELLMANAGER-UPDATE: was CellManager.h, CellManagerServer.h
 #include <iostream>
 
 AudioSyncingController audioSyncingController;
 DataManagementController dataManagementController;
-RILInit rilInit;
+
+bool
+IsBuild18912OrGreater()
+{
+    typedef NTSTATUS(WINAPI * FRtlGetVersion)(LPOSVERSIONINFOEXW);
+
+    HMODULE hNtdll = GetModuleHandle(L"ntdll.dll");
+    FRtlGetVersion RtlGetVersion = (FRtlGetVersion)GetProcAddress(hNtdll, "RtlGetVersion");
+
+    OSVERSIONINFOEXW v = {0};
+    v.dwOSVersionInfoSize = sizeof(OSVERSIONINFOEXW);
+    RtlGetVersion(&v);
+
+    return v.dwBuildNumber >= 18912;
+}
 
 /*++
 
@@ -187,9 +201,18 @@ ServiceWorkerThread(LPVOID lpParam)
     {
         std::cout << "ServiceWorkerThread -> audioSyncingController.Initialize" << std::endl;
         audioSyncingController.Initialize();
-
-        std::cout << "ServiceWorkerThread -> rilInit.Initialize" << std::endl;
-        rilInit.Initialize(g_ServiceStopEvent);
+        
+        //
+        // WwanSvc of older versions of Windows does all of this by itself
+        //
+        if (IsBuild18912OrGreater())
+        {
+            if (!WaitForModem(g_ServiceStopEvent == INVALID_HANDLE_VALUE ? NULL : g_ServiceStopEvent))
+            {
+                return HRESULT_FROM_WIN32(ERROR_NOT_READY);
+            }
+            // CELLMANAGER-UPDATE end
+        }
 
         std::cout << "ServiceWorkerThread -> dataManagementController.Initialize" << std::endl;
         dataManagementController.Initialize(g_ServiceStopEvent);
@@ -201,7 +224,6 @@ ServiceWorkerThread(LPVOID lpParam)
         {
         }
 
-        rilInit.DeInitialize();
         audioSyncingController.DeInitialize();
     }
     catch (...)

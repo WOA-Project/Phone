@@ -1,0 +1,85 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:WindowsInternal.ComposableShell.Experiences.Calling.EmergencyDialerApp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="WindowsInternal.ComposableShell.Experiences.Calling.EmergencyDialerApp.MainPage"
+    x:ConnectionId="1">
+    <Page.Resources>
+        <ResourceDictionary Source="EmergencyDialerResources.xaml" />
+    </Page.Resources>
+    <Grid AutomationProperties.AutomationId="EmergencyDialer">
+        <ContentDialog x:Name="alertDialog" x:Uid="/Resources/AlertDialog" x:ConnectionId="2" />
+        <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid Margin="10,6,10,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    x:Uid="/Resources/CancelButton"
+                    x:ConnectionId="9"
+                    AutomationProperties.AutomationId="CancelButton"
+                    Style="{StaticResource BaseButtonStyle}" />
+                <TextBlock
+                    x:Uid="/Resources/EmergencyCallsOnlyBlock"
+                    Grid.Column="1"
+                    AutomationProperties.AutomationId="EmergencyCallsOnlyBlock"
+                    Style="{StaticResource EmergencyCallsOnlyBlockStyle}" />
+            </Grid>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="50" />
+                </Grid.ColumnDefinitions>
+                <ScrollViewer
+                    x:Name="accumulatorScrollViewer"
+                    Grid.Column="0"
+                    x:ConnectionId="6"
+                    Style="{StaticResource AccumulatorScrollerStyle}">
+                    <TextBlock
+                        x:ConnectionId="8"
+                        AutomationProperties.AutomationId="AccumulatorText"
+                        Style="{StaticResource AccumulatorBlockStyle}" />
+                </ScrollViewer>
+                <Button
+                    Grid.Column="1"
+                    x:ConnectionId="7"
+                    AutomationProperties.AutomationId="BackspaceButton"
+                    Style="{StaticResource BackspaceButtonStyle}">
+                    <FontIcon
+                        FontFamily="{StaticResource CallsGlyphFont}"
+                        FontSize="20"
+                        Glyph="{StaticResource BackspaceGlyph}" />
+                </Button>
+            </Grid>
+            <Grid Grid.Row="3" Style="{StaticResource KeypadGridStyle}">
+                <local:Keypad x:Name="keypad" x:ConnectionId="5" Style="{StaticResource KeypadStyle}" />
+            </Grid>
+            <StackPanel Orientation="Horizontal">
+                <local:GlyphButton
+                    x:Uid="/Resources/CallWithRealTimeTextButton"
+                    Grid.Row="4"
+                    x:ConnectionId="3"
+                    AutomationProperties.AutomationId="CallWithRealTimeTextButton"
+                    Glyph="{StaticResource CallWithRealTimeTextGlyph}"
+                    Style="{StaticResource CallWithRealTimeTextButtonStyle}" />
+                <local:GlyphButton
+                    x:Uid="/Resources/CallButton"
+                    Grid.Row="4"
+                    x:ConnectionId="4"
+                    AutomationProperties.AutomationId="CallButton"
+                    Glyph="{StaticResource CallGlyph}"
+                    Style="{StaticResource CallButtonStyle}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

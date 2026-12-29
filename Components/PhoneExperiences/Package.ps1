@@ -3,12 +3,12 @@
     Packs each app of the native folder into an .msix, then unpacks it again and compares every file.
 
 .DESCRIPTION
-    The programs, pages and texts are the original files; the manifest and two pages are changed in the package, as
-    described below. Build.ps1 has to run first. Nothing is installed.
+    Take the executables, pages and localized resources directly from the original packages.
+    Adapt the manifest for desktop activation and add the voicemail libraries. Run Build.ps1 first.
 
 .PARAMETER PhoneOm
-    The PhoneOm.dll for the voicemail wizard, by default the one that Shared\PhoneOm built. CellularLineAdapter.dll on
-    the device has to be built from the same source.
+    The PhoneOm.dll for the voicemail wizard, by default the one that Shared\PhoneOm built. LineFactoryShim.dll of
+    the line packages on the device has to be built from the same source.
 
 .PARAMETER Certificate
     A .pfx without a password that signs the packages. Its subject becomes the publisher. The certificate stores stay as
@@ -19,7 +19,7 @@ param(
     [string]$PhoneOm = "$PSScriptRoot\..\..\Shared\PhoneOm\build\ARM64\Release\PhoneOm.dll",
     [string]$Certificate,
     [string]$Publisher = 'CN=Placeholder',
-    [version]$Version = '1.0.3.0',
+    [version]$Version = '1.0.6.3',
     [string]$Modules = "$PSScriptRoot\native",
     [string]$Destination = "$PSScriptRoot\build\package",
     [string]$Configuration = 'Release'
@@ -154,7 +154,7 @@ function Convert-Manifest
         'SimSecUX'
         {
             # ms-oobenetwork belongs to the network page of Windows setup on desktop. The page does not read the address
-            # anyway, only the arguments of a normal start. InCallHost starts it that way.
+            # anyway, only the arguments of a normal start. ShellHost starts it that way.
             [void]$application.RemoveChild($application.Extensions)
         }
         'EmergencyDialerApp'
@@ -206,6 +206,7 @@ foreach ($app in 'SimSecUX', 'SimToolkit', 'VisualVoicemailWizard', 'EmergencyDi
         # See src\PhoneUtil.cpp.
         $files['PhoneUtil.dll'] = (Resolve-Path "$PSScriptRoot\build\ARM64\$Configuration\PhoneUtil.dll").Path
     }
+
     if ($app -eq 'EmergencyDialerApp')
     {
         Repair-DialerPage $files['resources.pri'] "$work\$app.pri"

@@ -1,0 +1,120 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:SimSecUx"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SimSecUx.Keypad"
+    FlowDirection="LeftToRight">
+    <UserControl.Resources>
+        <ResourceDictionary Source="../KeypadResources.xaml" />
+    </UserControl.Resources>
+    <Grid MaxWidth="384" AutomationProperties.AutomationId="Keypad">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <local:KeypadButton
+            x:Uid="/Resources/KeypadButton_1"
+            Grid.Row="0"
+            Grid.Column="0"
+            x:ConnectionId="2"
+            AutomationProperties.AutomationId="Keypad1Button"
+            PrimaryContent="1"
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            x:Uid="/Resources/KeypadButton_2"
+            Grid.Row="0"
+            Grid.Column="1"
+            x:ConnectionId="3"
+            AutomationProperties.AutomationId="Keypad2Button"
+            PrimaryContent="2"
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            x:Uid="/Resources/KeypadButton_3"
+            Grid.Row="0"
+            Grid.Column="2"
+            x:ConnectionId="4"
+            AutomationProperties.AutomationId="Keypad3Button"
+            PrimaryContent="3"
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            x:Uid="/Resources/KeypadButton_4"
+            Grid.Row="1"
+            Grid.Column="0"
+            x:ConnectionId="5"
+            AutomationProperties.AutomationId="Keypad4Button"
+            PrimaryContent="4"
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            x:Uid="/Resources/KeypadButton_5"
+            Grid.Row="1"
+            Grid.Column="1"
+            x:ConnectionId="6"
+            AutomationProperties.AutomationId="Keypad5Button"
+            PrimaryContent="5"
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            x:Uid="/Resources/KeypadButton_6"
+            Grid.Row="1"
+            Grid.Column="2"
+            x:ConnectionId="7"
+            AutomationProperties.AutomationId="Keypad6Button"
+            PrimaryContent="6"
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            x:Uid="/Resources/KeypadButton_7"
+            Grid.Row="2"
+            Grid.Column="0"
+            x:ConnectionId="8"
+            AutomationProperties.AutomationId="Keypad7Button"
+            PrimaryContent="7"
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            x:Uid="/Resources/KeypadButton_8"
+            Grid.Row="2"
+            Grid.Column="1"
+            x:ConnectionId="9"
+            AutomationProperties.AutomationId="Keypad8Button"
+            PrimaryContent="8"
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            x:Uid="/Resources/KeypadButton_9"
+            Grid.Row="2"
+            Grid.Column="2"
+            x:ConnectionId="10"
+            AutomationProperties.AutomationId="Keypad9Button"
+            PrimaryContent="9"
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            Grid.Row="3"
+            Grid.Column="0"
+            x:ConnectionId="11"
+            AutomationProperties.AutomationId="KeypadStarButton"
+            IsEnabled="False"
+            PrimaryContent=""
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            x:Uid="/Resources/KeypadButton_0"
+            Grid.Row="3"
+            Grid.Column="1"
+            x:ConnectionId="12"
+            AutomationProperties.AutomationId="Keypad0Button"
+            PrimaryContent="0"
+            Style="{StaticResource KeypadButtonStyle}" />
+        <local:KeypadButton
+            Grid.Row="3"
+            Grid.Column="2"
+            x:ConnectionId="13"
+            AutomationProperties.AutomationId="KeypadCancelButton"
+            PrimaryContent="Cancel"
+            Style="{StaticResource KeypadButtonStyle}" />
+    </Grid>
+</UserControl>

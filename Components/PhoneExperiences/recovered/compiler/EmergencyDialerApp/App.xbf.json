@@ -1,0 +1,37 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "5c9faa16464258e2b2afd1b14c5f00376c2ed6d1ad1fdf838797141bef16388e",
+  "Expected": "15a614c3e7bb38146557a2d8ed0f96d99f0fb25d212106ddadf66a3dd4808046",
+  "SourceStamp": "3138414333304546354636304144424643343444353636303341394537394242000000000004A20092F3032B0606008F46444241444544413446363534453841",
+  "Metadata": {
+    "Strings": [
+      0,
+      1
+    ],
+    "Assemblies": [],
+    "TypeNamespaces": [],
+    "Types": [],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 20,
+      "Offsets": [
+        0,
+        7,
+        16,
+        19
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

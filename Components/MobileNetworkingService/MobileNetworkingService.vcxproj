@@ -39,59 +39,31 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <AdditionalLibraryDirectories>$(ComponentDir)native;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>mincore.lib;mincore_downlevel.lib;ntdll.lib;wwapi.lib;rilproxy.lib;rpcrt4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>mincore.lib;mincore_downlevel.lib;ntdll.lib;wwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <!-- The functions come from the API sets of mincore.lib, as on the phone. -->
       <IgnoreSpecificDefaultLibraries>kernel32.lib</IgnoreSpecificDefaultLibraries>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\Audio Syncing Controller.cpp" />
-    <ClCompile Include="src\CellManager.cpp" />
-    <ClCompile Include="src\CellManagerMessages.cpp" />
-    <ClCompile Include="src\CellManagerNetwork.cpp" />
-    <ClCompile Include="src\CellManagerRequests.cpp" />
-    <ClCompile Include="src\CellManagerServer.cpp" />
-    <ClCompile Include="src\CellManagerSim.cpp" />
-    <ClCompile Include="$(IntDir)CellManagerRpc_s.c" />
-    <ClCompile Include="src\CellMessages.cpp" />
     <ClCompile Include="src\Data Management Controller.cpp" />
     <ClCompile Include="src\Main.cpp" />
-    <ClCompile Include="src\RILInit.cpp" />
+    <!-- CELLMANAGER-UPDATE: new. The Cell* sources, rilapi*, CellManagerRpc.idl and rilproxy.lib are gone. -->
+    <ClCompile Include="src\ModemWait.cpp" />
     <ClCompile Include="src\Topology Telephony Controller.cpp" />
     <ClCompile Include="src\Utilities.cpp" />
     <ClCompile Include="src\pch.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Audio Syncing Controller.h" />
-    <ClInclude Include="include\CellManager.h" />
-    <ClInclude Include="include\CellManagerData.h" />
-    <ClInclude Include="include\CellManagerServer.h" />
-    <ClInclude Include="include\CellMessages.h" />
-    <ClInclude Include="include\CellStates.h" />
     <ClInclude Include="include\Data Management Controller.h" />
     <ClInclude Include="include\Main.h" />
-    <ClInclude Include="include\RILInit.h" />
+    <ClInclude Include="include\ModemWait.h" />
     <ClInclude Include="include\Topology Telephony Controller.h" />
     <ClInclude Include="include\Utilities.h" />
     <ClInclude Include="include\Wwapi.h" />
     <ClInclude Include="include\pch.h" />
     <ClInclude Include="include\resource.h" />
-    <ClInclude Include="include\rilapi.h" />
-    <ClInclude Include="include\rilapitypes.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="include\rilapitypes.idl" />
-  </ItemGroup>
-  <ItemGroup>
-    <Midl Include="include\CellManagerRpc.idl">
-      <TargetEnvironment>ARM64</TargetEnvironment>
-      <OutputDirectory>$(IntDir)</OutputDirectory>
-      <HeaderFileName>CellManagerRpc.h</HeaderFileName>
-      <ServerStubFile>CellManagerRpc_s.c</ServerStubFile>
-      <GenerateClientFiles>None</GenerateClientFiles>
-      <GenerateTypeLibrary>false</GenerateTypeLibrary>
-      <AdditionalOptions>/app_config %(AdditionalOptions)</AdditionalOptions>
-    </Midl>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

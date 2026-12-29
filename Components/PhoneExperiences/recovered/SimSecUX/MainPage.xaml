@@ -1,0 +1,81 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:SimSecUx"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SimSecUx.MainPage"
+    x:ConnectionId="1">
+    <Page.Resources>
+        <ResourceDictionary Source="KeypadResources.xaml" />
+    </Page.Resources>
+    <Grid
+        MaxWidth="384"
+        AutomationProperties.AutomationId="MainPageGrid"
+        Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="1">
+            <TextBlock x:ConnectionId="11" />
+        </Grid>
+        <Grid Grid.Row="2">
+            <TextBlock x:ConnectionId="10" />
+        </Grid>
+        <Grid Grid.Row="3">
+            <TextBlock x:ConnectionId="9" TextWrapping="Wrap" />
+        </Grid>
+        <Grid Grid.Row="4">
+            <TextBlock x:ConnectionId="7" />
+            <TextBlock x:ConnectionId="8" FontStyle="Italic" Foreground="#FFFF0000" />
+        </Grid>
+        <Grid Grid.Row="5">
+            <TextBlock x:ConnectionId="6" TextWrapping="Wrap" />
+        </Grid>
+        <Grid Grid.Row="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <PasswordBox
+                Grid.Row="0"
+                Grid.Column="0"
+                Width="NaN"
+                x:ConnectionId="3"
+                FontSize="20"
+                IsEnabled="False"
+                PreventKeyboardDisplayOnProgrammaticFocus="True"
+                Style="{StaticResource PasswordBoxStyle}" />
+            <Button
+                Grid.Row="0"
+                Grid.Column="1"
+                HorizontalAlignment="Right"
+                x:ConnectionId="4"
+                AutomationProperties.AutomationId="BackspaceButton"
+                Content="&#xE750;"
+                FontFamily="Segoe MDL2 Assets"
+                FontSize="20"
+                Style="{StaticResource KeypadButtonStyle}" />
+            <Button
+                Grid.Row="0"
+                Grid.Column="2"
+                HorizontalAlignment="Stretch"
+                x:ConnectionId="5"
+                AutomationProperties.AutomationId="EnterButton"
+                Content="Enter"
+                FontSize="20"
+                Style="{StaticResource KeypadButtonStyle}" />
+        </Grid>
+        <Grid Grid.Row="7">
+            <local:Keypad Height="240" x:ConnectionId="2" />
+        </Grid>
+    </Grid>
+</Page>

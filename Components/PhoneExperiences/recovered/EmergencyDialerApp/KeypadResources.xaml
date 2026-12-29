@@ -1,0 +1,141 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WindowsInternal.ComposableShell.Experiences.Calling.EmergencyDialerApp">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <x:Double x:Key="SecondaryTextOpacity">0.6</x:Double>
+            <SolidColorBrush x:Key="HighContrastButtonBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="DisabledHighContrastBorderStyle" Color="#00FFFFFF" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedBackgroundBrush"
+                Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverBackgroundBrush"
+                Color="{StaticResource SystemBaseLowColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <x:Double x:Key="SecondaryTextOpacity">0.6</x:Double>
+            <SolidColorBrush x:Key="HighContrastButtonBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="DisabledHighContrastBorderStyle" Color="#00FFFFFF" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedBackgroundBrush"
+                Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverBackgroundBrush"
+                Color="{StaticResource SystemBaseLowColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <x:Double x:Key="SecondaryTextOpacity">1</x:Double>
+            <SolidColorBrush
+                x:Key="HighContrastButtonBorderBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="DisabledHighContrastBorderStyle"
+                Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedForegroundBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedBackgroundBrush"
+                Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverForegroundBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverBackgroundBrush"
+                Color="{ThemeResource SystemColorButtonTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Style x:Key="HighContrastBorderStyle" TargetType="Border">
+        <Setter Property="BorderThickness" Value="2,2,2,2" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="{ThemeResource HighContrastButtonBorderBrush}" />
+    </Style>
+    <ControlTemplate x:Key="KeypadButtonTemplate" TargetType="local:KeypadButton">
+        <Grid x:Name="Grid" Background="#00FFFFFF">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames
+                                Storyboard.TargetName="ContentPresenter"
+                                Storyboard.TargetProperty="Foreground">
+                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                    <DiscreteObjectKeyFrame
+                                        KeyTime="0"
+                                        Value="{ThemeResource KeypadButtonPointerOverForegroundBrush}" />
+                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames
+                                Storyboard.TargetName="Border"
+                                Storyboard.TargetProperty="Background">
+                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                    <DiscreteObjectKeyFrame
+                                        KeyTime="0"
+                                        Value="{ThemeResource KeypadButtonPointerOverBackgroundBrush}" />
+                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <Storyboard>
+                            <PointerDownThemeAnimation Storyboard.TargetName="Grid" />
+                            <ObjectAnimationUsingKeyFrames
+                                Storyboard.TargetName="ContentPresenter"
+                                Storyboard.TargetProperty="Foreground">
+                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                    <DiscreteObjectKeyFrame
+                                        KeyTime="0"
+                                        Value="{ThemeResource KeypadButtonPressedForegroundBrush}" />
+                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames
+                                Storyboard.TargetName="Border"
+                                Storyboard.TargetProperty="Background">
+                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                    <DiscreteObjectKeyFrame
+                                        KeyTime="0"
+                                        Value="{ThemeResource KeypadButtonPressedBackgroundBrush}" />
+                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Disabled" />
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border
+                x:Name="Border"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}">
+                <ContentPresenter
+                    x:Name="ContentPresenter"
+                    Margin="{TemplateBinding Padding}"
+                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                    AutomationProperties.AccessibilityView="Raw"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                    Foreground="{TemplateBinding Foreground}" />
+            </Border>
+            <Border x:Name="HighContrastBorder" Style="{ThemeResource HighContrastBorderStyle}" />
+        </Grid>
+    </ControlTemplate>
+    <Style x:Key="KeypadButtonStyle" TargetType="local:KeypadButton">
+        <Setter Property="Template" Value="{StaticResource KeypadButtonTemplate}" />
+    </Style>
+</ResourceDictionary>
