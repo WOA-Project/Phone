@@ -105,8 +105,7 @@ CallHistoryPanel::GetBindingConnector(int id,
         {
             return false;
         }
-        view->Item->Notify(
-            {L"BlockNumberOrContactMenuContent"}); // may be blocked or not since the last time
+        safe_cast<CallItem ^>(view->Item)->ReadBlockState();
         return true;
     };
     auto root = dynamic_cast<WUX::FrameworkElement ^>(target);
@@ -282,18 +281,6 @@ CallHistoryPanel::OnDataContext(WUX::FrameworkElement ^,
                 return;
             }
             self->FindName(L"searchBox");
-            //
-            // Not in the original: its wide layout makes the box as wide as the list and forgets
-            // the margins, so both ends were cut off.
-            //
-            if (auto width =
-                    dynamic_cast<Platform::IBox<double> ^>(Resource(L"ListViewItemMaxWidth")))
-            {
-                if (auto box = self->m_parts.Get<WUXC::TextBox>(27))
-                {
-                    box->MaxWidth = width->Value - box->Margin.Left - box->Margin.Right;
-                }
-            }
             self->m_parts.Show(27, on);
             if (on)
             {
@@ -336,7 +323,7 @@ CallHistoryPanel::UpdateCommandBar()
     m_parts.Show(44, selecting && m_model->ShouldShowSelectAllCalls());
     m_parts.Show(45, selecting && !m_model->ShouldShowSelectAllCalls());
     m_parts.Show(46, !selecting);
-    ShowVoicemailCount(m_parts, 31, 36, 37, 38);
+    ShowVoicemailCount(m_parts, 36, 37, 38);
 }
 
 void

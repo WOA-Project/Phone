@@ -15,6 +15,7 @@ Environment:
 --*/
 
 #include "Notifications.h"
+#include "ProtocolRoute.h"
 #include "Sync.h"
 #include "Tasks.h"
 #include "Texts.h"
@@ -28,8 +29,6 @@ using namespace Windows::ApplicationModel::Activation;
 namespace Microsoft::Apps::Messaging
 {
 #define VIEW(Name) L"Microsoft.Apps.Messaging.Views." L#Name
-
-using Arguments = std::map<std::wstring, std::wstring>;
 
 static std::vector<std::wstring>
 Split(std::wstring const &text)
@@ -85,21 +84,33 @@ PrepareWindow(WUX::FrameworkElement ^root)
 
 Routine Description:
 
-    Without access to the messages there is nothing to show. The text and the button are the ones
-    of the original.
+    A tagged startup failure owns the activation window. Do not construct
+    the inbox or consume a share operation on that path.
 
 --*/
 
-static Task<void>
-TellNoAccess()
+static Task<bool>
+InitializeWindow(IActivatedEventArgs ^args)
 {
-    auto answer = co_await Ask(
-        Text(L"ChatStorePrivacyFailure_Title"), Text(L"ChatStorePrivacyFailure_Content"),
-        Text(L"ChatStorePrivacyFailure_PrimaryButtonText"), Text(L"CloseButtonLabel"));
-    if (answer == WUXC::ContentDialogResult::Primary)
+    auto error = co_await OpenForegroundStores();
+    if (!error)
     {
-        Open(L"ms-settings:privacy-messaging");
+        co_return true;
     }
+
+    auto window = WUX::Window::Current;
+    window->Content = ref new ErrorPage(*error);
+    window->Activate();
+
+    auto provider = dynamic_cast<IViewSwitcherProvider ^>(args);
+    auto switcher = provider ? provider->ViewSwitcher : nullptr;
+    if (switcher)
+    {
+        auto view = Windows::UI::ViewManagement::ApplicationView::GetForCurrentView();
+        co_await switcher->ShowAsStandaloneAsync(view->Id);
+    }
+
+    co_return false;
 }
 
 ref class MessagingApplication sealed : WUX::Application,
@@ -117,10 +128,13 @@ ref class MessagingApplication sealed : WUX::Application,
   public:
     virtual void
     Connect(int,
-            Object ^){}
+            Object ^)
+    {
+    }
 
-        [Windows::Foundation::Metadata::DefaultOverload] virtual WUXM::IXamlType ^GetXamlType(
-            WUXI::TypeName type)
+    [Windows::Foundation::Metadata::DefaultOverload]
+    virtual WUXM::IXamlType ^
+    GetXamlType(WUXI::TypeName type)
     {
         return FindType(type.Name);
     }
@@ -143,22 +157,25 @@ ref class MessagingApplication sealed : WUX::Application,
     {
         auto text = args->Arguments ? Std(args->Arguments) : std::wstring();
         auto tile = args->TileId;
-        Begin(
-            [this, text, tile]
+        auto show = [this, text, tile]
+        {
+            if (TheInbox()->SetLine(LineOfTile(tile)))
             {
-                if (TheInbox()->SetLine(LineOfTile(tile)))
-                {
-                    m_host->ShowList();
-                }
-                OpenUri(text);
-            });
+                m_host->ShowList();
+            }
+            OpenUri(text, false);
+        };
+
+        ::Start(Begin(args, show, args->PreviousExecutionState));
     }
 
     virtual void
     OnActivated(IActivatedEventArgs ^args) override
     {
         std::wstring uri;
-        if (args->Kind == ActivationKind::Protocol)
+        bool const protocol = args->Kind == ActivationKind::Protocol;
+
+        if (protocol)
         {
             uri = Std(safe_cast<ProtocolActivatedEventArgs ^>(args)->Uri->RawUri);
         }
@@ -167,13 +184,14 @@ ref class MessagingApplication sealed : WUX::Application,
             uri = L"ms-chat:?" +
                   Std(safe_cast<ToastNotificationActivatedEventArgs ^>(args)->Argument);
         }
-        Begin([this, uri] { OpenUri(uri); });
+
+        ::Start(Begin(args, [this, uri, protocol] { OpenUri(uri, protocol); }));
     }
 
     virtual void
     OnShareTargetActivated(ShareTargetActivatedEventArgs ^args) override
     {
-        ::Start(ShowShare(args->ShareOperation));
+        ::Start(ShowShare(args));
     }
 
     virtual void
@@ -185,14 +203,22 @@ ref class MessagingApplication sealed : WUX::Application,
   private:
     Views::SplitViewHost ^m_host;
     bool m_ready = false;
+    unsigned long long m_activation = 0;
     std::function<void()> m_waiting;
 
     //
     // The messages and lines are read before the first page.
     //
-    void
-    Begin(std::function<void()> show)
+    Task<void>
+    Begin(IActivatedEventArgs ^args,
+          std::function<void()> show,
+          ApplicationExecutionState previous = ApplicationExecutionState::Running)
     {
+        if (!co_await InitializeWindow(args))
+        {
+            co_return;
+        }
+
         if (m_host)
         {
             if (m_ready)
@@ -204,8 +230,9 @@ ref class MessagingApplication sealed : WUX::Application,
                 m_waiting = show;
             }
             WUX::Window::Current->Activate();
-            return;
+            co_return;
         }
+
         AddStyles(L"ms-appx:///Styles/SharedStyles.xaml");
         AddStyles(L"ms-appx:///Microsoft.People.AutoSuggest/Themes/Generic.xaml");
         m_host = ref new Views::SplitViewHost();
@@ -230,7 +257,7 @@ ref class MessagingApplication sealed : WUX::Application,
                     SetWatched(L"");
                 }
             });
-        ::Start(Load());
+        ::Start(Load(previous));
     }
 
     static Task<void>
@@ -241,30 +268,20 @@ ref class MessagingApplication sealed : WUX::Application,
     }
 
     Task<void>
-    Load()
+    Load(ApplicationExecutionState previous)
     {
         auto self = this;
-        auto open = false;
-        try
-        {
-            open = co_await TheInbox()->Start();
-        }
-        catch (Platform::Exception ^)
-        {
-        }
+        co_await TheInbox()->Start();
+
         self->m_host->ShowMaster(VIEW(ConversationPage), nullptr);
         self->m_ready = true;
-        if (!open)
-        {
-            co_await TellNoAccess();
-            co_return;
-        }
+
         if (auto show = std::move(self->m_waiting))
         {
             self->m_waiting = nullptr;
             show();
         }
-        ::Start(PrepareTasks());
+        ::Start(PrepareTasks(previous));
         ::Start(TryStartSync());
         TheInbox()->Listen(self->m_host,
                            [self](Change change, std::wstring const &)
@@ -284,11 +301,12 @@ ref class MessagingApplication sealed : WUX::Application,
     }
 
     static Task<void>
-    PrepareTasks()
+    PrepareTasks(ApplicationExecutionState previous)
     {
         co_await RegisterTasks();
         co_await EnsureDefault();
         co_await RemovePrivateData();
+        co_await Controls::LimitedCapabilityDialog::ShowIfNeeded(previous);
     }
 
     static Task<void>
@@ -332,18 +350,26 @@ ref class MessagingApplication sealed : WUX::Application,
         }
     }
 
+    static void
+    ShowChat(Views::SplitViewHost ^host,
+             std::wstring const &conversation,
+             std::wstring const &body,
+             std::wstring const &transport = L"",
+             std::wstring const &messageId = L"")
+    {
+        if (TheInbox()->Current() != conversation || conversation.empty())
+        {
+            auto request = ref new Views::ChatRequest(conversation, body, transport, messageId);
+            host->ShowDetail(VIEW(ChatPage), request, true);
+        }
+    }
+
     void
     SetNavigation()
     {
         auto host = m_host;
         auto &go = Go();
-        go.chat = [host](std::wstring const &conversation)
-        {
-            if (TheInbox()->Current() != conversation || conversation.empty())
-            {
-                host->ShowDetail(VIEW(ChatPage), ref new Views::ChatRequest(conversation), true);
-            }
-        };
+        go.chat = [host](std::wstring const &conversation) { ShowChat(host, conversation, L""); };
         go.compose = [host](NewMessage message)
         {
             if (message.line.empty())
@@ -374,28 +400,39 @@ ref class MessagingApplication sealed : WUX::Application,
 
     Routine Description:
 
-        sms:number?body=text, ms-chat:?Addresses=a,b&Body=text and the notifications of this app.
+        sms:number?body=text, ms-chat:?Addresses=a_b&Body=text and the notifications of this app.
         A link never sends anything by itself.
 
     --*/
 
     void
-    OpenUri(std::wstring const &uri)
+    OpenUri(std::wstring const &uri,
+            bool protocol)
     {
+        ++m_activation;
+
         auto colon = uri.find(L':');
         if (colon == std::wstring::npos)
         {
             return;
         }
+
         auto rest = uri.substr(colon + 1);
+        if (protocol)
+        {
+            rest = rest.substr(0, rest.find(L'#'));
+        }
+
         auto mark = rest.find(L'?');
         auto arguments =
             ReadArguments(mark == std::wstring::npos ? std::wstring() : rest.substr(mark + 1));
         auto address = rest.substr(0, mark);
+
         while (!address.empty() && address[0] == L'/')
         {
             address.erase(0, 1);
         }
+
         try
         {
             address = Std(WF::Uri::UnescapeComponent(Str(address)));
@@ -403,9 +440,46 @@ ref class MessagingApplication sealed : WUX::Application,
         catch (Platform::Exception ^)
         {
         }
+
+        //
+        // The protocol path has its own set of navigation keys. A toast also uses ms-chat
+        // internally, but carries the id of the conversation that raised it.
+        //
+        if (protocol)
+        {
+            auto scheme = uri.substr(0, colon);
+            for (auto &letter : scheme)
+            {
+                letter = towlower(letter);
+            }
+
+            arguments = ProtocolArguments(scheme, address, arguments);
+
+            switch (RouteForArguments(arguments))
+            {
+            case ProtocolRoute::Message:
+                ::Start(OpenMessageId(arguments.at(L"messageid"), arguments[L"body"],
+                                      arguments[L"transportid"], m_activation));
+                return;
+
+            case ProtocolRoute::Contact:
+                ::Start(OpenContactId(arguments.at(L"contactid"), arguments[L"body"],
+                                      arguments[L"transportid"], m_activation));
+                return;
+
+            case ProtocolRoute::List:
+                m_host->ShowList();
+                return;
+
+            case ProtocolRoute::Addresses:
+                break;
+            }
+        }
+
         NewMessage message;
         message.line = arguments[L"transportid"];
         message.body = arguments[L"body"];
+
         if (!arguments[L"conversationid"].empty())
         {
             m_host->ShowList();
@@ -416,12 +490,21 @@ ref class MessagingApplication sealed : WUX::Application,
             Go().chat(arguments[L"conversationid"]);
             return;
         }
-        message.to = Split(!arguments[L"addresses"].empty()   ? arguments[L"addresses"]
-                           : !arguments[L"recipient"].empty() ? arguments[L"recipient"]
-                                                              : address);
-        if (!message.to.empty() || !message.body.empty())
+
+        if (protocol)
         {
-            ::Start(ShowMessage(message));
+            message.to = ProtocolAddresses(arguments[L"addresses"]);
+        }
+        else
+        {
+            message.to = Split(!arguments[L"addresses"].empty()   ? arguments[L"addresses"]
+                               : !arguments[L"recipient"].empty() ? arguments[L"recipient"]
+                                                                  : address);
+        }
+
+        if (protocol || !message.to.empty() || !message.body.empty())
+        {
+            ::Start(ShowMessage(message, protocol, m_activation));
         }
     }
 
@@ -429,18 +512,276 @@ ref class MessagingApplication sealed : WUX::Application,
 
     Routine Description:
 
-        A number that already has a conversation opens it, unless there is a text to put in.
+        A message id takes precedence over the other app contract arguments. A message or its
+        conversation may be gone by the time the link is opened. Return to the list in that case.
 
     --*/
 
     Task<void>
-    ShowMessage(NewMessage message)
+    OpenMessageId(std::wstring id,
+                  std::wstring body,
+                  std::wstring transport,
+                  unsigned long long activation)
     {
-        if (!message.to.empty() && message.body.empty())
+        auto self = this;
+        auto current = TheInbox()->Current();
+        std::wstring conversation;
+
+        try
+        {
+            auto messages = co_await Store().GetMessage(id);
+            if (!messages.empty() && messages.front().id == id && activation == self->m_activation)
+            {
+                //
+                // Follow the stored message's conversation id. A participant
+                // lookup could select a different thread for the same people.
+                //
+                auto const &found = messages.front().conversation;
+                if (!found.empty())
+                {
+                    auto rows = co_await Store().GetConversation(found);
+                    if (!rows.empty() && rows.front().id == found && !TheInbox()->IsHidden(found))
+                    {
+                        conversation = rows.front().id;
+                    }
+                }
+            }
+        }
+        catch (Platform::Exception ^)
+        {
+        }
+
+        //
+        // A later activation or a chat chosen during the store lookup owns the window.
+        //
+        if (activation == self->m_activation && TheInbox()->Current() == current &&
+            (conversation.empty() || current != conversation))
+        {
+            self->m_host->ShowList();
+            if (!conversation.empty())
+            {
+                ShowChat(self->m_host, conversation, body, transport, id);
+            }
+        }
+    }
+
+    /*++
+
+    Routine Description:
+
+        A conversation can be threaded by an aggregate contact shared by several accounts.
+        Only use the individual contact id when there is no aggregate. As for MessageId, do
+        not create a conversation just to find out whether there is one.
+
+    --*/
+
+    static Task<std::wstring>
+    ContactConversation(Person person)
+    {
+        std::wstring conversation;
+        if (!person.contact)
+        {
+            co_return conversation;
+        }
+
+        auto id = Std(person.contact->AggregateId);
+        if (id.empty())
+        {
+            id = Std(person.contact->Id);
+        }
+
+        if (id.empty())
+        {
+            co_return conversation;
+        }
+
+        //
+        // The inbox may be showing only one SIM. Read the contact thread across
+        // all lines without changing the filter or creating a conversation.
+        //
+        auto candidate = co_await Store().FindContactThread(id);
+        if (!candidate.empty() && !TheInbox()->IsHidden(candidate))
+        {
+            //
+            // The user can delete a conversation while it is being looked up.
+            // Confirm the id and its threading information before navigating.
+            //
+            auto rows = co_await Store().GetConversation(candidate);
+            if (!rows.empty())
+            {
+                auto const &row = rows.front();
+                auto hidden = TheInbox()->IsHidden(row.id);
+                if (row.id == candidate && MatchesContactThread(id, row.contactId, row.id, hidden))
+                {
+                    conversation = row.id;
+                }
+            }
+        }
+
+        co_return conversation;
+    }
+
+    /*++
+
+    Routine Description:
+
+        A contact link opens its existing chat first. For a new message on a text line the
+        user chooses between several phone numbers. The number page passes just the chosen
+        address and the body to Compose.
+
+    --*/
+
+    Task<void>
+    OpenContactId(std::wstring id,
+                  std::wstring body,
+                  std::wstring transport,
+                  unsigned long long activation)
+    {
+        auto self = this;
+        auto current = TheInbox()->Current();
+        auto person = co_await Store().FindById(id);
+        if (activation != self->m_activation || TheInbox()->Current() != current)
+        {
+            co_return;
+        }
+
+        auto conversation = co_await ContactConversation(person);
+        if (activation != self->m_activation || TheInbox()->Current() != current)
+        {
+            co_return;
+        }
+
+        //
+        // WindowsStore::Lines keeps only text transports. The protocol resolver checks
+        // the default line before the pages parse the individual transport argument.
+        //
+        auto page = PageForContact(person.contact != nullptr, !conversation.empty(),
+                                   !CurrentLines().empty(), person.numbers.size());
+
+        switch (page)
+        {
+        case ContactPage::Conversation:
+            self->m_host->ShowList();
+            break;
+
+        case ContactPage::Chat:
+            ShowChat(self->m_host, conversation, body, transport);
+            break;
+
+        case ContactPage::ContactAddresses:
+            Go().numbers(person,
+                         [body](std::wstring number)
+                         {
+                             NewMessage message;
+                             message.to.push_back(number);
+                             message.body = body;
+                             Go().compose(message);
+                         });
+            break;
+
+        case ContactPage::Compose:
+        {
+            NewMessage message;
+            message.body = body;
+            message.line = transport;
+            if (person.numbers.size() == 1)
+            {
+                message.to.push_back(person.numbers.front().number);
+            }
+            Go().compose(message);
+            break;
+        }
+        }
+    }
+
+    /*++
+
+    Routine Description:
+
+        For a protocol link, resolve the conversation before passing the body to the page.
+        Keep the separate compose behavior for launch arguments with text.
+
+    --*/
+
+    Task<void>
+    ShowMessage(NewMessage message,
+                bool protocol,
+                unsigned long long activation)
+    {
+        if (protocol && !message.to.empty())
+        {
+            auto self = this;
+            auto current = TheInbox()->Current();
+            auto stillCurrent = [self, activation, current]
+            {
+                return activation == self->m_activation && TheInbox()->Current() == current;
+            };
+
+            //
+            // The store resolves the complete participant key, including
+            // conversations on other lines. The transport selects a line
+            // only after the conversation has been resolved.
+            //
+            Message lookup;
+            lookup.to = message.to;
+            auto candidate = co_await Store().ConversationOf(std::move(lookup));
+            if (!stillCurrent())
+            {
+                co_return;
+            }
+
+            std::wstring conversation;
+            if (!candidate.empty() && !TheInbox()->IsHidden(candidate))
+            {
+                auto rows = co_await Store().GetConversation(candidate);
+                if (!rows.empty())
+                {
+                    auto const &row = rows.front();
+                    auto hidden = TheInbox()->IsHidden(row.id);
+                    if (MatchesParticipantThread(candidate, row.id,
+                                                 row.threadedByParticipants, hidden))
+                    {
+                        conversation = row.id;
+                    }
+                }
+            }
+            else if (candidate.empty() && message.to.size() == 1)
+            {
+                //
+                // Only a miss on one address permits a further lookup
+                // through the first contact returned by the reader.
+                //
+                auto person = co_await Store().FindByAddress(message.to.front());
+                if (!stillCurrent())
+                {
+                    co_return;
+                }
+
+                conversation = co_await ContactConversation(person);
+            }
+
+            if (!stillCurrent())
+            {
+                co_return;
+            }
+
+            if (!conversation.empty() && !TheInbox()->IsHidden(conversation))
+            {
+                ShowChat(self->m_host, conversation, message.body, message.line);
+                co_return;
+            }
+        }
+        else if (!message.to.empty() && message.body.empty())
         {
             for (Object ^each : TheInbox()->items)
             {
-                auto &people = safe_cast<ConversationItem ^>(each)->data.people;
+                auto const &row = safe_cast<ConversationItem ^>(each)->data;
+                if (TheInbox()->IsHidden(row.id))
+                {
+                    continue;
+                }
+
+                auto const &people = row.people;
                 if (people.size() == message.to.size() &&
                     std::all_of(people.begin(), people.end(),
                                 [&](std::wstring const &number)
@@ -450,11 +791,12 @@ ref class MessagingApplication sealed : WUX::Application,
                                                        { return SameNumber(number, other); });
                                 }))
                 {
-                    Go().chat(safe_cast<ConversationItem ^>(each)->data.id);
+                    ShowChat(m_host, row.id, message.body);
                     co_return;
                 }
             }
         }
+
         Go().compose(message);
     }
 
@@ -467,8 +809,14 @@ ref class MessagingApplication sealed : WUX::Application,
     --*/
 
     Task<void>
-    ShowShare(DataTransfer::ShareTarget::ShareOperation ^operation)
+    ShowShare(ShareTargetActivatedEventArgs ^args)
     {
+        if (!co_await InitializeWindow(args))
+        {
+            co_return;
+        }
+
+        auto operation = args->ShareOperation;
         AddStyles(L"ms-appx:///Styles/SharedStyles.xaml");
         AddStyles(L"ms-appx:///Microsoft.People.AutoSuggest/Themes/Generic.xaml");
         auto frame = ref new WUXC::Frame();
@@ -498,24 +846,9 @@ ref class MessagingApplication sealed : WUX::Application,
         };
         go.viewer = [](ContentItem ^) {};
         go.isWide = [] { return false; };
-        auto open = false;
-        try
-        {
-            if (co_await Store().Open())
-            {
-                CurrentLines() = co_await Store().Lines();
-                open = true;
-            }
-        }
-        catch (Platform::Exception ^)
-        {
-        }
-        if (!open)
-        {
-            co_await TellNoAccess();
-            operation->ReportError(Text(L"Share_Error"));
-            co_return;
-        }
+
+        CurrentLines() = co_await Store().Lines();
+
         NewMessage message;
         message.shared = operation->Data;
         frame->Navigate(PageType(VIEW(ComposePage)), ref new Views::ComposeRequest(message));

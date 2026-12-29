@@ -25,41 +25,103 @@ namespace Microsoft::Apps::Messaging
 {
 namespace Controls
 {
+static std::vector<std::wstring>
+PackageVersionParts()
+{
+    auto version = Windows::ApplicationModel::Package::Current->Id->Version;
+
+    return {std::to_wstring(version.Major), std::to_wstring(version.Minor),
+            std::to_wstring(version.Build), std::to_wstring(version.Revision)};
+}
+
 AboutControl::AboutControl()
 {
     LOAD(L"AboutControl");
-    auto version = Windows::ApplicationModel::Package::Current->Id->Version;
-    p.Text(2, Text(L"AppBar_AboutButtonLabel"));
-    p.Text(3, Text(L"Tile_DisplayName_Default") + L" " + version.Major.ToString() + L"." +
-                  version.Minor.ToString() + L"." + version.Build.ToString() + L"." +
-                  version.Revision.ToString());
+
+    p.Text(2, Text(L"AboutDialog_Title"));
+    p.Text(3, Str(Format(L"AboutDialog_VersionFormat", PackageVersionParts())));
     p.Text(4, Text(L"AboutDialog_Copyright_1"));
     p.Text(5, Text(L"AboutDialog_Copyright_2"));
-    p.Text(12, Text(L"AboutDialog_PrivacyStatement"));
+    p.Text(10, Text(L"AboutDialog_PrivacyStatement"));
     p.Text(11, Text(L"AboutDialog_ServiceAgreement"));
+    p.Text(12, Text(L"AboutDialog_SoftwareLicenseTerms"));
+
+    p.Get<WUXC::Button>(8)->Content = CommonText(L"Feedback_AppBarMenuItem");
+    p.Click(8, ref new WUX::RoutedEventHandler(this, &AboutControl::OnSendFeedback));
+    p.Click(6, ref new WUX::RoutedEventHandler(this, &AboutControl::OnOssAttributionsClick));
+
+    LoadOssAttributionsLinks();
+}
+
+void
+AboutControl::LoadOssAttributionsLinks()
+{
     //
-    // The licence of the original app and its list of open source parts do not apply here.
+    // The first account state provider with attribution information owns
+    // both the label and the source. The WebView stays deferred until click.
     //
-    for (auto id : {9, 10})
+    for (auto const &line : CurrentLines())
     {
-        if (auto run = p.Get<WUX::Documents::Run>(id))
+        if (line.ossAttributions)
         {
-            run->Text = L"";
+            p.Text(9, Str(line.ossAttributions->label));
+            m_ossSource = Str(line.ossAttributions->source);
+            p.Show(6, true);
+            return;
         }
     }
+
+    m_ossSource = L"ms-appx-web://";
     p.Show(6, false);
-    p.Show(8, false); // closes the dialog of older versions
-    if (auto panel = dynamic_cast<WUXC::Panel ^>(Content))
+}
+
+void
+AboutControl::OnOssAttributionsClick(Object ^,
+                                     RoutedEventArgs ^)
+{
+    if (!p.Get<WUXC::WebView>(7))
     {
-        for (WUX::UIElement ^child : panel->Children)
+        auto web = Named<WUXC::WebView>(this, L"OssAttributionsWebView");
+        web->Source = ref new WF::Uri(m_ossSource);
+    }
+
+    p.Show(7, true);
+}
+
+void
+AboutControl::OnSendFeedback(Object ^,
+                             RoutedEventArgs ^)
+{
+    //
+    // The feedback metadata is an array of single-property objects.
+    // EscapeUriString preserves the brackets, comma and colons. Only the
+    // braces and quotes need escaping for these fixed keys and four UInt16s.
+    //
+    auto version = Fill(L"{0}.{1}.{2}.{3}", PackageVersionParts());
+    std::wstring metadata = LR"({"Metadata":[{"AppVersion":")" + version +
+                            LR"("},{"PageName":"Settings"}]})";
+    std::wstring uri = L"windows-feedback:?ContextID=274&Metadata=";
+
+    for (auto ch : metadata)
+    {
+        switch (ch)
         {
-            auto link = dynamic_cast<WUXC::HyperlinkButton ^>(child);
-            if (link && !link->NavigateUri)
-            {
-                link->Visibility = WUX::Visibility::Collapsed;
-            }
+        case L'{':
+            uri += L"%7B";
+            break;
+        case L'}':
+            uri += L"%7D";
+            break;
+        case L'"':
+            uri += L"%22";
+            break;
+        default:
+            uri += ch;
+            break;
         }
     }
+
+    Messaging::Open(uri);
 }
 } // namespace Controls
 
@@ -409,7 +471,7 @@ ContactAddressesPage::ContactAddressesPage()
             auto item = dynamic_cast<NumberItem ^>(args->ClickedItem);
             if (self && item && self->m_chosen)
             {
-                self->m_chosen(OnlyDigits(item->number.number));
+                self->m_chosen(item->number.number);
             }
         });
 }

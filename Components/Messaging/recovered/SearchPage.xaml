@@ -1,0 +1,79 @@
+<local:SearchPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:Microsoft.Apps.Common.Utilities.Controls"
+    xmlns:controls="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:local="using:Microsoft.Apps.Messaging.Views"
+    x:Class="Microsoft.Apps.Messaging.Views.SearchPage"
+    x:ConnectionId="1"
+    AutomationProperties.AccessibilityView="Raw">
+    <local:SearchPageBase.Transitions>
+        <TransitionCollection>
+            <NavigationThemeTransition>
+                <NavigationThemeTransition.DefaultNavigationTransitionInfo>
+                    <DrillInNavigationTransitionInfo />
+                </NavigationThemeTransition.DefaultNavigationTransitionInfo>
+            </NavigationThemeTransition>
+        </TransitionCollection>
+    </local:SearchPageBase.Transitions>
+    <Grid x:Name="LayoutRoot" x:ConnectionId="2" Background="{ThemeResource DefaultBackgroundBrush}">
+        <Grid.ChildrenTransitions>
+            <TransitionCollection>
+                <EntranceThemeTransition />
+            </TransitionCollection>
+        </Grid.ChildrenTransitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Button
+                x:Name="BackButton"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                x:ConnectionId="9"
+                AutomationProperties.AutomationId="BackButton"
+                Style="{StaticResource NavigationBackButtonStyle}" />
+            <AutoSuggestBox
+                x:Name="SearchBox"
+                Grid.Column="1"
+                Width="NaN"
+                Margin="10,7,10,6"
+                x:ConnectionId="10"
+                AutomationProperties.AutomationId="SearchBox"
+                QueryIcon="Find" />
+        </Grid>
+        <ProgressBar
+            x:Name="SearchProgressIndicator"
+            Grid.Row="1"
+            x:ConnectionId="3"
+            IsIndeterminate="True" />
+        <TextBlock
+            x:Name="NoSearchResultsText"
+            Grid.Row="2"
+            Margin="12,20,12,0"
+            x:ConnectionId="4"
+            AutomationProperties.AutomationId="EmptySearchItemListTextBlock"
+            Style="{StaticResource BodyTextBlockStyle}">
+            <Run
+                x:Name="NoSearchResultsTextRun1"
+                x:ConnectionId="6"
+                Foreground="{ThemeResource SecondaryForegroundBrush}" />
+            <Run x:ConnectionId="7" FontWeight="Bold" Foreground="{ThemeResource PrimaryForegroundBrush}" />
+            <Run
+                x:Name="NoSearchResultsTextRun2"
+                x:ConnectionId="8"
+                Foreground="{ThemeResource SecondaryForegroundBrush}" />
+        </TextBlock>
+        <controls:SearchItemList
+            x:Name="SearchItemList"
+            Grid.Row="2"
+            x:ConnectionId="5"
+            AutomationProperties.AutomationId="SearchItemList" />
+    </Grid>
+</local:SearchPageBase>

@@ -1,0 +1,32 @@
+<local:MessagingContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    x:Class="Microsoft.Apps.Messaging.Controls.RcsEndUserMessagePopup"
+    Style="{StaticResource ContentDialogScrollingStyle}">
+    <local:MessagingContentDialog.TitleTemplate>
+        <DataTemplate>
+            <StackPanel Orientation="Vertical">
+                <TextBlock
+                    AutomationProperties.AutomationId="MobileOperatorName"
+                    Style="{StaticResource RcsEndUserMessagePopupMobileOperatorStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="MobileOperatorName" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock
+                    AutomationProperties.AutomationId="MessageTitle"
+                    Style="{StaticResource SubtitleTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="MessageTitle" />
+                    </TextBlock.Text>
+                </TextBlock>
+            </StackPanel>
+        </DataTemplate>
+    </local:MessagingContentDialog.TitleTemplate>
+    <TextBlock
+        x:Name="MessageText"
+        x:ConnectionId="3"
+        AutomationProperties.AutomationId="MessageText"
+        Style="{StaticResource RcsEndUserMessagePopupMessageTextStyle}" />
+</local:MessagingContentDialog>

@@ -270,6 +270,10 @@ FooterView(Object ^target)
             {
                 dialer->YellowPageVM->Search->Execute(nullptr);
             }
+            else if (auto yellow = dynamic_cast<YellowPageViewModel ^>(view->Item))
+            {
+                yellow->Search->Execute(nullptr);
+            }
         });
 }
 
@@ -284,28 +288,21 @@ Routine Description:
 
 void
 ShowVoicemailCount(Parts &parts,
-                   int button,
                    int text,
                    int smallIcon,
                    int icon)
 {
     auto count = App()->VoicemailCount();
-    parts.Text(text, count ? count.ToString() : L"");
-    parts.Show(text, count != 0);
-    if (auto control = parts.Get<WUXC::ContentControl>(button))
-    {
-        if (auto panel = dynamic_cast<WUXC::StackPanel ^>(control->Content))
-        {
-            panel->Orientation = WUXC::Orientation::Horizontal;
-        }
-    }
-    if (auto label = parts.Get<TextBlock>(text))
-    {
-        label->Margin = WUX::Thickness(0, 0, 4, 0);
-        label->VerticalAlignment = WUX::VerticalAlignment::Center;
-    }
-    parts.Show(smallIcon, App()->VoicemailCountVisibility());
-    parts.Show(icon, !App()->VoicemailCountVisibility());
+    bool visible = count != 0;
+
+    //
+    // VoicemailCountAppBarStackPanel and VoicemailCountAppBarButtonText
+    // supply the layout in all three panels.
+    //
+    parts.Text(text, visible ? count.ToString() : L"");
+    parts.Show(text, visible);
+    parts.Show(smallIcon, visible);
+    parts.Show(icon, !visible);
 }
 
 bool

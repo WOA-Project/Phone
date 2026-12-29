@@ -1,0 +1,42 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CallsApp.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CallsApp.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vms="using:CallsCore.ViewModels"
+    x:Class="CallsApp.Views.LinePickerPanel"
+    x:ConnectionId="1">
+    <UserControl.Resources>
+        <DataTemplate x:Key="LinePickerItemTemplate">
+            <Grid
+                x:ConnectionId="2"
+                AutomationProperties.AutomationId="LinePickerList"
+                Style="{StaticResource LinePickerDescriptionGrid}">
+                <TextBlock
+                    x:ConnectionId="3"
+                    AutomationProperties.AccessibilityView="Raw"
+                    AutomationProperties.AutomationId="DescriptionText"
+                    Style="{StaticResource LinePickerDescription}" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid Style="{StaticResource LinePickerContentGrid}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock
+            Grid.Row="0"
+            x:ConnectionId="4"
+            AutomationProperties.AutomationId="LinePickerPageTitle"
+            Style="{StaticResource LinePickerTitle}" />
+        <controls:AutomationListView
+            Grid.Row="1"
+            x:ConnectionId="5"
+            ItemContainerStyle="{StaticResource LinePickerListViewItemStyle}"
+            ItemTemplate="{StaticResource LinePickerItemTemplate}"
+            ScrollViewer.VerticalScrollBarVisibility="Hidden" />
+    </Grid>
+</UserControl>

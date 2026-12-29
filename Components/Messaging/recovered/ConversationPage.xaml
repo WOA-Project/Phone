@@ -1,0 +1,147 @@
+<local:ConversationPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:Microsoft.Apps.Common.Utilities.Controls"
+    xmlns:contract5NotPresent="http://schemas.microsoft.com/winfx/2006/xaml/presentation?IsApiContractNotPresent(Windows.Foundation.UniversalApiContract,5)"
+    xmlns:contract5Present="http://schemas.microsoft.com/winfx/2006/xaml/presentation?IsApiContractPresent(Windows.Foundation.UniversalApiContract,5)"
+    xmlns:controls="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:local="using:Microsoft.Apps.Messaging.Views"
+    x:Class="Microsoft.Apps.Messaging.Views.ConversationPage"
+    x:ConnectionId="1"
+    AutomationProperties.AccessibilityView="Raw">
+    <local:ConversationPageBase.Transitions>
+        <TransitionCollection>
+            <NavigationThemeTransition>
+                <NavigationThemeTransition.DefaultNavigationTransitionInfo>
+                    <SuppressNavigationTransitionInfo />
+                </NavigationThemeTransition.DefaultNavigationTransitionInfo>
+            </NavigationThemeTransition>
+        </TransitionCollection>
+    </local:ConversationPageBase.Transitions>
+    <Grid x:Name="LayoutRoot" x:ConnectionId="2" Background="{ThemeResource DefaultBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <controls:ConversationListHeader
+            x:Name="ConversationListHeader"
+            x:ConnectionId="3"
+            TabIndex="0"
+            UseSystemFocusVisuals="True">
+            <TextBlock
+                x:Name="ConversationListHeaderTextBlock"
+                x:ConnectionId="18"
+                AutomationProperties.AutomationId="ConversationListHeader"
+                Style="{StaticResource ConversationPageHeaderTextBlockStyle}" />
+        </controls:ConversationListHeader>
+        <TextBlock
+            x:Name="NoMessagesText"
+            Grid.Row="1"
+            Margin="16,20,16,0"
+            x:ConnectionId="4"
+            AutomationProperties.AutomationId="EmptyConversationListTextBlock"
+            Style="{StaticResource BodyTextBlockStyle}"
+            Visibility="Collapsed" />
+        <controls:ConversationList
+            x:Name="ConversationList"
+            Grid.Row="1"
+            x:ConnectionId="5"
+            AutomationProperties.AutomationId="ConversationList"
+            TabIndex="1"
+            Visibility="Visible" />
+        <CommandBar
+            x:Name="ConversationPageCommandBar"
+            Grid.Row="2"
+            contract5NotPresent:Style="{StaticResource CenteredCommandBarStyle}"
+            contract5Present:Style="{StaticResource CenteredCommandBarRevealStyle}"
+            x:ConnectionId="6"
+            TabIndex="2"
+            TabNavigation="Local">
+            <CommandBar.PrimaryCommands>
+                <AppBarButton
+                    x:Name="AppBarNewButton"
+                    x:ConnectionId="7"
+                    x:Load="False"
+                    AutomationProperties.AutomationId="NewButton"
+                    IsTabStop="False"
+                    Visibility="Collapsed">
+                    <AppBarButton.Icon>
+                        <FontIcon
+                            FontSize="{StaticResource CommonFontSize}"
+                            Glyph="{StaticResource AddGlyph}" />
+                    </AppBarButton.Icon>
+                </AppBarButton>
+                <AppBarButton
+                    x:Name="AppBarSelectButton"
+                    x:ConnectionId="8"
+                    x:Load="False"
+                    IsTabStop="False"
+                    Visibility="Collapsed">
+                    <AppBarButton.Icon>
+                        <FontIcon x:ConnectionId="12" FontSize="{StaticResource CommonFontSize}" />
+                    </AppBarButton.Icon>
+                </AppBarButton>
+                <AppBarButton
+                    x:Name="AppBarSearchButton"
+                    x:ConnectionId="9"
+                    x:Load="False"
+                    IsTabStop="False"
+                    Visibility="Collapsed">
+                    <AppBarButton.Icon>
+                        <FontIcon
+                            FontSize="{StaticResource CommonFontSize}"
+                            Glyph="{StaticResource SearchGlyph}" />
+                    </AppBarButton.Icon>
+                </AppBarButton>
+                <AppBarButton
+                    x:Name="AppBarDeleteButton"
+                    x:ConnectionId="10"
+                    x:Load="False"
+                    IsTabStop="False"
+                    Visibility="Collapsed">
+                    <AppBarButton.Icon>
+                        <FontIcon
+                            FontSize="{StaticResource CommonFontSize}"
+                            Glyph="{StaticResource DeleteGlyph}" />
+                    </AppBarButton.Icon>
+                </AppBarButton>
+                <AppBarButton
+                    x:Name="AppBarCancelButton"
+                    x:ConnectionId="11"
+                    x:Load="False"
+                    IsTabStop="False"
+                    Visibility="Collapsed">
+                    <AppBarButton.Icon>
+                        <FontIcon
+                            FontSize="{StaticResource CommonFontSize}"
+                            Glyph="{StaticResource CancelGlyph}" />
+                    </AppBarButton.Icon>
+                </AppBarButton>
+            </CommandBar.PrimaryCommands>
+            <CommandBar.SecondaryCommands>
+                <AppBarButton
+                    x:Name="AppBarSelectAllButton"
+                    x:ConnectionId="13"
+                    x:Load="False"
+                    Visibility="Collapsed" />
+                <AppBarButton
+                    x:ConnectionId="14"
+                    AutomationProperties.AutomationId="AppBarDualSimModeButton" />
+                <AppBarButton x:Name="AppBarBlockedMessagesButton" x:ConnectionId="15" />
+                <AppBarButton
+                    x:Name="AppBarSettingsButton"
+                    x:ConnectionId="16"
+                    x:Load="False"
+                    AutomationProperties.AutomationId="AppBarSettingsButton"
+                    Visibility="Collapsed" />
+                <controls:AccountAppBarButton
+                    x:Name="AppBarAccountButton"
+                    x:ConnectionId="17"
+                    x:Load="False"
+                    Style="{StaticResource AccountAppBarButtonStyle}"
+                    Visibility="Collapsed" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Grid>
+</local:ConversationPageBase>

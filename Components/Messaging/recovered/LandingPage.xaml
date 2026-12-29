@@ -1,0 +1,10 @@
+<local:LandingPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.Messaging.Views"
+    x:Class="Microsoft.Apps.Messaging.Views.LandingPage"
+    x:ConnectionId="1">
+    <Grid Background="{ThemeResource DefaultBackgroundBrush}">
+        <TextBlock x:Name="LandingPageText" Margin="18,18,18,18" x:ConnectionId="2" />
+    </Grid>
+</local:LandingPageBase>

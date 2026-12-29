@@ -1,0 +1,178 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "1dc2325355ccda0e6049fddd5f0fe2977f7c57125ed5c1d79ce2a86624911f97",
+  "Expected": "db27b502c5084b8ccaff108b0357af608f3ef85e629a94962fe8a10e28535feb",
+  "SourceStamp": "4542303141314344443939313041334243354135373733413439384337324646000074007000610082E082ED5535008F35373842364144384537393546333436",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      "System.Windows",
+      "Microsoft.Apps.Messaging.Controls",
+      17,
+      15
+    ],
+    "Assemblies": [
+      {
+        "ProviderKind": 1,
+        "NameStringId": 6
+      }
+    ],
+    "TypeNamespaces": [
+      {
+        "AssemblyId": 0,
+        "NameStringId": 7
+      }
+    ],
+    "Types": [
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 5
+      }
+    ],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 240,
+      "Offsets": [
+        0,
+        7,
+        16,
+        25,
+        42,
+        53,
+        154,
+        157,
+        160,
+        166,
+        170,
+        176,
+        184,
+        190,
+        196,
+        200,
+        204,
+        214,
+        218,
+        228,
+        231,
+        232,
+        235,
+        236,
+        239
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7,
+        9,
+        8,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32776,
+          "Constant": [
+            "SharedString",
+            5
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33950,
+          "Constant": [
+            "Float",
+            1
+          ]
+        },
+        {
+          "Opcode": "SetValueFromStaticResource",
+          "PropertyReference": 33659,
+          "Constant": [
+            "SharedString",
+            8
+          ]
+        },
+        {
+          "Opcode": "SetValueFromStaticResource",
+          "PropertyReference": 33652,
+          "Constant": [
+            "SharedString",
+            9
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33954,
+          "Constant": [
+            "BoolFalse",
+            false
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33953,
+          "Constant": [
+            "BoolTrue",
+            true
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33958,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 631,
+              "Value": 0
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33960,
+          "Constant": [
+            "BoolFalse",
+            false
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33327,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 628,
+              "Value": 0
+            }
+          ]
+        },
+        19,
+        20,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33654
+        },
+        22,
+        23,
+        24
+      ]
+    }
+  ]
+}

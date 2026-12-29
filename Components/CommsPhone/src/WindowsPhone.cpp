@@ -15,6 +15,8 @@ Environment:
 --*/
 
 #include "WindowsPhone.h"
+#include "DialMedia.h"
+#include "LineInventory.h"
 
 namespace CallsApp
 {
@@ -91,8 +93,10 @@ Routine Description:
 
 static bool
 IsSimLine(HMODULE phoneOm,
-          GUID const &id)
+          GUID const &id,
+          bool &classified)
 {
+    classified = false;
     const DWORD cellularLines = 0x80;
     auto initialize = phoneOm ? reinterpret_cast<HRESULT(STDAPICALLTYPE *)()>(
                                     GetProcAddress(phoneOm, "PhoneAPIInitialize"))
@@ -109,8 +113,8 @@ IsSimLine(HMODULE phoneOm,
     }
     GUID *lines = nullptr;
     UINT count = 0;
-    bool found = SUCCEEDED(getLines(cellularLines, &lines, &count)) && lines &&
-                 std::find(lines, lines + count, id) != lines + count;
+    classified = SUCCEEDED(getLines(cellularLines, &lines, &count)) && (!count || lines);
+    bool found = classified && lines && std::find(lines, lines + count, id) != lines + count;
     LocalFree(lines);
     uninitialize();
     return found;
@@ -158,16 +162,35 @@ ReadLine(PhoneLine ^from,
     {
         if (auto properties = Try([&] { return configuration->ExtendedProperties; }, nullptr))
         {
-            line.muteKeys = Try(
-                [&]
-                {
-                    auto value = dynamic_cast<Platform::IBox<bool> ^>(
-                        properties->HasKey(L"ShouldMuteKeypadDtmfTones")
-                            ? properties->Lookup(L"ShouldMuteKeypadDtmfTones")
-                            : nullptr);
-                    return value && value->Value;
-                },
-                false);
+            auto flag = [&](String ^name)
+            {
+                return Try(
+                    [&]
+                    {
+                        auto value = dynamic_cast<Platform::IBox<bool> ^>(
+                            properties->HasKey(name) ? properties->Lookup(name) : nullptr);
+                        return value && value->Value;
+                    },
+                    false);
+            };
+
+            line.muteKeys = flag(L"ShouldMuteKeypadDtmfTones");
+
+            //
+            // CallsPresenters checks for the phone contract before looking
+            // up these two flags on the outgoing line.
+            //
+            if (Try(
+                    []
+                    {
+                        return WF::Metadata::ApiInformation::IsTypePresent(
+                            L"Windows.ApplicationModel.Calls.CallsPhoneContract");
+                    },
+                    false))
+            {
+                line.rtt = flag(L"IsRealTimeTextCallingEnabled");
+                line.rttAutomatic = flag(L"IsRealTimeTextCallingAutomaticEnabled");
+            }
         }
     }
     return line;
@@ -206,6 +229,7 @@ ReadCall(PhoneCallHistoryEntry ^from)
     }
     else
     {
+        call.application = true;
         call.app = Safe(from->SourceDisplayName);
     }
     return call;
@@ -249,6 +273,7 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
     ContactStore ^m_contacts;
     std::map<GUID, PhoneLine ^, GuidLess> m_phoneLines;
     std::set<GUID, GuidLess> m_simLines;
+    LineInventory m_inventory;
     HMODULE m_phoneOm = nullptr; // the one of the package
 
     HMODULE
@@ -273,6 +298,18 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
         m_dispatcher->RunAsync(
             Windows::UI::Core::CoreDispatcherPriority::Normal,
             ref new Windows::UI::Core::DispatchedHandler([action] { action(); }));
+    }
+
+    void
+    OnLineEvent(std::function<void()> action)
+    {
+        m_inventory.Queued();
+        OnWindow(
+            [this, action]
+            {
+                m_inventory.Dispatched();
+                action();
+            });
     }
 
     //
@@ -340,7 +377,7 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
                         }
                         m_watcher = m_store->RequestLineWatcher();
                         auto read = [this](Platform::Guid id)
-                        { OnWindow([this, id] { AddLine(id); }); };
+                        { OnLineEvent([this, id] { AddLine(id, true); }); };
                         m_watcher->LineAdded +=
                             ref new WF::TypedEventHandler<PhoneLineWatcher ^,
                                                           PhoneLineWatcherEventArgs ^>(
@@ -357,9 +394,10 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
                                 [this](PhoneLineWatcher ^, PhoneLineWatcherEventArgs ^args)
                                 {
                                     GUID id = args->LineId;
-                                    OnWindow(
+                                    OnLineEvent(
                                         [this, id]
                                         {
+                                            m_inventory.Remove(id);
                                             m_phoneLines.erase(id);
                                             m_simLines.erase(id);
                                             ReadLines();
@@ -370,11 +408,21 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
                                 [this, done](PhoneLineWatcher ^, Object ^)
                                 {
                                     NoteStep(L"EnumerationCompleted");
-                                    OnWindow([done] { done.set(); });
+                                    OnLineEvent(
+                                        [this, done]
+                                        {
+                                            m_inventory.EnumerationCompleted();
+                                            done.set();
+                                            m_changed();
+                                        });
                                 });
                         m_watcher->Stopped +=
                             ref new WF::TypedEventHandler<PhoneLineWatcher ^, Object ^>(
-                                [](PhoneLineWatcher ^, Object ^) { NoteStep(L"watcher stopped"); });
+                                [this](PhoneLineWatcher ^, Object ^)
+                                {
+                                    OnLineEvent([this] { m_inventory.Stopped(); });
+                                    NoteStep(L"watcher stopped");
+                                });
                         m_watcher->Start();
                     }
                     catch (Platform::Exception ^error)
@@ -418,9 +466,9 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
                             auto id = asked.get();
                             NoteStep(L"no line from the watcher, GetDefaultLineAsync", S_OK,
                                      Std(id.ToString()));
-                            if (!IsEmpty(id))
+                            if (!IsEmpty(id) && m_phoneLines.empty())
                             {
-                                return AddLine(id);
+                                return AddLine(id, false);
                             }
                         }
                         catch (Platform::Exception ^error)
@@ -440,30 +488,63 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
     }
 
     task<void>
-    AddLine(Platform::Guid id)
+    AddLine(Platform::Guid id,
+            bool fromWatcher)
     {
+        GUID key = id;
+        auto ticket = m_inventory.Begin(key, fromWatcher);
+        if (!ticket)
+        {
+            return concurrency::task_from_result();
+        }
+
         auto name = Std(id.ToString());
-        return create_task(PhoneLine::FromIdAsync(id))
+        auto operation = Try([&] { return PhoneLine::FromIdAsync(id); }, nullptr);
+        if (!operation)
+        {
+            m_inventory.Failed(key, ticket);
+            return concurrency::task_from_result();
+        }
+
+        return create_task(operation)
             .then(
-                [this, name](task<PhoneLine ^> found)
+                [this, name, key, ticket](task<PhoneLine ^> found)
                 {
                     try
                     {
                         auto line = found.get();
+                        if (!m_inventory.Current(key, ticket))
+                        {
+                            return;
+                        }
+
                         if (!line)
                         {
+                            m_inventory.Failed(key, ticket);
                             NoteStep(L"FromIdAsync gave nothing", E_POINTER, name);
                             return;
                         }
-                        GUID key = line->Id;
+                        GUID received = line->Id;
+                        if (!IsEqualGUID(key, received))
+                        {
+                            m_inventory.Failed(key, ticket);
+                            return;
+                        }
+
+                        bool classified = true;
                         bool cellular =
                             Try([&] { return line->Transport == PhoneLineTransport::Cellular; },
                                 false) ||
-                            IsSimLine(PhoneOm(), key);
+                            IsSimLine(PhoneOm(), key, classified);
                         if (cellular)
                         {
                             m_simLines.insert(key);
                         }
+                        else if (classified)
+                        {
+                            m_simLines.erase(key);
+                        }
+
                         NoteStep(
                             L"line", S_OK,
                             name + L" transport " +
@@ -480,13 +561,15 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
                             line->LineChanged +=
                                 ref new WF::TypedEventHandler<PhoneLine ^, Object ^>(
                                     [this](PhoneLine ^, Object ^)
-                                    { OnWindow([this] { ReadLines(); }); });
+                                    { OnLineEvent([this] { ReadLines(); }); });
                         }
                         m_phoneLines[key] = line;
+                        m_inventory.Finish(key, ticket, classified);
                         ReadLines();
                     }
                     catch (Platform::Exception ^error)
                     {
+                        m_inventory.Failed(key, ticket);
                         NoteStep(L"FromIdAsync", error->HResult, name);
                     }
                 },
@@ -689,6 +772,12 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
         return m_lines;
     }
 
+    bool
+    HasStableLineSnapshot() const override
+    {
+        return m_inventory.Stable(m_lines);
+    }
+
     std::vector<Call>
     Calls() override
     {
@@ -699,6 +788,12 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
     People() override
     {
         return m_people;
+    }
+
+    ContactStore ^
+    PickerContactStore() override
+    {
+        return m_contacts;
     }
 
     //
@@ -889,15 +984,47 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
                            });
     }
 
-    void
+    bool
     Dial(GUID const &id,
          std::wstring const &number,
          std::wstring const &name,
          bool video,
-         bool) override
+         bool rtt) override
     {
+        static_assert(static_cast<int>(PhoneCallMedia::Audio) == static_cast<int>(DialMedia::Audio),
+                      "PhoneCallMedia::Audio");
+        static_assert(static_cast<int>(PhoneCallMedia::AudioAndVideo) ==
+                          static_cast<int>(DialMedia::AudioAndVideo),
+                      "PhoneCallMedia::AudioAndVideo");
+        static_assert(static_cast<int>(PhoneCallMedia::AudioAndRealTimeText) ==
+                          static_cast<int>(DialMedia::AudioAndRealTimeText),
+                      "PhoneCallMedia::AudioAndRealTimeText");
+
         auto line = m_phoneLines.find(id);
-        if (line == m_phoneLines.end())
+        if (line != m_phoneLines.end())
+        {
+            try
+            {
+                auto options = ref new PhoneDialOptions();
+                options->Number = Str(number);
+                options->DisplayName = Str(name);
+                auto media = SelectDialMedia(video, rtt);
+                options->Media = static_cast<PhoneCallMedia>(static_cast<int>(media));
+                line->second->DialWithOptions(options);
+                return true;
+            }
+            catch (Platform::Exception ^)
+            {
+                Note(L"The selected line could not dial with options");
+            }
+        }
+
+        //
+        // The generic phone UI has no RTT parameter. Never submit an
+        // audio-only request after an RTT failure. Keep the entered number
+        // until the selected line accepts DialWithOptions.
+        //
+        if (!rtt)
         {
             Try(
                 [&]
@@ -906,20 +1033,9 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
                     return 0;
                 },
                 0);
-            return;
-        } // Windows picks one, or says why not
-        auto options = ref new PhoneDialOptions();
-        options->Number = Str(number);
-        options->DisplayName = Str(name);
-        options->Media = video ? PhoneCallMedia::AudioAndVideo : PhoneCallMedia::Audio;
-        try
-        {
-            line->second->DialWithOptions(options);
         }
-        catch (Platform::Exception ^)
-        {
-            PhoneCallManager::ShowPhoneCallUI(Str(number), Str(name));
-        }
+
+        return false;
     }
 
     void
@@ -965,13 +1081,29 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
     }
 
     void
-    MarkSeen() override
+    MarkSeen(std::vector<std::wstring> const &ids) override
     {
         if (!m_history)
         {
             return;
         }
-        create_task(m_history->MarkAllAsSeenAsync())
+
+        auto entries = ref new Platform::Collections::Vector<PhoneCallHistoryEntry ^>();
+        for (auto const &id : ids)
+        {
+            auto found = m_entries.find(id);
+            if (found != m_entries.end())
+            {
+                entries->Append(found->second);
+            }
+        }
+
+        if (!entries->Size)
+        {
+            return;
+        }
+
+        create_task(m_history->MarkEntriesAsSeenAsync(entries))
             .then(
                 [this](task<void> done)
                 {
@@ -996,78 +1128,69 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
         return Try([] { return Blocking::IsBlockingActive; }, false);
     }
 
-    //
-    // Windows answers later; the item is drawn again if the number turns out to be blocked.
-    //
-    bool
-    IsBlocked(std::wstring const &number) override
+    // Each opening asks Windows. A failed or cancelled read leaves the action hidden.
+    void
+    ReadBlocked(std::wstring const &number,
+                std::function<void(bool)> answer) override
     {
-        auto digits = OnlyDigits(number);
-        if (!digits.empty() && m_asked.insert(digits).second)
+        if (OnlyDigits(number).empty() || !CanBlock())
         {
-            try
-            {
-                create_task(Blocking::IsBlockedNumberAsync(Str(number)))
-                    .then(
-                        [this, digits](task<bool> asked)
-                        {
-                            try
-                            {
-                                if (!asked.get() || !m_blocked.insert(digits).second)
-                                {
-                                    return;
-                                }
-                            }
-                            catch (Platform::Exception ^)
-                            {
-                                return;
-                            }
-                            if (m_changed)
-                            {
-                                m_changed();
-                            }
-                        },
-                        Here());
-            }
-            catch (Platform::Exception ^)
-            {
-            }
+            return;
         }
-        return m_blocked.count(digits) != 0;
+        try
+        {
+            create_task(Blocking::IsBlockedNumberAsync(Str(number)))
+                .then(
+                    [answer](task<bool> asked)
+                    {
+                        bool blocked;
+                        try
+                        {
+                            blocked = asked.get();
+                        }
+                        catch (Platform::Exception ^)
+                        {
+                            return;
+                        }
+                        catch (concurrency::task_canceled const &)
+                        {
+                            return;
+                        }
+                        answer(blocked);
+                    },
+                    Here());
+        }
+        catch (Platform::Exception ^)
+        {
+        }
     }
 
-    //
-    // Windows asks the user itself.
-    //
+    // The result of launching the provider does not tell us the user's decision.
     void
     SetBlocked(std::wstring const &number,
                bool blocked) override
     {
-        auto numbers = ref new Platform::Collections::Vector<String ^>{Str(number)};
-        if (!Try(
-                [&]
-                {
-                    return blocked ? Blocking::ShowBlockNumbersUI(numbers)
-                                   : Blocking::ShowUnblockNumbersUI(numbers);
-                },
-                false))
+        if (!CanBlock() || OnlyDigits(number).empty())
         {
             return;
         }
-        if (blocked)
-        {
-            m_blocked.insert(OnlyDigits(number));
-        }
-        else
-        {
-            m_blocked.erase(OnlyDigits(number));
-        }
-        m_changed();
+        Try(
+            [&]
+            {
+                auto numbers = ref new Platform::Collections::Vector<String ^>{Str(number)};
+                return blocked ? Blocking::ShowBlockNumbersUI(numbers)
+                               : Blocking::ShowUnblockNumbersUI(numbers);
+            },
+            false);
     }
 
     void
     ShowBlockedCalls() override
     {
+        if (!CanBlock())
+        {
+            return;
+        }
         Try(
             []
             {
@@ -1076,8 +1199,6 @@ struct WindowsPhone : IPhone, std::enable_shared_from_this<WindowsPhone>
             },
             0);
     }
-
-    std::set<std::wstring> m_blocked, m_asked;
 };
 
 std::unique_ptr<IPhone>

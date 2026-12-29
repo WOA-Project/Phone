@@ -15,6 +15,7 @@ Environment:
 --*/
 
 #include "Notifications.h"
+#include "ProtocolRoute.h"
 #include "Texts.h"
 #include "Views.h"
 
@@ -295,7 +296,7 @@ ChatPage::OnNavigatedTo(NavigationEventArgs ^args)
                        });
     m_window = WUX::Window::Current->Activated +=
         ref new WUX::WindowActivatedEventHandler(this, &ChatPage::OnWindow);
-    Start(Load());
+    Start(Load(request->body, request->transport, request->searchMessageId));
 }
 
 void
@@ -303,6 +304,7 @@ ChatPage::OnNavigatedFrom(NavigationEventArgs ^)
 {
     TellTyping(false);
     m_active = false;
+    m_blockMenu.Cancel();
     Start(Store().Watch(L""));
     WUX::Window::Current->Activated -= m_window;
     if (TheInbox()->Current() == m_id)
@@ -341,15 +343,29 @@ ChatPage::MarkRead()
 }
 
 Task<void>
-ChatPage::Load()
+ChatPage::Load(std::wstring body,
+               std::wstring transport,
+               std::wstring searchMessageId)
 {
     auto self = this;
     self->m_loading = true;
-    self->m_conversation = TheInbox()->Find(self->m_id);
+    auto const conversationId = self->m_id;
+    auto current = [self, conversationId]
+    {
+        return self->m_active && self->m_id == conversationId &&
+               TheInbox()->Current() == conversationId && !TheInbox()->IsHidden(conversationId);
+    };
+
+    self->m_conversation = TheInbox()->Find(conversationId);
     if (!self->m_conversation)
     {
-        auto found = co_await Store().GetConversation(self->m_id);
-        if (found.empty())
+        auto found = co_await Store().GetConversation(conversationId);
+        if (!current())
+        {
+            co_return;
+        }
+
+        if (found.empty() || found.front().id != conversationId)
         {
             self->m_loading = false;
             Go().list();
@@ -357,7 +373,12 @@ ChatPage::Load()
         }
         self->m_conversation = ref new ConversationItem(found[0]);
         co_await self->m_conversation->Refresh();
+        if (!current())
+        {
+            co_return;
+        }
     }
+
     for (auto person : self->m_conversation->people)
     {
         person->PropertyChanged += ref new WUXD::PropertyChangedEventHandler(
@@ -371,16 +392,68 @@ ChatPage::Load()
     }
     self->ShowHeader();
     auto group = self->m_conversation->people.size() > 1;
-    auto messages = co_await Store().Messages(self->m_id, L"", PageSize);
-    self->m_all = messages.size() < PageSize;
+
+    //
+    // Keep MessageId while following the reader through the conversation.
+    // Wait for the matching batch before populating the reply box. Another
+    // page may own the window by the time the reader returns.
+    //
+    auto const count = searchMessageId.empty() ? PageSize : MessageSearchBatchSize;
+    std::wstring after;
+    std::vector<Message> messages;
+
+    for (;;)
+    {
+        auto batch = co_await Store().Messages(conversationId, after, count);
+        if (!current())
+        {
+            co_return;
+        }
+
+        self->m_all = batch.size() < count;
+        if (!AppendMessageBatch(searchMessageId, messages, std::move(batch)))
+        {
+            break;
+        }
+
+        after = messages.back().id;
+    }
+
+    //
+    // The draft is independent of the search position. If the match
+    // came early, check the rest of the usual first page for a draft.
+    // Do not add any older bubbles from that read to the search batch.
+    //
+    auto draft = [](Message const &message) { return message.status == ChatMessageStatus::Draft; };
+    if (!searchMessageId.empty() && !self->m_all && !messages.empty() &&
+        messages.size() < PageSize && !messages.back().id.empty() &&
+        std::none_of(messages.begin(), messages.end(), draft))
+    {
+        auto remaining = PageSize - static_cast<unsigned>(messages.size());
+        auto older = co_await Store().Messages(conversationId, messages.back().id, remaining);
+        if (!current())
+        {
+            co_return;
+        }
+
+        auto found = std::find_if(older.begin(), older.end(), draft);
+        if (found != older.end())
+        {
+            messages.push_back(std::move(*found));
+        }
+    }
+
+    auto box = self->p.Get<ReplyBox>(Reply);
+    bool hasDraft = false;
+
     for (auto &message : messages)
     {
         if (message.status == ChatMessageStatus::Draft)
         {
-            if (self->m_draft.empty() && self->p.Get<ReplyBox>(Reply)->IsEmpty())
+            hasDraft = true;
+            if (self->m_draft.empty() && box->IsEmpty() && box->Text().empty())
             {
                 self->m_draft = message.id;
-                auto box = self->p.Get<ReplyBox>(Reply);
                 box->SetText(message.body);
                 for (auto &attachment : message.attachments)
                 {
@@ -394,17 +467,24 @@ ChatPage::Load()
             self->m_messages->Append(ref new MessageItem(message, group));
         }
     }
+
     //
-    // An answer goes out on the line that was used last.
+    // A stored draft takes precedence over the link. Wait for the draft read to finish
+    // before setting the initial text, while typing notifications are still suppressed.
     //
-    for (auto &message : messages)
+    if (self->m_active && !body.empty() &&
+        UseProtocolBody(body, hasDraft, box->IsEmpty(), box->Text()))
     {
-        if (FindLine(message.line))
-        {
-            self->m_line = message.line;
-            break;
-        }
+        box->SetText(body);
     }
+
+    //
+    // Transport ids can disappear while the messages are read. Only use a line
+    // still present in the switcher and keep a selection made during the read.
+    //
+    self->m_line = InitialChatLine(self->m_line, transport, messages,
+                                   [](std::wstring const &id) { return FindLine(id) != nullptr; });
+
     if (self->m_line.empty() && !CurrentLines().empty())
     {
         self->m_line = CurrentLines()[0].id;
@@ -416,6 +496,15 @@ ChatPage::Load()
     }
     self->m_loading = false;
     self->UpdateCompose();
+
+    if (current() && !searchMessageId.empty())
+    {
+        if (auto match = self->Find(searchMessageId))
+        {
+            self->p.Get<MessageList>(List)->ScrollTo(match);
+        }
+    }
+
     self->MarkRead();
     if (self->m_active)
     {
@@ -670,6 +759,11 @@ ChatPage::OnChange(Change change,
     case Change::Conversation:
         if (auto fresh = TheInbox()->Find(m_id))
         {
+            if (fresh != m_conversation)
+            {
+                m_blockMenu.Cancel();
+                p.Show(BlockToggle, false);
+            }
             m_conversation = fresh;
             Platform::WeakReference weak(this);
             Start(TheInbox()->Refresh().then(
@@ -836,10 +930,16 @@ ChatPage::PrepareMenu()
         p.Click(BlockToggle, Calls<ChatPage>(this,
                                              [](ChatPage ^self)
                                              {
-                                                 auto &people = self->m_conversation->people;
-                                                 if (!people.empty())
+                                                 if (!self->m_active || !self->m_conversation)
                                                  {
-                                                     Start(ToggleBlock(people[0]));
+                                                     return;
+                                                 }
+                                                 auto &people = self->m_conversation->people;
+                                                 bool block;
+                                                 if (people.size() == 1 &&
+                                                     self->m_blockMenu.Take(block, people[0]->number))
+                                                 {
+                                                     Start(RequestBlock(people[0], block));
                                                  }
                                              }));
     }
@@ -870,17 +970,26 @@ ChatPage::PrepareMenu()
     p.Text(MuteToggle, Messaging::Text(m_conversation->data.muted ? L"AppBar_UnmuteCommandLabel"
                                                                   : L"AppBar_MuteCommandLabel"));
     p.Show(BlockToggle, false);
+    m_blockMenu.Cancel();
     if (one)
     {
         auto person = people[0];
+        auto request = m_blockMenu.Begin(person->number);
         Platform::WeakReference weak(this);
         Start(Store()
-                  .IsBlocked(person->number)
+                  .BlockingState(person->number)
                   .then(
-                      [weak, person](bool blocked)
+                      [weak, person, request](BlockState state)
                       {
                           auto self = weak.Resolve<ChatPage>();
-                          if (!self)
+                          if (!self || !self->m_active || state == BlockState::Unknown ||
+                              !self->m_conversation || self->m_conversation->people.size() != 1 ||
+                              self->m_conversation->people[0] != person || !Store().CanBlock())
+                          {
+                              return;
+                          }
+                          auto blocked = state == BlockState::Blocked;
+                          if (!self->m_blockMenu.Answer(request, blocked, person->number))
                           {
                               return;
                           }
@@ -923,6 +1032,7 @@ ChatPage::StartCall(bool video)
 void
 ChatPage::Select(bool on)
 {
+    m_blockMenu.Cancel();
     if (on != m_selecting)
     {
         Announce(this, Messaging::Text(on ? L"Multiselect_Mode_On_Announcement"

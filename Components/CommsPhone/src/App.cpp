@@ -15,6 +15,7 @@ Environment:
 --*/
 
 #include "AppInternal.h"
+#include "CallActivation.h"
 
 namespace CallsApp
 {
@@ -44,16 +45,9 @@ ReadArguments(std::wstring const &text)
     return result;
 }
 
-static bool
-StartsWith(std::wstring const &text,
-           wchar_t const *with)
-{
-    return _wcsnicmp(text.c_str(), with, wcslen(with)) == 0;
-}
-
 ref class PhoneApplication sealed : WUX::Application,
-                                    WUXM::IXamlMetadataProvider,
-                                    WUXM::IComponentConnector
+                                   WUXM::IXamlMetadataProvider,
+                                   WUXM::IComponentConnector
 {
   internal:
     PhoneApplication()
@@ -66,34 +60,48 @@ ref class PhoneApplication sealed : WUX::Application,
 
   public:
     virtual void
-        Connect(int,
-                Object ^){}[Windows::Foundation::Metadata::DefaultOverload] virtual WUXM::IXamlType
-        ^ GetXamlType(WUXI::TypeName type)
+    Connect(int,
+            Object ^)
+    {
+    }
+
+    [Windows::Foundation::Metadata::DefaultOverload]
+    virtual WUXM::IXamlType ^
+    GetXamlType(WUXI::TypeName type)
     {
         return FindType(type.Name);
     }
 
-    virtual WUXM::IXamlType ^GetXamlType(String ^name)
+    virtual WUXM::IXamlType ^
+    GetXamlType(String ^name)
     {
         return FindType(name);
     }
 
-  virtual Platform::Array<WUXM::XmlnsDefinition> ^
-      GetXmlnsDefinitions() { return ref new Platform::Array<WUXM::XmlnsDefinition>(0); }
+    virtual Platform::Array<WUXM::XmlnsDefinition> ^
+    GetXmlnsDefinitions()
+    {
+        return ref new Platform::Array<WUXM::XmlnsDefinition>(0);
+    }
 
-      protected : virtual void OnLaunched(LaunchActivatedEventArgs ^args) override
+  protected:
+    virtual void
+    OnLaunched(LaunchActivatedEventArgs ^args) override
     {
         auto text = args->Arguments ? Std(args->Arguments) : L"";
+        auto tile = args->TileId;
         auto restore = args->PreviousExecutionState == ApplicationExecutionState::Terminated;
         Begin(
-            [this, text, restore]
+            [this, text, restore, tile]
             {
-                if (StartsWith(text, L"PromptBeforeCall") || StartsWith(text, L"EditBeforeCall"))
+                const auto prefix = PromptPrefixLength(text);
+                if (prefix)
                 {
-                    ShowPrompt(ReadArguments(Query(text)));
+                    ShowPrompt(ReadArguments(text.substr(prefix)));
                     return;
                 }
-                ShowMain(ReadArguments(text), restore);
+
+                ShowMain(ReadArguments(text), restore, tile);
             });
     }
 
@@ -102,7 +110,7 @@ ref class PhoneApplication sealed : WUX::Application,
     {
         if (args->Kind == ActivationKind::Protocol)
         {
-            auto uri = Std(safe_cast<ProtocolActivatedEventArgs ^>(args)->Uri->RawUri);
+            auto uri = safe_cast<ProtocolActivatedEventArgs ^>(args)->Uri;
             Begin([this, uri] { OpenUri(uri); });
         }
         else if (args->Kind == ActivationKind::ToastNotification)
@@ -124,13 +132,6 @@ ref class PhoneApplication sealed : WUX::Application,
 
   private:
     WUXC::Frame ^m_frame;
-
-    static std::wstring
-    Query(std::wstring const &text)
-    {
-        auto mark = text.find(L'?');
-        return mark == std::wstring::npos ? L"" : text.substr(mark + 1);
-    }
 
     //
     // Everything the pages show is read before the first one.
@@ -233,14 +234,17 @@ ref class PhoneApplication sealed : WUX::Application,
 
     void
     ShowMain(Arguments arguments,
-             bool restore)
+             bool restore,
+             String ^tileId = nullptr)
     {
-        GUID line;
-        if (arguments.count(L"LineId") &&
-            SUCCEEDED(IIDFromString(arguments[L"LineId"].c_str(), &line)))
+        GUID line{};
+        bool haveLine = arguments.count(L"LineId") &&
+                        SUCCEEDED(IIDFromString(arguments[L"LineId"].c_str(), &line));
+        if (tileId || haveLine)
         {
-            CallsApp::App()->SetLaunchLine(line);
+            CallsApp::App()->SetLaunchSource(haveLine ? line : GUID_NULL, tileId);
         }
+
         auto tab = arguments.count(L"NotificationPivotId")
                        ? _wtoi(arguments[L"NotificationPivotId"].c_str())
                    : arguments.count(L"InitialPivotId")
@@ -320,28 +324,55 @@ ref class PhoneApplication sealed : WUX::Application,
     }
 
     void
-    OpenUri(std::wstring const &uri)
+    OpenUri(WF::Uri ^uri)
     {
-        if (StartsWith(uri, L"tel:") || StartsWith(uri, L"callto:"))
+        const auto scheme = uri->SchemeName;
+        const auto path = uri->Path;
+        const auto query = uri->Query;
+        const auto action = RouteProtocol(scheme ? Std(scheme) : L"",
+                                          path ? Std(path) : L"",
+                                          query ? Std(query) : L"");
+
+        switch (action)
+        {
+        case ProtocolAction::PhoneLink:
         {
             Arguments arguments;
-            arguments[L"UrlParams"] = uri;
+            arguments[L"UrlParams"] = Std(uri->RawUri);
             ShowPrompt(arguments);
             return;
         }
-        auto rest = uri.substr((std::min)(uri.size(), uri.find(L':') + 1));
-        if (StartsWith(rest, L"settings"))
-        {
-            Go().settings(Str(Query(rest)));
+
+        case ProtocolAction::Settings:
+            Go().settings(query);
             m_frame->BackStack->Clear();
-        }
-        else if (StartsWith(rest, L"EditBeforeCall"))
+            return;
+
+        case ProtocolAction::EditBeforeCall:
+            ShowPrompt(ReadArguments(query ? Std(query) : L""));
+            return;
+
+        case ProtocolAction::AddCall:
         {
-            ShowPrompt(ReadArguments(Query(rest)));
+            //
+            // The desktop call window supplies the same escaped query that
+            // the phone passes directly to the app on launch.
+            //
+            auto arguments = ReadArguments(Std(query));
+            auto line = arguments.find(L"LineId");
+            GUID id;
+
+            if (line != arguments.end() && FAILED(IIDFromString(line->second.c_str(), &id)))
+            {
+                return;
+            }
+
+            ShowMain(arguments, false);
+            return;
         }
-        else
-        {
-            ShowMain(ReadArguments(Query(rest)), false);
+
+        case ProtocolAction::Unhandled:
+            return;
         }
     }
 
@@ -414,11 +445,19 @@ ref class PhoneApplication sealed : WUX::Application,
         {
             return;
         }
-        CallsApp::App()->SetSetting(L"CurrentPivotId", main->Model()->CurrentTabIndex().ToString());
-        CallsApp::App()->SetSetting(L"Accumulator", main->Model()->CurrentTabIndex() ==
-                                                            static_cast<int>(Tab::Dialer)
-                                                        ? Str(main->Model()->DialerVM()->Number())
-                                                        : L"");
+
+        //
+        // The suspended page keeps the current pivot, including voicemail.
+        // The dialer saves the displayed string for its accumulator.
+        //
+        auto model = main->Model();
+        auto pivot = model->CurrentTabIndex();
+        auto number = pivot == static_cast<int>(Tab::Dialer)
+                          ? model->DialerVM()->FormattedDialString()
+                          : L"";
+
+        CallsApp::App()->SetSetting(L"CurrentPivotId", pivot.ToString());
+        CallsApp::App()->SetSetting(L"Accumulator", number);
     }
 };
 

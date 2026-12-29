@@ -88,6 +88,24 @@ MainPage::OnNavigatedTo(WUX::Navigation::NavigationEventArgs ^args)
             m_model->SetCurrentTabIndex(tab->Value);
         }
     }
+
+    //
+    // On return from Settings, the active tab may still be selected.
+    // Refresh its picker preference even when there is no tab change.
+    //
+    switch (static_cast<Tab>(m_model->CurrentTabIndex()))
+    {
+    case Tab::CallHistory:
+        m_model->CallHistoryVM->YellowPageVM->CheckProvider();
+        break;
+
+    case Tab::Dialer:
+        m_model->DialerVM()->YellowPageVM->CheckProvider();
+        break;
+
+    default:
+        break;
+    }
 }
 
 WUXC::PivotItem ^

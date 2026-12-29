@@ -1,0 +1,25 @@
+<common:PageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:CallsApp.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:views="using:CallsApp.Views"
+    x:Class="CallsApp.Views.LinePickerPage"
+    x:ConnectionId="1"
+    AutomationProperties.AccessibilityView="Raw"
+    Background="{ThemeResource JumpListDefaultDisabledBackground}"
+    IsTransient="True">
+    <common:PageBase.Transitions>
+        <TransitionCollection>
+            <NavigationThemeTransition>
+                <NavigationThemeTransition.DefaultNavigationTransitionInfo>
+                    <SlideNavigationTransitionInfo />
+                </NavigationThemeTransition.DefaultNavigationTransitionInfo>
+            </NavigationThemeTransition>
+        </TransitionCollection>
+    </common:PageBase.Transitions>
+    <Grid>
+        <views:LinePickerPanel x:ConnectionId="2" />
+    </Grid>
+</common:PageBase>

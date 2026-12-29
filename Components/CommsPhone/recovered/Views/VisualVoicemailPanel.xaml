@@ -1,0 +1,362 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CallsApp.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CallsApp.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:peopleControls="using:Microsoft.People.Controls"
+    xmlns:utils="using:CallsApp.ViewsUtils"
+    xmlns:vms="using:CallsCore.ViewModels"
+    x:Class="CallsApp.Views.VisualVoicemailPanel"
+    x:ConnectionId="1">
+    <UserControl.DataContext>
+        <Binding Path="VisualVoicemailVM" />
+    </UserControl.DataContext>
+    <UserControl.Resources>
+        <MenuFlyout x:Key="VoicemailItemFlyout">
+            <MenuFlyoutItem x:Uid="DeleteMenuItem" AutomationProperties.AutomationId="Delete">
+                <MenuFlyoutItem.Command>
+                    <Binding Path="Delete" />
+                </MenuFlyoutItem.Command>
+            </MenuFlyoutItem>
+            <MenuFlyoutItem
+                x:Uid="AddToSpeedDialMenuItem"
+                AutomationProperties.AutomationId="AddtoSpeedDial">
+                <MenuFlyoutItem.Command>
+                    <Binding Path="AddToSpeedDial" />
+                </MenuFlyoutItem.Command>
+                <MenuFlyoutItem.Visibility>
+                    <Binding Path="AddToSpeedDialVisibility" />
+                </MenuFlyoutItem.Visibility>
+            </MenuFlyoutItem>
+        </MenuFlyout>
+        <utils:BoolToVisualStateConverter
+            x:Key="boolToTypeConverter"
+            StateFalse="VoicemailButtonHidden"
+            StateTrue="VoicemailButtonVisible" />
+        <utils:BoolToVisualStateConverter
+            x:Key="textVisibilityConverter"
+            StateFalse="VisualVoicemailEmptyTextHidden"
+            StateTrue="VisualVoicemailEmptyTextVisible" />
+        <DataTemplate x:Key="VisualVoicemailItemTemplate">
+            <Grid
+                x:ConnectionId="2"
+                FlyoutBase.AttachedFlyout="{StaticResource VoicemailItemFlyout}"
+                IsTapEnabled="True"
+                Style="{StaticResource VisualVoicemailListItemGridStyle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <peopleControls:PersonPicture
+                    x:Name="PersonPicture"
+                    x:ConnectionId="3"
+                    PreferSmallImage="True"
+                    Style="{StaticResource ListItemPersonPictureStyle}" />
+                <StackPanel Grid.Column="1" Margin="12,11,0,16">
+                    <TextBlock
+                        x:ConnectionId="12"
+                        AutomationProperties.AccessibilityView="Raw"
+                        AutomationProperties.AutomationId="VoicemailIdentifier"
+                        Style="{StaticResource ItemHeaderStyle}" />
+                    <TextBlock
+                        x:ConnectionId="13"
+                        AutomationProperties.AccessibilityView="Raw"
+                        AutomationProperties.AutomationId="VoicemailDetails" />
+                    <TextBlock
+                        x:ConnectionId="14"
+                        AutomationProperties.AccessibilityView="Raw"
+                        AutomationProperties.AutomationId="VoicemailMoreDetails" />
+                    <TextBlock
+                        x:Name="CurrentPlaybackPositionText"
+                        x:ConnectionId="15"
+                        Foreground="{ThemeResource VVMListItemSubheaderBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}" />
+                </StackPanel>
+                <Grid
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Margin="12,-12,12,0"
+                    x:ConnectionId="4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Slider
+                        x:Name="timelineSlider"
+                        Grid.Row="1"
+                        x:ConnectionId="5"
+                        AutomationProperties.AccessibilityView="Raw"
+                        IsEnabled="True"
+                        IsTabStop="False"
+                        IsThumbToolTipEnabled="False"
+                        ManipulationMode="All"
+                        Style="{StaticResource SeekbarSliderStyle}" />
+                    <Grid x:Name="voicemailItemActions" Grid.Row="2" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button
+                            x:Name="playVoicemailButton"
+                            x:Uid="PlayVvmButton"
+                            x:ConnectionId="6"
+                            AutomationProperties.AutomationId="PlayVoicemailControl"
+                            Style="{StaticResource VVMTransparentBackgroundButtonStyle}">
+                            <FontIcon
+                                FontFamily="{StaticResource CallsGlyphFont}"
+                                FontSize="24"
+                                Glyph="{StaticResource PlayGlyph}" />
+                        </Button>
+                        <Button
+                            x:Name="pauseVoicemailButton"
+                            x:Uid="PauseVvmButton"
+                            x:ConnectionId="7"
+                            AutomationProperties.AutomationId="PauseVoicemailControl"
+                            Style="{StaticResource VVMTransparentBackgroundButtonStyle}">
+                            <FontIcon
+                                FontFamily="{StaticResource CallsGlyphFont}"
+                                FontSize="24"
+                                Glyph="{StaticResource PauseGlyph}" />
+                        </Button>
+                        <Button
+                            x:Uid="RemoveVvmButton"
+                            Grid.Column="2"
+                            x:ConnectionId="8"
+                            Style="{StaticResource VVMTransparentBackgroundButtonStyle}">
+                            <FontIcon
+                                FontFamily="{StaticResource CallsGlyphFont}"
+                                FontSize="24"
+                                Glyph="{StaticResource DeleteGlyph}" />
+                        </Button>
+                        <Button
+                            x:Uid="CallVvmIdentifierButton"
+                            Grid.Column="4"
+                            x:ConnectionId="9"
+                            Style="{StaticResource VVMTransparentBackgroundButtonStyle}">
+                            <FontIcon
+                                FontFamily="{StaticResource CallsGlyphFont}"
+                                FontSize="24"
+                                Glyph="{StaticResource PhoneGlyph}" />
+                        </Button>
+                        <Button
+                            x:Uid="ShareVvmButton"
+                            Grid.Column="6"
+                            x:ConnectionId="10"
+                            Style="{StaticResource VVMTransparentBackgroundButtonStyle}">
+                            <FontIcon
+                                FontFamily="{StaticResource CallsGlyphFont}"
+                                FontSize="24"
+                                Glyph="{StaticResource ShareGlyph}" />
+                        </Button>
+                        <Button
+                            x:Uid="LaunchContactCard"
+                            Grid.Column="8"
+                            x:ConnectionId="11"
+                            Style="{StaticResource VVMTransparentBackgroundButtonStyle}">
+                            <FontIcon
+                                FontFamily="{StaticResource CallsGlyphFont}"
+                                FontSize="24"
+                                Glyph="{StaticResource ContactInfoGlyph}" />
+                        </Button>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid
+        x:Name="VVMListGrid"
+        x:Uid="VVMListLandmark"
+        x:ConnectionId="16"
+        AutomationProperties.LandmarkType="Main">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="WideLayout" x:ConnectionId="17">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="{StaticResource WideLayoutMinWidth}" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="VVMListGrid.Width" Value="{StaticResource ListViewItemMaxWidth}" />
+                        <Setter Target="VVMListGrid.HorizontalAlignment" Value="Center" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="MobileDevice" x:ConnectionId="18">
+                    <VisualState.StateTriggers>
+                        <utils:DisplaySizeTrigger MobileMaxSizeInInches="7.5" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="VVMListGrid.Width" Value="NaN" />
+                        <Setter Target="VVMListGrid.HorizontalAlignment" Value="Stretch" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <MediaElement
+            x:Name="mediaElement"
+            Grid.Row="0"
+            x:ConnectionId="19"
+            AreTransportControlsEnabled="False"
+            AudioCategory="Communications"
+            AudioDeviceType="Communications"
+            AutoPlay="False" />
+        <Button
+            x:Uid="LegacyVoicemailDialOption"
+            Grid.Row="0"
+            x:ConnectionId="20"
+            AutomationProperties.AutomationId="CallVoicemail"
+            Style="{StaticResource TransparentBackgroundButtonStyle}">
+            <AutomationProperties.ItemType>
+                <Binding Converter="{StaticResource boolToTypeConverter}" Path="ShowDialVoicemailOption" />
+            </AutomationProperties.ItemType>
+            <StackPanel Margin="12,12,12,12">
+                <TextBlock
+                    x:ConnectionId="37"
+                    AutomationProperties.AccessibilityView="Raw"
+                    Style="{StaticResource VisualVoicemailLegacyVoicemailHeader}" />
+                <TextBlock
+                    x:ConnectionId="38"
+                    AutomationProperties.AccessibilityView="Raw"
+                    Style="{StaticResource ItemSubheaderStyle}" />
+            </StackPanel>
+        </Button>
+        <TextBlock
+            x:Uid="VisualVoicemailListEmptyTextBlock"
+            Grid.Row="1"
+            x:ConnectionId="21"
+            AutomationProperties.AutomationId="EmptyVisualVoicemailListText"
+            Style="{StaticResource EmptyListMessageStyle}">
+            <AutomationProperties.ItemType>
+                <Binding Converter="{StaticResource textVisibilityConverter}" Path="IsListEmpty" />
+            </AutomationProperties.ItemType>
+        </TextBlock>
+        <controls:AutomationListView
+            x:Name="voicemailList"
+            Grid.Row="2"
+            x:ConnectionId="22"
+            AutomationProperties.AutomationId="VisualVoicemailItems"
+            FooterTemplate="{StaticResource ListViewFooterTemplate}"
+            ItemContainerStyle="{StaticResource VisualVoicemailListViewItemContainerStyle}"
+            ItemTemplate="{StaticResource VisualVoicemailItemTemplate}"
+            ScrollViewer.IsVerticalRailEnabled="True"
+            ScrollViewer.VerticalScrollBarVisibility="Hidden" />
+        <CommandBar
+            x:Name="commandBar"
+            Grid.Row="3"
+            x:ConnectionId="23"
+            AutomationProperties.LandmarkType="None">
+            <CommandBar.PrimaryCommands>
+                <AppBarButton
+                    x:Name="voicemailAppBarButton"
+                    x:Uid="VoicemailAppBarButton"
+                    x:ConnectionId="24"
+                    Visibility="Collapsed">
+                    <StackPanel Style="{StaticResource VoicemailCountAppBarStackPanel}">
+                        <TextBlock
+                            x:Name="voicemailAppBarButtonText"
+                            x:ConnectionId="29"
+                            IsTextScaleFactorEnabled="False"
+                            Style="{StaticResource VoicemailCountAppBarButtonText}" />
+                        <FontIcon
+                            x:ConnectionId="30"
+                            FontFamily="{StaticResource CallsGlyphFont}"
+                            FontSize="14"
+                            Glyph="{StaticResource MemoGlyph}" />
+                        <FontIcon
+                            x:ConnectionId="31"
+                            FontFamily="{StaticResource CallsGlyphFont}"
+                            FontSize="18"
+                            Glyph="{StaticResource MemoGlyph}" />
+                    </StackPanel>
+                </AppBarButton>
+                <AppBarButton
+                    x:Name="phoneBookAppBarButton"
+                    x:Uid="PhoneBookAppBarButton"
+                    x:ConnectionId="25"
+                    Visibility="Collapsed">
+                    <FontIcon
+                        FontFamily="{StaticResource CallsGlyphFont}"
+                        FontSize="16"
+                        Glyph="{StaticResource PeopleGlyph}" />
+                </AppBarButton>
+                <AppBarButton
+                    x:Name="deleteVoicemailAppBarButton"
+                    x:Uid="DeleteAppBarButton"
+                    x:ConnectionId="26"
+                    Visibility="Collapsed">
+                    <AppBarButton.Icon>
+                        <FontIcon
+                            FontFamily="{StaticResource CallsGlyphFont}"
+                            Glyph="{StaticResource DeleteGlyph}" />
+                    </AppBarButton.Icon>
+                </AppBarButton>
+                <AppBarButton
+                    x:Name="cancelSelectionModeAppBarButton"
+                    x:Uid="CancelSelectionModeAppBarButton"
+                    x:ConnectionId="27"
+                    Visibility="Collapsed">
+                    <FontIcon
+                        FontFamily="{StaticResource CallsGlyphFont}"
+                        FontSize="16"
+                        Glyph="{StaticResource CancelGlyph}" />
+                </AppBarButton>
+                <AppBarToggleButton
+                    x:Name="speakerPhoneAppBarButton"
+                    x:Uid="SpeakerPhoneAppBarButton"
+                    x:ConnectionId="28"
+                    Visibility="Collapsed">
+                    <AppBarToggleButton.Icon>
+                        <FontIcon
+                            FontFamily="{StaticResource CallsGlyphFont}"
+                            Glyph="{StaticResource VolumeGlyph}" />
+                    </AppBarToggleButton.Icon>
+                </AppBarToggleButton>
+            </CommandBar.PrimaryCommands>
+            <CommandBar.SecondaryCommands>
+                <AppBarButton
+                    x:Name="multiSelectAppBarButton"
+                    x:Uid="MultiSelectAppBarButton"
+                    x:ConnectionId="32"
+                    Visibility="Collapsed" />
+                <AppBarButton
+                    x:Name="deleteAllVMAppBarButton"
+                    x:Uid="DeleteAllAppBarButton"
+                    x:ConnectionId="33"
+                    Visibility="Collapsed" />
+                <AppBarButton
+                    x:Name="linkLinesAppBarButton"
+                    x:Uid="LinkLinesAppBarButton"
+                    x:ConnectionId="34"
+                    Visibility="Collapsed" />
+                <AppBarButton
+                    x:Name="unlinkLinesAppBarButton"
+                    x:Uid="UnlinkLinesAppBarButton"
+                    x:ConnectionId="35"
+                    Visibility="Collapsed" />
+                <AppBarButton
+                    x:Name="settingsAppBarButton"
+                    x:Uid="SettingsAppBarButton"
+                    x:ConnectionId="36"
+                    Visibility="Collapsed" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Grid>
+</UserControl>

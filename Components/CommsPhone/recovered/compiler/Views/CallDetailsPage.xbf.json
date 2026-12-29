@@ -1,0 +1,196 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "8dd1a5179c370b9da4acc188fc24806c8a52b6394c2cc7c85e8e68c34df77deb",
+  "Expected": "cff5a4d4c5c95051128b5f3897d16df2c2d8faa376963a5f1099dfc4f3d6f626",
+  "SourceStamp": "303746413736324143454336393839434534334638374645453843333134433500006E00000000007C0B390E0702008F31453232424243373937443441334238",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      "System.Windows",
+      "CallsApp.Common",
+      20,
+      9,
+      10,
+      14,
+      15,
+      16,
+      "CallsApp.Views"
+    ],
+    "Assemblies": [
+      {
+        "ProviderKind": 1,
+        "NameStringId": 5
+      }
+    ],
+    "TypeNamespaces": [
+      {
+        "AssemblyId": 0,
+        "NameStringId": 6
+      },
+      {
+        "AssemblyId": 0,
+        "NameStringId": 13
+      }
+    ],
+    "Types": [
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 4
+      },
+      {
+        "Flags": "None",
+        "NamespaceId": 1,
+        "NameStringId": 12
+      }
+    ],
+    "Properties": [
+      {
+        "Flags": "None",
+        "DeclaringTypeId": 0,
+        "NameStringId": 9
+      }
+    ],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 163,
+      "Offsets": [
+        0,
+        7,
+        16,
+        35,
+        52,
+        55,
+        61,
+        65,
+        71,
+        75,
+        85,
+        88,
+        91,
+        94,
+        106,
+        107,
+        108,
+        111,
+        112,
+        113,
+        114,
+        117,
+        120,
+        126,
+        130,
+        136,
+        137,
+        138,
+        141,
+        147,
+        155,
+        156,
+        157,
+        158,
+        159,
+        162
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        {
+          "Opcode": "PushConstant",
+          "Constant": [
+            "SharedString",
+            7
+          ]
+        },
+        {
+          "Opcode": "SetValueFromThemeResource",
+          "PropertyReference": 33309,
+          "Constant": [
+            "SharedString",
+            8
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 0,
+          "Constant": [
+            "BoolTrue",
+            true
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32774,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 572,
+              "Value": 0
+            }
+          ]
+        },
+        10,
+        11,
+        12,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32863,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        22,
+        24,
+        25,
+        26,
+        29,
+        31,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            1
+          ]
+        },
+        32,
+        33,
+        27,
+        35,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33767
+        },
+        37
+      ]
+    }
+  ]
+}

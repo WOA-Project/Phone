@@ -22,8 +22,52 @@ using WUX::Media::Imaging::BitmapImage;
 
 namespace Microsoft::Apps::Messaging
 {
+/*++
+
+Routine Description:
+
+    The compiled ErrorPage has no children. Its constructor starts a
+    ContentDialog with the strings for the store that failed to open.
+    Only the primary button takes the user to the privacy settings.
+
+--*/
+
+static Task<void>
+ShowPrivacyDialog(Privacy::ErrorType error)
+{
+    auto strings = Privacy::DialogFor(error);
+    if (!strings)
+    {
+        co_return;
+    }
+
+    auto dialog = ref new WUXC::ContentDialog();
+    dialog->Title = Text(strings->title);
+    dialog->Content = Text(strings->content);
+    dialog->PrimaryButtonText = Text(strings->primaryButtonText);
+
+    auto answer = co_await dialog->ShowAsync();
+    auto settings = Privacy::SettingsFor(error, static_cast<int>(answer));
+    if (settings)
+    {
+        auto uri = ref new WF::Uri(ref new String(settings));
+        co_await Windows::System::Launcher::LaunchUriAsync(uri);
+    }
+}
+
+ErrorPage::ErrorPage(Privacy::ErrorType error)
+{
+    LOAD(L"ErrorPage");
+    ::Start(ShowPrivacyDialog(error));
+}
+
 namespace Controls
 {
+RecipientControl::RecipientControl()
+{
+    LOAD(L"Recipient");
+}
+
 static bool
 IsInverted(Object ^parameter)
 {
@@ -342,6 +386,181 @@ LineSwitcher::OnSelection(Object ^,
     }
 }
 
+MessagingContentDialog::MessagingContentDialog()
+{
+    Loading += ref new WF::TypedEventHandler<WUX::FrameworkElement ^, Object ^>(
+        this, &MessagingContentDialog::OnLoading);
+}
+
+void
+MessagingContentDialog::OnLoading(WUX::FrameworkElement ^,
+                                  Object ^)
+{
+    //
+    // The dialog uses the direction of the Messaging resources. The
+    // original defaults to left-to-right if the value cannot be parsed.
+    //
+    FlowDirection = Text(L"FlowDirection") == L"RightToLeft"
+                        ? WUX::FlowDirection::RightToLeft
+                        : WUX::FlowDirection::LeftToRight;
+}
+
+LimitedCapabilityDialog::LimitedCapabilityDialog()
+{
+    LOAD(L"LimitedCapabilityDialog");
+
+    Title = Text(L"LimitedCapabilityDialog_Title");
+    p.Text(2, Text(L"LimitedCapabilityDialog_Paragraph1"));
+    p.Text(3, Text(L"LimitedCapabilityDialog_Paragraph2"));
+    p.Text(6, Text(L"LimitedCapabilityDialog_Dismiss"));
+    p.Text(7, Text(L"LimitedCapabilityDialog_DoNotShowAgain"));
+
+    p.Click(5, Calls<LimitedCapabilityDialog>(this, [](LimitedCapabilityDialog ^self)
+    {
+        self->Hide();
+    }));
+}
+
+Task<void>
+LimitedCapabilityDialog::ShowIfNeeded(
+    Windows::ApplicationModel::Activation::ApplicationExecutionState previous)
+{
+    using Windows::ApplicationModel::Activation::ApplicationExecutionState;
+    using Windows::System::Profile::AnalyticsInfo;
+
+    static wchar_t const preference[] = L"NeverShowLimitedCapabilityDialogAgainSelected";
+
+    //
+    // OnLaunchedInternal schedules the notice after navigation. A running
+    // or suspended instance keeps its current view without a second prompt.
+    //
+    if (previous != ApplicationExecutionState::NotRunning &&
+        previous != ApplicationExecutionState::Terminated &&
+        previous != ApplicationExecutionState::ClosedByUser)
+    {
+        co_return;
+    }
+
+    //
+    // PlatformInfo uses the device family here, independently of the
+    // number of lines or the capabilities of an individual transport.
+    //
+    if (AnalyticsInfo::VersionInfo->DeviceFamily != L"Windows.Desktop" ||
+        IsSet(preference, false))
+    {
+        co_return;
+    }
+
+    auto dialog = ref new LimitedCapabilityDialog();
+
+    co_await ShowDialog(dialog, true, [dialog]
+    {
+        SetSetting(preference, dialog->DoNotShowAgain());
+    });
+}
+
+bool
+LimitedCapabilityDialog::DoNotShowAgain()
+{
+    auto value = p.Get<WUXC::CheckBox>(4)->IsChecked;
+    return value && value->Value;
+}
+
+LineSetupDialog::LineSetupDialog(String ^lineName,
+                                 String ^title,
+                                 String ^message,
+                                 LineSetupCommand const &next,
+                                 LineSetupCommand const *cancel)
+{
+    using Windows::Graphics::Display::DisplayInformation;
+    using Windows::Graphics::Display::DisplayOrientations;
+    using ButtonClick = WF::TypedEventHandler<WUXC::ContentDialog ^,
+                                              WUXC::ContentDialogButtonClickEventArgs ^>;
+
+    LOAD(L"LineSetupDialog");
+
+    //
+    // The setup page requests portrait while it is open. The original
+    // Closing handler clears the preference to allow rotation again.
+    //
+    Closing += ref new WF::TypedEventHandler<WUXC::ContentDialog ^,
+                                              WUXC::ContentDialogClosingEventArgs ^>(
+        [](WUXC::ContentDialog ^, WUXC::ContentDialogClosingEventArgs ^)
+        {
+            DisplayInformation::AutoRotationPreferences = DisplayOrientations::None;
+        });
+
+    DisplayInformation::AutoRotationPreferences = DisplayOrientations::Portrait;
+
+    p.Get<WUXC::Grid>(3)->SizeChanged +=
+        ref new WUX::SizeChangedEventHandler(this, &LineSetupDialog::OnSizeChanged);
+
+    p.Text(21, Text(L"LineSwitcher_Label"));
+    p.Text(22, lineName);
+    p.Text(8, Text(L"TextLine_DisplayName"));
+    p.Text(12, lineName);
+    p.Text(5, title);
+    p.Text(6, message);
+
+    //
+    // The primary button advances only when there is a single command.
+    // With both commands present, Cancel occupies the primary slot.
+    //
+    m_next = next.onCommandInvoked;
+    if (!cancel || !cancel->label || cancel->label->IsEmpty())
+    {
+        PrimaryButtonText = next.label;
+        PrimaryButtonClick += ref new ButtonClick(this, &LineSetupDialog::OnNextClick);
+        return;
+    }
+
+    m_cancel = cancel->onCommandInvoked;
+    PrimaryButtonText = cancel->label;
+    PrimaryButtonClick += ref new ButtonClick(this, &LineSetupDialog::OnCancelClick);
+    SecondaryButtonText = next.label;
+    SecondaryButtonClick += ref new ButtonClick(this, &LineSetupDialog::OnNextClick);
+}
+
+void
+LineSetupDialog::OnSizeChanged(Object ^,
+                               WUX::SizeChangedEventArgs ^)
+{
+    //
+    // Round the thread width once, with ties to even. The four bubble
+    // widths retain their fractional parts.
+    //
+    double width = std::nearbyint(p.Get<WUXC::Grid>(3)->ActualWidth);
+
+    p.Get<WUXC::Grid>(9)->Width = width * 0.33;
+    p.Get<WUXC::Grid>(11)->Width = width * 0.72;
+    p.Get<WUXC::Grid>(13)->Width = width * 0.64;
+    p.Get<WUXC::Grid>(15)->Width = width * 0.64;
+}
+
+void
+LineSetupDialog::OnNextClick(WUXC::ContentDialog ^,
+                             WUXC::ContentDialogButtonClickEventArgs ^)
+{
+    if (m_next)
+    {
+        m_next->Execute(nullptr);
+    }
+
+    Hide();
+}
+
+void
+LineSetupDialog::OnCancelClick(WUXC::ContentDialog ^,
+                               WUXC::ContentDialogButtonClickEventArgs ^)
+{
+    if (m_cancel)
+    {
+        m_cancel->Execute(nullptr);
+    }
+
+    Hide();
+}
+
 ref class NoticeTitle sealed : Bindable
 {
   internal:
@@ -371,7 +590,6 @@ ref class NoticeTitle sealed : Bindable
 RcsEndUserMessagePopup::RcsEndUserMessagePopup(ServiceNotice const &notice)
 {
     LOAD(L"RcsEndUserMessagePopup");
-    Style = nullptr; // its own one has no margins on Windows 11
     SetName(this, Str(notice.title));
     Title = ref new NoticeTitle(notice);
     p.Text(3, Str(notice.text));

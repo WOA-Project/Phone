@@ -31,11 +31,18 @@ using WUX::Navigation::NavigatingCancelEventArgs;
 ref class ChatRequest sealed
 {
   internal:
-    ChatRequest(std::wstring const &of) : conversation(of)
+    ChatRequest(std::wstring const &of,
+                std::wstring const &initialBody,
+                std::wstring const &initialTransport,
+                std::wstring const &messageId)
+        : conversation(of), body(initialBody), transport(initialTransport), searchMessageId(messageId)
     {
     }
 
     std::wstring conversation;
+    std::wstring body;
+    std::wstring transport;
+    std::wstring searchMessageId;
 };
 
 ref class ComposeRequest sealed
@@ -86,8 +93,19 @@ ref class ConversationPage sealed : PageBase
     OnShortcut(Windows::System::VirtualKey key,
                bool control) override;
 
+  protected:
+    virtual void
+    OnNavigatedTo(NavigationEventArgs ^args) override;
+    virtual void
+    OnNavigatedFrom(NavigationEventArgs ^args) override;
+
   private:
     ConversationList ^m_list;
+    WF::EventRegistrationToken m_window{};
+    bool m_canBlock = false;
+    void
+    OnWindow(Object ^sender,
+             Windows::UI::Core::WindowActivatedEventArgs ^args);
     void
     Select(bool on);
     void
@@ -196,6 +214,7 @@ ref class ChatPage sealed : PageBase
   private:
     std::wstring m_id;
     ConversationItem ^m_conversation;
+    PhoneCommon::BlockMenu m_blockMenu;
     Platform::Collections::Vector<Object ^> ^m_messages;
     Windows::UI::Xaml::Controls::MenuFlyout ^m_numbers; // of the button next to the name
     std::wstring m_line;
@@ -222,7 +241,9 @@ ref class ChatPage sealed : PageBase
     Unanswered(); // when the last message without an answer of the other phone was sent
 
     Task<void>
-    Load();
+    Load(std::wstring body,
+         std::wstring transport,
+         std::wstring searchMessageId);
     Task<void>
     LoadOlder();
     Task<void>

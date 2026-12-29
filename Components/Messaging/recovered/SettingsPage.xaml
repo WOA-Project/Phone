@@ -1,0 +1,63 @@
+<local:SettingsPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:Microsoft.Apps.Common.Utilities.Controls"
+    xmlns:controls="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:local="using:Microsoft.Apps.Messaging.Views"
+    x:Class="Microsoft.Apps.Messaging.Views.SettingsPage"
+    x:ConnectionId="1">
+    <ScrollViewer
+        x:Name="rootScrollView"
+        x:ConnectionId="2"
+        Background="{ThemeResource DefaultBackgroundBrush}"
+        ScrollViewer.VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,12,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Button
+                    x:Name="BackButton"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    x:ConnectionId="10"
+                    AutomationProperties.AutomationId="BackButton"
+                    Style="{StaticResource NavigationBackButtonStyle}" />
+                <TextBlock
+                    x:Name="SettingsHeaderTextBlock"
+                    Grid.Column="1"
+                    Margin="0,0,0,17"
+                    x:ConnectionId="11"
+                    FontSize="28"
+                    TextWrapping="Wrap" />
+            </Grid>
+            <TextBlock
+                Margin="0,0,0,17"
+                x:ConnectionId="3"
+                FontSize="22"
+                TextWrapping="Wrap" />
+            <controls:AccountAppBarButton
+                x:Name="AccountControl"
+                HorizontalAlignment="Left"
+                x:ConnectionId="4"
+                Style="{StaticResource AccountAppBarButtonStyle}" />
+            <controls:CloudSyncSettings x:Name="CloudSyncSettings" x:ConnectionId="5" />
+            <TextBlock
+                x:Name="SystemSettingsTitle"
+                Margin="0,42,0,17"
+                x:ConnectionId="6"
+                FontSize="22"
+                TextWrapping="Wrap" />
+            <HyperlinkButton
+                x:Name="SystemSettingsLink"
+                x:ConnectionId="7"
+                AutomationProperties.AutomationId="SystemSettingsLink">
+                <TextBlock Style="{StaticResource BodyTextBlockStyle}">
+                    <Run x:ConnectionId="9" />
+                </TextBlock>
+            </HyperlinkButton>
+            <controls:AboutControl x:Name="AboutControl" x:ConnectionId="8" />
+        </StackPanel>
+    </ScrollViewer>
+</local:SettingsPageBase>

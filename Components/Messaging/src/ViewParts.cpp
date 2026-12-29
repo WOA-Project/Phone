@@ -197,7 +197,8 @@ ItemUnder(WUXC::ListViewBase ^list,
 
 Task<WUXC::ContentDialogResult>
 ShowDialog(WUXC::ContentDialog ^dialog,
-           bool wait)
+           bool wait,
+           std::function<void()> completed)
 {
     struct Dialogs
     {
@@ -214,18 +215,28 @@ ShowDialog(WUXC::ContentDialog ^dialog,
         }
         co_await Task<void>(dialogs.closed);
     }
+
     dialogs.open = true;
     dialogs.closed = concurrency::task_completion_event<void>();
     auto result = WUXC::ContentDialogResult::None;
+
     try
     {
         result = co_await dialog->ShowAsync();
     }
     catch (Platform::Exception ^)
     {
+        completed = nullptr;
     }
+
     dialogs.open = false;
     dialogs.closed.set();
+
+    if (completed)
+    {
+        completed();
+    }
+
     co_return result;
 }
 

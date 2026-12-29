@@ -30,6 +30,7 @@ enum
     ToneTab = 8,
     Tabs = 9,
     Backspace = 10,
+    ToneTarget = 13,
     GroupRoot = 17,
     Title = 18,
     Grid = 19,
@@ -44,7 +45,7 @@ static wchar_t const RecentSetting[] = L"RecentEmoji";
 static size_t const MostRecent = 32;
 static double const PickerHeight = 240;
 static double const TitleHeight = 32;
-static double const ToneHeight = 96;
+static double const ToneOffset = 69;
 
 std::vector<Property> const &
 PickerEntry::Properties()
@@ -225,27 +226,58 @@ EmoticonPicker::Open()
 
 Routine Description:
 
-    The button left of the groups. It is only of use for the group of people, and opens the list of
-    tones.
+    The tab left of the groups opens the list of tones. The compiled page supplies both the
+    content control and its transparent hit target.
 
 --*/
 
 void
 EmoticonPicker::MakeTones()
 {
-    auto tab = p.Get<WUXC::ContentControl>(ToneTab);
     FindName(L"SkinTonePicker");
+
+    auto tab = p.Get<WUXC::ContentControl>(ToneTab);
+    auto target = p.Get<WUX::Shapes::Rectangle>(ToneTarget);
+    auto popup = p.Get<WUXC::Primitives::Popup>(TonePopup);
     auto list = p.Get<WUXC::GridView>(ToneList);
-    if (!tab || !list)
+    if (!tab || !target || !popup || !list)
     {
         return;
     }
+
     Platform::WeakReference weak(this);
+
+    //
+    // The rectangle receives Tapped. The tab keeps the state independently of the hit target.
+    //
+    target->Tapped += ref new WUX::Input::TappedEventHandler(
+        [weak](Object ^, WUX::Input::TappedRoutedEventArgs ^)
+        {
+            if (auto self = weak.Resolve<EmoticonPicker>())
+            {
+                auto control = self->p.Get<WUXC::ContentControl>(ToneTab);
+                if (control && control->IsEnabled)
+                {
+                    self->OpenTones(!control->IsTapEnabled);
+                }
+            }
+        });
+
+    popup->Opened += ref new WF::EventHandler<Object ^>(
+        [](Object ^sender, Object ^)
+        {
+            safe_cast<WUXC::Primitives::Popup ^>(sender)->VerticalOffset = ToneOffset;
+        });
+
+    OpenTones(false);
+    EnableTones(false);
+
     auto tones = ref new Vector<Object ^>();
     for (int i = 0; i < static_cast<int>(std::size(Tones)); i++)
     {
         tones->Append(ref new PickerTone(i));
     }
+
     list->ItemsSource = tones;
     list->ContainerContentChanging +=
         ref new WF::TypedEventHandler<WUXC::ListViewBase ^,
@@ -272,41 +304,19 @@ EmoticonPicker::MakeTones()
                 }
             }
         });
-
-    //
-    // The original only reacts to a touch on it. In a button it can be used with the keyboard and a
-    // screen reader as well.
-    //
-    m_tones = ref new WUXC::Button();
-    auto picture = tab->Content;
-    tab->Content = nullptr;
-    tab->IsTabStop = false;
-    m_tones->Content = picture;
-    m_tones->Padding = WUX::Thickness{};
-    m_tones->BorderThickness = WUX::Thickness{};
-    m_tones->Background = ref new WUX::Media::SolidColorBrush(Windows::UI::Colors::Transparent);
-    m_tones->Click += Calls<EmoticonPicker>(this,
-                                            [](EmoticonPicker ^self)
-                                            {
-                                                auto popup =
-                                                    self->p.Get<WUXC::Primitives::Popup>(TonePopup);
-                                                self->OpenTones(popup && !popup->IsOpen);
-                                            });
-    tab->Content = m_tones;
-    EnableTones(false);
 }
 
 void
 EmoticonPicker::OpenTones(bool open)
 {
+    if (auto tab = p.Get<WUXC::ContentControl>(ToneTab))
+    {
+        tab->IsTapEnabled = open;
+    }
+
     if (auto popup = p.Get<WUXC::Primitives::Popup>(TonePopup))
     {
-        auto button = p.Get<WUX::UIElement>(ToneTab);
-        if (open && button)
-        {
-            auto top = button->TransformToVisual(this)->TransformPoint(WF::Point(0, 0)).Y;
-            popup->VerticalOffset = top - ToneHeight;
-        }
+        popup->Visibility = ToVisibility(open);
         popup->IsOpen = open;
     }
 }
@@ -315,10 +325,7 @@ void
 EmoticonPicker::EnableTones(bool enabled)
 {
     p.Enable(ToneTab, enabled);
-    if (m_tones)
-    {
-        SetName(m_tones, Text(Tones[m_tone].name));
-    }
+
     WUX::Media::Brush ^samples[] = {
         Resource<WUX::Media::Brush>(L"SkinToneColorBrush"),
         ref new WUX::Media::SolidColorBrush(Tones[3].color),

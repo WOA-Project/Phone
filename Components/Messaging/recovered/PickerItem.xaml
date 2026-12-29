@@ -1,0 +1,81 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:dataModels="using:Microsoft.Apps.Messaging.Base.DataModels"
+    xmlns:viewModels="using:Microsoft.Apps.Messaging.ViewModels"
+    x:Class="Microsoft.Apps.Messaging.Controls.PickerItem">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="SendOverlayColor" Color="#FF056BA6" />
+    </UserControl.Resources>
+    <Grid Margin="9,9,9,9">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock
+            x:Name="EmojiUnicode"
+            x:ConnectionId="2"
+            x:Load="False"
+            FontSize="20"
+            IsColorFontEnabled="True" />
+        <Image x:Name="Thumbnail" x:ConnectionId="3" Stretch="UniformToFill" />
+        <Grid
+            x:Name="Overlay"
+            x:ConnectionId="4"
+            x:Load="False"
+            Background="{StaticResource SendOverlayColor}"
+            Opacity="0.8"
+            Visibility="Collapsed" />
+        <Path
+            x:Name="MojiMask"
+            x:ConnectionId="5"
+            x:Load="False"
+            Data="F0 M 24,48 C 34.302,48 42.447,47.358 44.414,47.159 C 44.773,47.122 45.480,47.082 46.277,46.277 C 47.082,45.480 47.122,44.773 47.159,44.414 C 47.358,42.447 48,34.302 48,24 C 48,13.698 47.358,5.553 47.159,3.586 C 47.122,3.227 47.082,2.520 46.277,1.723 C 45.480,0.917 44.773,0.878 44.414,0.841 C 42.447,0.642 34.302,0 24,0 C 13.698,0 5.553,0.642 3.586,0.841 C 3.227,0.878 2.520,0.917 1.723,1.723 C 0.917,2.520 0.878,3.227 0.841,3.586 C 0.642,5.553 0,13.698 0,24 C 0,34.302 0.642,42.447 0.841,44.414 C 0.878,44.773 0.917,45.480 1.723,46.277 C 2.520,47.082 3.227,47.122 3.586,47.159 C 5.553,47.358 13.698,48 24,48 H 48 V 0 H 0 V 48 H 24 Z"
+            Fill="{ThemeResource MessageBoxBackgroundBrush}"
+            StrokeThickness="0"
+            Visibility="Collapsed" />
+        <FontIcon
+            x:Name="SendIcon"
+            Width="48"
+            Height="48"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            x:ConnectionId="6"
+            x:Load="False"
+            FontFamily="{StaticResource MessagingGlyphFont}"
+            Glyph="{StaticResource SendGlyph}"
+            Visibility="Collapsed" />
+        <Button
+            x:Name="RetryButton"
+            Padding="0,0,0,0"
+            x:ConnectionId="7"
+            x:Load="False"
+            IsTabStop="False"
+            IsTapEnabled="True"
+            Visibility="Collapsed">
+            <FontIcon
+                FontFamily="{StaticResource MessagingGlyphFont}"
+                FontWeight="Bold"
+                Glyph="{StaticResource RefreshGlyph}" />
+        </Button>
+        <ProgressRing
+            x:Name="ProgressRing"
+            x:ConnectionId="8"
+            x:Load="False"
+            Visibility="Collapsed" />
+        <TextBlock
+            x:Name="Title"
+            Grid.Row="1"
+            Width="48"
+            Height="20"
+            x:ConnectionId="9"
+            x:Load="False"
+            Opacity="0.6"
+            Style="{StaticResource CaptionTextBlockStyle}"
+            TextAlignment="Center"
+            TextTrimming="CharacterEllipsis"
+            TextWrapping="NoWrap"
+            Visibility="Collapsed" />
+    </Grid>
+</UserControl>

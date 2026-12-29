@@ -15,6 +15,7 @@ Environment:
 --*/
 
 #include "ViewModelHelpers.h"
+#include "Accumulator.h"
 
 namespace CallsApp
 {
@@ -93,7 +94,15 @@ SmartDialerViewModel::Reload()
 DialerPageViewModel::DialerPageViewModel()
 {
     SmartDialerVM = ref new SmartDialerViewModel();
-    YellowPageVM = ref new YellowPageViewModel();
+    YellowPageVM = ref new YellowPageViewModel(YellowPageMatchType::T9);
+    YellowPageVM->changed = [weak = Platform::WeakReference(this)]
+    {
+        if (auto self = weak.Resolve<DialerPageViewModel>())
+        {
+            self->Notify({L"YellowPageVM", L"IsPromptTextVisible"});
+        }
+    };
+
     auto hasNumber = ref new CanExecuteHandler(this, &DialerPageViewModel::HasNumber);
     ProcessDialedKey = COMMAND(DialerPageViewModel, OnDialedKey);
     ProcessHeldKey = COMMAND(DialerPageViewModel, OnHeldKey);
@@ -126,6 +135,7 @@ void
 DialerPageViewModel::OnNavigatedTo()
 {
     m_active = true;
+    YellowPageVM->CheckProvider();
     CheckClipboard();
 }
 
@@ -133,6 +143,9 @@ void
 DialerPageViewModel::OnNavigatedFrom()
 {
     m_active = false;
+    ++m_clipboardRequest;
+    SetPasteNumber(L"");
+    SetCompact(false);
 }
 
 void
@@ -149,14 +162,15 @@ DialerPageViewModel::HandleGoBack()
     {
         return false;
     }
-    SetCompact(false);
+    SetNumber(L"");
     return true;
 }
 
 bool
 DialerPageViewModel::IsPromptTextVisible()
 {
-    return m_number.empty() && !App()->DoesLineSupportingDialExist();
+    return ShowNearbyNumbersPrompt(YellowPageVM->ProviderFamily(), YellowPageVM->IsSupported,
+                                   m_number.empty(), SmartDialerVM->ListEmpty());
 }
 
 void
@@ -178,23 +192,23 @@ DialerPageViewModel::Changed()
     {
         SetCompact(false);
     }
-    SmartDialerVM->SetFilter(m_number);
     YellowPageVM->SetInput(m_number);
+    SmartDialerVM->SetFilter(m_number);
     Notify({L"FormattedDialString", L"FormattedCursorPosition", L"ShouldShowAccumulatorText",
             L"IsPromptTextVisible"});
-    for (auto command : {ProcessBackspace, ClearAccumulator, DialAccumulator,
-                         DialRealTimeTextAccumulator, SaveContact})
-    {
-        command->Changed();
-    }
+    ProcessBackspace->Changed();
+    ClearAccumulator->Changed();
+    DialAccumulator->Changed();
+    DialRealTimeTextAccumulator->Changed();
+    SaveContact->Changed();
+    CheckClipboard();
 }
 
 void
 DialerPageViewModel::SetNumber(std::wstring const &number)
 {
-    m_number.clear();
-    m_cursor = 0;
-    Insert(OnlyDigits(number));
+    m_number = Accumulator::Restore(number);
+    m_cursor = m_number.size();
     Changed();
 }
 
@@ -227,29 +241,13 @@ DialerPageViewModel::FormattedCursorPosition()
 void
 DialerPageViewModel::SetFormattedCursorPosition(unsigned position)
 {
+    if (position > m_formatted.size())
+    {
+        return;
+    }
+
     m_cursor = OnlyDigits(m_formatted.substr(0, position)).size();
     Notify({L"FormattedCursorPosition"});
-}
-
-bool
-DialerPageViewModel::Insert(std::wstring const &text)
-{
-    if (text.empty() || m_number.size() + text.size() > 255)
-    {
-        return false;
-    }
-    auto previous = m_cursor ? m_number[m_cursor - 1] : L'#';
-    for (auto c : text)
-    {
-        if (c == L'+' && previous != L'#' && previous != L'*')
-        {
-            return false;
-        }
-        previous = c;
-    }
-    m_number.insert(m_cursor, text);
-    m_cursor += text.size();
-    return true;
 }
 
 void
@@ -265,14 +263,14 @@ DialerPageViewModel::OnDialedKey(Object ^key)
     {
         PlayKey(text->Data()[0]);
     }
-    if (!Insert(OnlyDigits(Std(text))))
+    if (!Accumulator::Insert(m_number, m_cursor, Std(text)))
     {
         return;
     }
+
     SetCompact(true);
-    m_narrate = true;
-    Changed();
     m_narrate = false;
+    Changed();
 }
 
 void
@@ -289,7 +287,8 @@ DialerPageViewModel::OnHeldKey(Object ^key)
     }
     else
     {
-        OnDialedKey(text == L"0" ? ref new String(L"+") : text);
+        bool plus = Accumulator::UsePlus(Std(text), m_number, m_cursor);
+        OnDialedKey(plus ? ref new String(L"+") : text);
     }
 }
 
@@ -312,6 +311,19 @@ DialerPageViewModel::OnClear(Object ^)
     SetNumber(L"");
 }
 
+void
+DialerPageViewModel::SetPasteNumber(std::wstring const &number)
+{
+    bool available = !m_pasteNumber.empty();
+    m_pasteNumber = number;
+
+    if (available != !m_pasteNumber.empty())
+    {
+        ProcessStringAppend->Changed();
+        Notify({L"CanPaste"});
+    }
+}
+
 /*++
 
 Routine Description:
@@ -324,80 +336,76 @@ void
 DialerPageViewModel::CheckClipboard()
 {
     using namespace Windows::ApplicationModel::DataTransfer;
-    if (!m_active)
+
+    //
+    // Drop the previous offer before starting another asynchronous read.
+    // A reply from an earlier activation must never replace a newer one.
+    //
+    auto request = ++m_clipboardRequest;
+    SetPasteNumber(L"");
+
+    if (!m_active || !m_number.empty())
     {
         return;
     }
-    auto set = [this](bool on)
-    {
-        if (m_clipboard != on)
-        {
-            m_clipboard = on;
-            ProcessStringAppend->Changed();
-            Notify({L"CanPaste"});
-        }
-    };
+
     try
     {
         auto content = Clipboard::GetContent();
         if (!content->Contains(StandardDataFormats::Text))
         {
-            set(false);
             return;
         }
+
         create_task(content->GetTextAsync())
             .then(
-                [set](concurrency::task<String ^> text)
+                [this, request](concurrency::task<String ^> text)
                 {
                     try
                     {
-                        auto value = Std(text.get());
-                        set(value.size() < 64 && !OnlyDigits(value).empty() &&
-                            value.find_first_not_of(L"0123456789+*#()-./ \t\r\n") ==
-                                std::wstring::npos);
+                        auto value = text.get();
+                        if (request == m_clipboardRequest && value)
+                        {
+                            SetPasteNumber(Accumulator::PasteNumber(Std(value)));
+                        }
                     }
                     catch (Platform::Exception ^)
                     {
-                        set(false);
+                        //
+                        // The source may have gone away after the format check.
+                        //
                     }
                 },
                 concurrency::task_continuation_context::use_current());
     }
     catch (Platform::Exception ^)
     {
-        set(false);
+        //
+        // A background window cannot read the clipboard.
+        //
     }
 }
 
 void
 DialerPageViewModel::OnPaste(Object ^)
 {
-    using namespace Windows::ApplicationModel::DataTransfer;
-    create_task(Clipboard::GetContent()->GetTextAsync())
-        .then(
-            [this](concurrency::task<String ^> text)
-            {
-                try
-                {
-                    if (Insert(OnlyDigits(Std(text.get()))))
-                    {
-                        SetCompact(true);
-                        Changed();
-                    }
-                }
-                catch (Platform::Exception ^)
-                {
-                }
-            },
-            concurrency::task_continuation_context::use_current());
+    //
+    // Use the same input that enabled the command. Do not fetch a different
+    // number between accepting the click and updating the accumulator.
+    //
+    if (CanPaste(nullptr) && Accumulator::Insert(m_number, m_cursor, m_pasteNumber))
+    {
+        m_narrate = true;
+        Changed();
+        m_narrate = false;
+    }
 }
 
 void
 DialerPageViewModel::Dial(bool rtt)
 {
     auto number = m_number;
-    App()->Dial(number, L"", false, rtt);
-    if (App()->DoesLineSupportingDialExist())
+    if (App()->Dial(number, L"", false, rtt))
     {
         SetNumber(L"");
     }

@@ -1,0 +1,61 @@
+<local:ComposePageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:local="using:Microsoft.Apps.Messaging.Views"
+    x:Class="Microsoft.Apps.Messaging.Views.ComposePage"
+    x:ConnectionId="1"
+    AutomationProperties.AccessibilityView="Raw"
+    Background="{ThemeResource PrimaryBackgroundBrush}">
+    <local:ComposePageBase.Transitions>
+        <TransitionCollection>
+            <NavigationThemeTransition>
+                <NavigationThemeTransition.DefaultNavigationTransitionInfo>
+                    <DrillInNavigationTransitionInfo />
+                </NavigationThemeTransition.DefaultNavigationTransitionInfo>
+            </NavigationThemeTransition>
+        </TransitionCollection>
+    </local:ComposePageBase.Transitions>
+    <Grid x:Name="LayoutRoot" x:ConnectionId="2">
+        <Grid.ChildrenTransitions>
+            <TransitionCollection>
+                <EntranceThemeTransition />
+            </TransitionCollection>
+        </Grid.ChildrenTransitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Button
+                x:Name="BackButton"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                x:ConnectionId="4"
+                AutomationProperties.AutomationId="BackButton"
+                Style="{StaticResource NavigationBackButtonStyle}" />
+            <StackPanel
+                x:Name="ComposeHeaderArea"
+                Grid.Column="1"
+                Margin="12,0,12,0"
+                VerticalAlignment="Top"
+                x:ConnectionId="5">
+                <controls:LineSwitcher
+                    x:Name="ComposeLineSwitcher"
+                    x:ConnectionId="6"
+                    x:Load="False"
+                    AutomationProperties.AutomationId="LineSwitcher" />
+                <controls:ComposeHeader x:Name="ComposePageHeader" x:ConnectionId="7" />
+            </StackPanel>
+        </Grid>
+        <controls:ReplyBox
+            x:Name="ComposeReplyBox"
+            Grid.Row="1"
+            VerticalAlignment="Bottom"
+            x:ConnectionId="3" />
+    </Grid>
+</local:ComposePageBase>

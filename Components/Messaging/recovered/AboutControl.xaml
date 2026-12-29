@@ -1,0 +1,57 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Microsoft.Apps.Messaging.Controls.AboutControl"
+    x:ConnectionId="1">
+    <StackPanel>
+        <TextBlock
+            Margin="0,42,0,0"
+            x:ConnectionId="2"
+            FontSize="22"
+            TextWrapping="Wrap" />
+        <TextBlock Margin="0,17,0,0" x:ConnectionId="3" Style="{StaticResource BodyTextBlockStyle}" />
+        <TextBlock x:ConnectionId="4" Style="{StaticResource BodyTextBlockStyle}" />
+        <TextBlock x:ConnectionId="5" Style="{StaticResource BodyTextBlockStyle}" />
+        <HyperlinkButton Margin="0,17,0,4" NavigateUri="http://go.microsoft.com/fwlink/?linkid=529064">
+            <TextBlock Style="{StaticResource BodyTextBlockStyle}">
+                <Underline>
+                    <Run x:ConnectionId="12" />
+                </Underline>
+            </TextBlock>
+        </HyperlinkButton>
+        <HyperlinkButton Margin="0,4,0,4" NavigateUri="http://go.microsoft.com/fwlink/?linkid=822631">
+            <TextBlock Style="{StaticResource BodyTextBlockStyle}">
+                <Underline>
+                    <Run x:ConnectionId="11" />
+                </Underline>
+            </TextBlock>
+        </HyperlinkButton>
+        <HyperlinkButton Margin="0,4,0,4" NavigateUri="http://go.microsoft.com/fwlink/?LinkID=521839">
+            <TextBlock Style="{StaticResource BodyTextBlockStyle}">
+                <Underline>
+                    <Run x:ConnectionId="10" />
+                </Underline>
+            </TextBlock>
+        </HyperlinkButton>
+        <HyperlinkButton x:Name="OssAttributionsHyperLink" Margin="0,4,0,4" x:ConnectionId="6">
+            <TextBlock Style="{StaticResource BodyTextBlockStyle}">
+                <Underline>
+                    <Run x:ConnectionId="9" />
+                </Underline>
+            </TextBlock>
+        </HyperlinkButton>
+        <WebView
+            x:Name="OssAttributionsWebView"
+            Height="200"
+            x:ConnectionId="7"
+            x:Load="False"
+            ScrollViewer.HorizontalScrollBarVisibility="Visible"
+            ScrollViewer.HorizontalScrollMode="Enabled"
+            ScrollViewer.VerticalScrollBarVisibility="Visible"
+            ScrollViewer.VerticalScrollMode="Enabled" />
+        <Button Margin="0,24,0,20" x:ConnectionId="8" />
+    </StackPanel>
+</UserControl>

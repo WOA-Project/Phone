@@ -222,7 +222,11 @@ ref class ClassMember sealed : WUXM::IXamlMember
     virtual Object ^
     GetValue(Object ^instance)
     {
-        return m_member->get(instance);
+        //
+        // A write-only XAML member, such as MojiPreview.PlayerSize, has
+        // no getter in the application's original type table.
+        //
+        return m_member->get ? m_member->get(instance) : nullptr;
     }
 
     virtual void

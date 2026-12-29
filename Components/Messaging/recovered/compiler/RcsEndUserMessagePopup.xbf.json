@@ -1,0 +1,221 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "c428612c3856835c472632183c7c306ae330e2bf93e94c7400815d85337afb0d",
+  "Expected": "63b1ed5de2140d68b9ca69ba33eefb76f8d88f9663b3eae4645c8a399cf1b41d",
+  "SourceStamp": "31454536344645354238374243453745424442383944374337464441423546360000610033006100A81F98EC2F0E008E496E6974547261636B436F756E743132",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      3,
+      "System.Windows",
+      "Microsoft.Apps.Messaging.Controls",
+      5,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14
+    ],
+    "Assemblies": [
+      {
+        "ProviderKind": 1,
+        "NameStringId": 4
+      }
+    ],
+    "TypeNamespaces": [
+      {
+        "AssemblyId": 0,
+        "NameStringId": 5
+      }
+    ],
+    "Types": [
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 3
+      }
+    ],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 206,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        150,
+        153,
+        159,
+        162,
+        172,
+        173,
+        176,
+        179,
+        185,
+        189,
+        195,
+        201,
+        202,
+        205
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        {
+          "Opcode": "SetValueFromStaticResource",
+          "PropertyReference": 33173,
+          "Constant": [
+            "SharedString",
+            6
+          ]
+        },
+        6,
+        {
+          "Opcode": "SetDeferredProperty",
+          "PropertyReference": 32885,
+          "Segment": {
+            "TargetSubstream": 1,
+            "StaticResources": [
+              8,
+              10
+            ],
+            "ThemeResources": []
+          }
+        },
+        8,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33812
+        },
+        10,
+        12,
+        11,
+        14,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32776,
+          "Constant": [
+            "SharedString",
+            11
+          ]
+        },
+        15,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33600
+        },
+        17
+      ]
+    },
+    {
+      "NodeLength": 78,
+      "Offsets": [
+        0,
+        3,
+        13,
+        16,
+        19,
+        22,
+        28,
+        29,
+        32,
+        38,
+        44,
+        45,
+        46,
+        49,
+        52,
+        58,
+        59,
+        62,
+        68,
+        74,
+        75,
+        76,
+        77
+      ],
+      "Instructions": [
+        18,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33730,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 641,
+              "Value": 0
+            }
+          ]
+        },
+        20,
+        21,
+        24,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33261,
+          "Constant": [
+            "SharedString",
+            7
+          ]
+        },
+        26,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33568
+        },
+        23,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32776,
+          "Constant": [
+            "SharedString",
+            7
+          ]
+        },
+        28,
+        29,
+        32,
+        35,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33261,
+          "Constant": [
+            "SharedString",
+            9
+          ]
+        },
+        37,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33568
+        },
+        34,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32776,
+          "Constant": [
+            "SharedString",
+            9
+          ]
+        },
+        39,
+        40,
+        30,
+        42
+      ]
+    }
+  ]
+}

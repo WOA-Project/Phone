@@ -15,6 +15,7 @@ Environment:
 --*/
 
 #include "ViewHelpers.h"
+#include "YellowPageSupport.h"
 
 namespace CallsApp
 {
@@ -27,7 +28,7 @@ ref class LookupApp sealed : Bindable
 {
   internal:
     LookupApp(String ^family,
-                         String ^text)
+              String ^text)
         : id(family),
           name(text)
     {
@@ -113,45 +114,55 @@ void
 SettingsPanel::FindApps()
 {
     Platform::WeakReference weak(this);
-    concurrency::create_task(
-        Windows::System::Launcher::FindUriSchemeHandlersAsync(L"ms-yellowpage"))
-        .then(
-            [weak](
-                concurrency::task<WFC::IVectorView<Windows::ApplicationModel::AppInfo ^> ^> found)
+
+    try
+    {
+        QueryYellowPageSupport(true).then(
+            [weak](concurrency::task<YellowPageStatus> result)
             {
                 auto self = weak.Resolve<SettingsPanel>();
-                if (!self)
-                {
-                    return;
-                }
-                auto items = ref new ObjectList();
-                items->Append(ref new LookupApp(
-                    L"", CallsApp::Text(L"IDS_YELLOWPAGEAPPPICKER_ITEM_DISABLE")));
-                auto chosen = App()->Setting(L"YellowPageApp");
-                int selected = 0;
+
                 try
                 {
-                    for (auto app : found.get())
+                    auto status = result.get();
+                    if (!self)
                     {
-                        if (chosen && app->PackageFamilyName == chosen)
-                        {
-                            selected = static_cast<int>(items->Size);
-                        }
-                        items->Append(ref new LookupApp(app->PackageFamilyName,
-                                                        app->DisplayInfo->DisplayName));
+                        return;
                     }
+
+                    auto items = ref new ObjectList();
+                    items->Append(ref new LookupApp(
+                        ref new String(YellowPageDisableItem),
+                        CallsApp::Text(L"IDS_YELLOWPAGEAPPPICKER_ITEM_DISABLE")));
+
+                    for (auto const &handler : status.handlers)
+                    {
+                        items->Append(ref new LookupApp(Str(handler.family), Str(handler.name)));
+                    }
+
+                    self->m_filling = true;
+                    auto box = self->m_parts.Get<WUXC::ComboBox>(14);
+                    box->ItemsSource = items;
+                    box->SelectedIndex = YellowPagePickerIndex(status);
+                    self->m_filling = false;
+                    self->m_parts.Show(7, status.available);
                 }
                 catch (Platform::Exception ^)
                 {
+                    if (self)
+                    {
+                        self->m_filling = false;
+                    }
+
+                    Note(L"Yellow page picker query failed");
                 }
-                self->m_filling = true;
-                auto box = self->m_parts.Get<WUXC::ComboBox>(14);
-                box->ItemsSource = items;
-                box->SelectedIndex = selected;
-                self->m_filling = false;
-                self->m_parts.Show(7, items->Size > 1);
             },
             concurrency::task_continuation_context::use_current());
+    }
+    catch (Platform::Exception ^)
+    {
+        Note(L"Yellow page picker unavailable");
+    }
 }
 
 void
@@ -162,13 +173,22 @@ SettingsPanel::OnAppChosen(Object ^sender,
     {
         return;
     }
-    auto app = dynamic_cast<LookupApp ^>(safe_cast<WUXC::ComboBox ^>(sender)->SelectedItem);
+
+    auto box = safe_cast<WUXC::ComboBox ^>(sender);
+    auto app = dynamic_cast<LookupApp ^>(box->SelectedItem);
     if (!app)
     {
         return;
     }
-    App()->SetSetting(L"YellowPageApp", app->id);
-    App()->SetSetting(L"YellowPageAppName", app->name);
+
+    try
+    {
+        WriteYellowPagePreference(SelectYellowPageProvider({Std(app->id), Std(app->name)}));
+    }
+    catch (Platform::Exception ^)
+    {
+        Note(L"Yellow page preference unavailable");
+    }
 }
 
 void

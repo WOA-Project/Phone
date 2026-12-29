@@ -74,6 +74,7 @@ ConversationList::ConversationList()
         {
             if (auto self = weak.Resolve<ConversationList>())
             {
+                self->CancelBlock();
                 self->EndUndo(false);
             }
         });
@@ -255,9 +256,12 @@ void
 ConversationList::Prepare(Entry ^entry)
 {
     auto root = entry->root;
-    root->ManipulationMode =
-        WUX::Input::ManipulationModes::TranslateX | WUX::Input::ManipulationModes::System;
     Platform::WeakReference weak(this), row(entry);
+
+    //
+    // The ItemContainer in SharedStyles.xaml selects horizontal rails for the swipe.
+    // Keep that mode when the list reuses a row.
+    //
     root->SizeChanged += ref new WUX::SizeChangedEventHandler(
         [row](Object ^, WUX::SizeChangedEventArgs ^args)
         {
@@ -276,6 +280,7 @@ ConversationList::Prepare(Entry ^entry)
                     args->NewSize.Width + SwipeStart;
             }
         });
+
     root->ManipulationStarted += ref new WUX::Input::ManipulationStartedEventHandler(
         [weak, row](Object ^, WUX::Input::ManipulationStartedRoutedEventArgs ^args)
         {
@@ -423,8 +428,12 @@ ConversationList::OnContext(WUX::UIElement ^,
     {
         return;
     }
+    auto at = dynamic_cast<WUX::FrameworkElement ^>(list->ContainerFromItem(item));
+    if (!at)
+    {
+        return;
+    }
     args->Handled = true;
-    auto at = safe_cast<WUX::FrameworkElement ^>(list->ContainerFromItem(item));
     WF::Point point;
     if (!args->TryGetPosition(at, &point))
     {
@@ -449,24 +458,8 @@ ConversationList::ShowMenu(ConversationItem ^item,
     self->p.Text(9, Text(item->data.muted ? L"ConversationItem_UnmuteButtonLabel"
                                           : L"ConversationItem_MuteButtonLabel"));
     self->p.Text(10, Text(L"ConversationItem_DeleteButtonLabel"));
-    auto one = item->people.size() == 1;
-    self->p.Show(11, one);
-    if (one)
-    {
-        auto person = item->people[0];
-        auto blocked = false;
-        try
-        {
-            blocked = co_await Store().IsBlocked(person->number);
-        }
-        catch (Platform::Exception ^)
-        {
-        }
-        self->p.Text(11, Text(person->contact ? (blocked ? L"MessageItem_UnblockContactLabel"
-                                                         : L"MessageItem_BlockContactLabel")
-                                              : (blocked ? L"MessageItem_UnblockNumberLabel"
-                                                         : L"MessageItem_BlockNumberLabel")));
-    }
+    self->p.Show(11, false);
+    self->CancelBlock();
     static wchar_t const hooked[] = L"hooked";
     auto first = self->p.Get<WUXC::MenuFlyoutItem>(9);
     if (!first->Tag)
@@ -480,13 +473,38 @@ ConversationList::ShowMenu(ConversationItem ^item,
             11, Calls<ConversationList>(self,
                                         [](ConversationList ^self)
                                         {
-                                            if (!self->m_menuItem->people.empty())
+                                            auto &people = self->m_menuItem->people;
+                                            bool block;
+                                            if (people.size() == 1 &&
+                                                self->list->SelectionMode == WUXC::ListViewSelectionMode::None &&
+                                                self->m_blockMenu.Take(block, people[0]->number))
                                             {
-                                                Start(ToggleBlock(self->m_menuItem->people[0]));
+                                                Start(RequestBlock(people[0], block));
                                             }
                                         }));
     }
+    // Mute and delete need not wait for the provider. A lookup can complete after the
+    // same flyout has opened again, even for the same recipient.
+    auto person = item->people.size() == 1 ? item->people[0] : nullptr;
+    auto request = person ? self->m_blockMenu.Begin(person->number) : 0;
     menu->ShowAt(at, point);
+    if (person)
+    {
+        auto state = co_await Store().BlockingState(person->number);
+        auto blocked = state == BlockState::Blocked;
+        if (state != BlockState::Unknown && self->m_menuItem == item &&
+            self->list->SelectionMode == WUXC::ListViewSelectionMode::None &&
+            self->list->ContainerFromItem(item) == at && item->people.size() == 1 &&
+            item->people[0] == person && Store().CanBlock() &&
+            self->m_blockMenu.Answer(request, blocked, person->number))
+        {
+            self->p.Text(11, Text(person->contact ? (blocked ? L"MessageItem_UnblockContactLabel"
+                                                             : L"MessageItem_BlockContactLabel")
+                                                  : (blocked ? L"MessageItem_UnblockNumberLabel"
+                                                             : L"MessageItem_BlockNumberLabel")));
+            self->p.Show(11, true);
+        }
+    }
 }
 
 Task<void>
@@ -503,28 +521,31 @@ ConversationList::ToggleMute(ConversationItem ^item)
 }
 
 Task<void>
-ToggleBlock(Recipient ^person)
+RequestBlock(Recipient ^person,
+             bool block)
 {
-    auto blocked = co_await Store().IsBlocked(person->number);
-    auto done = false;
+    if (!Store().CanBlock())
+    {
+        co_return;
+    }
+    auto launched = false;
     try
     {
-        done = co_await Store().Block(person->number, !blocked);
+        launched = co_await Store().Block(person->number, block);
     }
     catch (Platform::Exception ^)
     {
     }
-    if (done)
+    if (launched)
     {
         co_return;
     }
     auto contact = person->contact != nullptr;
     co_await Ask(
-        Text(blocked ? (contact ? L"ContactUnblockFailure_Title" : L"NumberUnblockFailure_Title")
-                     : (contact ? L"ContactBlockFailure_Title" : L"NumberBlockFailure_Title")),
-        Text(blocked
-                 ? (contact ? L"ContactUnblockFailure_Message" : L"NumberUnblockFailure_Message")
-                 : (contact ? L"ContactBlockFailure_Message" : L"NumberBlockFailure_Message")),
+        Text(block ? (contact ? L"ContactBlockFailure_Title" : L"NumberBlockFailure_Title")
+                   : (contact ? L"ContactUnblockFailure_Title" : L"NumberUnblockFailure_Title")),
+        Text(block ? (contact ? L"ContactBlockFailure_Message" : L"NumberBlockFailure_Message")
+                   : (contact ? L"ContactUnblockFailure_Message" : L"NumberUnblockFailure_Message")),
         Text(L"BlockFailureWarning_CloseButton"));
 }
 
@@ -659,7 +680,8 @@ ConversationPage::ConversationPage()
     m_list = p.Get<ConversationList>(List);
     for (auto name :
          {L"AppBarNewButton", L"AppBarSelectButton", L"AppBarSearchButton", L"AppBarDeleteButton",
-          L"AppBarCancelButton", L"AppBarSelectAllButton", L"AppBarSettingsButton"})
+          L"AppBarCancelButton", L"AppBarSelectAllButton", L"AppBarBlockedMessagesButton",
+          L"AppBarSettingsButton"})
     {
         FindName(ref new String(name)); // the page puts them off
     }
@@ -671,7 +693,6 @@ ConversationPage::ConversationPage()
     p.Text(CancelIt, Messaging::Text(L"AppBar_CancelButtonLabel"));
     p.Text(ToSettings, Messaging::Text(L"AppBar_SettingsButtonLabel"));
     p.Text(Blocked, Messaging::Text(L"AppBar_BlockedMessagesButtonLabel"));
-    p.Show(Blocked, false);
     if (Sync().IsPresent())
     {
         FindName(L"AppBarAccountButton");
@@ -692,6 +713,15 @@ ConversationPage::ConversationPage()
     p.Click(New, Calls<ConversationPage>(this, [](ConversationPage ^) { Go().compose({}); }));
     p.Click(SearchFor, Calls<ConversationPage>(this, [](ConversationPage ^) { Go().search(); }));
     p.Click(ToSettings, Calls<ConversationPage>(this, [](ConversationPage ^) { Go().settings(); }));
+    p.Click(Blocked, Calls<ConversationPage>(this,
+                                             [](ConversationPage ^self)
+                                             {
+                                                 if (!Store().ShowBlockedMessages())
+                                                 {
+                                                     self->m_canBlock = false;
+                                                     self->p.Show(Blocked, false);
+                                                 }
+                                             }));
     p.Click(DualSim, Calls<ConversationPage>(this, [](ConversationPage ^) { Go().tiles(); }));
     p.Click(SelectSome,
             Calls<ConversationPage>(this, [](ConversationPage ^self) { self->Select(true); }));
@@ -733,8 +763,36 @@ ConversationPage::ConversationPage()
 }
 
 void
+ConversationPage::OnNavigatedTo(NavigationEventArgs ^)
+{
+    m_window = WUX::Window::Current->Activated +=
+        ref new WUX::WindowActivatedEventHandler(this, &ConversationPage::OnWindow);
+    m_canBlock = Store().CanBlock();
+    UpdateCommands();
+}
+
+void
+ConversationPage::OnNavigatedFrom(NavigationEventArgs ^)
+{
+    m_list->CancelBlock();
+    WUX::Window::Current->Activated -= m_window;
+}
+
+void
+ConversationPage::OnWindow(Object ^,
+                           Windows::UI::Core::WindowActivatedEventArgs ^args)
+{
+    if (args->WindowActivationState != Windows::UI::Core::CoreWindowActivationState::Deactivated)
+    {
+        m_canBlock = Store().CanBlock();
+        UpdateCommands();
+    }
+}
+
+void
 ConversationPage::Select(bool on)
 {
+    m_list->CancelBlock();
     m_list->list->SelectionMode =
         on ? WUXC::ListViewSelectionMode::Multiple : WUXC::ListViewSelectionMode::None;
     m_list->list->IsItemClickEnabled = !on;
@@ -766,6 +824,7 @@ ConversationPage::UpdateCommands()
     p.Show(SearchFor, !selecting);
     p.Show(SelectSome, !selecting && any);
     p.Show(ToSettings, !selecting);
+    p.Show(Blocked, !selecting && m_canBlock);
     p.Show(DualSim, !selecting && CanUnlinkTiles());
     p.Show(DeleteThem, selecting);
     p.Enable(DeleteThem, selected > 0);

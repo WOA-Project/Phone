@@ -1,0 +1,312 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "f040ae1af6c7ab16ecc1f69a50f32d72cc21107a45dbfaf14c36b7c2d181ac0d",
+  "Expected": "b80c2fd22be4494583052ebb7fe9a5c38b4e1d58cd400e03173e4e7ee2392402",
+  "SourceStamp": "42333543353138303241333933333643454142324445453946353339304238420008080033003500C8CA625C9047008C01000000010000000000000000000000",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      4,
+      2,
+      3,
+      5,
+      6,
+      "System.Windows",
+      "Microsoft.Apps.Messaging.Controls",
+      20,
+      8,
+      10,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19
+    ],
+    "Assemblies": [
+      {
+        "ProviderKind": 1,
+        "NameStringId": 7
+      }
+    ],
+    "TypeNamespaces": [
+      {
+        "AssemblyId": 0,
+        "NameStringId": 8
+      }
+    ],
+    "Types": [
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 6
+      }
+    ],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 290,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        56,
+        65,
+        76,
+        79,
+        85,
+        89,
+        92,
+        95,
+        98,
+        104,
+        108,
+        114,
+        120,
+        123,
+        126,
+        132,
+        136,
+        142,
+        143,
+        144,
+        147,
+        153,
+        157,
+        163,
+        164,
+        165,
+        166,
+        167,
+        171,
+        172,
+        175,
+        178,
+        184,
+        187,
+        190,
+        196,
+        200,
+        203,
+        209,
+        213,
+        214,
+        217,
+        220,
+        226,
+        230,
+        233,
+        239,
+        243,
+        244,
+        247,
+        248,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        259,
+        268,
+        269,
+        270,
+        273,
+        282,
+        283,
+        284,
+        285,
+        286,
+        289
+      ],
+      "Instructions": [
+        0,
+        1,
+        4,
+        2,
+        3,
+        5,
+        6,
+        8,
+        {
+          "Opcode": "PushConstant",
+          "Constant": [
+            "SharedString",
+            9
+          ]
+        },
+        9,
+        10,
+        11,
+        13,
+        12,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33543,
+          "Constant": [
+            "SharedString",
+            11
+          ]
+        },
+        14,
+        16,
+        17,
+        19,
+        18,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33542,
+          "Constant": [
+            "SharedString",
+            14
+          ]
+        },
+        21,
+        22,
+        25,
+        27,
+        26,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33542,
+          "Constant": [
+            "SharedString",
+            16
+          ]
+        },
+        29,
+        30,
+        23,
+        32,
+        33,
+        31,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        40,
+        42,
+        44,
+        43,
+        45,
+        46,
+        47,
+        49,
+        48,
+        50,
+        52,
+        51,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        34,
+        60,
+        61,
+        64,
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 1,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Deferred",
+              "Name": 19,
+              "NonDeferredProperties": [],
+              "Realize": false,
+              "Type": "DeferredElementV3"
+            }
+          }
+        },
+        66,
+        67,
+        70,
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 2,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Deferred",
+              "Name": 20,
+              "NonDeferredProperties": [],
+              "Realize": false,
+              "Type": "DeferredElementV3"
+            }
+          }
+        },
+        72,
+        73,
+        59,
+        75,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33767
+        },
+        77
+      ]
+    },
+    {
+      "NodeLength": 24,
+      "Offsets": [
+        0,
+        3,
+        9,
+        13,
+        23
+      ],
+      "Instructions": [
+        78,
+        80,
+        79,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33080,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 688,
+              "Value": 1
+            }
+          ]
+        },
+        82
+      ]
+    },
+    {
+      "NodeLength": 14,
+      "Offsets": [
+        0,
+        3,
+        9,
+        13
+      ],
+      "Instructions": [
+        83,
+        85,
+        84,
+        86
+      ]
+    }
+  ]
+}

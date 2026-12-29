@@ -1,0 +1,90 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    x:Class="Microsoft.Apps.Messaging.Controls.MojiPreview">
+    <Grid x:Name="PlayerRoot" VerticalAlignment="Center" x:ConnectionId="2">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Button
+            x:Name="ReplayButton"
+            Width="48"
+            Height="48"
+            Margin="0,0,0,0"
+            HorizontalAlignment="Right"
+            x:ConnectionId="3"
+            Background="#00FFFFFF"
+            BorderThickness="0,0,0,0"
+            Opacity="0"
+            Visibility="Visible">
+            <FontIcon
+                FontFamily="{StaticResource MessagingGlyphFont}"
+                FontSize="24"
+                Glyph="{StaticResource RefreshGlyph}" />
+        </Button>
+        <local:MojiPlayer
+            x:Name="MojiPlayer"
+            Grid.Column="1"
+            x:ConnectionId="4"
+            x:Load="False"
+            Visibility="Collapsed" />
+        <Button
+            x:Name="SendButton"
+            Grid.Column="1"
+            Width="48"
+            Height="48"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            x:ConnectionId="5"
+            x:Load="False"
+            Background="#00FFFFFF"
+            BorderThickness="0,0,0,0"
+            IsTapEnabled="True"
+            Visibility="Collapsed">
+            <FontIcon
+                FontFamily="{StaticResource MessagingGlyphFont}"
+                FontSize="36"
+                Glyph="{StaticResource SendGlyph}" />
+        </Button>
+        <Grid
+            x:Name="CtaGrid"
+            Grid.Column="2"
+            Margin="12,0,12,0"
+            VerticalAlignment="Center"
+            x:ConnectionId="6">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <TextBlock
+                x:Name="CtaName"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                x:ConnectionId="7"
+                x:Load="False"
+                Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"
+                Style="{StaticResource BodyTextBlockStyle}"
+                TextWrapping="WrapWholeWords"
+                Visibility="Collapsed" />
+            <TextBlock
+                x:Name="CtaCopyright"
+                Grid.Row="1"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                x:ConnectionId="8"
+                x:Load="False"
+                Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"
+                Opacity="0.6"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                TextWrapping="WrapWholeWords"
+                Visibility="Collapsed" />
+        </Grid>
+    </Grid>
+</UserControl>

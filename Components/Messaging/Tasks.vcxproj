@@ -65,6 +65,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Chat.h" />
+    <ClInclude Include="include\GroupWarning.h" />
     <ClInclude Include="include\Pch.h" />
     <ClInclude Include="include\State.h" />
     <ClInclude Include="include\Tasks.h" />

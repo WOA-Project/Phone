@@ -78,6 +78,7 @@
     <ClCompile Include="src\SettingsPanel.cpp" />
     <ClCompile Include="src\Texts.cpp" />
     <ClCompile Include="src\TypeInfo.cpp" />
+    <ClCompile Include="src\VerbPicker.cpp" />
     <ClCompile Include="src\ViewModelParts.cpp" />
     <ClCompile Include="src\Voicemail.cpp" />
     <ClCompile Include="src\VoicemailTrigger.cpp" />
@@ -86,24 +87,38 @@
     <ClCompile Include="src\VoicemailViewModel.cpp" />
     <ClCompile Include="src\WindowsPhone.cpp" />
     <ClCompile Include="src\XamlClasses.cpp" />
+    <ClCompile Include="src\YellowPageSupport.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\Accumulator.h" />
     <ClInclude Include="include\AppInternal.h" />
     <ClInclude Include="include\Bindable.h" />
+    <ClInclude Include="..\..\Shared\PhoneCommon\include\BlockMenu.h" />
+    <ClInclude Include="include\CallActivation.h" />
     <ClInclude Include="include\Controls.h" />
+    <ClInclude Include="include\DialMedia.h" />
+    <ClInclude Include="include\HistoryState.h" />
+    <ClInclude Include="include\LineInventory.h" />
     <ClInclude Include="include\Notifications.h" />
     <ClInclude Include="include\Pch.h" />
     <ClInclude Include="include\Phone.h" />
     <ClInclude Include="include\Texts.h" />
+    <ClInclude Include="include\TileMapping.h" />
+    <ClInclude Include="include\TileSettings.h" />
     <ClInclude Include="include\TypeInfo.h" />
     <ClInclude Include="include\ViewHelpers.h" />
     <ClInclude Include="include\ViewModelHelpers.h" />
     <ClInclude Include="include\ViewModels.h" />
+    <ClInclude Include="include\VerbPicker.h" />
+    <ClInclude Include="include\VerbPickerAdapter.h" />
     <ClInclude Include="include\Views.h" />
     <ClInclude Include="include\VoicePlayer.h" />
     <ClInclude Include="include\Voicemail.h" />
+    <ClInclude Include="include\VoicemailCount.h" />
     <ClInclude Include="include\VoicemailTrigger.h" />
     <ClInclude Include="include\WindowsPhone.h" />
+    <ClInclude Include="include\YellowPage.h" />
+    <ClInclude Include="include\YellowPageSupport.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="package\AppxManifest.xml" />

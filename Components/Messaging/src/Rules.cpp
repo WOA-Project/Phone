@@ -18,6 +18,10 @@ Environment:
 #include "Views.h"
 
 using WAC::ChatMessageValidationStatus;
+using Windows::Data::Json::JsonObject;
+using Windows::Data::Json::JsonValue;
+using Windows::UI::Popups::MessageDialog;
+using Windows::UI::Popups::UICommand;
 
 namespace Microsoft::Apps::Messaging
 {
@@ -150,29 +154,75 @@ CheckMessage(Message message)
 
 Routine Description:
 
-    Once, before the first message to several people: it is sent as MMS and may cost more.
+    A transport's entry in GroupTextWarningShown records that the user
+    has seen the warning. The setting is a JSON object keyed by the
+    original transport id.
 
 --*/
+
+static JsonObject ^
+GroupWarnings()
+{
+    auto values = Windows::Storage::ApplicationData::Current->LocalSettings->Values;
+    auto key = ref new String(GroupWarning::SettingKey);
+    if (values->HasKey(key))
+    {
+        auto value = values->Lookup(key);
+
+        //
+        // Earlier builds of this port saved a single Boolean. It has no
+        // transport id and cannot establish that this line was warned.
+        //
+        if (!dynamic_cast<Platform::IBox<bool> ^>(value))
+        {
+            auto saved = safe_cast<String ^>(value);
+            if (saved && !saved->IsEmpty())
+            {
+                return JsonObject::Parse(saved);
+            }
+        }
+    }
+
+    return ref new JsonObject();
+}
 
 Task<bool>
 WarnGroup(Message message)
 {
-    static wchar_t const known[] = L"GroupTextWarningShown";
-    if (message.to.size() < 2 || !IsMms(message) || AsBool(Setting(known)))
+    auto line = FindLine(message.line);
+    if (!line || !GroupWarning::Applies(message.to.size(), line->groupWarningRequired))
     {
         co_return true;
     }
-    auto answer =
-        co_await Ask(Text(L"GroupTextWarning_Title"),
-                     Text(CurrentLines().size() > 1 ? L"GroupTextWarning_MessageMultiSim"
-                                                    : L"GroupTextWarning_MessageSingleSim"),
-                     Text(L"GroupTextWarning_SendButton"), Text(L"GroupTextWarning_CancelButton"));
-    if (answer != WUXC::ContentDialogResult::Primary)
+
+    auto warnings = GroupWarnings();
+    auto id = Str(line->id);
+    auto shown = warnings->GetNamedBoolean(id, false);
+    auto strings = GroupWarning::DialogFor(message.to.size(), line->groupWarningRequired,
+                                           shown, line->hasMultiLine);
+    if (!strings)
     {
-        co_return false;
+        co_return true;
     }
-    SetSetting(known, true);
-    co_return true;
+
+    //
+    // Both compose and reply record the warning before opening the
+    // platform dialog. Cancel leaves this transport's entry in place.
+    //
+    warnings->Insert(id, JsonValue::CreateBooleanValue(true));
+    SetSetting(GroupWarning::SettingKey, warnings->Stringify());
+
+    auto dialog = ref new MessageDialog(Text(strings->content), Text(strings->title));
+    auto send = ref new UICommand(Text(strings->send));
+    send->Id = ref new Platform::Box<int>(0);
+    dialog->Commands->Append(send);
+
+    auto cancel = ref new UICommand(Text(strings->cancel));
+    cancel->Id = ref new Platform::Box<int>(1);
+    dialog->Commands->Append(cancel);
+
+    auto answer = co_await dialog->ShowAsync();
+    co_return answer && safe_cast<Platform::IBox<int> ^>(answer->Id)->Value == 0;
 }
 
 void

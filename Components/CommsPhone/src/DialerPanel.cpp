@@ -15,6 +15,7 @@ Environment:
 --*/
 
 #include "ViewHelpers.h"
+#include "DialMedia.h"
 
 namespace CallsApp
 {
@@ -40,25 +41,6 @@ DialerPanel::DialerPanel(DialerPageViewModel ^model) : m_model(model)
     list->ItemsSource = model->SmartDialerVM->List;
     list->Footer = model;
     list->Loaded += ref new RoutedEventHandler(this, &DialerPanel::OnListLoaded);
-    if (auto glyph = As<String>(Resource(L"PhoneGlyph")))
-    {
-        for (int id : {34, 35})
-        {
-            m_parts.Text(id, glyph);
-        }
-    }
-    if (auto glyph = As<String>(Resource(L"RealTimeTextLogoGlyph")))
-    {
-        for (int id : {30, 33})
-        {
-            m_parts.Text(id, glyph);
-            if (auto text = m_parts.Get<TextBlock>(id))
-            {
-                text->FontFamily = ref new WUX::Media::FontFamily(
-                    L"Segoe MDL2 Assets"); // not in the font of the app
-            }
-        }
-    }
 
     m_move = ref new WUX::Media::TranslateTransform();
     if (auto grid = dynamic_cast<WUX::FrameworkElement ^>(
@@ -125,19 +107,38 @@ DialerPanel::DialerPanel(DialerPageViewModel ^model) : m_model(model)
                    });
     m_bindings->On({L"FormattedCursorPosition"},
                    [weak] { weak.Resolve<DialerPanel>()->PlaceCursor(); });
-    m_smartBindings->On({L"ListEmpty"},
-                        [weak]
-                        {
-                            auto self = weak.Resolve<DialerPanel>();
-                            self->m_parts.Show(41, !self->m_model->SmartDialerVM->ListEmpty() ||
-                                                       self->m_model->YellowPageVM->Visible);
-                            if (self->m_model->SmartDialerVM->ListEmpty())
-                            {
-                                self->MoveKeypad(false, 0);
-                            }
-                        });
-    m_appBindings->On({L"IsRealTimeTextCallingEnabled"},
-                      [weak] { weak.Resolve<DialerPanel>()->ShowCallButtons(); });
+
+    //
+    // The provider query may complete after the smart dialer list. Either
+    // notification can change whether the original footer is visible.
+    //
+    auto showList = [weak]
+    {
+        auto self = weak.Resolve<DialerPanel>();
+        if (self)
+        {
+            self->m_parts.Show(41, !self->m_model->SmartDialerVM->ListEmpty() ||
+                                       self->m_model->YellowPageVM->Visible);
+        }
+    };
+
+    m_bindings->On({L"YellowPageVM"}, showList);
+    m_smartBindings->On(
+        {L"ListEmpty"},
+        [weak, showList]
+        {
+            showList();
+            auto self = weak.Resolve<DialerPanel>();
+            if (self && self->m_model->SmartDialerVM->ListEmpty())
+            {
+                self->MoveKeypad(false, 0);
+            }
+        });
+
+    m_appBindings->On(
+        {L"IsRealTimeTextCallingEnabled", L"IsRealTimeTextCallingAutomaticEnabled"},
+        [weak] { weak.Resolve<DialerPanel>()->ShowCallButtons(); });
+
     m_bindings->Set(model);
     m_smartBindings->Set(model->SmartDialerVM);
     m_appBindings->Set(App());
@@ -215,12 +216,18 @@ DialerPanel::GetBindingConnector(int id,
 void
 DialerPanel::ShowCallButtons()
 {
-    auto rtt = App()->IsRealTimeTextCallingEnabled();
-    m_parts.Show(27, !rtt);
-    m_parts.Show(28, rtt);
-    m_parts.Show(29, false);
-    m_parts.Show(31, rtt);
-    m_parts.Show(32, rtt);
+    auto mode = SelectDialButtons(App()->IsRealTimeTextCallingEnabled(),
+                                  App()->IsRealTimeTextCallingAutomaticEnabled());
+
+    //
+    // Both full-width buttons and the two half-width buttons are part of
+    // DialerPanel.xaml. The automatic setting selects the full RTT button.
+    //
+    m_parts.Show(27, mode == DialButtons::Audio);
+    m_parts.Show(28, mode == DialButtons::Split);
+    m_parts.Show(29, mode == DialButtons::RealTimeText);
+    m_parts.Show(31, mode == DialButtons::Split);
+    m_parts.Show(32, mode == DialButtons::Split);
 }
 
 double

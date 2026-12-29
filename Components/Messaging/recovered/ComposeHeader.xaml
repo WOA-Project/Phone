@@ -1,0 +1,71 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:autoSuggest="using:Microsoft.People.AutoSuggest"
+    xmlns:commonExtensions="using:Microsoft.Apps.Common.Utilities.XamlExtensions"
+    xmlns:controls="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Microsoft.Apps.Messaging.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Microsoft.Apps.Messaging.Controls.ComposeHeader">
+    <Grid Margin="0,8,0,0" HorizontalAlignment="Stretch">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="LandscapeSnapPointState" x:ConnectionId="2">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowHeight="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ComposeAutoSuggest.MaxInputListHeight" Value="48" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="PortraitSnapPointState" x:ConnectionId="3">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowHeight="500" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ComposeAutoSuggest.MaxInputListHeight" Value="72" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock
+            Margin="0,5,12,0"
+            AutomationProperties.AccessibilityView="Raw"
+            Style="{StaticResource BodyTextBlockStyle}">
+            <TextBlock.Text>
+                <Binding Path="ToLabel" />
+            </TextBlock.Text>
+        </TextBlock>
+        <autoSuggest:ContactAutoSuggestControl
+            x:Name="ComposeAutoSuggest"
+            Grid.Column="1"
+            Margin="0,0,0,8"
+            x:ConnectionId="4">
+            <autoSuggest:ContactAutoSuggestControl.ContactSearchTextBoxAutomationName>
+                <Binding Path="AddRecipientAutomationName" />
+            </autoSuggest:ContactAutoSuggestControl.ContactSearchTextBoxAutomationName>
+            <autoSuggest:ContactAutoSuggestControl.ContactPickerButtonAutomationName>
+                <Binding Path="ContactPickerButtonAutomationName" />
+            </autoSuggest:ContactAutoSuggestControl.ContactPickerButtonAutomationName>
+            <autoSuggest:ContactAutoSuggestControl.IsEnabled>
+                <Binding Path="ContactAutoSuggestEnabled" />
+            </autoSuggest:ContactAutoSuggestControl.IsEnabled>
+            <autoSuggest:ContactAutoSuggestControl.ContactPickerButtonVisibility>
+                <Binding
+                    Converter="{StaticResource BooleanToVisibilityConverter}"
+                    Path="IsContactPickerVisible" />
+            </autoSuggest:ContactAutoSuggestControl.ContactPickerButtonVisibility>
+            <autoSuggest:ContactAutoSuggestControl.PhoneNumberDesired>
+                <Binding Path="IsContactPhoneNumberDesired" />
+            </autoSuggest:ContactAutoSuggestControl.PhoneNumberDesired>
+            <autoSuggest:ContactAutoSuggestControl.IsMessagable>
+                <Binding Path="IsContactMessageable" />
+            </autoSuggest:ContactAutoSuggestControl.IsMessagable>
+        </autoSuggest:ContactAutoSuggestControl>
+    </Grid>
+</UserControl>

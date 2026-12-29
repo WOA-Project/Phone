@@ -1,0 +1,62 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Microsoft.Apps.Messaging.Controls.InkControl"
+    x:ConnectionId="1"
+    IsTabStop="False"
+    RequestedTheme="Light">
+    <StackPanel>
+        <Grid Background="{ThemeResource CommandBarBackgroundBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <InkToolbar
+                x:Name="MessagingInkToolbar"
+                x:ConnectionId="3"
+                AllowFocusOnInteraction="False"
+                Background="#00FFFFFF"
+                InitialControls="None">
+                <InkToolbar.Children>
+                    <InkToolbarBallpointPenButton Background="#00FFFFFF" />
+                    <InkToolbarPencilButton Background="#00FFFFFF" />
+                    <InkToolbarHighlighterButton Background="#00FFFFFF" />
+                    <InkToolbarEraserButton Background="#00FFFFFF" />
+                </InkToolbar.Children>
+            </InkToolbar>
+            <AppBarButton
+                x:Name="InkAttachButton"
+                Grid.Column="2"
+                x:ConnectionId="4"
+                Label="Accept"
+                Style="{StaticResource LabelRightAppBarButtonStyle}">
+                <AppBarButton.Icon>
+                    <FontIcon
+                        FontSize="{StaticResource CommonFontSize}"
+                        Glyph="{StaticResource AcceptGlyph}" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+            <AppBarButton
+                x:Name="InkCloseButton"
+                Grid.Column="3"
+                x:ConnectionId="5"
+                AutomationProperties.AutomationId="InkCloseButton"
+                Label="Cancel"
+                Style="{StaticResource LabelRightAppBarButtonStyle}">
+                <AppBarButton.Icon>
+                    <FontIcon
+                        FontSize="{StaticResource CommonFontSize}"
+                        Glyph="{StaticResource CancelGlyph}" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+        </Grid>
+        <Border
+            Background="{ThemeResource InkCanvasBackgroundBrush}"
+            BorderBrush="{ThemeResource ReplyBoxBorderBrush}"
+            BorderThickness="0,1,0,0">
+            <InkCanvas x:Name="MessagingInkCanvas" Height="300" x:ConnectionId="2" />
+        </Border>
+    </StackPanel>
+</UserControl>

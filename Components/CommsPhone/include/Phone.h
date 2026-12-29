@@ -54,6 +54,7 @@ struct Line
     bool canDial = false;
     bool video = false;
     bool rtt = false; // real time text
+    bool rttAutomatic = false;
     bool muteKeys = false;
     Windows::UI::Color color{};
     std::wstring voicemailNumber;
@@ -88,6 +89,7 @@ struct Call
     bool emergency = false;
     bool voicemail = false;
     bool seen = true;
+    bool application = false;
     std::wstring app; // name of the app the call was made with, empty for the phone
     std::vector<std::wstring> sent, received; // real time text
 };
@@ -142,10 +144,14 @@ struct IPhone
 
     virtual std::vector<Line>
     Lines() = 0;
+    virtual bool
+    HasStableLineSnapshot() const = 0;
     virtual std::vector<Call>
     Calls() = 0; // the newest first
     virtual std::vector<Person>
     People() = 0;
+    virtual Windows::ApplicationModel::Contacts::ContactStore ^
+    PickerContactStore() = 0;
     virtual std::vector<Voicemail>
     Voicemails(GUID const &line) = 0;
     virtual bool
@@ -153,7 +159,7 @@ struct IPhone
     virtual int
     VoicemailConnection(GUID const &line) = 0; // 1 fetching, 2 connected, 3 not connected, 4 none
 
-    virtual void
+    virtual bool
     Dial(GUID const &line,
          std::wstring const &number,
          std::wstring const &name,
@@ -164,12 +170,14 @@ struct IPhone
     virtual void
     DeleteAllCalls(GUID const &line) = 0;
     virtual void
-    MarkSeen() = 0;
+    MarkSeen(std::vector<std::wstring> const &ids) = 0;
 
     virtual bool
     CanBlock() = 0;
-    virtual bool
-    IsBlocked(std::wstring const &number) = 0;
+    // Called on the window thread only if Windows returned a definite answer.
+    virtual void
+    ReadBlocked(std::wstring const &number,
+                std::function<void(bool)> answer) = 0;
     virtual void
     SetBlocked(std::wstring const &number,
                bool blocked) = 0; // Windows asks the user

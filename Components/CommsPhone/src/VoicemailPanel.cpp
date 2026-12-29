@@ -450,7 +450,7 @@ VisualVoicemailPanel::UpdateCommandBar()
     {
         speaker->IsChecked = m_player->SpeakerOn();
     }
-    ShowVoicemailCount(m_parts, 24, 29, 30, 31);
+    ShowVoicemailCount(m_parts, 29, 30, 31);
 }
 
 VisualVoicemailContentDialog::VisualVoicemailContentDialog(VisualVoicemailViewModel ^model)

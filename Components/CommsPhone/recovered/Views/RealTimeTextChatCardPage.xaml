@@ -1,0 +1,84 @@
+<common:PageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:CallsApp.Common"
+    xmlns:views="using:CallsApp.Views"
+    x:Class="CallsApp.Views.RealTimeTextChatCardPage"
+    x:ConnectionId="1"
+    AutomationProperties.AccessibilityView="Raw"
+    Background="{ThemeResource BackgroundBrush}"
+    IsTransient="True">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="10" />
+        </Grid.RowDefinitions>
+        <Button
+            x:Name="BackButton"
+            Margin="5,5,5,5"
+            x:ConnectionId="2"
+            Style="{StaticResource NavigationBackButtonStyle}" />
+        <TextBlock
+            Grid.Row="1"
+            Margin="5,5,5,5"
+            x:ConnectionId="3"
+            AutomationProperties.AccessibilityView="Raw"
+            AutomationProperties.AutomationId="CallIdentifierTextBlock" />
+        <ListBox
+            x:Name="ReceivedRealTimeTextListBox"
+            Grid.Row="2"
+            Margin="5,5,5,5"
+            VerticalAlignment="Stretch"
+            x:ConnectionId="4">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Width="NaN" TextWrapping="Wrap">
+                        <TextBlock.Text>
+                            <Binding />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="4,4,4,4" />
+                    <Setter Property="Margin" Value="2,2,2,2" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+        <TextBlock
+            Grid.Row="3"
+            Margin="5,5,5,5"
+            x:ConnectionId="5"
+            AutomationProperties.AccessibilityView="Raw"
+            AutomationProperties.AutomationId="MeTextBlock" />
+        <ListBox
+            x:Name="SentRealTimeTextListBox"
+            Grid.Row="4"
+            Margin="5,5,5,5"
+            VerticalAlignment="Stretch"
+            x:ConnectionId="6">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Width="NaN" TextWrapping="Wrap">
+                        <TextBlock.Text>
+                            <Binding />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="2,2,2,2" />
+                    <Setter Property="Margin" Value="2,2,2,2" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+    </Grid>
+</common:PageBase>

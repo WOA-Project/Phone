@@ -120,12 +120,16 @@
     <ClInclude Include="include\Bindable.h" />
     <ClInclude Include="include\Chat.h" />
     <ClInclude Include="include\Controls.h" />
+    <ClInclude Include="..\..\Shared\PhoneCommon\include\BlockMenu.h" />
     <ClInclude Include="include\Emoji.h" />
+    <ClInclude Include="include\GroupWarning.h" />
     <ClInclude Include="include\Items.h" />
     <ClInclude Include="include\Model.h" />
     <ClInclude Include="include\Notifications.h" />
     <ClInclude Include="include\Pch.h" />
     <ClInclude Include="include\Places.h" />
+    <ClInclude Include="include\PrivacyRoute.h" />
+    <ClInclude Include="include\Protocol.h" />
     <ClInclude Include="include\Recognizer.h" />
     <ClInclude Include="include\RecognizerModel.h" />
     <ClInclude Include="include\State.h" />

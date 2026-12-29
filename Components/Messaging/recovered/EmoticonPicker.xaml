@@ -1,0 +1,268 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:dataModels="using:Microsoft.Apps.Messaging.Base.DataModels"
+    xmlns:viewModels="using:Microsoft.Apps.Messaging.ViewModels"
+    x:Class="Microsoft.Apps.Messaging.Controls.EmoticonPicker"
+    x:ConnectionId="1">
+    <UserControl.Resources>
+        <controls:ObjectToPickerTabVM x:Key="ObjectToPickerTabVM" />
+        <controls:SkinToneToColorConverter x:Key="SkinToneToColor" />
+        <controls:BooleanToSkinToneColorConverter x:Key="BooleanToSkinToneColor" />
+        <Style x:Key="SkinToneTabTextStyle" TargetType="TextBlock">
+            <Setter Property="Text" Value="●" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="Segoe UI Symbol" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Canvas.Top" Value="14" />
+        </Style>
+        <Style x:Key="EmoticonPickerGridViewItemStyle" TargetType="GridViewItem">
+            <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+            <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+            <Setter Property="Background" Value="#00FFFFFF" />
+            <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+            <Setter Property="TabNavigation" Value="Local" />
+            <Setter Property="IsHoldingEnabled" Value="True" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,4,4" />
+            <Setter Property="Padding" Value="0,0,0,0" />
+            <Setter Property="Margin" Value="0,0,0,0" />
+            <Setter Property="MinWidth" Value="{ThemeResource GridViewItemMinWidth}" />
+            <Setter Property="MinHeight" Value="{ThemeResource GridViewItemMinHeight}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GridViewItem">
+                        <ListViewItemPresenter
+                            x:Name="listViewPresenter"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            FocusBorderBrush="{ThemeResource SystemControlForegroundAltHighBrush}"
+                            FocusSecondaryBorderBrush="{ThemeResource SystemControlForegroundBaseHighBrush}"
+                            PlaceholderBackground="{ThemeResource ListViewItemPlaceholderBackgroundThemeBrush}"
+                            PointerOverBackground="{ThemeResource SystemControlHighlightListLowBrush}"
+                            PointerOverForeground="{ThemeResource SystemControlHighlightAltBaseHighBrush}"
+                            PressedBackground="{ThemeResource SystemControlHighlightListMediumBrush}"
+                            ReorderHintOffset="{ThemeResource GridViewItemReorderHintThemeOffset}"
+                            SelectedBackground="{ThemeResource SystemControlHighlightListAccentLowBrush}"
+                            SelectedForeground="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel
+        x:Name="PickerContainer"
+        x:ConnectionId="4"
+        x:Load="False"
+        Background="{ThemeResource MessageBoxBackgroundBrush}">
+        <Popup x:Name="SkinTonePicker" x:ConnectionId="5" x:Load="False">
+            <Grid Width="144" Height="96" Background="{ThemeResource MessageBoxBackgroundBrush}">
+                <GridView
+                    x:ConnectionId="26"
+                    IsItemClickEnabled="True"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                    ScrollViewer.HorizontalScrollMode="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                    ScrollViewer.VerticalScrollMode="Disabled"
+                    ScrollViewer.ZoomMode="Disabled"
+                    SelectionMode="Single">
+                    <GridView.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock
+                                x:Name="skinToneIcon"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="30"
+                                Text="{StaticResource RecordGlyph}">
+                                <TextBlock.Foreground>
+                                    <Binding
+                                        Converter="{StaticResource SkinToneToColor}"
+                                        Mode="OneWay"
+                                        Path="SkinToneString" />
+                                </TextBlock.Foreground>
+                            </TextBlock>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </GridView>
+            </Grid>
+        </Popup>
+        <Popup
+            x:Name="PreviewPanePopup"
+            x:ConnectionId="6"
+            x:Load="False"
+            Opacity="0">
+            <Grid
+                x:Name="PreviewPaneContainer"
+                x:ConnectionId="23"
+                Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+                <Button
+                    Width="44"
+                    Height="44"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    x:ConnectionId="24"
+                    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+                    IsTabStop="False">
+                    <SymbolIcon Symbol="Cancel" />
+                </Button>
+                <controls:MojiPreview
+                    x:Name="MojiPreview"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    x:ConnectionId="25" />
+            </Grid>
+        </Popup>
+        <GridView
+            MaxHeight="172"
+            Margin="0,0,0,0"
+            Padding="0,0,0,0"
+            x:ConnectionId="7"
+            SelectionMode="None"
+            ShowsScrollingPlaceholders="False">
+            <GridView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel x:ConnectionId="17">
+                        <TextBlock Margin="6,8,0,2" x:ConnectionId="18" />
+                        <GridView
+                            Margin="0,0,0,0"
+                            Padding="0,0,0,0"
+                            HorizontalAlignment="Center"
+                            x:ConnectionId="19"
+                            AutomationProperties.AutomationId="EmoticonPicker"
+                            IsItemClickEnabled="True"
+                            ItemContainerStyle="{StaticResource EmoticonPickerGridViewItemStyle}"
+                            ScrollViewer.VerticalScrollMode="Disabled"
+                            SelectionMode="None"
+                            ShowsScrollingPlaceholders="False">
+                            <GridView.ItemTemplate>
+                                <DataTemplate>
+                                    <controls:PickerItem>
+                                        <controls:PickerItem.ViewModel>
+                                            <Binding />
+                                        </controls:PickerItem.ViewModel>
+                                    </controls:PickerItem>
+                                </DataTemplate>
+                            </GridView.ItemTemplate>
+                        </GridView>
+                    </StackPanel>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+            <GridView.ItemContainerStyle>
+                <Style TargetType="GridViewItem">
+                    <Setter Property="Padding" Value="0,0,0,0" />
+                    <Setter Property="Margin" Value="0,0,0,0" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="GridViewItem">
+                                <ListViewItemPresenter PointerOverBackground="#00FFFFFF" />
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </GridView.ItemContainerStyle>
+        </GridView>
+        <Grid Height="48">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="54" />
+            </Grid.ColumnDefinitions>
+            <ContentControl x:Name="skinToneTabControl" x:ConnectionId="8">
+                <ContentControl.IsEnabled>
+                    <Binding Path="IsSkinToneTabEnabled" />
+                </ContentControl.IsEnabled>
+                <Canvas
+                    Width="48"
+                    Height="48"
+                    Margin="2,0,2,0"
+                    x:ConnectionId="12">
+                    <Rectangle
+                        Width="46"
+                        Height="44"
+                        x:ConnectionId="13"
+                        Canvas.ZIndex="1000"
+                        Fill="#FF000000"
+                        Opacity="0"
+                        Stroke="#FFD3D3D3"
+                        StrokeThickness="2" />
+                    <TextBlock
+                        Canvas.Left="4"
+                        x:ConnectionId="14"
+                        Style="{StaticResource SkinToneTabTextStyle}" />
+                    <TextBlock
+                        Canvas.Left="17"
+                        x:ConnectionId="15"
+                        Style="{StaticResource SkinToneTabTextStyle}" />
+                    <TextBlock
+                        Canvas.Left="30"
+                        x:ConnectionId="16"
+                        Style="{StaticResource SkinToneTabTextStyle}" />
+                </Canvas>
+            </ContentControl>
+            <GridView
+                Grid.Column="1"
+                Padding="0,0,0,0"
+                x:ConnectionId="9"
+                IsItemClickEnabled="True"
+                ItemContainerStyle="{StaticResource EmoticonPickerGridViewItemStyle}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.HorizontalScrollMode="Enabled"
+                ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                ScrollViewer.VerticalScrollMode="Disabled"
+                ScrollViewer.ZoomMode="Disabled"
+                SelectionMode="Single">
+                <GridView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </GridView.ItemsPanel>
+                <GridView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Width="48" Height="48">
+                            <Image Width="20" Height="20" Stretch="UniformToFill">
+                                <Image.Visibility>
+                                    <Binding
+                                        Converter="{StaticResource ObjectToVisibilityConverter}"
+                                        ConverterParameter="not"
+                                        Path="TextIcon" />
+                                </Image.Visibility>
+                                <Image.Source>
+                                    <Binding Path="Thumbnail" />
+                                </Image.Source>
+                            </Image>
+                            <TextBlock
+                                x:Name="textIcon"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontFamily="Segoe UI Symbol"
+                                FontSize="20">
+                                <TextBlock.Visibility>
+                                    <Binding
+                                        Converter="{StaticResource ObjectToVisibilityConverter}"
+                                        Path="TextIcon" />
+                                </TextBlock.Visibility>
+                                <TextBlock.Text>
+                                    <Binding Mode="TwoWay" Path="TextIcon" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </Grid>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+            <RepeatButton
+                Grid.Column="2"
+                x:ConnectionId="10"
+                IsTabStop="False"
+                Style="{StaticResource SecondaryRepeatButtonStyle}">
+                <FontIcon
+                    FontFamily="{StaticResource MessagingGlyphFont}"
+                    Glyph="{StaticResource BackspaceGlyph}" />
+            </RepeatButton>
+        </Grid>
+    </StackPanel>
+</UserControl>

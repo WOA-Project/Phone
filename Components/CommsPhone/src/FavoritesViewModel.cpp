@@ -15,6 +15,7 @@ Environment:
 --*/
 
 #include "ViewModelHelpers.h"
+#include "VerbPickerAdapter.h"
 
 namespace CallsApp
 {
@@ -181,42 +182,43 @@ FavoritesViewModel::OnInvokeContactChooser(Object ^)
         Add({});
         return;
     }
-    auto picker = ref new ContactPicker();
-    picker->SelectionMode = ContactSelectionMode::Fields;
-    picker->DesiredFieldsWithContactFieldType->Append(ContactFieldType::PhoneNumber);
-    picker->CommitButtonText = Text(L"IDS_FAVORITES_CONTACTCHOOSER_TITLE");
-    create_task(picker->PickContactAsync())
-        .then(
-            [this](concurrency::task<Contact ^> picked)
+
+    Platform::WeakReference weak(this);
+    VerbPicker::LaunchFavorites(
+        [weak](VerbPicker::Selection const &selection, std::wstring const &name)
+        {
+            auto self = weak.Resolve<FavoritesViewModel>();
+            if (!self)
             {
-                try
+                return;
+            }
+
+            //
+            // The picker already selected the number. Preserve the label
+            // of that field on the selected contact when it is available.
+            //
+            std::wstring kind;
+            for (auto const &person : Phone().People())
+            {
+                if (person.id != selection.contactId)
                 {
-                    auto contact = picked.get();
-                    if (!contact || !contact->Phones->Size)
-                    {
-                        return;
-                    }
-                    auto number = Std(contact->Phones->GetAt(0)->Number);
-                    std::wstring kind;
-                    for (auto &person : Phone().People())
-                    {
-                        for (auto &own : person.numbers)
-                        {
-                            if (SameNumber(own.number, number))
-                            {
-                                kind = own.kind;
-                            }
-                        }
-                    }
-                    Add({Std(contact->DisplayName), number, kind, Std(contact->Id)});
+                    continue;
                 }
-                catch (Platform::Exception ^)
+
+                for (auto const &phone : person.numbers)
                 {
-                    ShowMessage(nullptr, Std(Text(L"IDS_MESSAGEBOXCONTENT_APPNOTEXIST")),
-                                Text(L"IDS_OK_CONFIRM"));
+                    if (phone.number == selection.number)
+                    {
+                        kind = phone.kind;
+                        break;
+                    }
                 }
-            },
-            concurrency::task_continuation_context::use_current());
+
+                break;
+            }
+
+            self->Add({name, selection.number, kind, selection.contactId, selection.video});
+        });
 }
 
 } // namespace CallsApp

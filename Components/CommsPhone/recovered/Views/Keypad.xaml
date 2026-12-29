@@ -1,0 +1,120 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CallsApp.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="CallsApp.Controls.Keypad"
+    x:ConnectionId="1">
+    <Grid x:Name="keypadRoot" x:ConnectionId="2">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="12" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <local:KeypadButton
+            Grid.Row="0"
+            Grid.Column="0"
+            x:ConnectionId="3"
+            AutomationProperties.AutomationId="Button_1"
+            Background="#00FFFFFF"
+            Content="1"
+            SecondaryContent="{StaticResource MemoGlyph}"
+            SecondaryContentStyle="{StaticResource KeypadButtonSecondaryTapeLoopStyle}" />
+        <local:KeypadButton
+            x:Uid="KeypadButton_2_Letters"
+            Grid.Row="0"
+            Grid.Column="1"
+            x:ConnectionId="4"
+            AutomationProperties.AutomationId="Button_2"
+            Background="#00FFFFFF"
+            Content="2" />
+        <local:KeypadButton
+            x:Uid="KeypadButton_3_Letters"
+            Grid.Row="0"
+            Grid.Column="2"
+            x:ConnectionId="5"
+            AutomationProperties.AutomationId="Button_3"
+            Background="#00FFFFFF"
+            Content="3" />
+        <local:KeypadButton
+            x:Uid="KeypadButton_4_Letters"
+            Grid.Row="1"
+            Grid.Column="0"
+            x:ConnectionId="6"
+            AutomationProperties.AutomationId="Button_4"
+            Background="#00FFFFFF"
+            Content="4" />
+        <local:KeypadButton
+            x:Uid="KeypadButton_5_Letters"
+            Grid.Row="1"
+            Grid.Column="1"
+            x:ConnectionId="7"
+            AutomationProperties.AutomationId="Button_5"
+            Background="#00FFFFFF"
+            Content="5" />
+        <local:KeypadButton
+            x:Uid="KeypadButton_6_Letters"
+            Grid.Row="1"
+            Grid.Column="2"
+            x:ConnectionId="8"
+            AutomationProperties.AutomationId="Button_6"
+            Background="#00FFFFFF"
+            Content="6" />
+        <local:KeypadButton
+            x:Uid="KeypadButton_7_Letters"
+            Grid.Row="2"
+            Grid.Column="0"
+            x:ConnectionId="9"
+            AutomationProperties.AutomationId="Button_7"
+            Background="#00FFFFFF"
+            Content="7" />
+        <local:KeypadButton
+            x:Uid="KeypadButton_8_Letters"
+            Grid.Row="2"
+            Grid.Column="1"
+            x:ConnectionId="10"
+            AutomationProperties.AutomationId="Button_8"
+            Background="#00FFFFFF"
+            Content="8" />
+        <local:KeypadButton
+            x:Uid="KeypadButton_9_Letters"
+            Grid.Row="2"
+            Grid.Column="2"
+            x:ConnectionId="11"
+            AutomationProperties.AutomationId="Button_9"
+            Background="#00FFFFFF"
+            Content="9" />
+        <local:KeypadButton
+            Grid.Row="3"
+            Grid.Column="0"
+            x:ConnectionId="12"
+            AutomationProperties.AutomationId="Button_Star"
+            Background="#00FFFFFF"
+            Content="*"
+            PrimaryContentStyle="{StaticResource KeypadAsteriskButtonNumberStyle}" />
+        <local:KeypadButton
+            Grid.Row="3"
+            Grid.Column="1"
+            x:ConnectionId="13"
+            AutomationProperties.AutomationId="Button_0"
+            Background="#00FFFFFF"
+            Content="0"
+            SecondaryContent="+"
+            SecondaryContentStyle="{StaticResource KeypadButtonSecondaryPlusSignStyle}" />
+        <local:KeypadButton
+            Grid.Row="3"
+            Grid.Column="2"
+            x:ConnectionId="14"
+            AutomationProperties.AutomationId="Button_Pound"
+            Background="#00FFFFFF"
+            Content="#" />
+    </Grid>
+</UserControl>

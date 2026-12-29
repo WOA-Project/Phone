@@ -22,6 +22,8 @@ namespace Microsoft::Apps::Messaging
 String ^
 Text(wchar_t const *id);
 String ^
+CommonText(wchar_t const *id);
+String ^
 PeopleText(wchar_t const *id); // of the box for recipients
 
 //

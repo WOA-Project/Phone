@@ -1,0 +1,112 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "1c90b5e83208f91cd704e3eb0622518cb9c254030b70acf917b8e9f73c9e6b85",
+  "Expected": "6d7f77007255371d51aad2b180cde0d7285adfcb679ae7aa84edfb976f5fc78e",
+  "SourceStamp": "36444236443339354444373732353036343946463931334536413841444134310000610033006100BC1F8CEC330C008F33363134363238363842373043394534",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      3,
+      "System.Windows",
+      "Microsoft.Apps.Messaging.Views",
+      8,
+      5,
+      6
+    ],
+    "Assemblies": [
+      {
+        "ProviderKind": 1,
+        "NameStringId": 4
+      }
+    ],
+    "TypeNamespaces": [
+      {
+        "AssemblyId": 0,
+        "NameStringId": 5
+      }
+    ],
+    "Types": [
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 3
+      }
+    ],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 99,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        36,
+        42,
+        46,
+        49,
+        55,
+        58,
+        61,
+        67,
+        71,
+        91,
+        92,
+        93,
+        94,
+        95,
+        98
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        {
+          "Opcode": "PushConstant",
+          "Constant": [
+            "SharedString",
+            6
+          ]
+        },
+        6,
+        7,
+        8,
+        9,
+        12,
+        10,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 18,
+              "Top": 18,
+              "Right": 18,
+              "Bottom": 18
+            }
+          ]
+        },
+        13,
+        14,
+        15,
+        16,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33767
+        },
+        18
+      ]
+    }
+  ]
+}

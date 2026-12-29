@@ -1,0 +1,60 @@
+<utils:CallsContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CallsApp.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:utils="using:CallsApp.ViewsUtils"
+    x:Class="CallsApp.Views.VisualVoicemailContentDialog"
+    x:ConnectionId="1">
+    <Grid
+        x:Name="LayoutRoot"
+        x:ConnectionId="2"
+        Background="#00FFFFFF"
+        Opacity="1">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock
+            x:Name="VvmPasswordSetupPopupTitle"
+            Padding="0,5,0,10"
+            x:ConnectionId="3"
+            AutomationProperties.AutomationId="VvmPasswordSetupPopupTitle"
+            Style="{StaticResource SubtitleTextBlockStyle}">
+            <TextBlock.Text>
+                <Binding Path="PasswordSetupPopupTitle" />
+            </TextBlock.Text>
+        </TextBlock>
+        <TextBlock
+            x:Name="VvmPasswordSetupPopupErrorTitle"
+            x:Uid="VvmPasswordSetupPopupErrorTitle"
+            Padding="0,5,0,10"
+            x:ConnectionId="4"
+            AutomationProperties.AutomationId="VvmPasswordSetupPopupErrorTitle"
+            Style="{StaticResource SubtitleTextBlockStyle}" />
+        <TextBlock
+            x:Name="PasswordSetupErrorMessage"
+            x:Uid="PasswordSetupErrorMessage"
+            Grid.Row="1"
+            Padding="0,0,0,17"
+            x:ConnectionId="5"
+            AutomationProperties.AutomationId="VvmPasswordErrorMessage"
+            Style="{StaticResource BodyTextBlockStyle}" />
+        <TextBlock
+            x:Name="PasswordSetupInstructions"
+            x:Uid="PasswordSetupInstructions"
+            Grid.Row="2"
+            Padding="0,0,0,17"
+            x:ConnectionId="6"
+            AutomationProperties.AutomationId="VvmPasswordSetupInstructions"
+            Style="{StaticResource BodyTextBlockStyle}" />
+        <PasswordBox
+            x:Name="vvmPasswordInputBox"
+            Grid.Row="3"
+            x:ConnectionId="7"
+            InputScope="NumericPin" />
+    </Grid>
+</utils:CallsContentDialog>

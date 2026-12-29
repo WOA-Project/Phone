@@ -1,0 +1,255 @@
+<local:MessagingContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    x:Class="Microsoft.Apps.Messaging.Controls.LineSetupDialog"
+    x:ConnectionId="1"
+    Background="{ThemeResource SystemControlBackgroundAltHighBrush}"
+    FullSizeDesired="True"
+    Style="{StaticResource ContentDialogScrollingStyle}">
+    <Grid x:Name="PageContainer" x:ConnectionId="2">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState>
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="320" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ChatThreadContainer.Margin" Value="24,20,24,0" />
+                        <Setter Target="ChatContentContainer.Margin" Value="12,0,12,0" />
+                        <Setter Target="Rectangle1.Margin" Value="9" />
+                        <Setter Target="Rectangle1.Height" Value="9" />
+                        <Setter Target="Rectangle2.Margin" Value="9" />
+                        <Setter Target="Rectangle2.Height" Value="9" />
+                        <Setter Target="Rectangle3.Margin" Value="9,9,9,6" />
+                        <Setter Target="Rectangle3.Height" Value="9" />
+                        <Setter Target="Rectangle4.Margin" Value="9,0,9,9" />
+                        <Setter Target="Rectangle4.Height" Value="9" />
+                        <Setter Target="Rectangle5.Margin" Value="9" />
+                        <Setter Target="Rectangle5.Height" Value="9" />
+                        <Setter Target="TextTextblock.Margin" Value="0,16,0,8" />
+                        <Setter Target="Tail2.Margin" Value="15,12,0,-1" />
+                        <Setter Target="Tail3.Margin" Value="0,0,15,4" />
+                        <Setter Target="LineTextBlock.Margin" Value="0,16,0,16" />
+                        <Setter Target="Bubble4.Margin" Value="0,0,0,15" />
+                        <Setter Target="LineSwitcherContainer.Margin" Value="0,20,0,0" />
+                        <Setter Target="DescriptionTitle.FontSize" Value="20" />
+                        <Setter Target="DescriptionTitle.CharacterSpacing" Value="0" />
+                        <Setter Target="DescriptionTitle.FontWeight" Value="Normal" />
+                        <Setter Target="ChatThreadContainer.MaxWidth" Value="272" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState>
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="360" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ChatThreadContainer.Margin" Value="36,30,36,0" />
+                        <Setter Target="ChatContentContainer.Margin" Value="12,0,12,0" />
+                        <Setter Target="Rectangle1.Margin" Value="9" />
+                        <Setter Target="Rectangle1.Height" Value="9" />
+                        <Setter Target="Rectangle2.Margin" Value="9" />
+                        <Setter Target="Rectangle2.Height" Value="9" />
+                        <Setter Target="Rectangle3.Margin" Value="9,9,9,6" />
+                        <Setter Target="Rectangle3.Height" Value="9" />
+                        <Setter Target="Rectangle4.Margin" Value="9,0,9,9" />
+                        <Setter Target="Rectangle4.Height" Value="9" />
+                        <Setter Target="Rectangle5.Margin" Value="9" />
+                        <Setter Target="Rectangle5.Height" Value="9" />
+                        <Setter Target="TextTextblock.Margin" Value="0,16,0,8" />
+                        <Setter Target="Tail2.Margin" Value="15,12,0,-1" />
+                        <Setter Target="Tail3.Margin" Value="0,0,15,4" />
+                        <Setter Target="LineTextBlock.Margin" Value="0,16,0,16" />
+                        <Setter Target="Bubble4.Margin" Value="0,0,0,28" />
+                        <Setter Target="LineSwitcherContainer.Margin" Value="0,20,0,0" />
+                        <Setter Target="DescriptionTitle.FontSize" Value="24" />
+                        <Setter Target="DescriptionTitle.CharacterSpacing" Value="0" />
+                        <Setter Target="DescriptionTitle.FontWeight" Value="Semilight" />
+                        <Setter Target="ChatThreadContainer.MaxWidth" Value="288" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState>
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="480" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ChatThreadContainer.Margin" Value="48,40,48,0" />
+                        <Setter Target="ChatContentContainer.Margin" Value="48,0,48,0" />
+                        <Setter Target="Rectangle1.Margin" Value="12" />
+                        <Setter Target="Rectangle1.Height" Value="12" />
+                        <Setter Target="Rectangle2.Margin" Value="12" />
+                        <Setter Target="Rectangle2.Height" Value="12" />
+                        <Setter Target="Rectangle3.Margin" Value="12,12,12,8" />
+                        <Setter Target="Rectangle3.Height" Value="12" />
+                        <Setter Target="Rectangle4.Margin" Value="12,0,12,12" />
+                        <Setter Target="Rectangle4.Height" Value="12" />
+                        <Setter Target="Rectangle5.Margin" Value="12" />
+                        <Setter Target="Rectangle5.Height" Value="12" />
+                        <Setter Target="TextTextblock.Margin" Value="0,24,0,16" />
+                        <Setter Target="Tail2.Margin" Value="15,19,0,-1" />
+                        <Setter Target="Tail3.Margin" Value="0,0,15,12" />
+                        <Setter Target="LineTextBlock.Margin" Value="0,24,0,24" />
+                        <Setter Target="Bubble4.Margin" Value="0,0,0,38" />
+                        <Setter Target="LineSwitcherContainer.Margin" Value="0,32,0,0" />
+                        <Setter Target="DescriptionTitle.FontSize" Value="24" />
+                        <Setter Target="DescriptionTitle.CharacterSpacing" Value="0" />
+                        <Setter Target="DescriptionTitle.FontWeight" Value="Semilight" />
+                        <Setter Target="ChatThreadContainer.MaxWidth" Value="632" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid
+            x:Name="ChatThreadContainer"
+            MaxWidth="632"
+            Padding="12,0,12,0"
+            x:ConnectionId="3"
+            Background="{ThemeResource SystemControlBackgroundAltHighBrush}">
+            <StackPanel>
+                <Grid
+                    x:Name="LineSwitcherContainer"
+                    Margin="0,32,0,0"
+                    HorizontalAlignment="Right"
+                    x:ConnectionId="7">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource BodyTextBlockStyle}">
+                        <Run
+                            x:Name="SwitcherLabel"
+                            x:ConnectionId="21"
+                            Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+                        <Run x:Name="SwitcherLineName" x:ConnectionId="22" Foreground="#FF00AFF0" />
+                    </TextBlock>
+                    <TextBlock
+                        Grid.Column="1"
+                        Margin="3,0,0,0"
+                        FontFamily="{StaticResource MessagingGlyphFont}"
+                        Foreground="#FF00AFF0"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Text="{StaticResource ChevronDownGlyph}" />
+                </Grid>
+                <TextBlock
+                    x:Name="TextTextBlock"
+                    x:ConnectionId="8"
+                    Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"
+                    Style="{StaticResource BodyTextBlockStyle}" />
+                <Path
+                    Margin="15,0,0,-1"
+                    Data="M0,0 L13.5,9 L0,9 Z"
+                    Fill="{StaticResource LineSetupDialogBubbleBrush}" />
+                <Grid x:Name="Bubble1" HorizontalAlignment="Left" x:ConnectionId="9">
+                    <Rectangle
+                        HorizontalAlignment="Stretch"
+                        Fill="{StaticResource LineSetupDialogBubbleBrush}" />
+                    <Rectangle
+                        x:Name="Rectangle1"
+                        MinHeight="9"
+                        Margin="9,9,9,9"
+                        x:ConnectionId="20"
+                        Fill="{StaticResource SystemControlBackgroundChromeWhiteBrush}"
+                        Opacity="0.2" />
+                </Grid>
+                <Path
+                    x:Name="Tail2"
+                    Margin="15,12,0,-1"
+                    x:ConnectionId="10"
+                    Data="M0,0 L13.5,9 L0,9 Z"
+                    Fill="{StaticResource LineSetupDialogBubbleBrush}" />
+                <Grid x:Name="Bubble2" HorizontalAlignment="Left" x:ConnectionId="11">
+                    <Rectangle
+                        HorizontalAlignment="Stretch"
+                        Fill="{StaticResource LineSetupDialogBubbleBrush}" />
+                    <Rectangle
+                        x:Name="Rectangle2"
+                        MinHeight="9"
+                        Margin="9,9,9,9"
+                        x:ConnectionId="19"
+                        Fill="{StaticResource SystemControlBackgroundChromeWhiteBrush}"
+                        Opacity="0.2" />
+                </Grid>
+                <TextBlock
+                    x:Name="LineTextBlock"
+                    x:ConnectionId="12"
+                    Foreground="#FF00AFF0"
+                    Style="{StaticResource BodyTextBlockStyle}" />
+                <Grid x:Name="Bubble3" HorizontalAlignment="Right" x:ConnectionId="13">
+                    <Rectangle HorizontalAlignment="Stretch" Fill="#FF00AFF0" />
+                    <StackPanel HorizontalAlignment="Stretch">
+                        <Rectangle
+                            x:Name="Rectangle3"
+                            MinHeight="9"
+                            Margin="9,9,9,6"
+                            x:ConnectionId="17"
+                            Fill="{StaticResource SystemControlBackgroundChromeWhiteBrush}"
+                            Opacity="0.2" />
+                        <Rectangle
+                            x:Name="Rectangle4"
+                            MinHeight="9"
+                            Margin="9,0,9,9"
+                            x:ConnectionId="18"
+                            Fill="{StaticResource SystemControlBackgroundChromeWhiteBrush}"
+                            Opacity="0.2" />
+                    </StackPanel>
+                </Grid>
+                <Path
+                    x:Name="Tail3"
+                    Margin="0,0,15,4"
+                    HorizontalAlignment="Right"
+                    x:ConnectionId="14"
+                    Data="M0,0 L12,0 L12,8 Z"
+                    Fill="#FF00AFF0" />
+                <Path Margin="15,0,0,-1" Data="M0,0 L13.5,9 L0,9 Z" Fill="#FF00AFF0" />
+                <Grid x:Name="Bubble4" HorizontalAlignment="Left" x:ConnectionId="15">
+                    <Rectangle HorizontalAlignment="Stretch" Fill="#FF00AFF0" />
+                    <Rectangle
+                        x:Name="Rectangle5"
+                        MinHeight="9"
+                        Margin="9,9,9,9"
+                        x:ConnectionId="16"
+                        Fill="{StaticResource SystemControlBackgroundChromeWhiteBrush}"
+                        Opacity="0.2" />
+                </Grid>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid x:Name="ChatContentContainer" VerticalAlignment="Stretch" x:ConnectionId="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid VerticalAlignment="Center">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock
+                        x:Name="DescriptionTitle"
+                        Margin="0,0,0,20"
+                        HorizontalAlignment="Center"
+                        x:ConnectionId="5"
+                        FontSize="24"
+                        FontWeight="SemiLight"
+                        Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"
+                        MaxLines="2"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        x:Name="DescriptionMessage"
+                        Grid.Row="1"
+                        HorizontalAlignment="Center"
+                        x:ConnectionId="6"
+                        Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"
+                        MaxLines="4"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        TextAlignment="Center" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</local:MessagingContentDialog>

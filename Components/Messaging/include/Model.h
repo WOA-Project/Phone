@@ -16,6 +16,8 @@ Environment:
 
 #pragma once
 #include "Items.h"
+#include "PrivacyRoute.h"
+#include <optional>
 
 namespace Microsoft::Apps::Messaging
 {
@@ -54,6 +56,9 @@ struct Navigation
 Navigation &
 Go();
 
+Task<std::optional<Privacy::ErrorType>>
+OpenForegroundStores();
+
 //
 // All conversations, newest first. Lives as long as the program.
 //
@@ -64,8 +69,9 @@ ref class Inbox sealed : Bindable
     Platform::Collections::Vector<Object ^> ^items;
     bool loaded = false;
 
-    Task<bool>
-    Start(); // false: no access to the messages
+    Task<void>
+    Start();
+
     Task<void>
     Refresh();
     ConversationItem ^
@@ -103,6 +109,12 @@ ref class Inbox sealed : Bindable
     Hide(std::wstring const &id); // deleted, but it can still be undone
     void
     Unhide(std::wstring const &id);
+
+    bool
+    IsHidden(std::wstring const &id)
+    {
+        return m_hidden.count(id) != 0;
+    }
 
   private:
     struct Listener

@@ -61,13 +61,15 @@ static std::wstring
 Initials(Contact ^contact)
 {
     std::wstring result;
-    for (auto part : {contact->FirstName, contact->LastName})
+    auto addInitial = [&](String ^part)
     {
         if (part && !part->IsEmpty() && iswalpha(part->Data()[0]))
         {
             result += static_cast<wchar_t>(towupper(part->Data()[0]));
         }
-    }
+    };
+    addInitial(contact->FirstName);
+    addInitial(contact->LastName);
     if (!result.empty() || !contact->DisplayName)
     {
         return result;

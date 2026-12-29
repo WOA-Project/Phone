@@ -16,6 +16,8 @@ Environment:
 
 #pragma once
 #include "Model.h"
+#include "BlockMenu.h"
+#include "PrivacyRoute.h"
 #include "ViewParts.h"
 
 namespace Microsoft::Apps::Messaging
@@ -116,6 +118,12 @@ ref class PageBase : WUXC::Page, WUXM::IComponentConnector, WUXM::IComponentConn
     {
         return false;
     }
+};
+
+ref class ErrorPage sealed : PageBase
+{
+  internal:
+    ErrorPage(Privacy::ErrorType error);
 };
 
 // clang-format off
@@ -343,6 +351,11 @@ ref class ConversationList sealed : ControlBase
     std::function<void()> selectionChanged;
     void
     Delete(std::vector<ConversationItem ^> items);
+    void
+    CancelBlock()
+    {
+        m_blockMenu.Cancel();
+    }
 
   internal:
     void
@@ -353,6 +366,7 @@ ref class ConversationList sealed : ControlBase
     std::vector<std::wstring> m_deleted;
     WUX::DispatcherTimer ^m_timer;
     ConversationItem ^m_menuItem;
+    PhoneCommon::BlockMenu m_blockMenu;
     void
     Prepare(Entry ^entry);
     static void
@@ -376,7 +390,8 @@ ref class ConversationList sealed : ControlBase
 };
 
 Task<void>
-ToggleBlock(Recipient ^person); // asks the user nothing, says when it did not work
+RequestBlock(Recipient ^person,
+             bool block); // Windows asks, the app reports a launch failure
 
 ref class ChatHeader sealed : ControlBase
 {
@@ -559,14 +574,44 @@ ref class InlineAudioPlayer sealed : ControlBase
     Toggle();
 };
 
-SIMPLE_CONTROL(RemoteImageViewer,
-               ControlBase);
-SIMPLE_CONTROL(MojiMessageViewer,
-               ControlBase); // stickers of Skype, which no longer exist
-SIMPLE_CONTROL(MojiPreview,
-               ControlBase);
-SIMPLE_CONTROL(MojiPlayer,
-               ControlBase);
+ref class RemoteImageViewer sealed : ControlBase
+{
+  internal:
+    RemoteImageViewer();
+};
+
+ref class MojiMessageViewer sealed : ControlBase
+{
+  internal:
+    MojiMessageViewer();
+};
+
+ref class MojiPreview sealed : ControlBase
+{
+  internal:
+    MojiPreview();
+
+    int playerSize = -1;
+};
+
+ref class MojiPlayer sealed : ControlBase
+{
+  internal:
+    MojiPlayer();
+
+    WUX::Media::SolidColorBrush ^
+    BackgroundColor();
+
+    void
+    SetBackgroundColor(WUX::Media::SolidColorBrush ^brush);
+
+    void
+    OnPart(int id,
+           Object ^target) override;
+
+  private:
+    WUX::Media::SolidColorBrush ^m_background;
+};
 
 ref class MessageList sealed : ControlBase
 {
@@ -695,7 +740,7 @@ ref class EmoticonPicker sealed : ControlBase
     std::vector<Platform::WeakReference> m_grids; // one for each group
     int m_tone = 0;
     ItemView ^m_people;
-    WUXC::Button ^m_tones;
+
     void
     MakeTones();
     void
@@ -841,19 +886,29 @@ ref class ReplyBox sealed : ControlBase
     Draw();
 };
 
+//
+// The XAML name is Recipient. Keep the control distinct from the recipient model.
+//
+ref class RecipientControl sealed : ControlBase
+{
+  internal:
+    RecipientControl();
+};
+
 SIMPLE_CONTROL(RecipientListView,
                WUXC::ListView);
 SIMPLE_CONTROL(PhoneNumberListView,
                WUXC::ListView);
-SIMPLE_CONTROL(MessagingContentDialog,
-               WUXC::ContentDialog);
 SIMPLE_CONTROL(ImmersiveMediaTransportControls,
                WUXC::MediaTransportControls);
 
 //
-// A message of the operator about the chat service.
+// The three compiled dialogs share a root type and receive their parts by
+// connection id, including the text runs in the line switcher.
 //
-ref class RcsEndUserMessagePopup sealed : WUXC::ContentDialog, WUXM::IComponentConnector
+ref class MessagingContentDialog : WUXC::ContentDialog,
+                                   WUXM::IComponentConnector,
+                                   WUXM::IComponentConnector2
 {
   public:
     virtual void
@@ -863,9 +918,75 @@ ref class RcsEndUserMessagePopup sealed : WUXC::ContentDialog, WUXM::IComponentC
         p.all[id] = target;
     }
 
+    virtual WUXM::IComponentConnector ^
+    GetBindingConnector(int,
+                        Object ^)
+    {
+        return nullptr;
+    }
+
+  internal:
+    MessagingContentDialog();
+
+    Parts p;
+
+  private:
+    void
+    OnLoading(WUX::FrameworkElement ^sender,
+              Object ^args);
+};
+
+ref class LimitedCapabilityDialog sealed : MessagingContentDialog
+{
+  internal:
+    LimitedCapabilityDialog();
+
+    static Task<void>
+    ShowIfNeeded(Windows::ApplicationModel::Activation::ApplicationExecutionState previous);
+
+    bool
+    DoNotShowAgain();
+};
+
+struct LineSetupCommand
+{
+    String ^label;
+    WUX::Input::ICommand ^onCommandInvoked;
+};
+
+ref class LineSetupDialog sealed : MessagingContentDialog
+{
+  internal:
+    LineSetupDialog(String ^lineName,
+                    String ^title,
+                    String ^message,
+                    LineSetupCommand const &next,
+                    LineSetupCommand const *cancel);
+
+  private:
+    WUX::Input::ICommand ^m_next;
+    WUX::Input::ICommand ^m_cancel;
+
+    void
+    OnSizeChanged(Object ^sender,
+                  WUX::SizeChangedEventArgs ^args);
+
+    void
+    OnNextClick(WUXC::ContentDialog ^sender,
+                WUXC::ContentDialogButtonClickEventArgs ^args);
+
+    void
+    OnCancelClick(WUXC::ContentDialog ^sender,
+                  WUXC::ContentDialogButtonClickEventArgs ^args);
+};
+
+//
+// A message of the operator about the chat service.
+//
+ref class RcsEndUserMessagePopup sealed : MessagingContentDialog
+{
   internal:
     RcsEndUserMessagePopup(ServiceNotice const &notice);
-    Parts p;
 
     static Task<void>
     ShowOne(ServiceNotice notice);
@@ -923,6 +1044,20 @@ ref class AboutControl sealed : ControlBase
 {
   internal:
     AboutControl();
+
+  private:
+    String ^m_ossSource;
+
+    void
+    LoadOssAttributionsLinks();
+
+    void
+    OnOssAttributionsClick(Object ^sender,
+                           RoutedEventArgs ^args);
+
+    void
+    OnSendFeedback(Object ^sender,
+                   RoutedEventArgs ^args);
 };
 
 ref class ImmersiveContentViewer sealed : ControlBase

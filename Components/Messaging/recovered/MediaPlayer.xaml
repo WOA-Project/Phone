@@ -1,0 +1,54 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Microsoft.Apps.Messaging.Controls.MediaPlayer">
+    <Grid x:Name="LayoutRoot" x:ConnectionId="2">
+        <Grid
+            x:Name="Thumbnail"
+            x:ConnectionId="3"
+            x:Load="False"
+            Visibility="Collapsed">
+            <Grid
+                x:Name="ThumbnailIcon"
+                x:ConnectionId="7"
+                x:Load="False"
+                Background="{ThemeResource AttachmentIconPlateBrush}"
+                Visibility="Collapsed">
+                <FontIcon
+                    x:Name="ThumbnailGlyph"
+                    Margin="{StaticResource ContentMargin}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    x:ConnectionId="9"
+                    AutomationProperties.AccessibilityView="Raw"
+                    FontFamily="{StaticResource MessagingGlyphFont}"
+                    FontSize="45"
+                    Foreground="{ThemeResource MessageItemTextTextBrush}" />
+            </Grid>
+            <Image
+                x:Name="ThumbnailImage"
+                x:ConnectionId="8"
+                x:Load="False"
+                Visibility="Collapsed" />
+        </Grid>
+        <local:ManagedMediaElement x:Name="Player" x:ConnectionId="4" />
+        <Grid
+            x:Name="Overlay"
+            x:ConnectionId="5"
+            x:Load="False"
+            Background="#FF000000"
+            Opacity="0.3"
+            Visibility="Collapsed" />
+        <ProgressRing
+            x:Name="DownloadSpinner"
+            x:ConnectionId="6"
+            x:Load="False"
+            Background="#00FFFFFF"
+            Foreground="#FFFFFFFF"
+            IsActive="False"
+            Visibility="Collapsed" />
+    </Grid>
+</UserControl>

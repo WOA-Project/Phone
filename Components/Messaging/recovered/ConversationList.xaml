@@ -1,0 +1,104 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:contract5NotPresent="http://schemas.microsoft.com/winfx/2006/xaml/presentation?IsApiContractNotPresent(Windows.Foundation.UniversalApiContract,5)"
+    xmlns:contract5Present="http://schemas.microsoft.com/winfx/2006/xaml/presentation?IsApiContractPresent(Windows.Foundation.UniversalApiContract,5)"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    x:Class="Microsoft.Apps.Messaging.Controls.ConversationList">
+    <Grid>
+        <local:AutomatableConversationListView
+            x:Name="ConversationListView"
+            x:ConnectionId="2"
+            AutomationProperties.AutomationId="ConversationListView"
+            IncrementalLoadingThreshold="1"
+            IsItemClickEnabled="True"
+            IsSwipeEnabled="False"
+            ItemContainerStyle="{StaticResource ConversationListItemStyle}"
+            ItemTemplate="{ThemeResource ConversationListItemTemplate}"
+            SelectionMode="None"
+            ShowsScrollingPlaceholders="False">
+            <FlyoutBase.AttachedFlyout>
+                <MenuFlyout
+                    x:Name="ConversationListFlyout"
+                    contract5NotPresent:MenuFlyoutPresenterStyle="{StaticResource MenuFlyoutStyle}"
+                    contract5Present:MenuFlyoutPresenterStyle="{StaticResource MenuFlyoutAcrylicStyle}"
+                    x:ConnectionId="8"
+                    x:Load="False">
+                    <MenuFlyoutItem
+                        x:Name="MuteConversationMenuFlyoutItem"
+                        x:ConnectionId="9"
+                        AutomationProperties.AutomationId="Mute" />
+                    <MenuFlyoutItem
+                        x:Name="DeleteConversationMenuFlyoutItem"
+                        x:ConnectionId="10"
+                        AutomationProperties.AutomationId="Delete" />
+                    <MenuFlyoutItem
+                        x:Name="BlockConversationMenuFlyoutItem"
+                        x:ConnectionId="11"
+                        AutomationProperties.AutomationId="Block" />
+                </MenuFlyout>
+            </FlyoutBase.AttachedFlyout>
+        </local:AutomatableConversationListView>
+        <Grid
+            x:Name="UndoDeleteBanner"
+            Height="48"
+            Margin="0,0,0,-48"
+            VerticalAlignment="Bottom"
+            x:ConnectionId="3"
+            x:Load="False"
+            Background="{ThemeResource DeleteBackgroundBrush}"
+            Opacity="0">
+            <Grid.RenderTransform>
+                <CompositeTransform />
+            </Grid.RenderTransform>
+            <Grid.Resources>
+                <Storyboard
+                    x:Key="ShowUndoDelete"
+                    x:Name="ShowUndoDelete"
+                    x:ConnectionId="4"
+                    Storyboard.TargetName="UndoDeleteBanner">
+                    <DoubleAnimation
+                        EnableDependentAnimation="True"
+                        Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)"
+                        To="-48"
+                        Duration="0:0:0.2" />
+                    <DoubleAnimation
+                        EnableDependentAnimation="True"
+                        Storyboard.TargetProperty="Opacity"
+                        To="1"
+                        Duration="0:0:0.2" />
+                </Storyboard>
+                <Storyboard
+                    x:Key="HideUndoDelete"
+                    x:Name="HideUndoDelete"
+                    x:ConnectionId="5"
+                    Storyboard.TargetName="UndoDeleteBanner">
+                    <DoubleAnimation
+                        EnableDependentAnimation="True"
+                        Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)"
+                        To="48"
+                        Duration="0:0:0.2" />
+                    <DoubleAnimation
+                        EnableDependentAnimation="True"
+                        Storyboard.TargetProperty="Opacity"
+                        To="0"
+                        Duration="0:0:0.2" />
+                </Storyboard>
+            </Grid.Resources>
+            <TextBlock
+                x:Name="UndoBannerText"
+                Margin="15,0,0,0"
+                VerticalAlignment="Center"
+                x:ConnectionId="6"
+                FontSize="13"
+                Foreground="{ThemeResource DeleteTextBrush}" />
+            <Button
+                x:Name="UndoDeleteButton"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Stretch"
+                x:ConnectionId="7"
+                AutomationProperties.AutomationId="UndoButton"
+                Style="{StaticResource UndoDeleteButtonStyle}" />
+        </Grid>
+    </Grid>
+</UserControl>

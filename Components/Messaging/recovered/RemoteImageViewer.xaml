@@ -1,0 +1,64 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    x:Class="Microsoft.Apps.Messaging.Controls.RemoteImageViewer"
+    x:ConnectionId="1">
+    <Grid x:Name="LayoutRoot" Margin="{StaticResource ContentMargin}" x:ConnectionId="2">
+        <Grid
+            x:Name="ThumbnailIcon"
+            Width="254"
+            Height="254"
+            x:ConnectionId="3"
+            x:Load="False"
+            Background="{ThemeResource AttachmentIconPlateBrush}"
+            Visibility="Collapsed">
+            <FontIcon
+                x:Name="ThumbnailGlyph"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                x:ConnectionId="7"
+                AutomationProperties.AccessibilityView="Raw"
+                FontFamily="{StaticResource MessagingGlyphFont}"
+                FontSize="150"
+                Foreground="{ThemeResource MessageItemTextTextBrush}" />
+        </Grid>
+        <Image
+            x:Name="ThumbnailImage"
+            x:ConnectionId="4"
+            x:Load="False"
+            Visibility="Collapsed" />
+        <ProgressRing
+            x:Name="LoadingSpinner"
+            Width="50"
+            Height="50"
+            x:ConnectionId="5"
+            x:Load="False"
+            Background="#00FFFFFF"
+            Foreground="#FFFFFFFF"
+            Visibility="Collapsed" />
+        <Button
+            x:Name="RetryButton"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            x:ConnectionId="6"
+            x:Load="False"
+            Background="#00FFFFFF"
+            BorderThickness="0,0,0,0"
+            IsTabStop="False"
+            Visibility="Collapsed">
+            <Grid>
+                <Ellipse
+                    Width="40"
+                    Height="40"
+                    Fill="#FF000000"
+                    Opacity="0.5"
+                    StrokeThickness="0" />
+                <FontIcon
+                    FontFamily="{StaticResource MessagingGlyphFont}"
+                    FontWeight="Bold"
+                    Glyph="{StaticResource RefreshGlyph}" />
+            </Grid>
+        </Button>
+    </Grid>
+</UserControl>

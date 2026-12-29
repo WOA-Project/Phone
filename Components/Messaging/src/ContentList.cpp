@@ -447,6 +447,79 @@ MediaPlayer::MediaPlayer()
     LOAD(L"MediaPlayer");
 }
 
+//
+// The templates own these viewers. Their thumbnails, players, buttons and
+// masks stay deferred until the corresponding view model supplies a state.
+//
+RemoteImageViewer::RemoteImageViewer()
+{
+    LOAD(L"RemoteImageViewer");
+}
+
+MojiMessageViewer::MojiMessageViewer()
+{
+    LOAD(L"MojiMessageViewer");
+}
+
+MojiPreview::MojiPreview()
+{
+    LOAD(L"MojiPreview");
+}
+
+MojiPlayer::MojiPlayer()
+{
+    m_background = ref new WUX::Media::SolidColorBrush(Windows::UI::Colors::Black);
+    LOAD(L"MojiPlayer");
+}
+
+WUX::Media::SolidColorBrush ^
+MojiPlayer::BackgroundColor()
+{
+    return m_background;
+}
+
+void
+MojiPlayer::SetBackgroundColor(WUX::Media::SolidColorBrush ^brush)
+{
+    if (!brush)
+    {
+        return;
+    }
+
+    auto before = m_background->Color;
+    auto after = brush->Color;
+
+    if (before.A == after.A && before.R == after.R &&
+        before.G == after.G && before.B == after.B)
+    {
+        return;
+    }
+
+    //
+    // The compiled binding targets Fill on the four mask paths. Update
+    // only the paths already connected, leaving the other masks deferred.
+    //
+    m_background = brush;
+
+    for (int id = 4; id <= 7; ++id)
+    {
+        if (auto mask = p.Get<WUX::Shapes::Path>(id))
+        {
+            mask->Fill = m_background;
+        }
+    }
+}
+
+void
+MojiPlayer::OnPart(int id,
+                   Object ^target)
+{
+    if (id >= 4 && id <= 7)
+    {
+        safe_cast<WUX::Shapes::Path ^>(target)->Fill = m_background;
+    }
+}
+
 InlineVideoViewer::InlineVideoViewer()
 {
     LOAD(L"InlineVideoViewer");

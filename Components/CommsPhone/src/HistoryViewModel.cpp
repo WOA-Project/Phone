@@ -15,10 +15,12 @@ Environment:
 --*/
 
 #include "ViewModelHelpers.h"
+#include "YellowPageSupport.h"
 
 namespace CallsApp
 {
-YellowPageViewModel::YellowPageViewModel()
+YellowPageViewModel::YellowPageViewModel(YellowPageMatchType type)
+    : m_type(type)
 {
     Search = COMMAND(YellowPageViewModel, OnSearch);
     Description = L"";
@@ -28,33 +30,167 @@ void
 YellowPageViewModel::SetInput(std::wstring const &input)
 {
     m_input = input;
-    auto app = App()->Setting(L"YellowPageApp");
-    Visible = app && !app->IsEmpty() && !input.empty();
-    if (Visible)
+    Update();
+}
+
+/*++
+
+Routine Description:
+
+    Reuse the result of the first URI support check. The user can change
+    the provider in Settings while the dialer or history page is cached.
+
+--*/
+
+void
+YellowPageViewModel::CheckProvider()
+{
+    if (m_checking)
     {
-        Description = Str(Format(L"IDS_YELLOWPAGELINKBUTTON_CONTENT_SPECIALAPP",
-                                 {Std(App()->Setting(L"YellowPageAppName"))}));
+        return;
     }
+
+    try
+    {
+        if (m_checked)
+        {
+            m_preference = ReadYellowPagePreference();
+            Update();
+            return;
+        }
+
+        m_checking = true;
+        Platform::WeakReference weak(this);
+
+        QueryYellowPageSupport(false).then(
+            [weak](concurrency::task<YellowPageStatus> result)
+            {
+                auto self = weak.Resolve<YellowPageViewModel>();
+
+                try
+                {
+                    auto status = result.get();
+                    if (!self)
+                    {
+                        return;
+                    }
+
+                    self->m_checking = false;
+                    self->m_checked = true;
+                    self->m_preference = status.preference;
+                    self->m_available = status.available;
+                    self->Update();
+
+                    if (self->m_searchPending)
+                    {
+                        self->m_searchPending = false;
+                        self->OnSearch(nullptr);
+                    }
+                }
+                catch (Platform::Exception ^)
+                {
+                    if (self)
+                    {
+                        self->m_checking = false;
+                        self->m_searchPending = false;
+                    }
+
+                    Note(L"Yellow page support query failed");
+                }
+            },
+            concurrency::task_continuation_context::use_current());
+    }
+    catch (Platform::Exception ^)
+    {
+        m_checking = false;
+        m_searchPending = false;
+        Note(L"Yellow page support query unavailable");
+    }
+}
+
+void
+YellowPageViewModel::Update()
+{
+    IsSupported = m_available && m_preference.enabled;
+    Visible = ShowYellowPageSearch(m_type, IsSupported, m_input);
+    Description = L"";
+
+    if (IsSupported)
+    {
+        auto const &name = m_preference.provider.name;
+        Description = name.empty()
+                          ? Text(L"IDS_YELLOWPAGELINKBUTTON_CONTENT_NORMAL")
+                          : Str(Format(L"IDS_YELLOWPAGELINKBUTTON_CONTENT_SPECIALAPP", {name}));
+    }
+
     Notify({L"Description", L"Visible"});
+    if (changed)
+    {
+        changed();
+    }
 }
 
 void
 YellowPageViewModel::OnSearch(Object ^)
 {
     using namespace Windows::System;
-    auto options = ref new LauncherOptions();
-    options->TargetApplicationPackageFamilyName = App()->Setting(L"YellowPageApp");
-    Launcher::LaunchUriAsync(
-        ref new WF::Uri(Str(L"ms-yellowpage:?input=" + Escape(m_input) + L"&method=" +
-                            (OnlyDigits(m_input) == m_input ? L"Number" : L"T9"))),
-        options);
+
+    if (!m_checked)
+    {
+        m_searchPending = true;
+        CheckProvider();
+        return;
+    }
+
+    try
+    {
+        //
+        // The original command shows the system dialog only for an
+        // unsupported URI. The launcher result does not select this path.
+        //
+        if (!m_available)
+        {
+            auto message = Text(L"IDS_MESSAGEBOXCONTENT_APPNOTEXIST");
+            auto dialog = ref new Windows::UI::Popups::MessageDialog(message);
+            dialog->ShowAsync();
+            return;
+        }
+
+        m_preference = ReadYellowPagePreference();
+        Update();
+        if (!Visible)
+        {
+            return;
+        }
+
+        auto options = ref new LauncherOptions();
+        if (!m_preference.provider.family.empty())
+        {
+            options->TargetApplicationPackageFamilyName = Str(m_preference.provider.family);
+        }
+
+        auto uri = ref new WF::Uri(Str(YellowPageUri(m_type, Escape(m_input))));
+        Launcher::LaunchUriAsync(uri, options);
+    }
+    catch (Platform::Exception ^)
+    {
+        Note(L"Yellow page command unavailable");
+    }
 }
 
 CallHistoryViewModel::CallHistoryViewModel()
 {
     m_list = ref new ObjectList();
     m_filtered = ref new ObjectList();
-    YellowPageVM = ref new YellowPageViewModel();
+    YellowPageVM = ref new YellowPageViewModel(YellowPageMatchType::String);
+    YellowPageVM->changed = [weak = Platform::WeakReference(this)]
+    {
+        if (auto self = weak.Resolve<CallHistoryViewModel>())
+        {
+            self->Notify({L"YellowPageVM"});
+        }
+    };
+
     DeleteSelectedItems = ref new DelegateCommand(
         ref new ExecuteHandler(this, &CallHistoryViewModel::OnDeleteSelectedItems),
         ref new CanExecuteHandler(this, &CallHistoryViewModel::CanDelete));
@@ -86,14 +222,59 @@ CallHistoryViewModel::Properties()
     return all;
 }
 
+//
+// The original list presenter supplies the same sources when it builds
+// the list and when it clears missed calls on navigation.
+//
+struct HistorySources
+{
+    GUID line = App()->ListsPhoneLineId();
+    bool applications = App()->CallHistoryShowsApplicationEntries();
+
+    bool
+    Includes(Call const &call) const
+    {
+        return IncludeHistorySource(IsEmpty(line), applications, call.application,
+                                    IsEqualGUID(line, call.line) != 0);
+    }
+};
+
+static int
+CountMissedCalls(std::vector<std::wstring> *unseen)
+{
+    HistorySources sources;
+    int count = 0;
+
+    for (auto const &call : Phone().Calls())
+    {
+        if (call.seen || !sources.Includes(call))
+        {
+            continue;
+        }
+
+        if (call.kind == CallKind::Missed || call.kind == CallKind::Suppressed)
+        {
+            ++count;
+        }
+
+        if (unseen)
+        {
+            unseen->push_back(call.id);
+        }
+    }
+
+    return count;
+}
+
 static std::vector<std::vector<Call>>
 Groups()
 {
     std::vector<std::vector<Call>> groups;
-    auto line = App()->ListsPhoneLineId();
+    HistorySources sources;
+
     for (auto &call : Phone().Calls())
     {
-        if (!IsEmpty(line) && !IsEmpty(call.line) && !IsEqualGUID(line, call.line))
+        if (!sources.Includes(call))
         {
             continue;
         }
@@ -182,34 +363,39 @@ void
 CallHistoryViewModel::OnNavigatedTo()
 {
     m_active = true;
+    YellowPageVM->CheckProvider();
 }
 
 void
 CallHistoryViewModel::OnNavigatedFrom()
 {
-    SetIsInSelectionMode(false);
-    SetFilteringOn(false);
-    if (m_active && UnseenMissedCallCount())
+    std::vector<std::wstring> unseen;
+    if (m_active && CountMissedCalls(&unseen))
     {
-        Phone().MarkSeen();
+        Phone().MarkSeen(unseen);
     }
+
+    SetFilteringOn(false);
+    SetIsInSelectionMode(false);
     m_active = false;
 }
 
 bool
 CallHistoryViewModel::HandleGoBack()
 {
-    if (m_selecting)
+    switch (HistoryBack(m_filtering, m_selecting))
     {
-        SetIsInSelectionMode(false);
-        return true;
-    }
-    if (m_filtering)
-    {
+    case HistoryBackAction::EndSearch:
         SetFilteringOn(false);
         return true;
+
+    case HistoryBackAction::EndSelection:
+        SetIsInSelectionMode(false);
+        return true;
+
+    default:
+        return false;
     }
-    return false;
 }
 
 bool
@@ -248,8 +434,8 @@ CallHistoryViewModel::SetFilter(String ^filter)
         return;
     }
     m_filter = text;
-    FillFiltered();
     YellowPageVM->SetInput(text);
+    FillFiltered();
     if (resetPosition)
     {
         resetPosition();
@@ -286,17 +472,7 @@ CallHistoryViewModel::SetSelection(WFC::IVector<Object ^> ^selection)
 int
 CallHistoryViewModel::UnseenMissedCallCount()
 {
-    int count = 0;
-    auto line = App()->ListsPhoneLineId();
-    for (auto &call : Phone().Calls())
-    {
-        if (!call.seen && (call.kind == CallKind::Missed || call.kind == CallKind::Suppressed) &&
-            (IsEmpty(line) || IsEmpty(call.line) || IsEqualGUID(line, call.line)))
-        {
-            count++;
-        }
-    }
-    return count;
+    return CountMissedCalls(nullptr);
 }
 
 void

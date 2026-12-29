@@ -38,22 +38,135 @@ TheInbox()
     return PerWindow<Holder>().inbox;
 }
 
+/*++
+
+Routine Description:
+
+    Start both native requests before awaiting either one. A null result
+    becomes E_ABORT in each native getter. A canceled asynchronous task
+    is distinct from a getter that failed with that HRESULT.
+
+--*/
+
+template <typename StoreType, typename Request>
+static Task<StoreType>
+RequestStore(Request request)
+{
+    auto store = co_await request();
+    if (!store)
+    {
+        throw ref new Platform::OperationCanceledException();
+    }
+
+    co_return store;
+}
+
+struct StoreFailure
+{
+    Privacy::Completion completion = Privacy::Completion::Succeeded;
+    Privacy::InitializationTask task{};
+    std::exception_ptr exception;
+
+    void
+    Record(Privacy::InitializationTask source,
+           Privacy::Completion result)
+    {
+        if (Privacy::PreferFailure(completion, result))
+        {
+            completion = result;
+            task = source;
+            exception = std::current_exception();
+        }
+    }
+
+    Privacy::ErrorType
+    GetErrorType() const
+    {
+        try
+        {
+            std::rethrow_exception(exception);
+        }
+        catch (Platform::Exception ^failure)
+        {
+            Privacy::ErrorType error;
+            if (Privacy::TryGetErrorType(task, static_cast<std::uint32_t>(failure->HResult), error))
+            {
+                return error;
+            }
+
+            throw;
+        }
+    }
+};
+
+template <typename StoreType>
+static Task<StoreType>
+ObserveStore(Task<StoreType> request,
+             Privacy::InitializationTask source,
+             StoreFailure &failure)
+{
+    try
+    {
+        co_return co_await request;
+    }
+    catch (concurrency::task_canceled const &)
+    {
+        failure.Record(source, Privacy::Completion::Canceled);
+    }
+    catch (...)
+    {
+        failure.Record(source, Privacy::Completion::Faulted);
+    }
+
+    co_return nullptr;
+}
+
+static Task<std::optional<Privacy::ErrorType>>
+InitializeStores()
+{
+    using namespace Windows::ApplicationModel::Contacts;
+
+    auto chat = RequestStore<WAC::ChatMessageStore ^>(
+        [] { return WAC::ChatMessageManager::RequestStoreAsync(); });
+    auto people = RequestStore<ContactStore ^>(
+        [] { return ContactManager::RequestStoreAsync(); });
+
+    StoreFailure failure;
+    auto messages = co_await ObserveStore(chat, Privacy::InitializationTask::MessageStore, failure);
+    auto contacts = co_await ObserveStore(people, Privacy::InitializationTask::ContactStore, failure);
+    if (failure.exception)
+    {
+        co_return std::optional<Privacy::ErrorType>(failure.GetErrorType());
+    }
+
+    Store().UseStores(messages, contacts);
+    co_return std::optional<Privacy::ErrorType>();
+}
+
+Task<std::optional<Privacy::ErrorType>>
+OpenForegroundStores()
+{
+    //
+    // Launch, protocol and share activations await the same process-wide
+    // work, including any failure. A new process starts fresh requests.
+    //
+    static auto stores = InitializeStores();
+    return stores;
+}
+
 Inbox::Inbox() : items(ref new Vector<Object ^>())
 {
 }
 
-Task<bool>
+Task<void>
 Inbox::Start()
 {
     auto self = this;
     if (self->loaded)
     {
-        co_return true;
+        co_return;
     }
-    if (!co_await Store().Open())
-    {
-        co_return false;
-    }
+
     CurrentLines() = co_await Store().Lines();
     auto dispatcher = WUX::Window::Current->Dispatcher;
     Store().Listen(
@@ -71,7 +184,6 @@ Inbox::Start()
         });
     self->loaded = true;
     co_await self->Refresh();
-    co_return true;
 }
 
 ConversationItem ^

@@ -1,0 +1,51 @@
+<controls:AnimatedImageControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Microsoft.Apps.Messaging"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Microsoft.Apps.Messaging.Controls.AnimatedSprite"
+    x:ConnectionId="1">
+    <Grid>
+        <Grid.Resources>
+            <Storyboard
+                x:Key="SpriteAnimationStoryboard"
+                x:Name="SpriteAnimationStoryboard"
+                x:ConnectionId="2"
+                RepeatBehavior="Forever"
+                Storyboard.TargetProperty="Y">
+                <DoubleAnimationUsingKeyFrames
+                    x:Name="SpriteKeyFramesMovementAnimation"
+                    x:ConnectionId="3"
+                    Storyboard.TargetName="SpriteTranslateTransform" />
+                <DoubleAnimationUsingKeyFrames
+                    x:Name="SpriteKeyFramesClipAnimation"
+                    x:ConnectionId="4"
+                    Storyboard.TargetName="SpriteImageClipRectangleTransform" />
+            </Storyboard>
+        </Grid.Resources>
+        <Canvas x:ConnectionId="5">
+            <Image x:Name="SpriteImage" x:ConnectionId="8">
+                <Image.RenderTransform>
+                    <TranslateTransform x:Name="SpriteTranslateTransform" x:ConnectionId="9" />
+                </Image.RenderTransform>
+                <Image.Clip>
+                    <RectangleGeometry x:Name="SpriteImageClipRectangle" x:ConnectionId="10">
+                        <RectangleGeometry.Transform>
+                            <TranslateTransform
+                                x:Name="SpriteImageClipRectangleTransform"
+                                x:ConnectionId="11" />
+                        </RectangleGeometry.Transform>
+                    </RectangleGeometry>
+                </Image.Clip>
+            </Image>
+        </Canvas>
+        <TextBlock
+            x:Name="PlaceholderTextControl"
+            x:ConnectionId="6"
+            x:Load="False"
+            Visibility="Collapsed" />
+        <ProgressRing x:Name="ProgressRingControl" x:ConnectionId="7" x:Load="False" />
+    </Grid>
+</controls:AnimatedImageControl>

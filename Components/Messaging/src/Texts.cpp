@@ -38,7 +38,7 @@ PeopleText(wchar_t const *id)
     return loader->GetString(ref new String(id));
 }
 
-static String ^
+String ^
 CommonText(wchar_t const *id)
 {
     static auto loader = ResourceLoader::GetForViewIndependentUse(

@@ -1,0 +1,48 @@
+<local:MessagingContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    x:Class="Microsoft.Apps.Messaging.Controls.LimitedCapabilityDialog"
+    Width="NaN"
+    Height="NaN">
+    <Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock
+                x:Name="Paragraph1"
+                Grid.Row="0"
+                Margin="0,5,5,5"
+                x:ConnectionId="2"
+                TextWrapping="WrapWholeWords" />
+            <TextBlock
+                x:Name="Paragraph2"
+                Grid.Row="1"
+                Margin="0,5,5,45"
+                x:ConnectionId="3"
+                TextWrapping="WrapWholeWords" />
+            <CheckBox
+                x:Name="DoNotShowAgainCheckBox"
+                Grid.Row="2"
+                Margin="0,0,0,10"
+                x:ConnectionId="4">
+                <TextBlock
+                    x:Name="DoNotShowAgainCheckBoxText"
+                    Grid.Column="1"
+                    Margin="0,-2,0,0"
+                    x:ConnectionId="7" />
+            </CheckBox>
+            <Button
+                x:Name="DismissButton"
+                Grid.Row="3"
+                Margin="0,5,5,5"
+                x:ConnectionId="5">
+                <TextBlock x:Name="DismissButtonText" x:ConnectionId="6" />
+            </Button>
+        </Grid>
+    </Grid>
+</local:MessagingContentDialog>

@@ -1,0 +1,41 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Microsoft.People.AutoSuggest"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Microsoft.People.AutoSuggest.SuggestionListControl"
+    x:ConnectionId="1">
+    <UserControl.Resources>
+        <CollectionViewSource
+            x:Key="GroupedListCvs"
+            x:Name="GroupedListCvs"
+            x:ConnectionId="2"
+            IsSourceGrouped="True" />
+    </UserControl.Resources>
+    <Grid x:Name="MainPanel" x:ConnectionId="3">
+        <local:AutomatableListView x:Name="ListView" x:ConnectionId="4" IsItemClickEnabled="True">
+            <local:AutomatableListView.ItemsSource>
+                <Binding Source="{StaticResource GroupedListCvs}" />
+            </local:AutomatableListView.ItemsSource>
+            <local:AutomatableListView.SelectedIndex>
+                <Binding Mode="TwoWay" Path="SelectedIndex" />
+            </local:AutomatableListView.SelectedIndex>
+            <local:AutomatableListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="12,0,0,0" />
+                </Style>
+            </local:AutomatableListView.ItemContainerStyle>
+            <local:AutomatableListView.GroupStyle>
+                <GroupStyle HeaderContainerStyle="{StaticResource SuggestionListViewHeaderItem}" />
+            </local:AutomatableListView.GroupStyle>
+            <local:AutomatableListView.ItemTemplate>
+                <DataTemplate>
+                    <local:SuggestionListItemControl />
+                </DataTemplate>
+            </local:AutomatableListView.ItemTemplate>
+        </local:AutomatableListView>
+    </Grid>
+</UserControl>

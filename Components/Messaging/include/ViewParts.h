@@ -254,14 +254,14 @@ ItemUnder(WUXC::ListViewBase ^list,
           WUX::Input::ContextRequestedEventArgs ^args);
 
 //
-// The dialog of Windows. Only one can be open: a second one is not shown and answers None.
-//
-//
-// One dialog at a time. wait: comes after the one that is open, otherwise it does not come at all.
+// Only one dialog can be open in a window. Call completed after ShowAsync
+// succeeds, including a dismissal that returns ContentDialogResult::None.
 //
 Task<WUXC::ContentDialogResult>
 ShowDialog(WUXC::ContentDialog ^dialog,
-           bool wait);
+           bool wait,
+           std::function<void()> completed = nullptr);
+
 Task<WUXC::ContentDialogResult>
 Ask(String ^title,
     String ^text,

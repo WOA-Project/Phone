@@ -247,12 +247,6 @@ LinkLinesPage::OnNavigatedTo(WUX::Navigation::NavigationEventArgs ^)
 PromptBeforeCall::PromptBeforeCall()
 {
     LOAD(L"Views/PromptBeforeCall");
-    if (auto content = dynamic_cast<WUX::FrameworkElement ^>(Content))
-    {
-        auto margin = content->Margin;
-        margin.Top += 12; // the name of the network touches the title bar
-        content->Margin = margin;
-    }
 }
 
 void

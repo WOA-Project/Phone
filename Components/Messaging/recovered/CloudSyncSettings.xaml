@@ -1,0 +1,45 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Microsoft.Apps.Messaging.Controls.CloudSyncSettings"
+    x:ConnectionId="1">
+    <StackPanel>
+        <TextBlock
+            x:Name="SyncSettingTitleBlock"
+            Margin="0,0,8,0"
+            x:ConnectionId="2"
+            AutomationProperties.AccessibilityView="Raw"
+            Style="{StaticResource BodyTextBlockStyle}">
+            <Run x:ConnectionId="6" />
+            <Hyperlink x:ConnectionId="7" UnderlineStyle="None">
+                <Underline>
+                    <Run x:ConnectionId="8" />
+                </Underline>
+            </Hyperlink>
+        </TextBlock>
+        <ToggleSwitch
+            x:Name="SyncSettingToggle"
+            x:ConnectionId="3"
+            AutomationProperties.AutomationId="SyncSettingToggle">
+            <AutomationProperties.LabeledBy>
+                <Binding ElementName="SyncSettingTitleBlock" />
+            </AutomationProperties.LabeledBy>
+        </ToggleSwitch>
+        <TextBlock
+            x:Name="SyncWindowText"
+            Margin="0,20,8,8"
+            x:ConnectionId="4"
+            AutomationProperties.AccessibilityView="Raw"
+            AutomationProperties.AutomationId="SyncWindowText"
+            TextWrapping="Wrap" />
+        <ComboBox
+            x:Name="SyncWindowList"
+            Margin="0,0,0,8"
+            x:ConnectionId="5"
+            DisplayMemberPath="WindowLabel"
+            SelectedValuePath="Span" />
+    </StackPanel>
+</UserControl>

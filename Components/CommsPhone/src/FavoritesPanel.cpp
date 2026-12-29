@@ -116,7 +116,7 @@ FavoritesPanel::OnDataContext(WUX::FrameworkElement ^,
                           self->m_parts.Show(12, App()->ShouldShowVoicemailButton());
                           self->m_parts.Show(18, HasTwoSims() && !App()->IsInLinkedTileMode());
                           self->m_parts.Show(19, HasTwoSims() && App()->IsInLinkedTileMode());
-                          ShowVoicemailCount(self->m_parts, 12, 15, 16, 17);
+                          ShowVoicemailCount(self->m_parts, 15, 16, 17);
                       });
     m_bindings->Set(model);
     m_appBindings->Set(app);

@@ -1,0 +1,115 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CallsApp.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vms="using:CallsCore.ViewModels"
+    x:Class="CallsApp.Views.SettingsPanel"
+    x:ConnectionId="1"
+    Background="{ThemeResource BackgroundBrush}">
+    <UserControl.Resources>
+        <DataTemplate x:Key="LookUpPhoneNumbersItemTemplate">
+            <Grid x:ConnectionId="2">
+                <TextBlock
+                    x:ConnectionId="3"
+                    AutomationProperties.AccessibilityView="Raw"
+                    AutomationProperties.AutomationId="DescriptionText"
+                    Style="{StaticResource LookUpPhoneNumbersItemDescriptionTextStyle}" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <ScrollViewer
+        x:Name="rootScrollView"
+        x:ConnectionId="4"
+        ScrollViewer.VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="contentStackPanel" x:ConnectionId="5">
+            <Grid x:ConnectionId="6" Style="{StaticResource SectionContentGridStyle}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock
+                    x:Uid="T9DialingTitleTextBlock"
+                    Style="{StaticResource SettingsSectionTitleSyle}" />
+                <StackPanel Grid.Row="1">
+                    <TextBlock
+                        x:Uid="T9DialingDescriptionTextBlock"
+                        Style="{StaticResource BodyTextBlockStyle}" />
+                    <ToggleSwitch x:Uid="T9DialingToggleSwitch" x:ConnectionId="15" />
+                </StackPanel>
+            </Grid>
+            <Grid
+                x:Name="lookUpPhoneNumbersSectionGrid"
+                x:ConnectionId="7"
+                Style="{StaticResource SectionContentGridStyle}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock
+                    x:Uid="LookUpPhoneNumbersTitleTextBlock"
+                    Style="{StaticResource SettingsSectionTitleSyle}" />
+                <StackPanel Grid.Row="1">
+                    <TextBlock
+                        x:Uid="LookUpPhoneNumbersDescriptionTextBlock"
+                        Style="{StaticResource LookUpPhoneNumbersDescriptionTextStyle}" />
+                    <ComboBox
+                        x:Uid="LookupPhoneNumberAppPickerComboBox"
+                        HorizontalAlignment="Stretch"
+                        x:ConnectionId="14"
+                        ItemTemplate="{StaticResource LookUpPhoneNumbersItemTemplate}" />
+                </StackPanel>
+            </Grid>
+            <Grid x:ConnectionId="8" Style="{StaticResource SectionContentGridStyle}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock
+                    x:Uid="OSSettingsTitleTextBlock"
+                    Style="{StaticResource SettingsSectionTitleSyle}" />
+                <HyperlinkButton
+                    x:Uid="OSSettingsEntryPointHyperlinkButton"
+                    Grid.Row="1"
+                    x:ConnectionId="13"
+                    AutomationProperties.AutomationId="OSSettingsEntryPoint"
+                    Style="{StaticResource OSSettingsEntryPointHyperLinkButtonStyle}">
+                    <TextBlock
+                        x:Uid="OSSettingsEntryPointInnerTextBlock"
+                        Style="{StaticResource OSSettingsEntryPointInnerTextSyle}" />
+                </HyperlinkButton>
+            </Grid>
+            <Grid Style="{StaticResource SectionContentGridStyle}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock x:Uid="AboutTextBlock" Style="{StaticResource SettingsSectionTitleSyle}" />
+                <StackPanel Grid.Row="1">
+                    <TextBlock x:ConnectionId="9" Style="{StaticResource BodyTextBlockStyle}" />
+                    <TextBlock Style="{StaticResource BodyTextBlockStyle}">
+                        <Run x:Uid="CopyRightTextBlock1" />
+                        <LineBreak />
+                        <Run x:Uid="CopyRightTextBlock2" />
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource ServicesAgreementTextBlockStyle}">
+                        <Hyperlink x:ConnectionId="10">
+                            <Run x:Uid="SoftwareLicenseTermsHyperLinkRun" />
+                        </Hyperlink>
+                        <LineBreak />
+                        <LineBreak />
+                        <Hyperlink x:ConnectionId="11">
+                            <Run x:Uid="ServicesAgreementHyperLinkRun" />
+                        </Hyperlink>
+                        <LineBreak />
+                        <LineBreak />
+                        <Hyperlink x:ConnectionId="12">
+                            <Run x:Uid="PrivacyStatementHyperLinkRun" />
+                        </Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,183 @@
+<local:ChatPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:contract5NotPresent="http://schemas.microsoft.com/winfx/2006/xaml/presentation?IsApiContractNotPresent(Windows.Foundation.UniversalApiContract,5)"
+    xmlns:contract5Present="http://schemas.microsoft.com/winfx/2006/xaml/presentation?IsApiContractPresent(Windows.Foundation.UniversalApiContract,5)"
+    xmlns:controls="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:local="using:Microsoft.Apps.Messaging.Views"
+    x:Class="Microsoft.Apps.Messaging.Views.ChatPage"
+    x:Name="ChatPageElement"
+    x:ConnectionId="1"
+    AutomationProperties.AccessibilityView="Raw">
+    <local:ChatPageBase.Resources>
+        <Thickness x:Key="ChatLineSwitcherMargin">0,-14,0,0</Thickness>
+        <Thickness x:Key="TypingIndicatorMargin">12,4,12,10</Thickness>
+        <Thickness x:Key="MuteHintMargin">12,4,12,8</Thickness>
+    </local:ChatPageBase.Resources>
+    <local:ChatPageBase.Transitions>
+        <TransitionCollection>
+            <NavigationThemeTransition>
+                <NavigationThemeTransition.DefaultNavigationTransitionInfo>
+                    <DrillInNavigationTransitionInfo />
+                </NavigationThemeTransition.DefaultNavigationTransitionInfo>
+            </NavigationThemeTransition>
+        </TransitionCollection>
+    </local:ChatPageBase.Transitions>
+    <Grid x:Name="PageRoot" x:ConnectionId="2" Background="{ThemeResource PrimaryBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid x:Name="LayoutRoot" x:ConnectionId="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <controls:ChatHeader x:Name="ChatHeader" x:ConnectionId="4" TabIndex="0">
+                <FlyoutBase.AttachedFlyout>
+                    <MenuFlyout
+                        x:Name="HeaderFlyout"
+                        contract5NotPresent:MenuFlyoutPresenterStyle="{StaticResource MenuFlyoutStyle}"
+                        contract5Present:MenuFlyoutPresenterStyle="{StaticResource MenuFlyoutAcrylicStyle}"
+                        x:ConnectionId="22"
+                        x:Load="False">
+                        <MenuFlyoutItem
+                            x:Name="AppBarButtonAudioCall"
+                            x:ConnectionId="23"
+                            AutomationProperties.AutomationId="AudioEscalationButton"
+                            IsTabStop="False" />
+                        <MenuFlyoutItem
+                            x:Name="AppBarButtonVideoCall"
+                            x:ConnectionId="24"
+                            AutomationProperties.AutomationId="VideoEscalationButton"
+                            IsTabStop="False" />
+                        <MenuFlyoutItem
+                            x:Name="AppBarMenuItemMuteToggle"
+                            x:ConnectionId="25"
+                            AutomationProperties.AutomationId="MuteToggleMenuItem" />
+                        <MenuFlyoutItem
+                            x:Name="AppBarMenuItemCreateGroupConversation"
+                            x:ConnectionId="26"
+                            AutomationProperties.AutomationId="CreateGroupConversationMenuItem" />
+                        <MenuFlyoutItem
+                            x:Name="AppBarMenuItemLeaveConversation"
+                            x:ConnectionId="27"
+                            AutomationProperties.AutomationId="LeaveConversationMenuItem" />
+                        <MenuFlyoutItem
+                            x:Name="AppBarMenuItemDeleteConversation"
+                            x:ConnectionId="28"
+                            AutomationProperties.AutomationId="DeleteConversationMenuItem" />
+                        <MenuFlyoutItem
+                            x:Name="AppBarMenuItemSelectMessages"
+                            x:ConnectionId="29"
+                            AutomationProperties.AutomationId="SelectMessagesMenuItem" />
+                        <MenuFlyoutItem
+                            x:Name="AppBarMenuItemBlockToggle"
+                            x:ConnectionId="30"
+                            AutomationProperties.AutomationId="BlockToggleMenuItem" />
+                    </MenuFlyout>
+                </FlyoutBase.AttachedFlyout>
+            </controls:ChatHeader>
+            <Button
+                x:Name="BackButton"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                x:ConnectionId="5"
+                AutomationProperties.AutomationId="BackButton"
+                Style="{StaticResource NavigationBackButtonStyle}" />
+            <controls:LineSwitcher
+                x:Name="ChatLineSwitcher"
+                Grid.Row="1"
+                Margin="{StaticResource ChatLineSwitcherMargin}"
+                x:ConnectionId="6"
+                x:Load="False"
+                AutomationProperties.AutomationId="LineSwitcher"
+                TabIndex="1" />
+            <StackPanel
+                Grid.Row="2"
+                HorizontalAlignment="Center"
+                x:ConnectionId="7"
+                Orientation="Horizontal">
+                <TextBlock x:ConnectionId="18" />
+                <Button
+                    x:Name="AppBarMenuItemSwitchNumber"
+                    Margin="4,0,0,0"
+                    x:ConnectionId="19"
+                    AutomationProperties.AutomationId="SwitchNumberMenuItem"
+                    TabIndex="2">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{TemplateBinding Content}" />
+                                <TextBlock
+                                    Margin="3,4,0,0"
+                                    FontFamily="{StaticResource MessagingGlyphFont}"
+                                    Text="{StaticResource ChevronDownGlyph}" />
+                            </StackPanel>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+            <controls:MessageList
+                x:Name="MessageList"
+                Grid.Row="3"
+                x:ConnectionId="8"
+                TabIndex="3" />
+            <StackPanel x:Name="ChatReplyBoxArea" Grid.Row="4" x:ConnectionId="9">
+                <StackPanel>
+                    <TextBlock
+                        x:Name="TypingIndicator"
+                        Margin="{StaticResource TypingIndicatorMargin}"
+                        x:ConnectionId="15"
+                        x:Load="False"
+                        AutomationProperties.AutomationId="TypingIndicator"
+                        FontWeight="Bold"
+                        Foreground="{ThemeResource MessageItemStatusTextBrush}"
+                        MaxLines="2"
+                        Style="{StaticResource BodyTextBlockStyle}" />
+                    <TextBlock
+                        x:Name="MuteHint"
+                        Margin="{StaticResource MuteHintMargin}"
+                        x:ConnectionId="16"
+                        x:Load="False"
+                        AutomationProperties.AutomationId="MuteHint"
+                        Foreground="{ThemeResource MessageItemStatusTextBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}" />
+                    <ProgressRing
+                        x:Name="ProgressRing"
+                        Width="100"
+                        Height="100"
+                        Margin="100,100,100,100"
+                        x:ConnectionId="17"
+                        x:Load="False" />
+                </StackPanel>
+                <controls:ReplyBox x:Name="ChatReplyBox" x:ConnectionId="14" TabIndex="4" />
+            </StackPanel>
+            <CommandBar
+                x:Name="ChatPageCommandBar"
+                Grid.Row="5"
+                contract5NotPresent:Style="{StaticResource CenteredCommandBarStyle}"
+                contract5Present:Style="{StaticResource CenteredCommandBarRevealStyle}"
+                x:ConnectionId="10"
+                TabIndex="5">
+                <CommandBar.PrimaryCommands>
+                    <AppBarButton
+                        x:Name="AppBarButtonForwardSelectedMessages"
+                        x:ConnectionId="11"
+                        AutomationProperties.AutomationId="ForwardSelectedMessagesButton" />
+                    <AppBarButton
+                        x:Name="AppBarButtonDeleteSelectedMessages"
+                        x:ConnectionId="12"
+                        AutomationProperties.AutomationId="DeleteSelectedMessagesButton" />
+                    <AppBarButton
+                        x:Name="AppBarButtonCancel"
+                        x:ConnectionId="13"
+                        AutomationProperties.AutomationId="CancelButton" />
+                </CommandBar.PrimaryCommands>
+            </CommandBar>
+        </Grid>
+    </Grid>
+</local:ChatPageBase>

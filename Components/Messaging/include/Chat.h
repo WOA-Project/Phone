@@ -16,6 +16,7 @@ Environment:
 
 #pragma once
 #include "Pch.h"
+#include "GroupWarning.h"
 
 namespace Microsoft::Apps::Messaging
 {
@@ -83,12 +84,14 @@ struct Message
 struct Conversation
 {
     std::wstring id;
+    std::wstring contactId; // only for a conversation threaded by contact
     std::vector<std::wstring> people;
     std::wstring subject;
     std::wstring latest; // id of the message
     bool unread = false;
     bool muted = false;
     bool group = false; // of the chat service, which keeps a name and the members
+    bool threadedByParticipants = false;
 };
 
 //
@@ -133,6 +136,16 @@ struct ServiceNotice
     std::function<Task<void>(unsigned)> reply;
 };
 
+//
+// An account state provider can supply a link for the About control.
+// The Windows messaging lines have no attribution data of their own.
+//
+struct OssAttributionsInfo
+{
+    std::wstring label;
+    std::wstring source;
+};
+
 struct Line
 {
     std::wstring id; // of the transport
@@ -143,11 +156,14 @@ struct Line
     bool colored = false;
     bool active = false;
     bool mms = false;
+    bool groupWarningRequired = GroupWarning::DefaultRequired;
+    bool hasMultiLine = false;
     bool video = false; // calls with a picture
     ChatService service;
     unsigned maxKilobytes = 0;
     unsigned maxRecipients = 0;
     unsigned maxAttachments = 0;
+    std::shared_ptr<OssAttributionsInfo const> ossAttributions;
 };
 
 //
@@ -172,6 +188,13 @@ struct Person
     Contact ^contact;
     std::wstring name;
     std::vector<Number> numbers;
+};
+
+enum class BlockState
+{
+    Unknown,
+    Unblocked,
+    Blocked,
 };
 
 enum class Change
@@ -200,12 +223,21 @@ struct IStore
     virtual Task<bool>
     Open() = 0;
 
+    //
+    // The foreground requests both stores before it opens a window.
+    //
+    virtual void
+    UseStores(WAC::ChatMessageStore ^messages,
+              Windows::ApplicationModel::Contacts::ContactStore ^contacts) = 0;
+
     virtual Task<std::vector<Line>>
     Lines() = 0;
     virtual Task<std::vector<Conversation>>
     Conversations() = 0;
     virtual Task<std::vector<Conversation>>
     GetConversation(std::wstring id) = 0; // none or one
+    virtual Task<std::wstring>
+    FindContactThread(std::wstring contactId) = 0; // existing conversation id, or empty
 
     //
     // Newest first. The messages after the one with this id, or from the start.
@@ -220,7 +252,7 @@ struct IStore
     Search(std::wstring text,
            unsigned count) = 0;
     virtual Task<std::wstring>
-    ConversationOf(Message message) = 0; // makes it if there is none
+    ConversationOf(Message message) = 0; // existing conversation id, or empty
 
     virtual Task<std::wstring>
     Send(Message message) = 0; // the conversation it went to, empty: not known
@@ -298,15 +330,23 @@ struct IStore
 
     virtual Task<Person>
     Find(std::wstring number) = 0; // without a contact: only the number
+    virtual Task<Person>
+    FindByAddress(std::wstring address) = 0; // first result for the protocol address
+    virtual Task<Person>
+    FindById(std::wstring id) = 0;
     virtual Task<std::vector<Person>>
     Suggest(std::wstring text) = 0;
     virtual Task<std::vector<Person>>
     Pick() = 0; // none or one
-    virtual Task<bool>
-    IsBlocked(std::wstring number) = 0;
+    virtual bool
+    CanBlock() = 0;
+    virtual bool
+    ShowBlockedMessages() = 0;
+    virtual Task<BlockState>
+    BlockingState(std::wstring number) = 0;
     virtual Task<bool>
     Block(std::wstring number,
-          bool block) = 0;
+          bool block) = 0; // Windows opened the confirmation, the user may still cancel
 
     void
     Listen(std::function<void(Change,

@@ -17,9 +17,13 @@ Environment:
 
 #pragma once
 #include "Bindable.h"
+#include "BlockMenu.h"
 #include "Controls.h"
+#include "HistoryState.h"
 #include "Phone.h"
 #include "Notifications.h"
+#include "TileMapping.h"
+#include "YellowPage.h"
 
 //
 // Classes and members have the names of the original. A Notify in the sources names the same
@@ -147,6 +151,8 @@ ref class CallItem : ListItem
     AddToSpeedDialVisibility();
     Visibility
     BlockVisibility();
+    void
+    ReadBlockState();
     String ^BlockText();
     property String ^CallIdentifier;
     property String ^CallDetails;
@@ -166,6 +172,7 @@ ref class CallItem : ListItem
     String ^TypeText();
 
   private:
+    PhoneCommon::BlockMenu m_blockMenu;
     void OnDelete(Object ^);
     void OnAddToSpeedDial(Object ^);
     void OnToggleItemBlocked(Object ^);
@@ -244,21 +251,43 @@ ref class SmartDialerItem sealed : ListItem
 };
 
 //
-// No app for looking up numbers exists any more, but the entry point stays: it appears if one is
-// chosen and installed.
+// The original dialer and history footers use different lookup methods.
 //
 ref class YellowPageViewModel sealed : Bindable
 {
   internal:
-    YellowPageViewModel();
+    YellowPageViewModel(YellowPageMatchType type);
     property String ^Description;
     property bool Visible;
+    property bool IsSupported;
     property ICommand ^Search;
+
+    std::function<void()> changed;
+
     void
     SetInput(std::wstring const &input);
 
+    void
+    CheckProvider();
+
+    std::wstring const &
+    ProviderFamily()
+    {
+        return m_preference.provider.family;
+    }
+
   private:
+    YellowPageMatchType m_type;
     std::wstring m_input;
+    YellowPagePreference m_preference;
+    bool m_checked = false;
+    bool m_checking = false;
+    bool m_available = false;
+    bool m_searchPending = false;
+
+    void
+    Update();
+
     void OnSearch(Object ^);
 };
 
@@ -349,7 +378,7 @@ ref class CallHistoryViewModel sealed : TabViewModel
     bool
     ShouldShowSearchInContactsApp()
     {
-        return m_filtering && m_filtered->Size == 0;
+        return GetHistoryCommands(m_filtering, m_selecting, IsCallHistoryListEmpty()).searchContacts;
     }
 
     bool
@@ -367,7 +396,7 @@ ref class CallHistoryViewModel sealed : TabViewModel
     bool
     IsSearchAvailable()
     {
-        return m_list->Size != 0;
+        return GetHistoryCommands(m_filtering, m_selecting, IsCallHistoryListEmpty()).search;
     }
 
     bool
@@ -379,7 +408,7 @@ ref class CallHistoryViewModel sealed : TabViewModel
     bool
     MultiSelectAvailability()
     {
-        return !m_selecting && !m_filtering && m_list->Size != 0;
+        return GetHistoryCommands(m_filtering, m_selecting, IsCallHistoryListEmpty()).select;
     }
 
     WUXC::ListViewSelectionMode
@@ -619,15 +648,23 @@ ref class DialerPageViewModel sealed : TabViewModel
   private:
     std::wstring m_number, m_formatted;
     size_t m_cursor = 0; // in m_number
-    bool m_narrate = false, m_compact = false, m_clipboard = false, m_active = false;
+    bool m_narrate = false, m_compact = false, m_active = false;
+
+    std::wstring m_pasteNumber;
+    unsigned long long m_clipboardRequest = 0;
+
     void
     Changed();
+
     void
     SetCompact(bool on);
-    bool
-    Insert(std::wstring const &text);
+
+    void
+    SetPasteNumber(std::wstring const &number);
+
     void
     CheckClipboard();
+
     void
     Dial(bool rtt);
 
@@ -640,7 +677,7 @@ ref class DialerPageViewModel sealed : TabViewModel
     bool
     CanPaste(Object ^)
     {
-        return m_clipboard;
+        return m_active && m_number.empty() && !m_pasteNumber.empty();
     }
 
     void OnDialedKey(Object ^key);
@@ -886,7 +923,15 @@ ref class CallsAppViewModel sealed : Bindable
     void
     SetLinked(bool linked);
     void
-    SetLaunchLine(GUID const &id); // the tile the app was started with
+    SetLaunchSource(GUID const &id,
+                    String ^tileId);
+
+    bool
+    CallHistoryShowsApplicationEntries()
+    {
+        return m_showApplicationEntries;
+    }
+
     String ^CallHistoryBrandingText();
     String ^DialerBrandingText();
     Windows::UI::Color
@@ -907,6 +952,8 @@ ref class CallsAppViewModel sealed : Bindable
     bool
     IsRealTimeTextCallingEnabled();
     bool
+    IsRealTimeTextCallingAutomaticEnabled();
+    bool
     IsCallRecordingEnabled();
 
     bool
@@ -924,7 +971,7 @@ ref class CallsAppViewModel sealed : Bindable
     SetSetting(wchar_t const *name,
                String ^value);
 
-    void
+    bool
     Dial(std::wstring const &number,
          std::wstring const &name,
          bool video = false,
@@ -940,7 +987,17 @@ ref class CallsAppViewModel sealed : Bindable
   private:
     std::vector<Line> m_lines;
     GUID m_launchLine{};
+    GUID m_tileLine{};
+    std::wstring m_launchTile = Tiles::Primary;
+    Tiles::Mapping m_tileMapping;
+    bool m_mappingLoaded = false;
+    bool m_linkChanged = false;
+    bool m_showApplicationEntries = true;
     bool m_started = false;
+
+    void
+    RefreshTiles();
+
     void
     OnPhoneChanged();
 

@@ -1,0 +1,135 @@
+<common:PageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:CallsApp.Common"
+    xmlns:controls="using:CallsApp.Controls"
+    xmlns:local="using:CallsApp.Views"
+    xmlns:utils="using:CallsApp.ViewsUtils"
+    x:Class="CallsApp.Views.MainPage"
+    x:ConnectionId="1"
+    AutomationProperties.AccessibilityView="Raw"
+    Background="{ThemeResource SystemControlAcrylicWindowBrush}">
+    <Grid x:Name="MainPageContent" x:ConnectionId="2">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="WideLayout" x:ConnectionId="3">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="{StaticResource WideLayoutMinWidth}" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter
+                            Target="MainPageContent.Width"
+                            Value="{StaticResource ListViewItemMaxWidth}" />
+                        <Setter Target="MainPageContent.HorizontalAlignment" Value="Center" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="MobileDevice" x:ConnectionId="4">
+                    <VisualState.StateTriggers>
+                        <utils:DisplaySizeTrigger MobileMaxSizeInInches="7.5" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="MainPageContent.Width" Value="NaN" />
+                        <Setter Target="MainPageContent.HorizontalAlignment" Value="Stretch" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Pivot
+            x:Name="phonePivot"
+            x:ConnectionId="5"
+            x:DeferLoadStrategy="Lazy"
+            AutomationProperties.AutomationId="PhonePivot"
+            Style="{StaticResource TabPivotStyle}">
+            <Pivot.SelectedIndex>
+                <Binding Mode="TwoWay" Path="CurrentTabIndex" />
+            </Pivot.SelectedIndex>
+            <Pivot.Title>
+                <Grid x:Name="brandGrid" x:ConnectionId="7">
+                    <Grid.RenderTransform>
+                        <CompositeTransform />
+                    </Grid.RenderTransform>
+                    <TextBlock
+                        x:Name="brandingText"
+                        Grid.Row="0"
+                        x:ConnectionId="8"
+                        x:DeferLoadStrategy="Lazy"
+                        AutomationProperties.AutomationId="BrandingText"
+                        Style="{StaticResource MainPageBrandingTextStyle}" />
+                    <controls:LinePickerDropdown
+                        x:Name="linePickerDropdown"
+                        Grid.Row="0"
+                        x:ConnectionId="9"
+                        x:DeferLoadStrategy="Lazy">
+                        <controls:LinePickerDropdown.SelectedPhoneLineId>
+                            <Binding Mode="TwoWay" Path="CallsAppVM.OutgoingPhoneLineId" />
+                        </controls:LinePickerDropdown.SelectedPhoneLineId>
+                    </controls:LinePickerDropdown>
+                </Grid>
+            </Pivot.Title>
+            <Pivot.Items>
+                <PivotItem
+                    x:Name="callHistoryTab"
+                    x:Uid="CallHistoryPivotItem"
+                    x:ConnectionId="10"
+                    AutomationProperties.AutomationId="CallHistoryTab"
+                    IsTabStop="False">
+                    <PivotItem.Header>
+                        <controls:TabHeaderTemplate
+                            x:Uid="CallHistoryTab"
+                            Glyph="{StaticResource HistoryGlyph}">
+                            <controls:TabHeaderTemplate.BadgeText>
+                                <Binding
+                                    Converter="{StaticResource intToBadgeTextConverter}"
+                                    Mode="OneWay"
+                                    Path="UnseenMissedCallCount" />
+                            </controls:TabHeaderTemplate.BadgeText>
+                            <controls:TabHeaderTemplate.BadgeVisibility>
+                                <Binding
+                                    Converter="{StaticResource intToBadgeVisibilityConverter}"
+                                    Mode="OneWay"
+                                    Path="UnseenMissedCallCount" />
+                            </controls:TabHeaderTemplate.BadgeVisibility>
+                        </controls:TabHeaderTemplate>
+                    </PivotItem.Header>
+                    <local:CallHistoryPanel
+                        x:Name="callHistoryPanel"
+                        x:ConnectionId="13"
+                        x:DeferLoadStrategy="Lazy"
+                        IsTabStop="False">
+                        <local:CallHistoryPanel.DataContext>
+                            <Binding Mode="OneWay" Path="CallHistoryVM" />
+                        </local:CallHistoryPanel.DataContext>
+                    </local:CallHistoryPanel>
+                </PivotItem>
+                <PivotItem
+                    x:Name="favoritesTab"
+                    x:Uid="FavoritesPivotItem"
+                    x:ConnectionId="11"
+                    AutomationProperties.AutomationId="FavoritesTab"
+                    IsTabStop="False">
+                    <PivotItem.Header>
+                        <controls:TabHeaderTemplate
+                            x:Uid="FavoritesTab"
+                            Glyph="{StaticResource FavoriteStarGlyph}" />
+                    </PivotItem.Header>
+                    <local:FavoritesPanel
+                        x:Name="favoritesPanel"
+                        x:ConnectionId="12"
+                        x:DeferLoadStrategy="Lazy"
+                        IsTabStop="False">
+                        <local:FavoritesPanel.DataContext>
+                            <Binding Path="FavoritesVM" />
+                        </local:FavoritesPanel.DataContext>
+                    </local:FavoritesPanel>
+                </PivotItem>
+            </Pivot.Items>
+        </Pivot>
+        <Button
+            x:Name="BackButton"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            x:ConnectionId="6"
+            Style="{StaticResource NavigationBackButtonStyle}"
+            Visibility="Collapsed" />
+    </Grid>
+</common:PageBase>

@@ -1,0 +1,479 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "82b6c54cf1b96c3304c19128106df11a420d3216f44a494801bd5f87487c0c22",
+  "Expected": "510006fd53e7dff87caef4e8a6b4e160805b35a3bcbd4956267ea48dfbfc4a26",
+  "SourceStamp": "43323344333832443932393936394545463138373631323043323232333033380000610033006100941FF4EC0008008F36414646384139304136453135384637",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      33,
+      4,
+      6,
+      "System.Windows",
+      "Windows.UI.Xaml",
+      7,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      23,
+      22,
+      24,
+      26,
+      27,
+      29,
+      28,
+      31
+    ],
+    "Assemblies": [
+      {
+        "ProviderKind": 1,
+        "NameStringId": 5
+      }
+    ],
+    "TypeNamespaces": [
+      {
+        "AssemblyId": 0,
+        "NameStringId": 6
+      }
+    ],
+    "Types": [
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 4
+      },
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 11
+      },
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 12
+      },
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 13
+      },
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 14
+      }
+    ],
+    "Properties": [
+      {
+        "Flags": "None",
+        "DeclaringTypeId": 0,
+        "NameStringId": 8
+      },
+      {
+        "Flags": "None",
+        "DeclaringTypeId": 0,
+        "NameStringId": 10
+      }
+    ],
+    "XmlNamespaces": [
+      0,
+      1
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 395,
+      "Offsets": [
+        0,
+        7,
+        16,
+        19,
+        25,
+        29,
+        33,
+        43,
+        46,
+        49,
+        52,
+        58,
+        61,
+        64,
+        76,
+        77,
+        78,
+        81,
+        82,
+        83,
+        86,
+        98,
+        99,
+        100,
+        103,
+        115,
+        116,
+        117,
+        118,
+        121,
+        124,
+        130,
+        134,
+        140,
+        144,
+        152,
+        155,
+        158,
+        166,
+        167,
+        168,
+        171,
+        179,
+        180,
+        181,
+        184,
+        192,
+        193,
+        194,
+        197,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        213,
+        219,
+        223,
+        229,
+        237,
+        243,
+        246,
+        252,
+        258,
+        259,
+        262,
+        263,
+        264,
+        267,
+        273,
+        277,
+        283,
+        289,
+        297,
+        303,
+        306,
+        312,
+        318,
+        319,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        330,
+        350,
+        356,
+        362,
+        365,
+        371,
+        375,
+        383,
+        384,
+        387,
+        388,
+        389,
+        390,
+        391,
+        394
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        4,
+        {
+          "Opcode": "PushConstant",
+          "Constant": [
+            "SharedString",
+            2
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33323,
+          "Constant": [
+            "BoolFalse",
+            false
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33171,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 601,
+              "Value": 1
+            }
+          ]
+        },
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32863,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32863,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        21,
+        22,
+        23,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32863,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        25,
+        26,
+        27,
+        28,
+        {
+          "Opcode": "PushScopeCreateTypeBeginInit",
+          "TypeReference": 0
+        },
+        31,
+        30,
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 0,
+          "Constant": [
+            "SharedString",
+            9
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 34550,
+          "Constant": [
+            "BoolFalse",
+            false
+          ]
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33309,
+          "Constant": [
+            "Color",
+            16777215
+          ]
+        },
+        {
+          "Opcode": "PushScopeGetValue",
+          "PropertyReference": 1
+        },
+        {
+          "Opcode": "PushScopeCreateTypeBeginInit",
+          "TypeReference": 1
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33309,
+          "Constant": [
+            "Color",
+            16777215
+          ]
+        },
+        38,
+        39,
+        {
+          "Opcode": "PushScopeCreateTypeBeginInit",
+          "TypeReference": 2
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33309,
+          "Constant": [
+            "Color",
+            16777215
+          ]
+        },
+        42,
+        43,
+        {
+          "Opcode": "PushScopeCreateTypeBeginInit",
+          "TypeReference": 3
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33309,
+          "Constant": [
+            "Color",
+            16777215
+          ]
+        },
+        46,
+        47,
+        {
+          "Opcode": "PushScopeCreateTypeBeginInit",
+          "TypeReference": 4
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33309,
+          "Constant": [
+            "Color",
+            16777215
+          ]
+        },
+        50,
+        51,
+        52,
+        53,
+        54,
+        57,
+        60,
+        58,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 34015,
+          "Constant": [
+            "SharedString",
+            16
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            2
+          ]
+        },
+        62,
+        63,
+        65,
+        64,
+        66,
+        67,
+        68,
+        69,
+        72,
+        75,
+        73,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 34015,
+          "Constant": [
+            "SharedString",
+            21
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32776,
+          "Constant": [
+            "SharedString",
+            20
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            3
+          ]
+        },
+        78,
+        79,
+        81,
+        80,
+        82,
+        83,
+        84,
+        85,
+        55,
+        87,
+        88,
+        91,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33273,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 0,
+              "Top": 1,
+              "Right": 0,
+              "Bottom": 0
+            }
+          ]
+        },
+        93,
+        92,
+        96,
+        99,
+        97,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            300
+          ]
+        },
+        100,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33274
+        },
+        103,
+        101,
+        70,
+        106,
+        107,
+        108
+      ]
+    }
+  ]
+}

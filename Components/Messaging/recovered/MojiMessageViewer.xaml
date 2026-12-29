@@ -1,0 +1,95 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    x:Class="Microsoft.Apps.Messaging.Controls.MojiMessageViewer">
+    <Grid x:Name="MainGrid" x:ConnectionId="2">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel
+            x:Name="CtaStackPanel"
+            x:ConnectionId="3"
+            x:Load="False"
+            Visibility="Collapsed">
+            <TextBlock
+                x:Name="CtaName"
+                x:ConnectionId="8"
+                x:Load="False"
+                Foreground="{ThemeResource PrimaryForegroundBrush}"
+                Style="{StaticResource BodyTextBlockStyle}"
+                TextWrapping="WrapWholeWords"
+                Visibility="Collapsed" />
+            <HyperlinkButton
+                x:Name="CtaLink"
+                x:ConnectionId="9"
+                x:Load="False"
+                FontSize="12"
+                Foreground="{ThemeResource AccentHighBrush}"
+                Visibility="Collapsed" />
+            <TextBlock
+                x:Name="CtaCopyright"
+                x:ConnectionId="10"
+                x:Load="False"
+                FontSize="12"
+                Foreground="{ThemeResource SecondaryForegroundBrush}"
+                TextWrapping="WrapWholeWords"
+                Visibility="Collapsed" />
+        </StackPanel>
+        <Grid x:Name="LayoutRoot" x:ConnectionId="4">
+            <local:MojiPlayer x:Name="MojiPlayer" x:ConnectionId="5" x:Load="False" />
+            <Button
+                x:Name="PlayButton"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                x:ConnectionId="6"
+                x:Load="False"
+                Background="#00FFFFFF"
+                BorderThickness="0,0,0,0"
+                IsTabStop="False"
+                IsTapEnabled="True"
+                Visibility="Collapsed">
+                <Grid>
+                    <Ellipse
+                        Width="40"
+                        Height="40"
+                        Margin="-3,0,0,0"
+                        Fill="#FF000000"
+                        Opacity="0.5"
+                        StrokeThickness="0" />
+                    <FontIcon
+                        FontFamily="{StaticResource MessagingGlyphFont}"
+                        FontWeight="Bold"
+                        Foreground="#FFFFFFFF"
+                        Glyph="{StaticResource PlayGlyph}" />
+                </Grid>
+            </Button>
+            <Button
+                x:Name="RetryButton"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                x:ConnectionId="7"
+                x:Load="False"
+                Background="#00FFFFFF"
+                BorderThickness="0,0,0,0"
+                IsTabStop="False"
+                IsTapEnabled="True"
+                Visibility="Collapsed">
+                <Grid>
+                    <Ellipse
+                        Width="40"
+                        Height="40"
+                        Fill="#FF000000"
+                        Opacity="0.5"
+                        StrokeThickness="0" />
+                    <FontIcon
+                        FontFamily="{StaticResource MessagingGlyphFont}"
+                        FontWeight="Bold"
+                        Foreground="#FFFFFFFF"
+                        Glyph="{StaticResource RefreshGlyph}" />
+                </Grid>
+            </Button>
+        </Grid>
+    </Grid>
+</UserControl>

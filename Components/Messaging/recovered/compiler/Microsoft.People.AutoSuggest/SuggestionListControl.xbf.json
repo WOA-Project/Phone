@@ -1,0 +1,317 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "497debc54787473537d791fa645aaa0cfed4b33c738fd2b61599d14956d8eb0a",
+  "Expected": "539a5ed8d518cd174023ce53da4f7793531ca2cbab425d4d473af8527f582e0d",
+  "SourceStamp": "413237454238443633373335384330433235353846333943343941333644414400006E003500E1039A43DA3D0C250088781D3E70000000085C1D3E7035002E00",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      3,
+      2,
+      4,
+      25,
+      5,
+      7,
+      8,
+      "System.Windows",
+      "Microsoft.People.AutoSuggest",
+      9,
+      12,
+      22,
+      24
+    ],
+    "Assemblies": [
+      {
+        "ProviderKind": 1,
+        "NameStringId": 9
+      }
+    ],
+    "TypeNamespaces": [
+      {
+        "AssemblyId": 0,
+        "NameStringId": 10
+      }
+    ],
+    "Types": [
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 8
+      },
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 14
+      }
+    ],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 255,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        42,
+        53,
+        56,
+        62,
+        66,
+        69,
+        72,
+        78,
+        82,
+        86,
+        87,
+        91,
+        92,
+        95,
+        101,
+        105,
+        108,
+        111,
+        117,
+        121,
+        125,
+        128,
+        134,
+        135,
+        138,
+        141,
+        147,
+        157,
+        158,
+        161,
+        164,
+        169,
+        215,
+        216,
+        219,
+        222,
+        225,
+        231,
+        232,
+        233,
+        234,
+        237,
+        243,
+        244,
+        247,
+        248,
+        249,
+        250,
+        251,
+        254
+      ],
+      "Instructions": [
+        0,
+        1,
+        3,
+        2,
+        4,
+        5,
+        7,
+        {
+          "Opcode": "PushConstant",
+          "Constant": [
+            "SharedString",
+            5
+          ]
+        },
+        8,
+        9,
+        11,
+        10,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32849,
+          "Constant": [
+            "BoolTrue",
+            true
+          ]
+        },
+        13,
+        14,
+        15,
+        16,
+        18,
+        17,
+        19,
+        20,
+        22,
+        21,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33953,
+          "Constant": [
+            "BoolTrue",
+            true
+          ]
+        },
+        24,
+        25,
+        26,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33658
+        },
+        28,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33261,
+          "Constant": [
+            "SharedString",
+            12
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33260,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 586,
+              "Value": 3
+            }
+          ]
+        },
+        31,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33895
+        },
+        33,
+        {
+          "Opcode": "SetValueTypeConvertedResolvedType",
+          "TypeReference": 33329,
+          "PropertyReference": 33015
+        },
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 1,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Style",
+              "Setters": [
+                {
+                  "Flags": "IsPropertyResolved, HasContainerValue",
+                  "Property": 33321,
+                  "ConstantValue": [
+                    "Enum",
+                    {
+                      "StableTypeId": 624,
+                      "Value": 3
+                    }
+                  ]
+                },
+                {
+                  "Flags": "IsPropertyResolved, HasContainerValue",
+                  "Property": 33162,
+                  "ConstantValue": [
+                    "Enum",
+                    {
+                      "StableTypeId": 624,
+                      "Value": 3
+                    }
+                  ]
+                },
+                {
+                  "Flags": "IsPropertyResolved, HasContainerValue",
+                  "Property": 33325,
+                  "ConstantValue": [
+                    "Thickness",
+                    {
+                      "Left": 12,
+                      "Top": 0,
+                      "Right": 0,
+                      "Bottom": 0
+                    }
+                  ]
+                }
+              ],
+              "ConditionalObjects": [],
+              "Type": "StyleV2"
+            }
+          }
+        },
+        36,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33652
+        },
+        {
+          "Opcode": "PushScopeGetValue",
+          "PropertyReference": 33648
+        },
+        38,
+        39,
+        40,
+        47,
+        48,
+        42,
+        {
+          "Opcode": "SetDeferredProperty",
+          "PropertyReference": 32885,
+          "Segment": {
+            "TargetSubstream": 2,
+            "StaticResources": [],
+            "ThemeResources": []
+          }
+        },
+        44,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33659
+        },
+        46,
+        {
+          "Opcode": "AddToCollection"
+        },
+        {
+          "Opcode": "PopScope"
+        },
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "NodeLength": 2,
+      "Offsets": [
+        0,
+        1
+      ],
+      "Instructions": [
+        {
+          "Opcode": "PushScope"
+        },
+        {
+          "Opcode": "PopScope"
+        }
+      ]
+    },
+    {
+      "NodeLength": 4,
+      "Offsets": [
+        0,
+        3
+      ],
+      "Instructions": [
+        64,
+        55
+      ]
+    }
+  ]
+}

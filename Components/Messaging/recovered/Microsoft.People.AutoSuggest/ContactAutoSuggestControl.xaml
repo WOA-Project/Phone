@@ -1,0 +1,200 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Microsoft.People.AutoSuggest"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Microsoft.People.AutoSuggest.ContactAutoSuggestControl"
+    x:Name="ContactAutoSuggestUserControl"
+    x:ConnectionId="1">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <MenuFlyout x:Key="SnappedContactFlyout">
+                <MenuFlyoutItem x:Name="SnappedContactFlyoutRemoveItem" x:ConnectionId="3" />
+                <MenuFlyoutItem x:Name="SnappedContactFlyoutOpenItem" x:ConnectionId="4" />
+            </MenuFlyout>
+            <DataTemplate x:Key="SnappedContactDataTemplate">
+                <local:SnappedContactControl
+                    x:ConnectionId="2"
+                    IsHoldingEnabled="True"
+                    IsRightTapEnabled="True" />
+            </DataTemplate>
+            <DataTemplate x:Key="ContactSearchDataTemplate">
+                <local:ContactSearchInputControl x:Name="ContactSearchInputControl" />
+            </DataTemplate>
+            <local:SnappedContactDataTemplateSelector
+                x:Key="SnappedContactDataTemplateSelector"
+                ContactSearch="{StaticResource ContactSearchDataTemplate}"
+                SnappedContact="{StaticResource SnappedContactDataTemplate}" />
+            <Style TargetType="ScrollBar">
+                <Setter Property="RequestedTheme" Value="Light" />
+            </Style>
+            <Style x:Key="ContactSearchTextBoxStyle" TargetType="TextBox">
+                <Setter Property="BorderThickness" Value="0,0,0,0" />
+                <Setter Property="Foreground" Value="{ThemeResource ComposeBoxForegroundBrush}" />
+                <Setter Property="Padding" Value="6,0,6,0" />
+                <Setter Property="Margin" Value="0,0,0,0" />
+                <Setter Property="MinHeight" Value="20" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Grid x:Name="RootElement">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="ContactSearchStates">
+                                        <VisualState x:Name="ContactSearchNofocused" />
+                                        <VisualState x:Name="ContactSearchFocused">
+                                            <VisualState.Setters>
+                                                <Setter
+                                                    Target="Foreground"
+                                                    Value="{ThemeResource UnknownContactRestFocusedForegroundBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="ContactSearchDisabled">
+                                            <VisualState.Setters>
+                                                <Setter
+                                                    Target="Foreground"
+                                                    Value="{ThemeResource ContactDisabledForegroundBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border
+                                    x:Name="Border"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Opacity="1">
+                                    <ScrollViewer
+                                        x:Name="ContentElement"
+                                        Padding="{TemplateBinding Padding}"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Stretch"
+                                        AutomationProperties.AccessibilityView="Raw"
+                                        BorderThickness="0,0,0,0"
+                                        IsTabStop="False"
+                                        ScrollViewer.VerticalScrollBarVisibility="Disabled" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid x:Name="ContactAutoSuggestControlMainPanel" x:ConnectionId="5">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="MainControlStates" x:ConnectionId="6">
+                <VisualState x:Name="MainControlUnhoveredNofocused" x:ConnectionId="7" />
+                <VisualState x:Name="MainControlHoveredNofocused" x:ConnectionId="8">
+                    <VisualState.Setters>
+                        <Setter
+                            Target="AutoSuggestBorder.BorderBrush"
+                            Value="{ThemeResource MainControlHoverBorderBrush}" />
+                        <Setter
+                            Target="AutoSuggestBorder.Background"
+                            Value="{ThemeResource MainControlHoverBackgroundBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="MainControlFocused" x:ConnectionId="9">
+                    <VisualState.Setters>
+                        <Setter
+                            Target="AutoSuggestBorder.BorderBrush"
+                            Value="{ThemeResource MainControlFocusBorderBrush}" />
+                        <Setter
+                            Target="AutoSuggestBorder.Background"
+                            Value="{ThemeResource MainControlFocusBackgroundBrush}" />
+                        <Setter
+                            Target="SnappedContactListView.(ScrollViewer.VerticalScrollBarVisibility)"
+                            Value="Auto" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="MainControlDisabled" x:ConnectionId="10">
+                    <VisualState.Setters>
+                        <Setter
+                            Target="AutoSuggestBorder.BorderBrush"
+                            Value="{ThemeResource MainControlDisabledBorderBrush}" />
+                        <Setter
+                            Target="AutoSuggestBorder.Background"
+                            Value="{ThemeResource MainControlDisabledBackgroundBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <StackPanel>
+            <TextBlock
+                x:Name="ComposeToLabelTextBlock"
+                Margin="0,0,0,8"
+                x:ConnectionId="14"
+                AutomationProperties.AutomationId="ComposeToLabelTextBlock"
+                Style="{StaticResource BodyTextBlockStyle}"
+                Visibility="Collapsed" />
+            <Border
+                x:Name="AutoSuggestBorder"
+                MinHeight="32"
+                MaxHeight="96"
+                VerticalAlignment="Top"
+                x:ConnectionId="15"
+                Background="{ThemeResource MainControlRestBackgroundBrush}"
+                BorderBrush="{ThemeResource MainControlRestBorderBrush}"
+                BorderThickness="2,2,2,2">
+                <Grid HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <local:AutomatableListView
+                        x:Name="SnappedContactListView"
+                        x:ConnectionId="17"
+                        ItemContainerStyle="{StaticResource RemovePadding}"
+                        ItemTemplateSelector="{StaticResource SnappedContactDataTemplateSelector}"
+                        ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                        SelectionMode="Single">
+                        <local:AutomatableListView.ItemsSource>
+                            <Binding Path="SnappedContactVMs" />
+                        </local:AutomatableListView.ItemsSource>
+                        <local:AutomatableListView.SelectedIndex>
+                            <Binding Mode="TwoWay" Path="SnappedContactsSelectedIndex" />
+                        </local:AutomatableListView.SelectedIndex>
+                        <local:AutomatableListView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <local:WrapPanel Margin="10,5,0,5" />
+                            </ItemsPanelTemplate>
+                        </local:AutomatableListView.ItemsPanel>
+                    </local:AutomatableListView>
+                    <local:PickerButtonControl
+                        x:Name="PickerButton"
+                        Grid.Column="1"
+                        VerticalAlignment="Top"
+                        x:ConnectionId="18"
+                        Content="&#xE710;" />
+                </Grid>
+            </Border>
+            <TextBlock
+                x:Name="RemovedSnappedContactDisplayName"
+                Height="0"
+                x:ConnectionId="16"
+                AutomationProperties.LiveSetting="Assertive" />
+        </StackPanel>
+        <Popup x:Name="SuggestionPopup" Margin="-2,2,0,0" x:ConnectionId="11">
+            <Popup.IsOpen>
+                <Binding Path="ShowSuggestionsPopup" />
+            </Popup.IsOpen>
+            <Border
+                x:Name="SuggestionPopupBorder"
+                MaxWidth="336"
+                MaxHeight="374"
+                x:ConnectionId="12"
+                Background="{ThemeResource PopupBackgroundBrush}"
+                BorderBrush="{ThemeResource DropDownBorderBrush}"
+                BorderThickness="1,1,1,1">
+                <Border.Width>
+                    <Binding ElementName="AutoSuggestBorder" Path="ActualWidth" />
+                </Border.Width>
+                <local:SuggestionListControl x:Name="SuggestionPopupList" x:ConnectionId="13" />
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

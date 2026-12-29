@@ -108,6 +108,29 @@ AutomationId()
                   nullptr};
 }
 
+//
+// The preview accepts a Brush, while the message viewer requests a
+// SolidColorBrush. Only a solid colour materializes the deferred player.
+//
+template <typename Viewer>
+static Member
+MojiBackground(wchar_t const *type)
+{
+    return Member{
+        L"BackgroundColor", type, nullptr,
+        [](Object ^instance, Object ^value)
+        {
+            auto brush = dynamic_cast<WUX::Media::SolidColorBrush ^>(value);
+            if (brush)
+            {
+                auto viewer = safe_cast<Viewer ^>(instance);
+                auto player = Named<Controls::MojiPlayer>(viewer, L"MojiPlayer");
+                player->SetBackgroundColor(brush);
+            }
+        },
+        nullptr};
+}
+
 static std::vector<Member>
 SelectorKeys()
 {
@@ -143,10 +166,12 @@ Classes()
                          control[] = L"Windows.UI.Xaml.Controls.Control",
                          list[] = L"Windows.UI.Xaml.Controls.ListView",
                          dialog[] = L"Windows.UI.Xaml.Controls.ContentDialog", object[] = L"Object",
+                         solid[] = L"Windows.UI.Xaml.Media.SolidColorBrush",
                          selector[] = L"Windows.UI.Xaml.Controls.DataTemplateSelector",
                          templates[] = L"Windows.UI.Xaml.DataTemplate";
     static std::vector<Class> const all = {
         {L"Messaging.App", L"Windows.UI.Xaml.Application"},
+        {L"Microsoft.Apps.Messaging.ErrorPage", L"Windows.UI.Xaml.Controls.Page"},
         VIEW(ConversationPage),
         VIEW(LandingPage),
         VIEW(SearchPage),
@@ -170,9 +195,35 @@ Classes()
         CONTROL(ChatHeader, user),
         CONTROL(LineSwitcher, user),
         CONTROL(MessageList, user),
-        CONTROL(MojiMessageViewer, user),
-        CONTROL(MojiPreview, user),
-        CONTROL(MojiPlayer, user),
+        {L"Microsoft.Apps.Messaging.Controls.MojiMessageViewer",
+         user,
+         MAKE(MojiMessageViewer),
+         {MojiBackground<MojiMessageViewer>(solid)}},
+        {L"Microsoft.Apps.Messaging.Controls.MojiPreview",
+         user,
+         MAKE(MojiPreview),
+         {MojiBackground<MojiPreview>(L"Windows.UI.Xaml.Media.Brush"),
+          Member{L"PlayerSize", L"Int32", nullptr,
+                 [](Object ^o, Object ^value)
+                 {
+                     auto size = safe_cast<Platform::IBox<int> ^>(value);
+                     safe_cast<MojiPreview ^>(o)->playerSize = size->Value;
+                 },
+                 nullptr}}},
+        {L"Microsoft.Apps.Messaging.Controls.MojiPlayer",
+         user,
+         MAKE(MojiPlayer),
+         {Member{L"BackgroundColor", solid,
+                 [](Object ^o) -> Object ^
+                 {
+                     return safe_cast<MojiPlayer ^>(o)->BackgroundColor();
+                 },
+                 [](Object ^o, Object ^value)
+                 {
+                     auto brush = safe_cast<WUX::Media::SolidColorBrush ^>(value);
+                     safe_cast<MojiPlayer ^>(o)->SetBackgroundColor(brush);
+                 },
+                 nullptr}}},
         CONTROL(ContentList, user),
         {L"Microsoft.Apps.Messaging.Controls.ContentSelector", selector, MAKE(ContentSelector),
          SelectorKeys()},
@@ -199,12 +250,17 @@ Classes()
         {L"Microsoft.Apps.Messaging.Controls.DirectionToColorConverter", object,
          MAKE(DirectionToColorConverter)},
         {L"Microsoft.Apps.Messaging.Controls.ComposeHeader", user, MAKE(People::ComposeHeader)},
+        {L"Microsoft.Apps.Messaging.Controls.Recipient", user, MAKE(RecipientControl)},
         CONTROL(RecipientListView, list),
         CONTROL(PhoneNumberListView, list),
         CONTROL(SearchItemList, user),
         CONTROL(CloudSyncSettings, user),
         CONTROL(AboutControl, user),
         CONTROL(MessagingContentDialog, dialog),
+        {L"Microsoft.Apps.Messaging.Controls.LimitedCapabilityDialog",
+         L"Microsoft.Apps.Messaging.Controls.MessagingContentDialog", MAKE(LimitedCapabilityDialog)},
+        {L"Microsoft.Apps.Messaging.Controls.LineSetupDialog",
+         L"Microsoft.Apps.Messaging.Controls.MessagingContentDialog"},
         {L"Microsoft.Apps.Messaging.Controls.RcsEndUserMessagePopup",
          L"Microsoft.Apps.Messaging.Controls.MessagingContentDialog"},
         CONTROL(ImmersiveMediaTransportControls,

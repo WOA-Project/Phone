@@ -1,0 +1,32 @@
+<common:PageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:CallsApp.Common"
+    xmlns:local="using:CallsApp.Views"
+    x:Class="CallsApp.Views.SettingsPage"
+    x:ConnectionId="1"
+    AutomationProperties.AccessibilityView="Raw"
+    Background="{ThemeResource SystemControlAcrylicWindowBrush}">
+    <Grid x:Name="LayoutRoot" x:ConnectionId="2">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Button
+                x:Name="BackButton"
+                Margin="0,0,8,0"
+                x:ConnectionId="4"
+                Style="{StaticResource NavigationBackButtonStyle}" />
+            <TextBlock
+                x:Uid="SettingsPageTitleTextBlock"
+                Grid.Column="1"
+                Style="{StaticResource SettingsTitleSyle}" />
+        </Grid>
+        <local:SettingsPanel x:Name="settingsContextPanel" Grid.Row="1" x:ConnectionId="3" />
+    </Grid>
+</common:PageBase>

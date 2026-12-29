@@ -1,0 +1,94 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "559c38b712e1f8add2153d7900c3af774dc6d4ddfc0a4d236811cd2342b76a9a",
+  "Expected": "21e2e2b0dd87752dcd983d53f0b1b5ea7ea40b0c5103467e8ba21c76fbdc02fb",
+  "SourceStamp": "363631463345323532444539304138373436453541454344333433353845353700006E0078010000960A430EF511008F36443241453143303138414133303330",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      "System.Windows",
+      "Microsoft.UI.Xaml.Controls"
+    ],
+    "Assemblies": [
+      {
+        "ProviderKind": 1,
+        "NameStringId": 6
+      }
+    ],
+    "TypeNamespaces": [
+      {
+        "AssemblyId": 0,
+        "NameStringId": 7
+      }
+    ],
+    "Types": [
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 5
+      }
+    ],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      4
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 100,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        62,
+        65,
+        68,
+        71,
+        74,
+        80,
+        81,
+        82,
+        89,
+        92,
+        93,
+        94,
+        95,
+        96,
+        99
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 32841
+        },
+        20
+      ]
+    }
+  ]
+}

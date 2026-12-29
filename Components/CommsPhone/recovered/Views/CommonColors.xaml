@@ -1,0 +1,381 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:CallsApp"
+    xmlns:utils="using:CallsApp.ViewsUtils">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="MainBackgroundBrush" Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource SystemAltHighColor}" />
+            <SolidColorBrush
+                x:Key="FavoritesItemBackgroundBrush"
+                Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush
+                x:Key="PrimaryTextForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="SecondaryTextForegroundBrush"
+                Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="TabsBackgroundBrush" Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="DisabledBrush" Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonDisabledForegroundBrush"
+                Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonDisabledBackgroundBrush"
+                Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush x:Key="EmptyListMessageBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="HighContrastButtonBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="DisabledHighContrastBorderStyle" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="TabAccentForegroundColor" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonBackgroundBrush"
+                Opacity="0.6"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonPressedForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonPressedBackgroundBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonHoverBackgroundBrush"
+                Opacity="0.7"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="FavoritesSelectedItemForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="FavoritesSelectedItemBackgroundBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="VVMExpandedButtonPressedBackgroundBrush"
+                Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush
+                x:Key="VVMExpandedButtonPressedForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="CallDetailsDividerBrush" Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush
+                x:Key="KeypadBackgroundBrush"
+                Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedBackgroundBrush"
+                Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverBackgroundBrush"
+                Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush
+                x:Key="SelectedItemForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="VVMListItemSubheaderBrush"
+                Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush
+                x:Key="LinePickerNonThemingForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="LinkLinesIconForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="LinePickerBorderBrush"
+                Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="MissedCallItemBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="PromptBeforeCallForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="PromptBeforeCallBackgroundBrush"
+                Color="{StaticResource SystemChromeMediumLowColor}" />
+            <SolidColorBrush x:Key="InlineHighlightBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="SmartDialerSplitterButtonForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackBackgroundThemeBrush"
+                Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush
+                x:Key="SliderThumbForegroundThemeBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackDecreasePressedBackgroundThemeBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackPressedBackgroundThemeBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackDisabledBackgroundThemeBrush"
+                Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackPointerOverBackgroundThemeBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="SliderHeaderForegroundThemeBrush" Color="#00FFFFFF" />
+            <SolidColorBrush
+                x:Key="SliderTrackDecreaseBackgroundThemeBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="MainBackgroundBrush" Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource SystemAltHighColor}" />
+            <SolidColorBrush
+                x:Key="FavoritesItemBackgroundBrush"
+                Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush
+                x:Key="PrimaryTextForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="SecondaryTextForegroundBrush"
+                Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="TabsBackgroundBrush" Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="DisabledBrush" Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonDisabledForegroundBrush"
+                Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonDisabledBackgroundBrush"
+                Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush x:Key="EmptyListMessageBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="HighContrastButtonBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="DisabledHighContrastBorderStyle" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="TabAccentForegroundColor" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonBackgroundBrush"
+                Opacity="0.6"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonPressedForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonPressedBackgroundBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonHoverBackgroundBrush"
+                Opacity="0.7"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="FavoritesSelectedItemForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="FavoritesSelectedItemBackgroundBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="VVMExpandedButtonPressedBackgroundBrush"
+                Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush
+                x:Key="VVMExpandedButtonPressedForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="CallDetailsDividerBrush" Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush
+                x:Key="KeypadBackgroundBrush"
+                Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedBackgroundBrush"
+                Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverBackgroundBrush"
+                Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush
+                x:Key="SelectedItemForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="VVMListItemSubheaderBrush"
+                Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush
+                x:Key="LinePickerNonThemingForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="LinkLinesIconForegroundBrush"
+                Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush
+                x:Key="LinePickerBorderBrush"
+                Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="MissedCallItemBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="PromptBeforeCallForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="PromptBeforeCallBackgroundBrush"
+                Color="{StaticResource SystemChromeMediumLowColor}" />
+            <SolidColorBrush x:Key="InlineHighlightBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="SmartDialerSplitterButtonForegroundBrush"
+                Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackBackgroundThemeBrush"
+                Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush
+                x:Key="SliderThumbForegroundThemeBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackDecreasePressedBackgroundThemeBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackPressedBackgroundThemeBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackDisabledBackgroundThemeBrush"
+                Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackPointerOverBackgroundThemeBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="SliderHeaderForegroundThemeBrush" Color="#00FFFFFF" />
+            <SolidColorBrush
+                x:Key="SliderTrackDecreaseBackgroundThemeBrush"
+                Color="{ThemeResource SystemAccentColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush
+                x:Key="MainBackgroundBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="BackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush
+                x:Key="FavoritesItemBackgroundBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush
+                x:Key="VVMExpandedButtonPressedBackgroundBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="VVMExpandedButtonPressedForegroundBrush"
+                Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush
+                x:Key="PrimaryTextForegroundBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="SecondaryTextForegroundBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="TabsBackgroundBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="DisabledBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonDisabledForegroundBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonDisabledBackgroundBrush"
+                Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush
+                x:Key="EmptyListMessageBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="HighContrastButtonBorderBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="DisabledHighContrastBorderStyle"
+                Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="AccentBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="TabAccentForegroundColor"
+                Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonBackgroundBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonForegroundBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonPressedForegroundBrush"
+                Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonPressedBackgroundBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush
+                x:Key="AccentButtonHoverBackgroundBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="FavoritesSelectedItemForegroundBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush
+                x:Key="FavoritesSelectedItemBackgroundBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="CallDetailsDividerBrush"
+                Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="KeypadBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedForegroundBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPressedBackgroundBrush"
+                Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverForegroundBrush"
+                Color="{StaticResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush
+                x:Key="KeypadButtonPointerOverBackgroundBrush"
+                Color="{StaticResource SystemColorButtonTextColor}" />
+            <SolidColorBrush
+                x:Key="SelectedItemForegroundBrush"
+                Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush
+                x:Key="VVMListItemSubheaderBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="LinePickerNonThemingForegroundBrush"
+                Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush
+                x:Key="LinkLinesIconForegroundBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="LinePickerBorderBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="MissedCallItemBrush"
+                Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush
+                x:Key="PromptBeforeCallForegroundBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="PromptBeforeCallBackgroundBrush"
+                Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush
+                x:Key="InlineHighlightBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="SmartDialerSplitterButtonForegroundBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackBackgroundThemeBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="SliderThumbForegroundThemeBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackDecreasePressedBackgroundThemeBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackPressedBackgroundThemeBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackDisabledBackgroundThemeBrush"
+                Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackPointerOverBackgroundThemeBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="SliderHeaderForegroundThemeBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="SliderTrackDecreaseBackgroundThemeBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

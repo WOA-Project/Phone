@@ -164,16 +164,36 @@ CallItem::AddToSpeedDialVisibility()
     return ToVisibility(IsCallerActionable() && App()->DoesLineSupportingDialExist());
 }
 
+void
+CallItem::ReadBlockState()
+{
+    auto request = m_blockMenu.Begin();
+    Notify({L"BlockNumberOrContactMenuVisibility"});
+    if (!IsCallerActionable() || !App()->IsBlockCallSettingOn())
+    {
+        return;
+    }
+    Platform::WeakReference weak(this);
+    Phone().ReadBlocked(First().number, [weak, request](bool blocked)
+    {
+        auto item = weak.Resolve<CallItem>();
+        if (item && item->m_blockMenu.Answer(request, blocked))
+        {
+            item->Notify({L"BlockNumberOrContactMenuContent", L"BlockNumberOrContactMenuVisibility"});
+        }
+    });
+}
+
 Visibility
 CallItem::BlockVisibility()
 {
-    return ToVisibility(App()->IsBlockCallSettingOn() && IsCallerActionable());
+    return ToVisibility(m_blockMenu.Known() && IsCallerActionable() && App()->IsBlockCallSettingOn());
 }
 
 String ^
 CallItem::BlockText()
 {
-    auto blocked = IsCallerActionable() && Phone().IsBlocked(First().number);
+    auto blocked = m_blockMenu.Blocked();
     if (IsBareCall())
     {
         return Text(blocked ? L"IDS_UNBLOCKNUMBER_TITLE" : L"IDS_BLOCKNUMBER_TITLE");
@@ -186,7 +206,8 @@ CallItem::CallBack()
 {
     if (IsNumberActionable())
     {
-        App()->Dial(First().number, First().name, First().video);
+        App()->Dial(First().number, First().name, First().video,
+                    First().rtt || App()->IsRealTimeTextCallingAutomaticEnabled());
     }
 }
 
@@ -237,7 +258,15 @@ CallItem::OnAddToSpeedDial(Object ^)
 void
 CallItem::OnToggleItemBlocked(Object ^)
 {
-    Phone().SetBlocked(First().number, !Phone().IsBlocked(First().number));
+    bool block;
+    if (m_blockMenu.Take(block))
+    {
+        Notify({L"BlockNumberOrContactMenuVisibility"});
+        if (IsCallerActionable() && App()->IsBlockCallSettingOn())
+        {
+            Phone().SetBlocked(First().number, block);
+        }
+    }
 }
 
 void

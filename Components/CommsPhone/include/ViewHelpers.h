@@ -46,7 +46,6 @@ FooterView(Object ^target);
 
 void
 ShowVoicemailCount(Parts &parts,
-                   int button,
                    int text,
                    int smallIcon,
                    int icon);

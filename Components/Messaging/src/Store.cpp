@@ -91,6 +91,25 @@ SlotOf(std::wstring const &transport)
     return transport == L"0" ? 0 : transport == L"10" ? 1 : -1;
 }
 
+static bool
+IsTextLine(std::wstring const &id)
+{
+    if (SlotOf(id) >= 0)
+    {
+        return true;
+    }
+
+    auto count = WideCharToMultiByte(CP_UTF8, 0, id.c_str(), -1, nullptr, 0, nullptr, nullptr);
+    if (!count)
+    {
+        return false;
+    }
+
+    std::string name(count, '\0');
+    WideCharToMultiByte(CP_UTF8, 0, id.c_str(), -1, name.data(), count, nullptr, nullptr);
+    return GroupWarning::InTextRange(name.c_str());
+}
+
 static MessageKind
 KindOfMessage(WAC::ChatMessageKind kind)
 {
@@ -232,6 +251,23 @@ MakeMessage(Message const &from)
     return message;
 }
 
+static void
+ReadThreading(WAC::ChatConversation ^from,
+              Conversation &conversation)
+{
+    if (auto info = Try([&] { return from->ThreadingInfo; }, nullptr))
+    {
+        using Kind = WAC::ChatConversationThreadingKind;
+        auto kind = Try([&] { return info->Kind; }, Kind::Custom);
+        conversation.threadedByParticipants = kind == Kind::Participants;
+        conversation.group = kind == Kind::ConversationId;
+        if (kind == Kind::ContactId)
+        {
+            conversation.contactId = TryText([&] { return info->ContactId; });
+        }
+    }
+}
+
 static Conversation
 ReadConversation(WAC::ChatConversation ^from)
 {
@@ -241,13 +277,8 @@ ReadConversation(WAC::ChatConversation ^from)
     conversation.latest = TryText([&] { return from->MostRecentMessageId; });
     conversation.unread = Try([&] { return from->HasUnreadMessages; }, false);
     conversation.muted = Try([&] { return from->IsConversationMuted; }, false);
-    conversation.group = Try(
-        [&]
-        {
-            return from->ThreadingInfo &&
-                   from->ThreadingInfo->Kind == WAC::ChatConversationThreadingKind::ConversationId;
-        },
-        false);
+    ReadThreading(from, conversation);
+
     TryList([&] { return from->Participants; },
             [&](String ^person) { conversation.people.push_back(Std(person)); });
     return conversation;
@@ -330,26 +361,43 @@ class WindowsStore final : public IStore
         {
             co_return false;
         }
+
+        UseStores(store, nullptr);
+        co_return true;
+    }
+
+    void
+    UseStores(ChatMessageStore ^messages,
+              ContactStore ^contacts) override
+    {
         {
             std::lock_guard<std::mutex> hold(m_guard);
+            if (contacts)
+            {
+                m_contacts = contacts;
+            }
+
             if (m_store)
             {
-                co_return true;
+                return;
             }
-            m_store = store;
+            m_store = messages;
         }
-        store->StoreChanged +=
+
+        messages->StoreChanged +=
             ref new WF::TypedEventHandler<ChatMessageStore ^,
                                           WAC::ChatMessageStoreChangedEventArgs ^>(
                 [this](ChatMessageStore ^, WAC::ChatMessageStoreChangedEventArgs ^args)
                 { OnChanged(args); });
-        co_return true;
     }
 
     Task<std::vector<Line>>
     Lines() override
     {
         std::vector<Line> lines;
+        std::vector<std::wstring> textIds;
+        std::vector<std::wstring> rcsIds;
+
         auto transports = co_await ChatMessageManager::GetTransportsAsync();
         for (auto transport : transports)
         {
@@ -362,15 +410,35 @@ class WindowsStore final : public IStore
             line.name = Std(transport->TransportFriendlyName);
             line.active = transport->IsActive;
             line.slot = SlotOf(line.id) + 1;
+
+            //
+            // Count the manager's text lines before choosing which SIMs
+            // are visible. An inactive line can still affect the warning.
+            //
+            if (IsTextLine(line.id))
+            {
+                textIds.push_back(line.id);
+            }
+
             if (auto limits = Try([&] { return transport->Configuration; }, nullptr))
             {
                 line.mms = limits->MaxAttachmentCount > 0;
                 line.maxAttachments = limits->MaxAttachmentCount;
                 line.maxRecipients = limits->MaxRecipientCount;
                 line.maxKilobytes = limits->MaxMessageSizeInKilobytes;
+
+                auto properties = limits->ExtendedProperties;
+                auto key = ref new String(GroupWarning::ConfigurationKey);
+                if (properties && properties->HasKey(key))
+                {
+                    auto value = safe_cast<WF::IPropertyValue ^>(properties->Lookup(key));
+                    line.groupWarningRequired = value->GetBoolean();
+                }
             }
+
             lines.push_back(line);
         }
+
         //
         // A phone lists the slot without a SIM too.
         //
@@ -398,13 +466,16 @@ class WindowsStore final : public IStore
         } // no phone: the names of the transports have to do
         try
         {
-            co_await AddServices();
+            co_await AddServices(rcsIds);
         }
         catch (Platform::Exception ^)
         {
         } // without the chat service everything goes as SMS and MMS
+        auto multiple = GroupWarning::HasMultiLine(std::move(textIds), rcsIds);
         for (auto &line : lines)
         {
+            line.hasMultiLine = multiple;
+
             auto service = m_services.find(line.id);
             if (service != m_services.end())
             {
@@ -443,6 +514,31 @@ class WindowsStore final : public IStore
             result.push_back(ReadConversation(found));
         }
         co_return result;
+    }
+
+    /*++
+
+    Routine Description:
+
+        Ask the store for the existing conversation keyed by this contact.
+        As for participants, the lookup is independent of the inbox SIM filter.
+
+    --*/
+
+    Task<std::wstring>
+    FindContactThread(std::wstring contactId) override
+    {
+        if (contactId.empty())
+        {
+            co_return std::wstring();
+        }
+
+        auto info = ref new WAC::ChatConversationThreadingInfo();
+        info->Kind = WAC::ChatConversationThreadingKind::ContactId;
+        info->ContactId = Str(contactId);
+
+        auto found = co_await m_store->GetConversationFromThreadingInfoAsync(info);
+        co_return found ? Std(found->Id) : std::wstring();
     }
 
     /*++
@@ -718,6 +814,58 @@ class WindowsStore final : public IStore
         co_return none;
     }
 
+    /*++
+
+    Routine Description:
+
+        After a miss on a single protocol address, the phone queries the
+        text as supplied. The contact reader determines the first match.
+        Other callers of Find still use the phone number field only.
+
+    --*/
+
+    Task<Person>
+    FindByAddress(std::wstring address) override
+    {
+        Person result;
+        if (address.empty())
+        {
+            co_return result;
+        }
+
+        if (auto store = co_await Contacts())
+        {
+            auto options = ref new ContactQueryOptions(Str(address));
+            auto found = co_await store->GetContactReader(options)->ReadBatchAsync();
+            if (found && found->Contacts && found->Contacts->Size)
+            {
+                result.contact = found->Contacts->GetAt(0);
+            }
+        }
+
+        co_return result;
+    }
+
+    Task<Person>
+    FindById(std::wstring id) override
+    {
+        Person none;
+        try
+        {
+            if (auto store = co_await Contacts())
+            {
+                if (auto contact = co_await store->GetContactAsync(Str(id)))
+                {
+                    co_return ReadPerson(contact);
+                }
+            }
+        }
+        catch (Platform::Exception ^)
+        {
+        }
+        co_return none;
+    }
+
     Task<std::vector<Person>>
     Suggest(std::wstring text) override
     {
@@ -756,23 +904,53 @@ class WindowsStore final : public IStore
         co_return result;
     }
 
-    Task<bool>
-    IsBlocked(std::wstring number) override
+    bool
+    CanBlock() override
     {
+        return Try([] { return Blocking::IsBlockingActive; }, false);
+    }
+
+    bool
+    ShowBlockedMessages() override
+    {
+        return CanBlock() && Try(
+                                 []
+                                 {
+                                     Blocking::ShowBlockedMessagesUI();
+                                     return true;
+                                 },
+                                 false);
+    }
+
+    Task<BlockState>
+    BlockingState(std::wstring number) override
+    {
+        if (!IsNumber(number) || !CanBlock())
+        {
+            co_return BlockState::Unknown;
+        }
         try
         {
-            co_return co_await Blocking::IsBlockedNumberAsync(Str(number));
+            auto blocked = co_await Blocking::IsBlockedNumberAsync(Str(number));
+            if (CanBlock())
+            {
+                co_return blocked ? BlockState::Blocked : BlockState::Unblocked;
+            }
         }
         catch (Platform::Exception ^)
         {
         }
-        co_return false;
+        co_return BlockState::Unknown;
     }
 
     Task<bool>
     Block(std::wstring number,
           bool block) override
     {
+        if (!IsNumber(number) || !CanBlock())
+        {
+            co_return false;
+        }
         auto numbers = ref new Vector<String ^>();
         numbers->Append(Str(number));
         co_return block ? Blocking::ShowBlockNumbersUI(numbers)
@@ -1161,13 +1339,15 @@ class WindowsStore final : public IStore
     --*/
 
     Task<void>
-    AddServices()
+    AddServices(std::vector<std::wstring> &ids)
     {
         auto found = co_await WAC::RcsManager::GetTransportsAsync();
         std::map<std::wstring, WAC::RcsTransport ^> services;
         for (auto transport : found)
         {
             auto id = Std(transport->TransportId);
+            ids.push_back(id);
+
             auto known = m_services.find(id);
             services[id] = known == m_services.end() ? transport : known->second;
             if (known == m_services.end())
@@ -1273,10 +1453,21 @@ class WindowsStore final : public IStore
     Task<ContactStore ^>
     Contacts()
     {
+        {
+            std::lock_guard<std::mutex> hold(m_guard);
+            if (m_contacts)
+            {
+                co_return m_contacts;
+            }
+        }
+
+        auto contacts = co_await ContactManager::RequestStoreAsync(
+            ContactStoreAccessType::AllContactsReadOnly);
+
+        std::lock_guard<std::mutex> hold(m_guard);
         if (!m_contacts)
         {
-            m_contacts = co_await ContactManager::RequestStoreAsync(
-                ContactStoreAccessType::AllContactsReadOnly);
+            m_contacts = contacts;
         }
         co_return m_contacts;
     }

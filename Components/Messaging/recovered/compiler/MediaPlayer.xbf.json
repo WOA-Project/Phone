@@ -1,0 +1,467 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "b0bbfab74593c4bd5849807f261b2612752300af3dc8e08d9cacbe464671d7f6",
+  "Expected": "42180c7193580c8960a72a0f56124abd7915ae2e85c3d214337b91017902e587",
+  "SourceStamp": "41424237423032383246433344393538343741313732323946463746414145420000610033006100981FE8EC0106008F42374143363631424433373544444245",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      3,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      14,
+      16,
+      17,
+      18,
+      "System.Windows",
+      "Microsoft.Apps.Messaging.Controls",
+      19,
+      20,
+      23
+    ],
+    "Assemblies": [
+      {
+        "ProviderKind": 1,
+        "NameStringId": 15
+      }
+    ],
+    "TypeNamespaces": [
+      {
+        "AssemblyId": 0,
+        "NameStringId": 16
+      }
+    ],
+    "Types": [
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 14
+      }
+    ],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 230,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        42,
+        53,
+        148,
+        151,
+        154,
+        160,
+        164,
+        167,
+        170,
+        179,
+        180,
+        181,
+        184,
+        190,
+        194,
+        195,
+        196,
+        199,
+        208,
+        209,
+        210,
+        213,
+        222,
+        223,
+        224,
+        225,
+        226,
+        229
+      ],
+      "Instructions": [
+        0,
+        1,
+        3,
+        2,
+        4,
+        6,
+        5,
+        7,
+        9,
+        8,
+        10,
+        11,
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 1,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Deferred",
+              "Name": 6,
+              "NonDeferredProperties": [],
+              "Realize": false,
+              "Type": "DeferredElementV3"
+            }
+          }
+        },
+        13,
+        14,
+        17,
+        19,
+        18,
+        20,
+        21,
+        24,
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 4,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Deferred",
+              "Name": 18,
+              "NonDeferredProperties": [],
+              "Realize": false,
+              "Type": "DeferredElementV3"
+            }
+          }
+        },
+        26,
+        27,
+        30,
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 5,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Deferred",
+              "Name": 19,
+              "NonDeferredProperties": [],
+              "Realize": false,
+              "Type": "DeferredElementV3"
+            }
+          }
+        },
+        32,
+        33,
+        15,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "NodeLength": 56,
+      "Offsets": [
+        0,
+        3,
+        9,
+        13,
+        23,
+        26,
+        29,
+        38,
+        39,
+        40,
+        43,
+        52,
+        53,
+        54,
+        55
+      ],
+      "Instructions": [
+        38,
+        40,
+        39,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33080,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 688,
+              "Value": 1
+            }
+          ]
+        },
+        16,
+        43,
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 2,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Deferred",
+              "Name": 7,
+              "NonDeferredProperties": [],
+              "Realize": false,
+              "Type": "DeferredElementV3"
+            }
+          }
+        },
+        45,
+        46,
+        49,
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 3,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Deferred",
+              "Name": 13,
+              "NonDeferredProperties": [],
+              "Realize": false,
+              "Type": "DeferredElementV3"
+            }
+          }
+        },
+        51,
+        52,
+        22,
+        54
+      ]
+    },
+    {
+      "NodeLength": 105,
+      "Offsets": [
+        0,
+        3,
+        9,
+        13,
+        23,
+        29,
+        32,
+        35,
+        41,
+        45,
+        55,
+        65,
+        71,
+        77,
+        85,
+        91,
+        101,
+        102,
+        103,
+        104
+      ],
+      "Instructions": [
+        55,
+        57,
+        56,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33080,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 688,
+              "Value": 1
+            }
+          ]
+        },
+        58,
+        23,
+        61,
+        66,
+        62,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33176,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 684,
+              "Value": 1
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33162,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 624,
+              "Value": 1
+            }
+          ]
+        },
+        63,
+        68,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33620,
+          "Constant": [
+            "Float",
+            45
+          ]
+        },
+        70,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32774,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 572,
+              "Value": 0
+            }
+          ]
+        },
+        71,
+        72,
+        28,
+        74
+      ]
+    },
+    {
+      "NodeLength": 24,
+      "Offsets": [
+        0,
+        3,
+        9,
+        13,
+        23
+      ],
+      "Instructions": [
+        75,
+        77,
+        76,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33080,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 688,
+              "Value": 1
+            }
+          ]
+        },
+        79
+      ]
+    },
+    {
+      "NodeLength": 40,
+      "Offsets": [
+        0,
+        3,
+        9,
+        13,
+        21,
+        31,
+        39
+      ],
+      "Instructions": [
+        80,
+        82,
+        81,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33071,
+          "Constant": [
+            "Float",
+            0.3
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33080,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 688,
+              "Value": 1
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33415,
+          "Constant": [
+            "Color",
+            4278190080
+          ]
+        },
+        86
+      ]
+    },
+    {
+      "NodeLength": 44,
+      "Offsets": [
+        0,
+        3,
+        9,
+        13,
+        17,
+        25,
+        33,
+        43
+      ],
+      "Instructions": [
+        87,
+        89,
+        88,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33696,
+          "Constant": [
+            "BoolFalse",
+            false
+          ]
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33309,
+          "Constant": [
+            "Color",
+            16777215
+          ]
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33320,
+          "Constant": [
+            "Color",
+            4294967295
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33080,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 688,
+              "Value": 1
+            }
+          ]
+        },
+        94
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Microsoft.Apps.Messaging.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Microsoft.Apps.Messaging.Controls.VoiceNoteRecorder">
+    <Grid Background="{ThemeResource ReplyBoxBackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Margin="16,0,0,0" VerticalAlignment="Center">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock
+                HorizontalAlignment="Left"
+                Style="{StaticResource VoiceNoteRecorderTextBlockStyle}">
+                <TextBlock.Text>
+                    <Binding Path="RecordingStatusDisplay" />
+                </TextBlock.Text>
+            </TextBlock>
+            <TextBlock
+                Grid.Column="1"
+                HorizontalAlignment="Right"
+                AutomationProperties.AccessibilityView="Raw"
+                Style="{StaticResource VoiceNoteRecorderTextBlockStyle}"
+                TextAlignment="Right">
+                <TextBlock.Text>
+                    <Binding Path="TimeRemainingDisplay" />
+                </TextBlock.Text>
+            </TextBlock>
+            <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" VerticalAlignment="Center">
+                <ProgressBar.Maximum>
+                    <Binding Path="MaxProgressBarValue" />
+                </ProgressBar.Maximum>
+                <ProgressBar.Value>
+                    <Binding Path="CurrentProgressBarValue" />
+                </ProgressBar.Value>
+            </ProgressBar>
+        </Grid>
+        <Button
+            x:Name="StopButton"
+            Grid.Column="1"
+            x:ConnectionId="2"
+            AutomationProperties.AutomationId="StopButton"
+            Style="{StaticResource VoiceNoteRecorderStopButtonStyle}">
+            <AutomationProperties.Name>
+                <Binding Path="StopButtonName" />
+            </AutomationProperties.Name>
+        </Button>
+    </Grid>
+</UserControl>

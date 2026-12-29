@@ -15,6 +15,9 @@ Environment:
 --*/
 
 #include "ViewModelHelpers.h"
+#include "TileSettings.h"
+#include "VerbPickerAdapter.h"
+#include "VoicemailCount.h"
 
 namespace CallsApp
 {
@@ -45,6 +48,7 @@ CallsAppViewModel::Start()
             {
                 m_lines = Phone().Lines();
                 m_started = true;
+                RefreshTiles();
             },
             concurrency::task_continuation_context::use_current());
 }
@@ -78,10 +82,13 @@ CallsAppViewModel::OnPhoneChanged()
         return;
     }
     m_lines = Phone().Lines();
+    RefreshTiles();
+
     Notify({L"HasMultipleLines", L"OutgoingPhoneLineId", L"CallHistoryBrandingText",
             L"DialerBrandingText", L"DisplayColor", L"VoicemailCount", L"VoicemailCountVisibility",
             L"ShouldShowVoicemailButton", L"IsVisualVoicemailEnabled",
-            L"IsRealTimeTextCallingEnabled", L"IsCallRecordingEnabled", L"IsBlockCallSettingOn",
+            L"IsRealTimeTextCallingEnabled", L"IsRealTimeTextCallingAutomaticEnabled",
+            L"IsCallRecordingEnabled", L"IsBlockCallSettingOn",
             L"DoesCellularLineExist", L"DoesLineSupportingDialExist", L"IsInLinkedTileMode"});
     if (phoneChanged)
     {
@@ -220,21 +227,100 @@ CallsAppViewModel::ListsPhoneLineId()
 bool
 CallsAppViewModel::IsInLinkedTileMode()
 {
-    auto mode = Setting(L"LinkedTiles");
-    return !mode || mode != L"0";
+    auto values = Windows::Storage::ApplicationData::Current->LocalSettings->Values;
+    if (values->HasKey(L"LinesLinked"))
+    {
+        if (auto mode = dynamic_cast<Platform::IBox<bool> ^>(values->Lookup(L"LinesLinked")))
+        {
+            return mode->Value;
+        }
+    }
+
+    //
+    // Older builds of this port saved a string. Honor that preference
+    // until the user next links or unlinks the lines.
+    //
+    if (values->HasKey(L"LinkedTiles"))
+    {
+        return Setting(L"LinkedTiles") != L"0";
+    }
+
+    return true;
 }
 
 void
 CallsAppViewModel::SetLinked(bool linked)
 {
-    SetSetting(L"LinkedTiles", linked ? L"1" : L"0");
+    auto values = Windows::Storage::ApplicationData::Current->LocalSettings->Values;
+    values->Insert(L"LinesLinked", WF::PropertyValue::CreateBoolean(linked));
+    m_linkChanged = true;
     OnPhoneChanged();
 }
 
+/*++
+
+Routine Description:
+
+    Keep the last complete mapping available while the line watcher is
+    enumerating. A default line obtained after a timeout is useful for
+    dialing but cannot establish which lines belong to the two tiles.
+
+--*/
+
 void
-CallsAppViewModel::SetLaunchLine(GUID const &id)
+CallsAppViewModel::RefreshTiles()
+{
+    try
+    {
+        auto local = Windows::Storage::ApplicationData::Current->LocalSettings;
+        if (!m_mappingLoaded)
+        {
+            m_mappingLoaded = Tiles::ReadMapping(local, m_tileMapping);
+        }
+
+        auto stable = [] { return Phone().HasStableLineSnapshot(); };
+        if (m_mappingLoaded && stable())
+        {
+            bool linked = IsInLinkedTileMode();
+            auto snapshot = Tiles::BuildMapping(m_lines, linked);
+            if (!Tiles::SameMapping(m_tileMapping, snapshot))
+            {
+                auto reason = m_linkChanged                  ? Tiles::Update::LinkChanged
+                              : m_tileMapping.primary.empty() ? Tiles::Update::Initialize
+                                                              : Tiles::Update::LinesChanged;
+
+                if (Tiles::RefreshMapping(local, m_lines, linked, reason, stable, m_tileMapping))
+                {
+                    m_linkChanged = false;
+                }
+            }
+            else
+            {
+                m_linkChanged = false;
+            }
+        }
+    }
+    catch (Platform::Exception ^)
+    {
+        Note(L"Tile settings unavailable");
+    }
+
+    auto line = IsEmpty(m_tileLine) ? nullptr : &m_tileLine;
+    auto tile = Tiles::ResolveLaunchTile(m_tileMapping, m_launchTile, line);
+    m_showApplicationEntries = IsPrimaryHistoryTile(tile);
+}
+
+void
+CallsAppViewModel::SetLaunchSource(GUID const &id,
+                                   String ^tileId)
 {
     m_launchLine = id;
+    if (tileId)
+    {
+        m_launchTile = Std(tileId);
+        m_tileLine = id;
+    }
+
     if (m_started)
     {
         OnPhoneChanged();
@@ -280,15 +366,14 @@ VoicemailLine(CallsAppViewModel ^app)
 unsigned
 CallsAppViewModel::VoicemailCount()
 {
-    auto line = VoicemailLine(this);
-    return line && line->voicemailCount > 0 ? line->voicemailCount : 0;
+    auto line = FindLine(OutgoingPhoneLineId());
+    return CountVoicemailMessages(m_lines, line, IsInLinkedTileMode());
 }
 
 bool
 CallsAppViewModel::VoicemailCountVisibility()
 {
-    auto line = VoicemailLine(this);
-    return line && line->voicemailCount != 0;
+    return VoicemailCount() != 0;
 }
 
 bool
@@ -303,6 +388,13 @@ CallsAppViewModel::IsRealTimeTextCallingEnabled()
 {
     auto line = FindLine(OutgoingPhoneLineId());
     return line && line->rtt;
+}
+
+bool
+CallsAppViewModel::IsRealTimeTextCallingAutomaticEnabled()
+{
+    auto line = FindLine(OutgoingPhoneLineId());
+    return line && line->rttAutomatic;
 }
 
 bool
@@ -326,7 +418,7 @@ CallsAppViewModel::SetSmartDialerNameMatchEnabled(bool on)
     Notify({L"IsSmartDialerNameMatchEnabled"});
 }
 
-void
+bool
 CallsAppViewModel::Dial(std::wstring const &number,
                         std::wstring const &name,
                         bool video,
@@ -334,38 +426,17 @@ CallsAppViewModel::Dial(std::wstring const &number,
 {
     if (number.empty())
     {
-        return;
+        return false;
     }
+
     auto line = OutgoingPhoneLineId();
-    Phone().Dial(line, number, name, video, rtt);
+    return Phone().Dial(line, number, name, video, rtt);
 }
 
 void
 CallsAppViewModel::OnLaunchPhonebook(Object ^)
 {
-    auto picker = ref new ContactPicker();
-    picker->SelectionMode = ContactSelectionMode::Fields;
-    picker->DesiredFieldsWithContactFieldType->Append(ContactFieldType::PhoneNumber);
-    picker->CommitButtonText = Text(L"IDS_PHONEBOOK_TITLE");
-    create_task(picker->PickContactAsync())
-        .then(
-            [this](concurrency::task<Contact ^> picked)
-            {
-                try
-                {
-                    auto contact = picked.get();
-                    if (contact && contact->Phones->Size)
-                    {
-                        Dial(Std(contact->Phones->GetAt(0)->Number), Std(contact->DisplayName));
-                    }
-                }
-                catch (Platform::Exception ^)
-                {
-                    ShowMessage(nullptr, Std(Text(L"IDS_MESSAGEBOXCONTENT_APPNOTEXIST")),
-                                Text(L"IDS_OK_CONFIRM"));
-                }
-            },
-            concurrency::task_continuation_context::use_current());
+    VerbPicker::LaunchPhonebook();
 }
 
 void
