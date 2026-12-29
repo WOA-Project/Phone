@@ -10,7 +10,7 @@ Abstract:
       Microsoft.CommsPhone          "Add call": the dialer. If it is not installed, the one of
                                     ..\CommsPhone, else the app for tel: links
       ms-settings:phone             a part of the Settings app that desktop Windows lacks: the app
-                                    of ..\CallsSettingsHost, if it is there
+                                    of ..\PhoneSettings, if it is there
       ms-people:, ms-cortana:, ...  the app for it. If there is none, nothing, instead of the
                                     question which app to get
 

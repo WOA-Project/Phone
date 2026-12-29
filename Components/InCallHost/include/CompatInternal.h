@@ -143,7 +143,7 @@ typedef HRESULT(STDAPICALLTYPE *GetActionsFunction)(const int *,
 //
 // Video, real-time text and the like of a single call
 // The pages look a call up through its conference, and 0 stands for all calls outside of one.
-// PhoneOm.dll of CallsSettingsHost finds none there if it has to ask the adapter.
+// PhoneOm.dll of PhoneSettings finds none there if it has to ask the adapter.
 //
 typedef HRESULT(STDAPICALLTYPE *GetConferenceFunction)(const int *,
                                                        void **,

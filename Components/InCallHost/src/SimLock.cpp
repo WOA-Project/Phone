@@ -20,12 +20,16 @@ Environment:
                                 // nothing else for the PIN
 #include <windows.h>
 #include <mbnapi.h>
-#include <atomic>
+#include <memory>
+#include <mutex>
 #include <string>
+#include <winrt/Windows.ApplicationModel.h>
 #include <winrt/Windows.Foundation.h>
 #include "Package.h"
 #include "SimLock.h"
+#include "SimPrompt.h"
 #pragma comment(lib, "ole32.lib")
+#pragma comment(lib, "oleaut32.lib")
 
 using namespace winrt;
 
@@ -33,30 +37,13 @@ namespace
 {
 HANDLE g_changed;
 
-/*++
-
-Routine Description:
-
-    The arguments that the page understands, or null if there is nothing to ask for.
-
---*/
-
-const wchar_t *
-PageArguments(MBN_PIN_INFO const &pin)
+std::wstring
+InterfaceId(IMbnInterface *item)
 {
-    if (pin.pinType == MBN_PIN_TYPE_PIN1 && pin.pinState == MBN_PIN_STATE_ENTER)
-    {
-        return L"WwanPinTypePin1;WwanPinOperationEnter";
-    }
-    if (pin.pinType == MBN_PIN_TYPE_PIN1 && pin.pinState == MBN_PIN_STATE_UNBLOCK)
-    {
-        return L"WwanPinTypePuk1";
-    }
-    if (pin.pinType == MBN_PIN_TYPE_NETWORK_PIN && pin.pinState == MBN_PIN_STATE_ENTER)
-    {
-        return L"WwanPinTypeNetworkPin;WwanPinOperationEnter";
-    }
-    return nullptr;
+    BSTR id = nullptr;
+    const HRESULT status = item->get_InterfaceID(&id);
+    std::unique_ptr<wchar_t, decltype(&SysFreeString)> owner(id, SysFreeString);
+    return SUCCEEDED(status) && id ? std::wstring(id, SysStringLen(id)) : std::wstring{};
 }
 
 //
@@ -66,7 +53,17 @@ PageArguments(MBN_PIN_INFO const &pin)
 struct Events
     : implements<Events, IMbnInterfaceEvents, IMbnInterfaceManagerEvents, IMbnPinManagerEvents>
 {
-    std::atomic<const wchar_t *> Arguments = nullptr;
+    std::mutex Lock;
+    std::vector<SimPrompt::Reply> Replies;
+
+    std::vector<SimPrompt::Reply>
+    TakeReplies()
+    {
+        std::vector<SimPrompt::Reply> replies;
+        std::lock_guard<std::mutex> guard(Lock);
+        replies.swap(Replies);
+        return replies;
+    }
 
     HRESULT
     Changed()
@@ -146,33 +143,47 @@ struct Events
     }
 
     STDMETHODIMP
-    OnGetPinStateComplete(IMbnPinManager *,
+    OnGetPinStateComplete(IMbnPinManager *sender,
                           MBN_PIN_INFO pin,
-                          ULONG,
+                          ULONG request,
                           HRESULT status) override
+    try
     {
-        if (FAILED(status))
+        com_ptr<IMbnInterface> item;
+        if (!sender || FAILED(sender->QueryInterface(IID_PPV_ARGS(item.put()))))
         {
             return S_OK;
         }
-        Arguments = PageArguments(pin);
+        auto id = InterfaceId(item.get());
+        if (id.empty())
+        {
+            return S_OK;
+        }
+        {
+            std::lock_guard<std::mutex> guard(Lock);
+            Replies.emplace_back(std::move(id), request, pin, status);
+        }
         return Changed();
+    }
+    catch (...)
+    {
+        return to_hresult();
     }
 };
 
-bool
-IsLocked(IMbnInterfaceManager *manager,
-         com_ptr<IMbnPinManager> &pins)
+std::wstring
+LockedInterface(IMbnInterfaceManager *manager,
+                com_ptr<IMbnPinManager> &pins)
 {
     SAFEARRAY *list = nullptr;
     if (FAILED(manager->GetInterfaces(&list)) || !list)
     {
-        return false; // no modem
+        return {}; // no modem
     }
-    bool locked = false;
+    std::unique_ptr<SAFEARRAY, decltype(&SafeArrayDestroy)> owner(list, SafeArrayDestroy);
     LONG last = -1;
     SafeArrayGetUBound(list, 1, &last);
-    for (LONG i = 0; i <= last && !locked; i++)
+    for (LONG i = 0; i <= last; i++)
     {
         com_ptr<::IUnknown> item;
         MBN_READY_STATE state;
@@ -180,15 +191,51 @@ IsLocked(IMbnInterfaceManager *manager,
         {
             continue;
         }
-        locked = SUCCEEDED(item.as<IMbnInterface>()->GetReadyState(&state)) &&
-                 state == MBN_READY_STATE_DEVICE_LOCKED;
-        if (locked)
+        const auto modem = item.try_as<IMbnInterface>();
+        if (modem && SUCCEEDED(modem->GetReadyState(&state)) &&
+            state == MBN_READY_STATE_DEVICE_LOCKED)
         {
             pins = item.try_as<IMbnPinManager>();
+            if (pins)
+            {
+                return InterfaceId(modem.get());
+            }
         }
     }
-    SafeArrayDestroy(list);
-    return locked;
+    return {};
+}
+
+// Subscribe before the first lookup. If the catalog is unavailable, the normal sign-in,
+// modem arrival and ready-state notifications still work.
+Windows::ApplicationModel::PackageCatalog
+WatchRegistration()
+{
+    try
+    {
+        auto catalog = Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser();
+        catalog.PackageInstalling([](auto const &, auto const &args) {
+            try
+            {
+                if (!args.IsComplete() || FAILED(args.ErrorCode()))
+                {
+                    return;
+                }
+                const auto package = args.Package();
+                if (package && package.Id().Name() == L"SimSecUX")
+                {
+                    SetEvent(g_changed);
+                }
+            }
+            catch (hresult_error const &)
+            {
+            }
+        });
+        return catalog;
+    }
+    catch (hresult_error const &)
+    {
+        return nullptr;
+    }
 }
 
 DWORD WINAPI
@@ -209,34 +256,18 @@ Watch(void *)
             check_hresult(points->FindConnectionPoint(id, point.put()));
             check_hresult(point->Advise(events.as<IMbnInterfaceEvents>().get(), &cookie));
         }
-        //
-        // One question for each time the SIM gets locked: who closes the page does not want it
-        // again.
-        //
-        bool asked = false;
+        const auto catalog = WatchRegistration();
+        SimPrompt::Watcher prompt;
         do
         {
+            auto replies = events->TakeReplies();
             com_ptr<IMbnPinManager> pins;
-            ULONG request;
-            const bool locked = IsLocked(manager.get(), pins);
-            if (!locked)
-            {
-                asked = false;
-            }
-            else if (!asked && pins)
-            {
-                asked = SUCCEEDED(pins->GetPinState(&request));
-            }
-            const wchar_t *arguments = events->Arguments.exchange(nullptr);
-            if (!locked || !arguments)
-            {
-                continue;
-            }
-            const std::wstring app = FindApp(L"SimSecUX");
-            if (!app.empty())
-            {
-                OpenApp(app, arguments);
-            }
+            const auto locked = LockedInterface(manager.get(), pins);
+            prompt.Update(locked, replies, FindApp,
+                          [&](ULONG &request) { return SUCCEEDED(pins->GetPinState(&request)); },
+                          [](const std::wstring &app, const wchar_t *arguments) {
+                              return OpenApp(app, arguments);
+                          });
         } while (!WaitForSingleObject(g_changed, INFINITE));
     }
     catch (hresult_error const &)
