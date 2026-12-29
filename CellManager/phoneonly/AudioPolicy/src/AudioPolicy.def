@@ -1,0 +1,4 @@
+LIBRARY AudioPolicy
+EXPORTS
+    ServiceMain               = PolicyServiceMain
+    SvchostPushServiceGlobals = PolicyPushServiceGlobals

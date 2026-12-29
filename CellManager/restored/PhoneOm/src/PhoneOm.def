@@ -1,0 +1,153 @@
+LIBRARY PhoneOm
+EXPORTS
+    CreatePhoneRpcClient = PassCreatePhoneRpcClient
+    DllCanUnloadNow = PassDllCanUnloadNow PRIVATE
+    DllGetActivationFactory = PassDllGetActivationFactory PRIVATE
+    DllGetClassObject = PassDllGetClassObject PRIVATE
+    DTMFModeListener_CreateInstance
+    GetBluetoothHandsFreeLineInfo = PassGetBluetoothHandsFreeLineInfo
+    IsCallOriginManagerSupported = PassIsCallOriginManagerSupported
+    PhoneAcceptIncoming = PassPhoneAcceptIncoming
+    PhoneAcceptIncomingEx = PassPhoneAcceptIncomingEx
+    PhoneAcceptUpgradingRealTimeTextCall
+    PhoneAcceptVideo
+    PhoneActivateVisualVoicemail
+    PhoneAddListener
+    PhoneAddVideo
+    PhoneAPIInitialize
+    PhoneAPIUninitialize
+    PhoneCallCapabilityAccessCheck = PassPhoneCallCapabilityAccessCheck
+    PhoneCallVoicemail
+    PhoneCancelNonSeamlessUpgrade
+    PhoneCheckLineOwnership = PassPhoneCheckLineOwnership
+    PhoneClearIdleCallsFromController = PassPhoneClearIdleCallsFromController
+    PhoneConference
+    PhoneConfirmNonSeamlessUpgrade
+    PhoneDeactivateVisualVoicemail
+    PhoneDial = PassPhoneDial
+    PhoneDowngradeFromRealTimeTextCall
+    PhoneDropAccept = PassPhoneDropAccept
+    PhoneDropAcceptEx = PassPhoneDropAcceptEx
+    PhoneDropVideo
+    PhoneEnableBluetoothHandsFree = PassPhoneEnableBluetoothHandsFree
+    PhoneEnd = PassPhoneEnd
+    PhoneEndEx = PassPhoneEndEx
+    PhoneExecutePendingDtmfWait = PassPhoneExecutePendingDtmfWait
+    PhoneExitEmergencyMode
+    PhoneExplicitCallTransfer
+    PhoneFinishRecording
+    PhoneFlash = PassPhoneFlash
+    PhoneFormatPhoneNumber = PassPhoneFormatPhoneNumber
+    PhoneFreeCallInfo = PassPhoneFreeCallInfo
+    PhoneFreeRecordingApplicationList
+    PhoneGetActiveAppByType = PassPhoneGetActiveAppByType
+    PhoneGetActiveSpamFilterApp = PassPhoneGetActiveSpamFilterApp
+    PhoneGetAggregateBranding
+    PhoneGetAllCallsForDeviceId = PassPhoneGetAllCallsForDeviceId
+    PhoneGetAppListByType = PassPhoneGetAppListByType
+    PhoneGetAssistedDialNumber
+    PhoneGetAssistedDialSetting
+    PhoneGetAvailableActions = PassPhoneGetAvailableActions
+    PhoneGetBlockPrivateNumbersSetting = PassPhoneGetBlockPrivateNumbersSetting
+    PhoneGetBlockUnknownNumbersSetting = PassPhoneGetBlockUnknownNumbersSetting
+    PhoneGetBluetoothHandsFreeState = PassPhoneGetBluetoothHandsFreeState
+    PhoneGetBrandingText
+    PhoneGetCallCounts = PassPhoneGetCallCounts
+    PhoneGetCallInfo = PassPhoneGetCallInfo
+    PhoneGetCallsInConference
+    PhoneGetCallState = PassPhoneGetCallState
+    PhoneGetCellularApiComponentInfo
+    PhoneGetContactPictureHandle = PassPhoneGetContactPictureHandle
+    PhoneGetDefaultOutgoingLine = PassPhoneGetDefaultOutgoingLine
+    PhoneGetDeviceRealTimeTextAutomaticEnabled
+    PhoneGetDeviceRealTimeTextEnabled
+    PhoneGetDeviceSupportsVideoCalling
+    PhoneGetElapsedTime = PassPhoneGetElapsedTime
+    PhoneGetLinePublicInfo = PassPhoneGetLinePublicInfo
+    PhoneGetLinePublicSettings = PassPhoneGetLinePublicSettings
+    PhoneGetLines = PassPhoneGetLines
+    PhoneGetLinesEx = PassPhoneGetLinesEx
+    PhoneGetMute = PassPhoneGetMute
+    PhoneGetNetworkAlert
+    PhoneGetPreferredCallUpgradeLine
+    PhoneGetProviderLineInfo = PassPhoneGetProviderLineInfo
+    PhoneGetProviderLineLockInfo = PassPhoneGetProviderLineLockInfo
+    PhoneGetProviderLineServiceInfo = PassPhoneGetProviderLineServiceInfo
+    PhoneGetProviderLineVvmConnectivityState
+    PhoneGetRecordingApplications
+    PhoneGetShouldMuteKeypad
+    PhoneGetSpeaker = PassPhoneGetSpeaker
+    PhoneGetState = PassPhoneGetState
+    PhoneGetVideoCapabilities
+    PhoneGetVideoCapabilitySharingSettings
+    PhoneGetVisualVoicemailAccessor
+    PhoneGetVisualVoicemailBranding
+    PhoneGetVoicemailNumberAndOverrideInfo
+    PhoneGetWiredHeadsetState = PassPhoneGetWiredHeadsetState
+    PhoneHandleAppUninstallByType = PassPhoneHandleAppUninstallByType
+    PhoneInitiateCallUpgrade
+    PhoneInitiateRetrievalOfCIDRestrictionSupport
+    PhoneIsActionAvailable = PassPhoneIsActionAvailable
+    PhoneIsDtmfWaitPending = PassPhoneIsDtmfWaitPending
+    PhoneIsEmergencyNumber
+    PhoneIsImmediateDialString = PassPhoneIsImmediateDialString
+    PhoneIsPhoneNumberInBlockList = PassPhoneIsPhoneNumberInBlockList
+    PhoneIsVideoCallingEnabled
+    PhoneIsVideoCallingSwitchActionable
+    PhoneIsVoiceRoamingRestrictionActive
+    PhoneIsVvmSetupComplete
+    PhoneMapIddPrefixToPlus
+    PhoneMapPlusToDialingPrefix
+    PhoneMarkDataAffinityNotificationSeen
+    PhoneMarkVvmSetupComplete
+    PhoneModifyCallerIdSetting = PassPhoneModifyCallerIdSetting
+    PhoneModifyCallForwarding
+    PhoneModifyVideoCallingSetting
+    PhoneModifyVoicemailAddress
+    PhoneNotificationHelper_CreateInstance = PassPhoneNotificationHelper_CreateInstance
+    PhonePauseRecording
+    PhonePrivate
+    PhoneReinitiateCallerIdLookup
+    PhonePublicDial = PassPhonePublicDial
+    PhoneRefreshCallForwardingState
+    PhoneRefreshEcbmState
+    PhoneRefreshVideoCallingSetting
+    PhoneRejectIncoming = PassPhoneRejectIncoming
+    PhoneRejectIncomingEx = PassPhoneRejectIncomingEx
+    PhoneRejectIncomingForTextReply = PassPhoneRejectIncomingForTextReply
+    PhoneRejectVideo
+    PhoneRemoveListener
+    PhoneSaveVvmPassword
+    PhoneSendDTMF = PassPhoneSendDTMF
+    PhoneSendDTMFStart = PassPhoneSendDTMFStart
+    PhoneSendDTMFStop = PassPhoneSendDTMFStop
+    PhoneSendRealTimeTextData
+    PhoneSetActiveAppByType = PassPhoneSetActiveAppByType
+    PhoneSetActiveSpamFilterApp = PassPhoneSetActiveSpamFilterApp
+    PhoneSetBlockPrivateNumbersSetting = PassPhoneSetBlockPrivateNumbersSetting
+    PhoneSetBlockUnknownNumbersSetting = PassPhoneSetBlockUnknownNumbersSetting
+    PhoneSetBluetoothHfpCallAudioTransfer = PassPhoneSetBluetoothHfpCallAudioTransfer
+    PhoneSetCallerAsActiveAppByType = PassPhoneSetCallerAsActiveAppByType
+    PhoneSetCallOriginInfo = PassPhoneSetCallOriginInfo
+    PhoneSetFilterAppBlockList = PassPhoneSetFilterAppBlockList
+    PhoneSetForegroundLine
+    PhoneSetHold = PassPhoneSetHold
+    PhoneSetHoldEx = PassPhoneSetHoldEx
+    PhoneSetLocalVideo
+    PhoneSetMute = PassPhoneSetMute
+    PhoneSetPreferredCallUpgradeLine
+    PhoneSetRecordingApplication
+    PhoneSetReminderInfo = PassPhoneSetReminderInfo
+    PhoneSetSpeaker = PassPhoneSetSpeaker
+    PhoneSetVideoCapabilitySharingSettings
+    PhoneSetVideoPaused
+    PhoneSpamFilteringEnabled = PassPhoneSpamFilteringEnabled
+    PhoneStartRecording
+    PhoneStartVisualVoicemailSync
+    PhoneSupportsLocalVvmConfig
+    PhoneSwap = PassPhoneSwap
+    PhoneSwapEx = PassPhoneSwapEx
+    PhoneUpgradeToRealTimeTextCall
+    PhoneWaitForAPIReady = PassPhoneWaitForAPIReady
+    RetrieveSystemNotificationCallbackPayload
+    ShouldPlayCallWaitingTone = PassShouldPlayCallWaitingTone

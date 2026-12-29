@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{B1F4C6A2-73D5-4E0B-9A68-2C5E81F7D034}</ProjectGuid>
+    <RootNamespace>CallAudio</RootNamespace>
+    <ComponentDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ComponentDir)include;$(ComponentDir)..\shared\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <ModuleDefinitionFile>$(ComponentDir)..\shared\LineFactoryShim.def</ModuleDefinitionFile>
+      <AdditionalDependencies>onecore.lib;propsys.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\shared\src\WorkQueue.cpp" />
+    <ClCompile Include="src\DeviceRank.cpp" />
+    <ClCompile Include="src\DynamicRouting.cpp" />
+    <ClCompile Include="src\PhoneCallAudio.cpp" />
+    <ClCompile Include="src\PhoneTopology.cpp" />
+    <ClCompile Include="src\TelephonyControl.cpp" />
+    <ClCompile Include="src\TelephonyController.cpp" />
+    <ResourceCompile Include="src\CallAudio.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,3 @@
+LIBRARY api-ms-win-shcore-taskpool-l1-1-0
+EXPORTS
+    SHTaskPoolQueueTask

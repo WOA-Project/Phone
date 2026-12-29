@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7B1D4E92-60C3-4F8A-B5D7-2E94A6C30F18}</ProjectGuid>
+    <RootNamespace>MessageRoute</RootNamespace>
+    <ComponentDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ComponentDir)..\shared\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <ModuleDefinitionFile>$(ComponentDir)src\MessageRoute.def</ModuleDefinitionFile>
+      <AdditionalDependencies>$(IntDir)SmsRouterSvc.lib;onecore.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreLinkEvent>
+      <Command>lib.exe /nologo /machine:arm64 /def:"$(ComponentDir)src\SmsRouterSvc.def" /out:"$(IntDir)SmsRouterSvc.lib"</Command>
+    </PreLinkEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\MessageRoute.cpp" />
+    <ClCompile Include="src\ModemWatch.cpp" />
+    <ClCompile Include="..\shared\src\PhoneInterface.cpp" />
+    <ResourceCompile Include="src\MessageRoute.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

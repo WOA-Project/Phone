@@ -1,0 +1,10 @@
+LIBRARY wwapi
+EXPORTS
+    WwanCloseHandle
+    WwanFreeMemory
+    WwanOpenHandle
+    WwanQueryInterface
+    WwanRegisterNotification
+    WwanSearchProfile
+    WwanSetInterface
+    WwanSetProfile

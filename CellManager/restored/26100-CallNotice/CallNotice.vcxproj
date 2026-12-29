@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{76A6347A-AEAB-429F-BEF2-2BA9E0E9D732}</ProjectGuid>
+    <RootNamespace>CallNotice</RootNamespace>
+    <ComponentDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ComponentDir)..\PhoneOm\include;$(ComponentDir)..\shared\include;$(ComponentDir)..\shared\classes;$(IntDir)rpc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Midl>
+      <TargetEnvironment>ARM64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)rpc\</OutputDirectory>
+      <HeaderFileName>%(Filename)_h.h</HeaderFileName>
+      <ServerStubFile>%(Filename)_s.c</ServerStubFile>
+      <ClientStubFile>%(Filename)_c.c</ClientStubFile>
+      <GenerateTypeLibrary>false</GenerateTypeLibrary>
+      <AdditionalOptions>/use_epv /prefix server Serve /robust %(AdditionalOptions)</AdditionalOptions>
+      <WarningLevel>1</WarningLevel>
+    </Midl>
+    <Link>
+      <ModuleDefinitionFile>$(ComponentDir)src\CallNotice.def</ModuleDefinitionFile>
+      <AdditionalDependencies>onecore.lib;rpcrt4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\CallLine.cpp" />
+    <ClCompile Include="src\CallNotice.cpp" />
+    <ClCompile Include="src\Module.cpp" />
+    <ClCompile Include="..\PhoneOm\src\Memory.cpp" />
+    <ClCompile Include="..\PhoneOm\src\Server.cpp" />
+    <ClCompile Include="..\shared\classes\MethodTable.cpp" />
+    <ClCompile Include="$(IntDir)rpc\PhoneFront_c.c;$(IntDir)rpc\PhoneFrontPublic_c.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <Midl Include="..\shared\rpc\PhoneFront.idl;..\shared\rpc\PhoneFrontPublic.idl" />
+    <ResourceCompile Include="src\CallNotice.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,3 @@
+LIBRARY MobileDiagnostics
+EXPORTS
+    InitHelperDll

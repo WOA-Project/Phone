@@ -1,0 +1,3 @@
+LIBRARY "RMCLIENT.dll"
+EXPORTS
+    RmAvailabilityCheck

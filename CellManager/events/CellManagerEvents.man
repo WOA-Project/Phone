@@ -1,0 +1,1707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Microsoft-WindowsPhone-Net-Cellcore-CellManager, as compiled into NetCellcoreCellManagerProviderResources.dll of build 18908.
+     Symbols are those of the event descriptors in wwansvc.dll; EventNN: event not raised by wwansvc. -->
+<instrumentationManifest xmlns="http://schemas.microsoft.com/win/2004/08/events" xmlns:win="http://manifests.microsoft.com/win/2004/08/windows/events" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <instrumentation>
+    <events>
+      <provider name="Microsoft-WindowsPhone-Net-Cellcore-CellManager" guid="{9a6615a6-902a-4705-804b-57b8813089b8}" symbol="CELLMANAGER_PROVIDER" resourceFileName="%SystemRoot%\System32\NetCellcoreCellManagerProviderResources.dll" messageFileName="%SystemRoot%\System32\NetCellcoreCellManagerProviderResources.dll">
+        <channels>
+          <channel chid="Debug" name="Microsoft-WindowsPhone-Net-Cellcore-CellManager/Debug" type="Debug" symbol="CELLMANAGER_DEBUG" value="16" enabled="false"/>
+        </channels>
+        <keywords>
+          <keyword name="Error" mask="0x1"/>
+          <keyword name="Performance" mask="0x2"/>
+          <keyword name="Trace" mask="0x4"/>
+          <keyword name="StateChange" mask="0x8"/>
+        </keywords>
+        <tasks>
+          <task name="ServiceMain" value="1" symbol="TASK_ServiceMain"/>
+          <task name="CellService" value="2" symbol="TASK_CellService"/>
+          <task name="APMService" value="3" symbol="TASK_APMService"/>
+          <task name="BTPower" value="4" symbol="TASK_BTPower"/>
+          <task name="ModemInitialization" value="5" symbol="TASK_ModemInitialization"/>
+          <task name="SetModemPowerState" value="6" symbol="TASK_SetModemPowerState"/>
+          <task name="ScanForAvailableOperators" value="7" symbol="TASK_ScanForAvailableOperators"/>
+          <task name="SaveRegistrationPreferences" value="8" symbol="TASK_SaveRegistrationPreferences"/>
+          <task name="CellularModemContainer" value="9" symbol="TASK_CellularModemContainer"/>
+          <task name="CellRPCHandler" value="10" symbol="TASK_CellRPCHandler"/>
+          <task name="WnfRepository" value="11" symbol="TASK_WnfRepository"/>
+          <task name="CPolicyEnforcer" value="12" symbol="TASK_CPolicyEnforcer"/>
+          <task name="ProximityPower" value="13" symbol="TASK_ProximityPower"/>
+          <task name="CellCoreUpdate" value="14" symbol="TASK_CellCoreUpdate"/>
+          <task name="CellManagerArd" value="15" symbol="TASK_CellManagerArd"/>
+          <task name="WPRegistrationPolicy" value="16" symbol="TASK_WPRegistrationPolicy"/>
+          <task name="CanContainer" value="17" symbol="TASK_CanContainer"/>
+          <task name="ApnSettingsStore" value="18" symbol="TASK_ApnSettingsStore"/>
+          <task name="CmHelper" value="19" symbol="TASK_CmHelper"/>
+          <task name="CPhoneHelper" value="20" symbol="TASK_CPhoneHelper"/>
+          <task name="SettingMigrate" value="21" symbol="TASK_SettingMigrate"/>
+          <task name="CRoamingFilter" value="22" symbol="TASK_CRoamingFilter"/>
+          <task name="ApnUpdate" value="23" symbol="TASK_ApnUpdate"/>
+        </tasks>
+        <maps>
+          <valueMap name="APMPowerState">
+            <map value="0x0" message="$(string.Map.APMPowerState.0)"/>
+            <map value="0x1" message="$(string.Map.APMPowerState.1)"/>
+            <map value="0x2" message="$(string.Map.APMPowerState.2)"/>
+            <map value="0x3" message="$(string.Map.APMPowerState.3)"/>
+          </valueMap>
+          <valueMap name="APMState">
+            <map value="0x0" message="$(string.Map.APMState.0)"/>
+            <map value="0x1" message="$(string.Map.APMState.1)"/>
+            <map value="0x2" message="$(string.Map.APMState.2)"/>
+            <map value="0x3" message="$(string.Map.APMState.3)"/>
+          </valueMap>
+          <valueMap name="APMStateDevices">
+            <map value="0x0" message="$(string.Map.APMStateDevices.0)"/>
+            <map value="0x1" message="$(string.Map.APMStateDevices.1)"/>
+            <map value="0x2" message="$(string.Map.APMStateDevices.2)"/>
+            <map value="0x3" message="$(string.Map.APMStateDevices.3)"/>
+            <map value="0x4" message="$(string.Map.APMStateDevices.4)"/>
+            <map value="0x5" message="$(string.Map.APMStateDevices.5)"/>
+          </valueMap>
+          <valueMap name="ARDType">
+            <map value="0x0" message="$(string.Map.ARDType.0)"/>
+            <map value="0x1" message="$(string.Map.ARDType.1)"/>
+            <map value="0x2" message="$(string.Map.ARDType.2)"/>
+            <map value="0x3" message="$(string.Map.ARDType.3)"/>
+            <map value="0x4" message="$(string.Map.ARDType.4)"/>
+            <map value="0x5" message="$(string.Map.ARDType.5)"/>
+            <map value="0x6" message="$(string.Map.ARDType.6)"/>
+            <map value="0x7" message="$(string.Map.ARDType.7)"/>
+            <map value="0x8" message="$(string.Map.ARDType.8)"/>
+            <map value="0x9" message="$(string.Map.ARDType.9)"/>
+            <map value="0xa" message="$(string.Map.ARDType.a)"/>
+            <map value="0xb" message="$(string.Map.ARDType.b)"/>
+            <map value="0xc" message="$(string.Map.ARDType.c)"/>
+            <map value="0xd" message="$(string.Map.ARDType.d)"/>
+            <map value="0xe" message="$(string.Map.ARDType.e)"/>
+            <map value="0xf" message="$(string.Map.ARDType.f)"/>
+            <map value="0x10" message="$(string.Map.ARDType.10)"/>
+            <map value="0x11" message="$(string.Map.ARDType.11)"/>
+          </valueMap>
+          <valueMap name="CanState">
+            <map value="0x1" message="$(string.Map.CanState.1)"/>
+            <map value="0x2" message="$(string.Map.CanState.2)"/>
+            <map value="0x3" message="$(string.Map.CanState.3)"/>
+            <map value="0x4" message="$(string.Map.CanState.4)"/>
+            <map value="0x5" message="$(string.Map.CanState.5)"/>
+            <map value="0x6" message="$(string.Map.CanState.6)"/>
+          </valueMap>
+          <valueMap name="CellularDataRoamingSetting">
+            <map value="0x0" message="$(string.Map.CellularDataRoamingSetting.0)"/>
+            <map value="0x1" message="$(string.Map.CellularDataRoamingSetting.1)"/>
+            <map value="0x2" message="$(string.Map.CellularDataRoamingSetting.2)"/>
+          </valueMap>
+          <valueMap name="CellularVoiceLinePreference">
+            <map value="0x1" message="$(string.Map.CellularVoiceLinePreference.1)"/>
+            <map value="0x2" message="$(string.Map.CellularVoiceLinePreference.2)"/>
+            <map value="0x3" message="$(string.Map.CellularVoiceLinePreference.3)"/>
+          </valueMap>
+          <valueMap name="CmResult">
+            <map value="0x0" message="$(string.Map.CmResult.0)"/>
+            <map value="0x32c8" message="$(string.Map.CmResult.32c8)"/>
+            <map value="0x32c9" message="$(string.Map.CmResult.32c9)"/>
+            <map value="0x32ca" message="$(string.Map.CmResult.32ca)"/>
+            <map value="0x32cb" message="$(string.Map.CmResult.32cb)"/>
+            <map value="0x32cc" message="$(string.Map.CmResult.32cc)"/>
+            <map value="0x32cd" message="$(string.Map.CmResult.32cd)"/>
+            <map value="0x32ce" message="$(string.Map.CmResult.32ce)"/>
+            <map value="0x32cf" message="$(string.Map.CmResult.32cf)"/>
+            <map value="0x32d0" message="$(string.Map.CmResult.32d0)"/>
+            <map value="0x32d1" message="$(string.Map.CmResult.32d1)"/>
+            <map value="0x32d2" message="$(string.Map.CmResult.32d2)"/>
+            <map value="0x32d3" message="$(string.Map.CmResult.32d3)"/>
+            <map value="0x32d4" message="$(string.Map.CmResult.32d4)"/>
+            <map value="0x32d5" message="$(string.Map.CmResult.32d5)"/>
+            <map value="0x32d6" message="$(string.Map.CmResult.32d6)"/>
+            <map value="0x32d7" message="$(string.Map.CmResult.32d7)"/>
+            <map value="0x32d8" message="$(string.Map.CmResult.32d8)"/>
+            <map value="0x32d9" message="$(string.Map.CmResult.32d9)"/>
+            <map value="0x32da" message="$(string.Map.CmResult.32da)"/>
+            <map value="0x32db" message="$(string.Map.CmResult.32db)"/>
+            <map value="0x32dc" message="$(string.Map.CmResult.32dc)"/>
+            <map value="0x32dd" message="$(string.Map.CmResult.32dd)"/>
+            <map value="0x32de" message="$(string.Map.CmResult.32de)"/>
+            <map value="0x32df" message="$(string.Map.CmResult.32df)"/>
+            <map value="0x32e0" message="$(string.Map.CmResult.32e0)"/>
+            <map value="0x32e1" message="$(string.Map.CmResult.32e1)"/>
+            <map value="0x32e2" message="$(string.Map.CmResult.32e2)"/>
+            <map value="0x32e3" message="$(string.Map.CmResult.32e3)"/>
+            <map value="0x32e4" message="$(string.Map.CmResult.32e4)"/>
+            <map value="0x32e5" message="$(string.Map.CmResult.32e5)"/>
+            <map value="0x32e6" message="$(string.Map.CmResult.32e6)"/>
+            <map value="0x32e7" message="$(string.Map.CmResult.32e7)"/>
+            <map value="0x32e8" message="$(string.Map.CmResult.32e8)"/>
+            <map value="0x32e9" message="$(string.Map.CmResult.32e9)"/>
+            <map value="0x32ea" message="$(string.Map.CmResult.32ea)"/>
+            <map value="0x32eb" message="$(string.Map.CmResult.32eb)"/>
+            <map value="0x32ec" message="$(string.Map.CmResult.32ec)"/>
+          </valueMap>
+          <valueMap name="CmSelectionType">
+            <map value="0x0" message="$(string.Map.CmSelectionType.0)"/>
+            <map value="0x1" message="$(string.Map.CmSelectionType.1)"/>
+            <map value="0x2" message="$(string.Map.CmSelectionType.2)"/>
+            <map value="0x3" message="$(string.Map.CmSelectionType.3)"/>
+            <map value="0x4" message="$(string.Map.CmSelectionType.4)"/>
+            <map value="0x5" message="$(string.Map.CmSelectionType.5)"/>
+            <map value="0x6" message="$(string.Map.CmSelectionType.6)"/>
+            <map value="0x7" message="$(string.Map.CmSelectionType.7)"/>
+          </valueMap>
+          <valueMap name="ModemPowerState">
+            <map value="0x1" message="$(string.Map.ModemPowerState.1)"/>
+            <map value="0x2" message="$(string.Map.ModemPowerState.2)"/>
+            <map value="0x3" message="$(string.Map.ModemPowerState.3)"/>
+            <map value="0x4" message="$(string.Map.ModemPowerState.4)"/>
+            <map value="0x5" message="$(string.Map.ModemPowerState.5)"/>
+          </valueMap>
+          <valueMap name="PowerStateChangeReason">
+            <map value="0x0" message="$(string.Map.PowerStateChangeReason.0)"/>
+            <map value="0x1" message="$(string.Map.PowerStateChangeReason.1)"/>
+            <map value="0x2" message="$(string.Map.PowerStateChangeReason.2)"/>
+          </valueMap>
+          <valueMap name="RILCDMAAvoidReqType">
+            <map value="0x1" message="$(string.Map.RILCDMAAvoidReqType.1)"/>
+            <map value="0x2" message="$(string.Map.RILCDMAAvoidReqType.2)"/>
+          </valueMap>
+          <valueMap name="RILPsMediaPreference">
+            <map value="0x0" message="$(string.Map.RILPsMediaPreference.0)"/>
+            <map value="0x1" message="$(string.Map.RILPsMediaPreference.1)"/>
+            <map value="0x2" message="$(string.Map.RILPsMediaPreference.2)"/>
+            <map value="0x3" message="$(string.Map.RILPsMediaPreference.3)"/>
+            <map value="0x4" message="$(string.Map.RILPsMediaPreference.4)"/>
+          </valueMap>
+          <valueMap name="RILRegStat">
+            <map value="0x0" message="$(string.Map.RILRegStat.0)"/>
+            <map value="0x1" message="$(string.Map.RILRegStat.1)"/>
+            <map value="0x2" message="$(string.Map.RILRegStat.2)"/>
+            <map value="0x3" message="$(string.Map.RILRegStat.3)"/>
+            <map value="0x4" message="$(string.Map.RILRegStat.4)"/>
+            <map value="0x5" message="$(string.Map.RILRegStat.5)"/>
+            <map value="0x6" message="$(string.Map.RILRegStat.6)"/>
+          </valueMap>
+          <valueMap name="RILSetSystemSelectionPrefsFlag">
+            <map value="0x1" message="$(string.Map.RILSetSystemSelectionPrefsFlag.1)"/>
+            <map value="0x2" message="$(string.Map.RILSetSystemSelectionPrefsFlag.2)"/>
+          </valueMap>
+          <valueMap name="RILSystemType">
+            <map value="0x0" message="$(string.Map.RILSystemType.0)"/>
+            <map value="0x1" message="$(string.Map.RILSystemType.1)"/>
+            <map value="0x2" message="$(string.Map.RILSystemType.2)"/>
+            <map value="0x3" message="$(string.Map.RILSystemType.3)"/>
+            <map value="0x4" message="$(string.Map.RILSystemType.4)"/>
+            <map value="0x8" message="$(string.Map.RILSystemType.8)"/>
+            <map value="0xc" message="$(string.Map.RILSystemType.c)"/>
+            <map value="0x10" message="$(string.Map.RILSystemType.10)"/>
+            <map value="0x20" message="$(string.Map.RILSystemType.20)"/>
+            <map value="0x24" message="$(string.Map.RILSystemType.24)"/>
+            <map value="0x2c" message="$(string.Map.RILSystemType.2c)"/>
+            <map value="0x3c" message="$(string.Map.RILSystemType.3c)"/>
+            <map value="0x3f" message="$(string.Map.RILSystemType.3f)"/>
+          </valueMap>
+          <valueMap name="RILUICCAppType">
+            <map value="0x1" message="$(string.Map.RILUICCAppType.1)"/>
+            <map value="0x2" message="$(string.Map.RILUICCAppType.2)"/>
+            <map value="0x3" message="$(string.Map.RILUICCAppType.3)"/>
+            <map value="0x4" message="$(string.Map.RILUICCAppType.4)"/>
+            <map value="0x5" message="$(string.Map.RILUICCAppType.5)"/>
+            <map value="0x6" message="$(string.Map.RILUICCAppType.6)"/>
+            <map value="0x7" message="$(string.Map.RILUICCAppType.7)"/>
+          </valueMap>
+          <valueMap name="RILUICCSlotState">
+            <map value="0x1" message="$(string.Map.RILUICCSlotState.1)"/>
+            <map value="0x2" message="$(string.Map.RILUICCSlotState.2)"/>
+            <map value="0x3" message="$(string.Map.RILUICCSlotState.3)"/>
+            <map value="0x4" message="$(string.Map.RILUICCSlotState.4)"/>
+            <map value="0x5" message="$(string.Map.RILUICCSlotState.5)"/>
+            <map value="0x6" message="$(string.Map.RILUICCSlotState.6)"/>
+          </valueMap>
+          <valueMap name="RilRadioConfigurationType">
+            <map value="0x1" message="$(string.Map.RilRadioConfigurationType.1)"/>
+            <map value="0x2" message="$(string.Map.RilRadioConfigurationType.2)"/>
+            <map value="0x3" message="$(string.Map.RilRadioConfigurationType.3)"/>
+            <map value="0x4" message="$(string.Map.RilRadioConfigurationType.4)"/>
+            <map value="0x5" message="$(string.Map.RilRadioConfigurationType.5)"/>
+            <map value="0x6" message="$(string.Map.RilRadioConfigurationType.6)"/>
+            <map value="0x7" message="$(string.Map.RilRadioConfigurationType.7)"/>
+            <map value="0x8" message="$(string.Map.RilRadioConfigurationType.8)"/>
+            <map value="0x9" message="$(string.Map.RilRadioConfigurationType.9)"/>
+          </valueMap>
+          <valueMap name="SimPersoLockType">
+            <map value="0x0" message="$(string.Map.SimPersoLockType.0)"/>
+            <map value="0x1" message="$(string.Map.SimPersoLockType.1)"/>
+            <map value="0x2" message="$(string.Map.SimPersoLockType.2)"/>
+          </valueMap>
+          <valueMap name="SlotAffinityForInternetData">
+            <map value="0x0" message="$(string.Map.SlotAffinityForInternetData.0)"/>
+            <map value="0x1" message="$(string.Map.SlotAffinityForInternetData.1)"/>
+            <map value="0x2" message="$(string.Map.SlotAffinityForInternetData.2)"/>
+          </valueMap>
+        </maps>
+        <templates>
+          <template tid="T0">
+            <data name="wszString1" inType="win:UnicodeString"/>
+            <data name="wszString2" inType="win:UnicodeString"/>
+          </template>
+          <template tid="T1">
+            <data name="hexCode1" inType="win:UInt32" outType="win:HexInt32"/>
+          </template>
+          <template tid="T2">
+            <data name="dwCode1" inType="win:UInt32"/>
+          </template>
+          <template tid="T3">
+            <data name="AnsiStringName1" inType="win:AnsiString"/>
+            <data name="HResultName" inType="win:Int32" outType="win:HResult"/>
+          </template>
+          <template tid="T4">
+            <data name="HResultName" inType="win:Int32" outType="win:HResult"/>
+          </template>
+          <template tid="T5">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="guidCode1" inType="win:GUID"/>
+          </template>
+          <template tid="T6">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="wszString" inType="win:UnicodeString"/>
+            <data name="bCode1" inType="win:Boolean"/>
+          </template>
+          <template tid="T7">
+            <data name="dwCode1" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="dwCode2" inType="win:UInt32" outType="win:HexInt32"/>
+          </template>
+          <template tid="T8">
+            <data name="DwordName" inType="win:UInt32"/>
+            <data name="HResultName" inType="win:Int32" outType="win:HResult"/>
+            <data name="IccIdLength" inType="win:UInt32"/>
+            <data name="IccId" inType="win:UInt8" count="IccIdLength" outType="win:HexInt8"/>
+          </template>
+          <template tid="T9">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+          </template>
+          <template tid="T10">
+            <data name="AnsiStringName" inType="win:AnsiString"/>
+            <data name="DwordName" inType="win:UInt32"/>
+          </template>
+          <template tid="T11">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="dwCode3" inType="win:UInt32"/>
+          </template>
+          <template tid="T12">
+            <data name="Dword1Name" inType="win:UInt32"/>
+            <data name="HResultName" inType="win:Int32" outType="win:HResult"/>
+            <data name="IccIdLength" inType="win:UInt32"/>
+            <data name="IccId" inType="win:UInt8" count="IccIdLength" outType="win:HexInt8"/>
+            <data name="Dword2Name" inType="win:UInt32"/>
+          </template>
+          <template tid="T13">
+            <data name="IccIdLength" inType="win:UInt32"/>
+            <data name="IccId" inType="win:UInt8" count="IccIdLength" outType="win:HexInt8"/>
+          </template>
+          <template tid="T14">
+            <data name="bCode1" inType="win:Boolean"/>
+          </template>
+          <template tid="T15">
+            <data name="apmState" inType="win:UInt32" map="APMState"/>
+          </template>
+          <template tid="T16">
+            <data name="apmState1" inType="win:UInt32" map="APMState"/>
+            <data name="apmState2" inType="win:UInt32" map="APMState"/>
+          </template>
+          <template tid="T17">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32" outType="win:HexInt32"/>
+          </template>
+          <template tid="T18">
+            <data name="apmStateDevices" inType="win:UInt32" map="APMStateDevices"/>
+            <data name="apmPowerState" inType="win:UInt32" map="APMPowerState"/>
+          </template>
+          <template tid="T19">
+            <data name="apmPowerState" inType="win:UInt32" map="APMPowerState"/>
+          </template>
+          <template tid="T20">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="wszString" inType="win:UnicodeString"/>
+          </template>
+          <template tid="T21">
+            <data name="apmStateDevices" inType="win:UInt32" map="APMStateDevices"/>
+            <data name="bCode1" inType="win:Boolean"/>
+          </template>
+          <template tid="T22">
+            <data name="apmState" inType="win:UInt32" map="APMState"/>
+            <data name="hexCode" inType="win:UInt32" outType="win:HexInt32"/>
+          </template>
+          <template tid="T23">
+            <data name="hexCode1" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="hexCode2" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="hexCode3" inType="win:UInt32" outType="win:HexInt32"/>
+          </template>
+          <template tid="T24">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="rilUICCSlotState" inType="win:UInt32" map="RILUICCSlotState"/>
+          </template>
+          <template tid="T25">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="hexCode3" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="hexCode4" inType="win:UInt32" outType="win:HexInt32"/>
+          </template>
+          <template tid="T26">
+            <data name="tDword" inType="win:UInt32"/>
+            <data name="modemPowerState" inType="win:UInt32" map="ModemPowerState"/>
+          </template>
+          <template tid="T27">
+            <data name="rilRegStat" inType="win:UInt32" map="RILRegStat"/>
+            <data name="rilSystemType" inType="win:UInt32" map="RILSystemType"/>
+            <data name="szString" inType="win:UnicodeString"/>
+          </template>
+          <template tid="T28">
+            <data name="DwordName1" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="DwordName2" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="cbBytes3" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="Bytes4" inType="win:UInt8" count="cbBytes3"/>
+          </template>
+          <template tid="T29">
+            <data name="dwCode1" inType="win:UInt32" map="RilRadioConfigurationType"/>
+          </template>
+          <template tid="T30">
+            <data name="dwordName" inType="win:UInt32"/>
+            <data name="booleanName" inType="win:Boolean"/>
+          </template>
+          <template tid="T31">
+            <data name="szString" inType="win:UnicodeString"/>
+          </template>
+          <template tid="T32">
+            <data name="dwSlotIndex" inType="win:UInt32"/>
+            <data name="ATRLength" inType="win:UInt32"/>
+            <data name="ATR" inType="win:UInt8" count="ATRLength" outType="win:HexInt8"/>
+          </template>
+          <template tid="T33">
+            <data name="guidCode1" inType="win:GUID"/>
+            <data name="modemPowerState" inType="win:UInt32" map="ModemPowerState"/>
+            <data name="powerStateChangeReason" inType="win:UInt32" map="PowerStateChangeReason"/>
+          </template>
+          <template tid="T34">
+            <data name="guidCode1" inType="win:GUID"/>
+            <data name="guidCode2" inType="win:GUID"/>
+            <data name="rilSystemType" inType="win:UInt32" map="RILSystemType"/>
+          </template>
+          <template tid="T35">
+            <data name="guidCode1" inType="win:GUID"/>
+            <data name="guidCode2" inType="win:GUID"/>
+            <data name="dwCode1" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="dwCode3" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="rilSetSystemSelectionPrefsFlag" inType="win:UInt32" map="RILSetSystemSelectionPrefsFlag"/>
+          </template>
+          <template tid="T36">
+            <data name="CellularDataRoamingSettingName" inType="win:UInt32" map="CellularDataRoamingSetting"/>
+          </template>
+          <template tid="T37">
+            <data name="powerState" inType="win:Boolean"/>
+            <data name="PowerStateChangeReason" inType="win:UInt32" map="PowerStateChangeReason"/>
+          </template>
+          <template tid="T38">
+            <data name="guidCode1" inType="win:GUID"/>
+            <data name="guidCode2" inType="win:GUID"/>
+            <data name="rilCDMAAvoidReqType" inType="win:UInt32" map="RILCDMAAvoidReqType"/>
+          </template>
+          <template tid="T39">
+            <data name="Result" inType="win:UInt32" outType="win:NTSTATUS"/>
+            <data name="wnfName1" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="wnfName2" inType="win:UInt32" outType="win:HexInt32"/>
+          </template>
+          <template tid="T40">
+            <data name="dwCode1" inType="win:UInt32" map="SimPersoLockType"/>
+          </template>
+          <template tid="T41">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="dwCode3" inType="win:UInt32"/>
+            <data name="dwCode4" inType="win:UInt32"/>
+          </template>
+          <template tid="T42">
+            <data name="dwCode1" inType="win:UInt32" map="RILUICCAppType"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="dwCode3" inType="win:UInt32"/>
+          </template>
+          <template tid="T43">
+            <data name="AnsiStringName1" inType="win:AnsiString"/>
+            <data name="AnsiStringName2" inType="win:AnsiString"/>
+          </template>
+          <template tid="T44">
+            <data name="wszString1" inType="win:UnicodeString"/>
+            <data name="wszString2" inType="win:UnicodeString"/>
+            <data name="dwCode2" inType="win:UInt32" outType="win:HexInt32"/>
+          </template>
+          <template tid="T45">
+            <data name="wszString1" inType="win:UnicodeString"/>
+            <data name="wszString2" inType="win:UnicodeString"/>
+            <data name="dwCode2" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="Result" inType="win:UInt32" outType="win:Win32Error"/>
+          </template>
+          <template tid="T46">
+            <data name="wszString1" inType="win:UnicodeString"/>
+            <data name="wszString2" inType="win:UnicodeString"/>
+            <data name="dwCode1" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="dwCode2" inType="win:UInt32" outType="win:Win32Error"/>
+          </template>
+          <template tid="T47">
+            <data name="wszString1" inType="win:UnicodeString"/>
+            <data name="dwCode2" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="Result" inType="win:UInt32" outType="win:Win32Error"/>
+          </template>
+          <template tid="T48">
+            <data name="wszString1" inType="win:UnicodeString"/>
+            <data name="wszString2" inType="win:UnicodeString"/>
+            <data name="wszString3" inType="win:UnicodeString"/>
+          </template>
+          <template tid="T49">
+            <data name="wszString1" inType="win:UnicodeString"/>
+          </template>
+          <template tid="T50">
+            <data name="wszString1" inType="win:UnicodeString"/>
+            <data name="wszString2" inType="win:UnicodeString"/>
+            <data name="wszString3" inType="win:UnicodeString"/>
+            <data name="dwCode1" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="Result" inType="win:UInt32" outType="win:Win32Error"/>
+          </template>
+          <template tid="T51">
+            <data name="dwCode1" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="dwCode2" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="Result" inType="win:UInt32" outType="win:NTSTATUS"/>
+          </template>
+          <template tid="T52">
+            <data name="rilSystemTypeName" inType="win:UInt32" map="RILSystemType"/>
+            <data name="ardTypeName" inType="win:UInt32" map="ARDType"/>
+          </template>
+          <template tid="T53">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="ardTypeName" inType="win:UInt32" map="ARDType"/>
+          </template>
+          <template tid="T54">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:Pointer" outType="win:HexInt64"/>
+            <data name="dwCode3" inType="win:Pointer" outType="win:HexInt64"/>
+          </template>
+          <template tid="T55">
+            <data name="dwCode1" inType="win:Pointer" outType="win:HexInt64"/>
+            <data name="dwCode2" inType="win:Boolean"/>
+          </template>
+          <template tid="T56">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="bCode1" inType="win:Boolean"/>
+          </template>
+          <template tid="T57">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="bCode1" inType="win:Boolean"/>
+            <data name="bCode2" inType="win:Boolean"/>
+            <data name="bCode3" inType="win:Boolean"/>
+            <data name="bCode4" inType="win:Boolean"/>
+            <data name="bCode5" inType="win:Boolean"/>
+          </template>
+          <template tid="T58">
+            <data name="SlotAffinity" inType="win:UInt32" map="SlotAffinityForInternetData"/>
+            <data name="DwordName" inType="win:UInt32"/>
+            <data name="bCode" inType="win:Boolean"/>
+          </template>
+          <template tid="T59">
+            <data name="bCode1" inType="win:Boolean"/>
+            <data name="bCode2" inType="win:Boolean"/>
+            <data name="bCode3" inType="win:Boolean"/>
+            <data name="bCode4" inType="win:Boolean"/>
+            <data name="bCode5" inType="win:Boolean"/>
+          </template>
+          <template tid="T60">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="dwCode3" inType="win:UInt32" map="CanState"/>
+          </template>
+          <template tid="T61">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="dwCode3" inType="win:UInt32" map="CanState"/>
+            <data name="dwCode4" inType="win:UInt32" map="CanState"/>
+          </template>
+          <template tid="T62">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="dwCode3" inType="win:UInt32" map="CanState"/>
+            <data name="dwCode4" inType="win:Int32" outType="win:HResult"/>
+          </template>
+          <template tid="T63">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32"/>
+            <data name="dwCode3" inType="win:UInt32"/>
+            <data name="dwCode4" inType="win:UInt32"/>
+            <data name="CellularDataRoamingSettingName" inType="win:UInt32" map="CellularDataRoamingSetting"/>
+          </template>
+          <template tid="T64">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="dwCode2" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="wszString1" inType="win:UnicodeString"/>
+            <data name="wszString2" inType="win:UnicodeString"/>
+          </template>
+          <template tid="T65">
+            <data name="executorIndex" inType="win:UInt32"/>
+            <data name="rilRegStat" inType="win:UInt32" map="RILRegStat"/>
+            <data name="rilSystemType" inType="win:UInt32" map="RILSystemType"/>
+            <data name="szString" inType="win:UnicodeString"/>
+          </template>
+          <template tid="T66">
+            <data name="DwordName" inType="win:UInt32"/>
+            <data name="ActualIccIdLength" inType="win:UInt32"/>
+            <data name="ActualIccId" inType="win:UInt8" count="ActualIccIdLength" outType="win:HexInt8"/>
+            <data name="ExpectedIccIdLength" inType="win:UInt32"/>
+            <data name="ExpectedIccId" inType="win:UInt8" count="ExpectedIccIdLength" outType="win:HexInt8"/>
+          </template>
+          <template tid="T67">
+            <data name="DwordName" inType="win:UInt32"/>
+            <data name="hexCode1" inType="win:UInt32" outType="win:HexInt32"/>
+            <data name="dwCode2" inType="win:UInt32" map="RILPsMediaPreference"/>
+          </template>
+          <template tid="T68">
+            <data name="HResultName" inType="win:Int32" outType="win:HResult"/>
+            <data name="DwordName" inType="win:UInt32"/>
+          </template>
+          <template tid="T69">
+            <data name="AnsiStringName" inType="win:AnsiString"/>
+            <data name="HResultName" inType="win:Int32" outType="win:HResult"/>
+            <data name="IccIdLength" inType="win:UInt32"/>
+            <data name="IccId" inType="win:UInt8" count="IccIdLength" outType="win:HexInt8"/>
+          </template>
+          <template tid="T70">
+            <data name="AnsiStringName" inType="win:AnsiString"/>
+            <data name="IccIdLength" inType="win:UInt32"/>
+            <data name="IccId" inType="win:UInt8" count="IccIdLength" outType="win:HexInt8"/>
+          </template>
+          <template tid="T71">
+            <data name="AnsiStringName" inType="win:AnsiString"/>
+            <data name="IccIdLength" inType="win:UInt32"/>
+            <data name="IccId" inType="win:UInt8" count="IccIdLength" outType="win:HexInt8"/>
+            <data name="CmResultName" inType="win:UInt32" map="CmResult"/>
+            <data name="DwordName" inType="win:UInt32"/>
+          </template>
+          <template tid="T72">
+            <data name="AnsiStringName" inType="win:AnsiString"/>
+            <data name="ActualIccIdLength" inType="win:UInt32"/>
+            <data name="ActualIccId" inType="win:UInt8" count="ActualIccIdLength" outType="win:HexInt8"/>
+            <data name="ExpectedIccIdLength" inType="win:UInt32"/>
+            <data name="ExpectedIccId" inType="win:UInt8" count="ExpectedIccIdLength" outType="win:HexInt8"/>
+          </template>
+          <template tid="T73">
+            <data name="AnsiStringName" inType="win:AnsiString"/>
+            <data name="IccIdLength" inType="win:UInt32"/>
+            <data name="IccId" inType="win:UInt8" count="IccIdLength" outType="win:HexInt8"/>
+            <data name="HResultName" inType="win:Int32" outType="win:HResult"/>
+            <data name="DwordName" inType="win:UInt32"/>
+          </template>
+          <template tid="T74">
+            <data name="AnsiStringName" inType="win:AnsiString"/>
+            <data name="CmResultName" inType="win:UInt32" map="CmResult"/>
+            <data name="DwordName" inType="win:UInt32"/>
+          </template>
+          <template tid="T75">
+            <data name="AnsiStringName" inType="win:AnsiString"/>
+            <data name="HResultName" inType="win:Int32" outType="win:HResult"/>
+            <data name="DwordName" inType="win:UInt32"/>
+          </template>
+          <template tid="T76">
+            <data name="dwordName" inType="win:UInt32"/>
+            <data name="cmSelectionTypeName" inType="win:UInt32" map="CmSelectionType"/>
+          </template>
+          <template tid="T77">
+            <data name="dwCode" inType="win:UInt32"/>
+            <data name="CmResultName" inType="win:UInt32" map="CmResult"/>
+          </template>
+          <template tid="T78">
+            <data name="CmApiName" inType="win:AnsiString"/>
+            <data name="connectionName" inType="win:UnicodeString"/>
+            <data name="IccIdLength" inType="win:UInt32"/>
+            <data name="IccId" inType="win:UInt8" count="IccIdLength" outType="win:HexInt8"/>
+            <data name="CmResultName" inType="win:UInt32" map="CmResult"/>
+            <data name="DwordName" inType="win:UInt32"/>
+          </template>
+          <template tid="T79">
+            <data name="AnsiStringName" inType="win:AnsiString"/>
+            <data name="connectionName" inType="win:UnicodeString"/>
+            <data name="CmResultName" inType="win:UInt32" map="CmResult"/>
+            <data name="DwordName" inType="win:UInt32"/>
+          </template>
+          <template tid="T80">
+            <data name="AnsiStringName" inType="win:AnsiString"/>
+            <data name="connectionName" inType="win:UnicodeString"/>
+            <data name="DwordName1" inType="win:UInt32"/>
+            <data name="DwordName2" inType="win:UInt32"/>
+          </template>
+          <template tid="T81">
+            <data name="StringName1" inType="win:UnicodeString"/>
+            <data name="DwordName1" inType="win:UInt32"/>
+          </template>
+          <template tid="T82">
+            <data name="modemPowerState" inType="win:UInt32" map="ModemPowerState"/>
+            <data name="HResultName" inType="win:Int32" outType="win:HResult"/>
+          </template>
+          <template tid="T83">
+            <data name="DwordName" inType="win:UInt32"/>
+            <data name="CellularDataRoamingSettingName" inType="win:UInt32" map="CellularDataRoamingSetting"/>
+          </template>
+          <template tid="T84">
+            <data name="dwCode1" inType="win:UInt32"/>
+            <data name="rilSystemType" inType="win:UInt32" map="RILSystemType"/>
+          </template>
+          <template tid="T85">
+            <data name="bCode1" inType="win:Boolean"/>
+            <data name="bCode2" inType="win:Boolean"/>
+            <data name="bCode3" inType="win:Boolean"/>
+          </template>
+          <template tid="T86">
+            <data name="HResultName" inType="win:Int32" outType="win:HResult"/>
+            <data name="DwordName" inType="win:UInt32"/>
+            <data name="CellularDataRoamingSettingName" inType="win:UInt32" map="CellularDataRoamingSetting"/>
+          </template>
+        </templates>
+        <events>
+          <event value="1" version="0" symbol="Event1" level="win:Critical" channel="Debug" template="T0" keywords="Error" message="$(string.Event.1)"/>
+          <event value="101" version="0" symbol="Event101" level="win:Critical" channel="Debug" task="ServiceMain" template="T1" keywords="Error" message="$(string.Event.101)"/>
+          <event value="102" version="0" symbol="ServiceMain_InvalidArg" level="win:Critical" channel="Debug" task="ServiceMain" keywords="Error" message="$(string.Event.102)"/>
+          <event value="103" version="0" symbol="ServiceMain_RegisterServiceCtrlHandlerEx_Failed" level="win:Critical" channel="Debug" task="ServiceMain" keywords="Error" message="$(string.Event.103)"/>
+          <event value="104" version="0" symbol="Event104" level="win:Critical" channel="Debug" task="ServiceMain" keywords="Error" message="$(string.Event.104)"/>
+          <event value="105" version="0" symbol="ServiceMain_CellularShutdown_Timedout" level="win:Critical" channel="Debug" task="ServiceMain" template="T2" keywords="Error" message="$(string.Event.105)"/>
+          <event value="106" version="0" symbol="ServiceMain_WaitForSingleObject_Failed" level="win:Critical" channel="Debug" task="ServiceMain" keywords="Error" message="$(string.Event.106)"/>
+          <event value="107" version="0" symbol="ServiceMain_CreateEvent_Failed2" level="win:Critical" channel="Debug" task="ServiceMain" template="T3" keywords="Error" message="$(string.Event.107)"/>
+          <event value="108" version="0" symbol="ServiceMain_UnregisterWaitEx_Failed" level="win:Critical" channel="Debug" task="ServiceMain" template="T4" keywords="Error" message="$(string.Event.108)"/>
+          <event value="109" version="0" symbol="ServiceMain_ServiceStarting" level="win:Informational" channel="Debug" task="ServiceMain" keywords="Trace" message="$(string.Event.109)"/>
+          <event value="110" version="0" symbol="ServiceMain_ServiceStopping" level="win:Informational" channel="Debug" task="ServiceMain" keywords="Trace" message="$(string.Event.110)"/>
+          <event value="111" version="0" symbol="ServiceMain_ServiceStopped" level="win:Informational" channel="Debug" task="ServiceMain" keywords="Trace" message="$(string.Event.111)"/>
+          <event value="112" version="0" symbol="ServiceMain_TraceLoggingRegister_Failed" level="win:Critical" channel="Debug" task="ServiceMain" template="T2" keywords="Error" message="$(string.Event.112)"/>
+          <event value="113" version="0" symbol="Event113" level="win:Informational" channel="Debug" task="ServiceMain" keywords="Trace" message="$(string.Event.113)"/>
+          <event value="200" version="0" symbol="Event200" level="win:Critical" channel="Debug" task="CellService" keywords="Error" message="$(string.Event.200)"/>
+          <event value="201" version="0" symbol="CellService_ICellularCoCreateInstance_Failed" level="win:Critical" channel="Debug" task="CellService" template="T1" keywords="Error" message="$(string.Event.201)"/>
+          <event value="202" version="0" symbol="CellService_RegisterForModemExistenceChanges_Failed" level="win:Critical" channel="Debug" task="CellService" template="T1" keywords="Error" message="$(string.Event.202)"/>
+          <event value="203" version="0" symbol="CellService_CannotFindModem" level="win:Error" channel="Debug" task="CellService" template="T5" keywords="Error" message="$(string.Event.203)"/>
+          <event value="204" version="0" symbol="CellService_ListeningForModems" level="win:Verbose" channel="Debug" task="CellService" keywords="Trace" message="$(string.Event.204)"/>
+          <event value="205" version="0" symbol="CellService_InstanceDestroyed" level="win:Verbose" channel="Debug" task="CellService" keywords="Trace" message="$(string.Event.205)"/>
+          <event value="206" version="0" symbol="CellService_ModemAdded" level="win:Informational" channel="Debug" task="CellService" template="T5" keywords="Trace" message="$(string.Event.206)"/>
+          <event value="207" version="0" symbol="CellService_ModemRemoved" level="win:Informational" channel="Debug" task="CellService" template="T5" keywords="Trace" message="$(string.Event.207)"/>
+          <event value="208" version="0" symbol="CellService_ModemExistenceDone" level="win:Verbose" channel="Debug" task="CellService" template="T2" keywords="Trace" message="$(string.Event.208)"/>
+          <event value="209" version="0" symbol="Event209" level="win:Informational" channel="Debug" task="CellService" keywords="Trace" message="$(string.Event.209)"/>
+          <event value="210" version="0" symbol="Event210" level="win:Critical" channel="Debug" task="CellService" template="T1" keywords="Error" message="$(string.Event.210)"/>
+          <event value="211" version="0" symbol="Event211" level="win:Informational" channel="Debug" task="CellService" keywords="Trace" message="$(string.Event.211)"/>
+          <event value="212" version="0" symbol="Event212" level="win:Critical" channel="Debug" task="CellService" template="T1" keywords="Error" message="$(string.Event.212)"/>
+          <event value="213" version="0" symbol="CellService_Notification_Enable" level="win:Informational" channel="Debug" task="CellService" keywords="Trace" message="$(string.Event.213)"/>
+          <event value="214" version="0" symbol="CellService_Notification_Disable" level="win:Informational" channel="Debug" task="CellService" keywords="Trace" message="$(string.Event.214)"/>
+          <event value="215" version="0" symbol="CellService_RtlSubscribeWnfStateChangeNotification_Failed" level="win:Critical" channel="Debug" task="CellService" template="T1" keywords="Error" message="$(string.Event.215)"/>
+          <event value="216" version="0" symbol="Event216" level="win:Critical" channel="Debug" task="CellService" template="T6" keywords="Error" message="$(string.Event.216)"/>
+          <event value="217" version="0" symbol="Event217" level="win:Critical" channel="Debug" task="CellService" template="T7" keywords="Error" message="$(string.Event.217)"/>
+          <event value="218" version="0" symbol="Event218" level="win:Critical" channel="Debug" task="CellService" keywords="Error" message="$(string.Event.218)"/>
+          <event value="219" version="0" symbol="CellService_ModemIsShuttingDown" level="win:Informational" channel="Debug" task="CellService" template="T2" keywords="Trace" message="$(string.Event.219)"/>
+          <event value="220" version="0" symbol="Event220" level="win:Error" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.220)"/>
+          <event value="221" version="0" symbol="Event221" level="win:Error" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.221)"/>
+          <event value="222" version="0" symbol="Event222" level="win:Informational" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.222)"/>
+          <event value="223" version="0" symbol="Event223" level="win:Informational" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.223)"/>
+          <event value="224" version="0" symbol="Event224" level="win:Error" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.224)"/>
+          <event value="225" version="0" symbol="Event225" level="win:Error" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.225)"/>
+          <event value="226" version="0" symbol="Event226" level="win:Informational" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.226)"/>
+          <event value="227" version="0" symbol="Event227" level="win:Informational" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.227)"/>
+          <event value="228" version="0" symbol="Event228" level="win:Error" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.228)"/>
+          <event value="229" version="0" symbol="Event229" level="win:Informational" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.229)"/>
+          <event value="230" version="0" symbol="Event230" level="win:Error" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.230)"/>
+          <event value="231" version="0" symbol="Event231" level="win:Informational" channel="Debug" task="CellService" template="T8" keywords="Error" message="$(string.Event.231)"/>
+          <event value="232" version="0" symbol="CellService_SetNotificationFilterState" level="win:Informational" channel="Debug" task="CellService" template="T9" keywords="Trace" message="$(string.Event.232)"/>
+          <event value="233" version="0" symbol="Event233" level="win:Informational" channel="Debug" task="CellService" template="T10" keywords="Trace" message="$(string.Event.233)"/>
+          <event value="234" version="0" symbol="CellService_ModemAddedWhileCellManagerStopping" level="win:Informational" channel="Debug" task="CellService" keywords="Trace" message="$(string.Event.234)"/>
+          <event value="235" version="0" symbol="CellService_ModemExistenceDoneWhileCellManagerStopping" level="win:Informational" channel="Debug" task="CellService" keywords="Trace" message="$(string.Event.235)"/>
+          <event value="236" version="0" symbol="Event236" level="win:Informational" channel="Debug" task="CellService" template="T2" keywords="Trace" message="$(string.Event.236)"/>
+          <event value="237" version="0" symbol="Event237" level="win:Error" channel="Debug" task="CellService" template="T9" keywords="Error" message="$(string.Event.237)"/>
+          <event value="238" version="0" symbol="Event238" level="win:Informational" channel="Debug" task="CellService" template="T2" keywords="Trace" message="$(string.Event.238)"/>
+          <event value="239" version="0" symbol="Event239" level="win:Informational" channel="Debug" task="CellService" template="T11" keywords="Trace" message="$(string.Event.239)"/>
+          <event value="240" version="0" symbol="Event240" level="win:Error" channel="Debug" task="CellService" template="T12" keywords="Error" message="$(string.Event.240)"/>
+          <event value="241" version="0" symbol="Event241" level="win:Informational" channel="Debug" task="CellService" keywords="Trace" opcode="win:Start" message="$(string.Event.241)"/>
+          <event value="242" version="0" symbol="Event242" level="win:Informational" channel="Debug" task="CellService" keywords="Trace" opcode="win:Stop" message="$(string.Event.242)"/>
+          <event value="243" version="0" symbol="Event243" level="win:Informational" channel="Debug" task="CellService" template="T13" keywords="Trace" message="$(string.Event.243)"/>
+          <event value="244" version="0" symbol="Event244" level="win:Error" channel="Debug" task="CellService" template="T4" keywords="Error" message="$(string.Event.244)"/>
+          <event value="245" version="0" symbol="Event245" level="win:Informational" channel="Debug" task="CellService" template="T13" keywords="Trace" message="$(string.Event.245)"/>
+          <event value="246" version="0" symbol="Event246" level="win:Error" channel="Debug" task="CellService" template="T4" keywords="Error" message="$(string.Event.246)"/>
+          <event value="247" version="0" symbol="Event247" level="win:Error" channel="Debug" task="CellService" template="T2" keywords="Error" message="$(string.Event.247)"/>
+          <event value="248" version="0" symbol="Event248" level="win:Informational" channel="Debug" task="CellService" template="T14" keywords="Trace" message="$(string.Event.248)"/>
+          <event value="249" version="0" symbol="CellService_DismissDataSimChangedArd" level="win:Informational" channel="Debug" task="CellService" keywords="Trace" message="$(string.Event.249)"/>
+          <event value="250" version="0" symbol="CellService_UnexpectedWnfName" level="win:Error" channel="Debug" task="CellService" template="T7" keywords="Error" message="$(string.Event.250)"/>
+          <event value="251" version="0" symbol="CellService_RegisterForEmergencyModeChanges_Failed" level="win:Critical" channel="Debug" task="CellService" template="T1" keywords="Error" message="$(string.Event.251)"/>
+          <event value="252" version="0" symbol="CellService_ListeningForEmergencyMode" level="win:Verbose" channel="Debug" task="CellService" keywords="Trace" message="$(string.Event.252)"/>
+          <event value="253" version="0" symbol="CellService_EmergencyModeChanged" level="win:Verbose" channel="Debug" task="CellService" template="T14" keywords="Trace" message="$(string.Event.253)"/>
+          <event value="300" version="0" symbol="Event300" level="win:Warning" channel="Debug" task="APMService" template="T1" keywords="Error" message="$(string.Event.300)"/>
+          <event value="301" version="0" symbol="Event301" level="win:Error" channel="Debug" task="APMService" template="T1" keywords="Error" message="$(string.Event.301)"/>
+          <event value="302" version="0" symbol="Event302" level="win:Error" channel="Debug" task="APMService" template="T15" keywords="Error" message="$(string.Event.302)"/>
+          <event value="303" version="0" symbol="Event303" level="win:Error" channel="Debug" task="APMService" template="T16" keywords="Error" message="$(string.Event.303)"/>
+          <event value="304" version="0" symbol="Event304" level="win:Error" channel="Debug" task="APMService" template="T17" keywords="Error" message="$(string.Event.304)"/>
+          <event value="305" version="0" symbol="Event305" level="win:Error" channel="Debug" task="APMService" template="T17" keywords="Error" message="$(string.Event.305)"/>
+          <event value="306" version="0" symbol="Event306" level="win:Error" channel="Debug" task="APMService" template="T2" keywords="Error" message="$(string.Event.306)"/>
+          <event value="307" version="0" symbol="Event307" level="win:Informational" channel="Debug" task="APMService" template="T18" keywords="StateChange" message="$(string.Event.307)"/>
+          <event value="308" version="0" symbol="Event308" level="win:Verbose" channel="Debug" task="APMService" template="T19" keywords="Trace" message="$(string.Event.308)"/>
+          <event value="309" version="0" symbol="Event309" level="win:Error" channel="Debug" task="APMService" template="T20" keywords="Error" message="$(string.Event.309)"/>
+          <event value="310" version="0" symbol="Event310" level="win:Error" channel="Debug" task="APMService" template="T19" keywords="Error" message="$(string.Event.310)"/>
+          <event value="311" version="0" symbol="Event311" level="win:Verbose" channel="Debug" task="APMService" template="T19" keywords="Trace" message="$(string.Event.311)"/>
+          <event value="312" version="0" symbol="Event312" level="win:Informational" channel="Debug" task="APMService" template="T21" keywords="StateChange" message="$(string.Event.312)"/>
+          <event value="313" version="0" symbol="Event313" level="win:Error" channel="Debug" task="APMService" template="T1" keywords="Error" message="$(string.Event.313)"/>
+          <event value="314" version="0" symbol="Event314" level="win:Error" channel="Debug" task="APMService" template="T1" keywords="Error" message="$(string.Event.314)"/>
+          <event value="315" version="0" symbol="Event315" level="win:Error" channel="Debug" task="APMService" template="T1" keywords="Error" message="$(string.Event.315)"/>
+          <event value="316" version="0" symbol="Event316" level="win:Error" channel="Debug" task="APMService" template="T1" keywords="Error" message="$(string.Event.316)"/>
+          <event value="317" version="0" symbol="Event317" level="win:Informational" channel="Debug" task="APMService" template="T2" keywords="StateChange" message="$(string.Event.317)"/>
+          <event value="318" version="0" symbol="Event318" level="win:Informational" channel="Debug" task="APMService" template="T9" keywords="StateChange" message="$(string.Event.318)"/>
+          <event value="319" version="0" symbol="Event319" level="win:Error" channel="Debug" task="APMService" template="T1" keywords="Error" message="$(string.Event.319)"/>
+          <event value="320" version="0" symbol="Event320" level="win:Informational" channel="Debug" task="APMService" template="T22" keywords="StateChange" message="$(string.Event.320)"/>
+          <event value="321" version="0" symbol="Event321" level="win:Error" channel="Debug" task="APMService" template="T19" keywords="Error" message="$(string.Event.321)"/>
+          <event value="322" version="0" symbol="APMService_LoadAirplaneModeState" level="win:Informational" channel="Debug" task="APMService" template="T15" keywords="Trace" message="$(string.Event.322)"/>
+          <event value="323" version="0" symbol="Event323" level="win:Informational" channel="Debug" task="APMService" template="T15" keywords="StateChange" message="$(string.Event.323)"/>
+          <event value="324" version="0" symbol="Event324" level="win:Verbose" channel="Debug" task="APMService" template="T15" keywords="Trace" message="$(string.Event.324)"/>
+          <event value="400" version="0" symbol="Event400" level="win:Error" channel="Debug" task="BTPower" template="T1" keywords="Error" message="$(string.Event.400)"/>
+          <event value="401" version="0" symbol="Event401" level="win:Error" channel="Debug" task="BTPower" keywords="Error" message="$(string.Event.401)"/>
+          <event value="402" version="0" symbol="Event402" level="win:Informational" channel="Debug" task="BTPower" template="T14" keywords="StateChange" message="$(string.Event.402)"/>
+          <event value="403" version="0" symbol="Event403" level="win:Error" channel="Debug" task="BTPower" template="T1" keywords="Error" message="$(string.Event.403)"/>
+          <event value="404" version="0" symbol="Event404" level="win:Error" channel="Debug" task="BTPower" keywords="Error" message="$(string.Event.404)"/>
+          <event value="500" version="0" symbol="Event500" level="win:Informational" channel="Debug" task="ModemInitialization" keywords="Performance" opcode="win:Start" message="$(string.Event.500)"/>
+          <event value="501" version="0" symbol="Event501" level="win:Informational" channel="Debug" task="ModemInitialization" keywords="Performance" opcode="win:Stop" message="$(string.Event.501)"/>
+          <event value="600" version="0" symbol="Event600" level="win:Informational" channel="Debug" task="SetModemPowerState" keywords="Performance" opcode="win:Start" message="$(string.Event.600)"/>
+          <event value="601" version="0" symbol="Event601" level="win:Informational" channel="Debug" task="SetModemPowerState" keywords="Performance" opcode="win:Stop" message="$(string.Event.601)"/>
+          <event value="700" version="0" symbol="Event700" level="win:Informational" channel="Debug" task="ScanForAvailableOperators" keywords="Performance" opcode="win:Start" message="$(string.Event.700)"/>
+          <event value="701" version="0" symbol="Event701" level="win:Informational" channel="Debug" task="ScanForAvailableOperators" keywords="Performance" opcode="win:Stop" message="$(string.Event.701)"/>
+          <event value="800" version="0" symbol="Event800" level="win:Informational" channel="Debug" task="SaveRegistrationPreferences" keywords="Performance" opcode="win:Start" message="$(string.Event.800)"/>
+          <event value="801" version="0" symbol="Event801" level="win:Informational" channel="Debug" task="SaveRegistrationPreferences" keywords="Performance" opcode="win:Stop" message="$(string.Event.801)"/>
+          <event value="802" version="0" symbol="CellularModemContainer_SetPreferences_Parameters" level="win:Informational" channel="Debug" task="SaveRegistrationPreferences" template="T23" keywords="Trace" message="$(string.Event.802)"/>
+          <event value="803" version="0" symbol="CellularModemContainer_SetModifiedPreferences_Parameters" level="win:Informational" channel="Debug" task="SaveRegistrationPreferences" template="T23" keywords="Trace" message="$(string.Event.803)"/>
+          <event value="900" version="0" symbol="CellularModemContainer_RegisterForCanAvailabilityChanges" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.900)"/>
+          <event value="901" version="0" symbol="CellularModemContainer_RegisterForEquipmentStateChanges" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.901)"/>
+          <event value="902" version="0" symbol="CellularModemContainer_RegisterForNitzNotifications" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.902)"/>
+          <event value="903" version="0" symbol="CellularModemContainer_RegisterForSlotChanges" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.903)"/>
+          <event value="904" version="0" symbol="CellularModemContainer_OnCanAdded" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T5" keywords="Trace" message="$(string.Event.904)"/>
+          <event value="905" version="0" symbol="CellularModemContainer_OnCanRemoved" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T5" keywords="Trace" message="$(string.Event.905)"/>
+          <event value="906" version="0" symbol="CellularModemContainer_OnCanDone" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T1" keywords="Trace" message="$(string.Event.906)"/>
+          <event value="907" version="0" symbol="CellularModemContainer_OnSlotAdded" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T9" keywords="Trace" message="$(string.Event.907)"/>
+          <event value="908" version="0" symbol="CellularModemContainer_OnSlotRemoved" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T9" keywords="Trace" message="$(string.Event.908)"/>
+          <event value="909" version="0" symbol="CellularModemContainer_OnSlotExistanceDone" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.909)"/>
+          <event value="910" version="0" symbol="CellularModemContainer_OnSlotStateChange" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T24" keywords="StateChange" message="$(string.Event.910)"/>
+          <event value="911" version="0" symbol="CellularModemContainer_OnUICCAdded" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T9" keywords="Trace" message="$(string.Event.911)"/>
+          <event value="912" version="0" symbol="CellularModemContainer_OnUICCRemoved" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T9" keywords="Trace" message="$(string.Event.912)"/>
+          <event value="913" version="0" symbol="CellularModemContainer_OnAppAdded" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T25" keywords="Trace" message="$(string.Event.913)"/>
+          <event value="914" version="0" symbol="CellularModemContainer_OnAppRemoved" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T25" keywords="Trace" message="$(string.Event.914)"/>
+          <event value="915" version="0" symbol="CellularModemContainer_OnAppAddedCLineObjectWrongType" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Error" message="$(string.Event.915)"/>
+          <event value="916" version="0" symbol="CellularModemContainer_OnAppFetchDone" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.916)"/>
+          <event value="917" version="0" symbol="Event917" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T5" keywords="Trace" message="$(string.Event.917)"/>
+          <event value="918" version="0" symbol="CellularModemContainer_OnNitzNotification" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.918)"/>
+          <event value="919" version="0" symbol="CellularModemContainer_StartCanRegistration_Failed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T1" keywords="Error" message="$(string.Event.919)"/>
+          <event value="920" version="0" symbol="Event920" level="win:Error" channel="Debug" task="CellularModemContainer" template="T1" keywords="Error" message="$(string.Event.920)"/>
+          <event value="921" version="0" symbol="CellularModemContainer_OnFinished_SetPreferences_Failed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T1" keywords="Error" message="$(string.Event.921)"/>
+          <event value="922" version="0" symbol="CellularModemContainer_OnFinished_SetEQState_Failed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T1" keywords="Error" message="$(string.Event.922)"/>
+          <event value="923" version="0" symbol="CellularModemContainer_OnAvailableOperatorList_CanAvOpsPublish_Failed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T1" keywords="Error" message="$(string.Event.923)"/>
+          <event value="924" version="0" symbol="CellularModemContainer_OnAvailableOperatorList_CanStatePublish_Failed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T1" keywords="Error" message="$(string.Event.924)"/>
+          <event value="925" version="0" symbol="CellularModemContainer_SetPowerState_InvalidState" level="win:Error" channel="Debug" task="CellularModemContainer" template="T1" keywords="Error" message="$(string.Event.925)"/>
+          <event value="926" version="0" symbol="CellularModemContainer_ModemPowerStateChange" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T26" keywords="StateChange" message="$(string.Event.926)"/>
+          <event value="927" version="0" symbol="Event927" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T27" keywords="Trace" message="$(string.Event.927)"/>
+          <event value="928" version="0" symbol="CellularModemContainer_OnSignalQualityChanged" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.928)"/>
+          <event value="929" version="0" symbol="CellularModemContainer_InvalidHR" level="win:Warning" channel="Debug" task="CellularModemContainer" template="T17" keywords="Error" message="$(string.Event.929)"/>
+          <event value="930" version="0" symbol="CellularModemContainer_SaveRegPrefs_WNFPublish_Failed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T17" keywords="Error" message="$(string.Event.930)"/>
+          <event value="931" version="0" symbol="CellularModemContainer_OnFinished_SetExecutorConfig" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.931)"/>
+          <event value="932" version="0" symbol="CellularModemContainer_OnFinished_SetPreferences" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.932)"/>
+          <event value="933" version="0" symbol="CellularModemContainer_OnFinished_SetEQState" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.933)"/>
+          <event value="934" version="0" symbol="CellularModemContainer_OnProvisionStatusNotification" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T11" keywords="Trace" message="$(string.Event.934)"/>
+          <event value="935" version="0" symbol="CellularModemContainer_RequestPersoCheckStatus" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T1" keywords="Trace" message="$(string.Event.935)"/>
+          <event value="936" version="0" symbol="CellularModemContainer_OnUICCPersoCheckStatusChange_Pass" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T1" keywords="Trace" message="$(string.Event.936)"/>
+          <event value="937" version="0" symbol="CellularModemContainer_OnUICCPersoCheckStatusChange_Fail" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T1" keywords="Trace" message="$(string.Event.937)"/>
+          <event value="938" version="0" symbol="CellularModemContainer_GetPersoDeactivationState" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T1" keywords="Trace" message="$(string.Event.938)"/>
+          <event value="939" version="0" symbol="CellularModemContainer_OnGetPersoDeactivationStateCompletion_Ready" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T1" keywords="Trace" message="$(string.Event.939)"/>
+          <event value="940" version="0" symbol="CellularModemContainer_OnGetPersoDeactivationStateCompletion_NotReady" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T7" keywords="Trace" message="$(string.Event.940)"/>
+          <event value="941" version="0" symbol="CellularModemContainer_OnGetPersoDeactivationStateCompletion_EndChecks" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.941)"/>
+          <event value="942" version="0" symbol="CellularModemContainer_CallingSetExecutorConfig" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T25" keywords="Trace" message="$(string.Event.942)"/>
+          <event value="943" version="0" symbol="CellularModemContainer_UICCSwapDetected" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.943)"/>
+          <event value="944" version="0" symbol="CellularModemContainer_SameUICCNoPreferencesToSet" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.944)"/>
+          <event value="945" version="0" symbol="CellularModemContainer_PossibleSystemTypes" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T1" keywords="Trace" message="$(string.Event.945)"/>
+          <event value="946" version="0" symbol="CellularModemContainer_RegisterForDataChange" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T17" keywords="Trace" message="$(string.Event.946)"/>
+          <event value="947" version="0" symbol="Event947" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T17" keywords="Trace" message="$(string.Event.947)"/>
+          <event value="948" version="0" symbol="CellularModemContainer_OnReadRecordCompletion" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T17" keywords="Trace" message="$(string.Event.948)"/>
+          <event value="949" version="0" symbol="CellularModemContainer_OnReadRecordCompletionFailure" level="win:Error" channel="Debug" task="CellularModemContainer" template="T28" keywords="Error" message="$(string.Event.949)"/>
+          <event value="950" version="0" symbol="CellularModemContainer_OnUICCAppDataChange" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T17" keywords="Trace" message="$(string.Event.950)"/>
+          <event value="951" version="0" symbol="CellularModemContainer_OnDataChangePublish" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T11" keywords="Trace" message="$(string.Event.951)"/>
+          <event value="952" version="0" symbol="Event952" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.952)"/>
+          <event value="953" version="0" symbol="CellularModemContainer_UICCSlotLockStateChange" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T17" keywords="Trace" message="$(string.Event.953)"/>
+          <event value="954" version="0" symbol="CellularModemContainer_IMSIChange" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.954)"/>
+          <event value="955" version="0" symbol="CellularModemContainer_CreateThreadpoolTimer_Fail" level="win:Error" channel="Debug" task="CellularModemContainer" template="T1" keywords="Error" message="$(string.Event.955)"/>
+          <event value="956" version="0" symbol="CellularModemContainer_AllAppFetchsDone" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.956)"/>
+          <event value="957" version="0" symbol="CellularModemContainer_DataAffinityForSlotBeingChanged" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.957)"/>
+          <event value="958" version="0" symbol="CellularModemContainer_PreferredLanguagesPublished" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T9" keywords="Trace" message="$(string.Event.958)"/>
+          <event value="959" version="0" symbol="CellularModemContainer_RadioTypePublished" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T29" keywords="Trace" message="$(string.Event.959)"/>
+          <event value="960" version="0" symbol="CellularModemContainer_ParentCellularMissing" level="win:Error" channel="Debug" task="CellularModemContainer" keywords="Error" message="$(string.Event.960)"/>
+          <event value="961" version="0" symbol="CellularModemContainer_ParentCellularNotDatastore" level="win:Error" channel="Debug" task="CellularModemContainer" keywords="Error" message="$(string.Event.961)"/>
+          <event value="962" version="0" symbol="CellularModemContainer_ErrorDatastore" level="win:Error" channel="Debug" task="CellularModemContainer" template="T4" keywords="Error" message="$(string.Event.962)"/>
+          <event value="963" version="0" symbol="CellularModemContainer_DefaultFriendlyName" level="win:Error" channel="Debug" task="CellularModemContainer" template="T4" keywords="Error" message="$(string.Event.963)"/>
+          <event value="964" version="0" symbol="CellularModemContainer_RadioTypeWnfNotPublished" level="win:Error" channel="Debug" task="CellularModemContainer" keywords="Error" message="$(string.Event.964)"/>
+          <event value="965" version="0" symbol="CellularModemContainer_NoLineFoundForTheHUICCAPP" level="win:Error" channel="Debug" task="CellularModemContainer" template="T1" keywords="Error" message="$(string.Event.965)"/>
+          <event value="966" version="0" symbol="CellularModemContainer_SlotAffinityNotMatch" level="win:Error" channel="Debug" task="CellularModemContainer" template="T9" keywords="Error" message="$(string.Event.966)"/>
+          <event value="967" version="0" symbol="CellularModemContainer_UiccIccIdNotMatch" level="win:Error" channel="Debug" task="CellularModemContainer" template="T2" keywords="Error" message="$(string.Event.967)"/>
+          <event value="968" version="0" symbol="CellularModemContainer_SlotAffinityChanged" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T11" keywords="Trace" message="$(string.Event.968)"/>
+          <event value="969" version="0" symbol="CellularModemContainer_CntConfiguredLinesChanged" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T11" keywords="Trace" message="$(string.Event.969)"/>
+          <event value="970" version="0" symbol="CellularModemContainer_ConfiguredLineWnfCleared" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.970)"/>
+          <event value="971" version="0" symbol="CellularModemContainer_VirtualCardFlagIsSet" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T30" keywords="Trace" message="$(string.Event.971)"/>
+          <event value="972" version="0" symbol="CellularModemContainer_UiccNotFoundInHashUICCs" level="win:Error" channel="Debug" task="CellularModemContainer" template="T9" keywords="Error" message="$(string.Event.972)"/>
+          <event value="973" version="0" symbol="CellularModemContainer_RegisterForRadioConfigInUseChanges" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.973)"/>
+          <event value="974" version="0" symbol="Event974" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.974)"/>
+          <event value="975" version="0" symbol="CellularModemContainer_UnregisterForEquipmentStateChanges" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.975)"/>
+          <event value="976" version="0" symbol="CellularModemContainer_UnregisterForRadioConfigInUseChanges" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.976)"/>
+          <event value="977" version="0" symbol="Event977" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.977)"/>
+          <event value="978" version="0" symbol="CellularModemContainer_CreateFriendlyName" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T31" keywords="Trace" message="$(string.Event.978)"/>
+          <event value="979" version="0" symbol="CellularModemContainer_NoMatchedIccIdInSetFriendlyName" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.979)"/>
+          <event value="980" version="0" symbol="Event980" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.980)"/>
+          <event value="981" version="0" symbol="Event981" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T13" keywords="Trace" message="$(string.Event.981)"/>
+          <event value="982" version="0" symbol="Event982" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T13" keywords="Trace" message="$(string.Event.982)"/>
+          <event value="983" version="0" symbol="Event983" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T13" keywords="Trace" message="$(string.Event.983)"/>
+          <event value="984" version="0" symbol="Event984" level="win:Error" channel="Debug" task="CellularModemContainer" template="T13" keywords="Error" message="$(string.Event.984)"/>
+          <event value="985" version="0" symbol="Event985" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T13" keywords="Trace" message="$(string.Event.985)"/>
+          <event value="986" version="0" symbol="Event986" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T13" keywords="Trace" message="$(string.Event.986)"/>
+          <event value="987" version="0" symbol="Event987" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T13" keywords="Trace" message="$(string.Event.987)"/>
+          <event value="988" version="0" symbol="Event988" level="win:Error" channel="Debug" task="CellularModemContainer" template="T13" keywords="Error" message="$(string.Event.988)"/>
+          <event value="989" version="0" symbol="CellularModemContainer_SameUICCInManualSelectionMode" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.989)"/>
+          <event value="990" version="0" symbol="CellularModemContainer_OnGetPersoDeactivationStateCompletion_Failure" level="win:Critical" channel="Debug" task="CellularModemContainer" template="T7" keywords="Error" message="$(string.Event.990)"/>
+          <event value="991" version="0" symbol="CellularModemContainer_UICCWithSameIccidDetected" level="win:Error" channel="Debug" task="CellularModemContainer" keywords="Error" message="$(string.Event.991)"/>
+          <event value="992" version="0" symbol="CellularModemContainer_SupportedPersoFeatures" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T7" keywords="Trace" message="$(string.Event.992)"/>
+          <event value="993" version="0" symbol="CellularModemContainer_InvalidSlotIndexOnGetATRCompletion" level="win:Error" channel="Debug" task="CellularModemContainer" template="T2" keywords="Error" message="$(string.Event.993)"/>
+          <event value="994" version="0" symbol="CellularModemContainer_UICCATRPublished" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T32" keywords="Trace" message="$(string.Event.994)"/>
+          <event value="995" version="0" symbol="CellularModemContainer_SetCellularDataState" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T14" keywords="Trace" message="$(string.Event.995)"/>
+          <event value="996" version="0" symbol="CellularModemContainer_ConfiguredLineWnfNotPublished" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.996)"/>
+          <event value="997" version="0" symbol="CellularModemContainer_UnexpectedWnfName" level="win:Error" channel="Debug" task="CellularModemContainer" template="T7" keywords="Error" message="$(string.Event.997)"/>
+          <event value="998" version="0" symbol="Event998" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.998)"/>
+          <event value="999" version="0" symbol="CellularModemContainer_TurnOffModemForSoftSwap" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.999)"/>
+          <event value="1000" version="0" symbol="CellRPCHandler_RpcServerUseProtseq_Failed" level="win:Critical" channel="Debug" task="CellRPCHandler" template="T1" keywords="Error" message="$(string.Event.1000)"/>
+          <event value="1001" version="0" symbol="Event1001" level="win:Critical" channel="Debug" task="CellRPCHandler" template="T1" keywords="Error" message="$(string.Event.1001)"/>
+          <event value="1002" version="0" symbol="CellRPCHandler_RpcServerInqBindings_Failed" level="win:Critical" channel="Debug" task="CellRPCHandler" template="T1" keywords="Error" message="$(string.Event.1002)"/>
+          <event value="1003" version="0" symbol="CellRPCHandler_RpcEpRegister_Failed" level="win:Critical" channel="Debug" task="CellRPCHandler" template="T1" keywords="Error" message="$(string.Event.1003)"/>
+          <event value="1004" version="0" symbol="CellRPCHandler_RpcEpUnregister_Failed" level="win:Error" channel="Debug" task="CellRPCHandler" template="T1" keywords="Error" message="$(string.Event.1004)"/>
+          <event value="1005" version="0" symbol="CellRPCHandler_BindingVectorFree_Failed" level="win:Error" channel="Debug" task="CellRPCHandler" template="T1" keywords="Error" message="$(string.Event.1005)"/>
+          <event value="1006" version="0" symbol="CellRPCHandler_RpcServerUnregisterIfEx_Failed" level="win:Error" channel="Debug" task="CellRPCHandler" template="T1" keywords="Error" message="$(string.Event.1006)"/>
+          <event value="1007" version="0" symbol="CellRPCHandler_RpcSetPowerState" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T33" keywords="Trace" message="$(string.Event.1007)"/>
+          <event value="1008" version="0" symbol="Event1008" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T15" keywords="Trace" message="$(string.Event.1008)"/>
+          <event value="1009" version="0" symbol="CellRPCHandler_RpcScanForAvailableOperators" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T34" keywords="Trace" message="$(string.Event.1009)"/>
+          <event value="1010" version="0" symbol="CellRPCHandler_RpcSaveRegistrationPreferences" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T35" keywords="Trace" message="$(string.Event.1010)"/>
+          <event value="1011" version="0" symbol="CellRPCHandler_InvalidTransportSecurityDescriptor" level="win:Error" channel="Debug" task="CellRPCHandler" keywords="Error" message="$(string.Event.1011)"/>
+          <event value="1012" version="0" symbol="CellRPCHandler_InvalidInterfaceSecurityDescriptor" level="win:Error" channel="Debug" task="CellRPCHandler" keywords="Error" message="$(string.Event.1012)"/>
+          <event value="1013" version="0" symbol="CellRPCHandler_RpcServerRegisterIf3_Failed" level="win:Error" channel="Debug" task="CellRPCHandler" template="T1" keywords="Error" message="$(string.Event.1013)"/>
+          <event value="1014" version="0" symbol="Event1014" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T2" keywords="Trace" message="$(string.Event.1014)"/>
+          <event value="1015" version="0" symbol="Event1015" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T2" keywords="Trace" message="$(string.Event.1015)"/>
+          <event value="1016" version="0" symbol="Event1016" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T2" keywords="Trace" message="$(string.Event.1016)"/>
+          <event value="1017" version="0" symbol="Event1017" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T2" keywords="Trace" message="$(string.Event.1017)"/>
+          <event value="1018" version="0" symbol="Event1018" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T36" keywords="Trace" message="$(string.Event.1018)"/>
+          <event value="1019" version="0" symbol="Event1019" level="win:Informational" channel="Debug" task="CellRPCHandler" keywords="Trace" message="$(string.Event.1019)"/>
+          <event value="1020" version="0" symbol="Event1020" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T2" keywords="Trace" message="$(string.Event.1020)"/>
+          <event value="1021" version="0" symbol="Event1021" level="win:Informational" channel="Debug" task="CellRPCHandler" keywords="Trace" message="$(string.Event.1021)"/>
+          <event value="1022" version="0" symbol="Event1022" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T2" keywords="Trace" message="$(string.Event.1022)"/>
+          <event value="1023" version="0" symbol="Event1023" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T2" keywords="Trace" message="$(string.Event.1023)"/>
+          <event value="1024" version="0" symbol="CellRPCHandler_RpcSetCanPowerState" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T37" keywords="Trace" message="$(string.Event.1024)"/>
+          <event value="1025" version="0" symbol="CellRPCHandler_RpcSetDataAffinityForSlot" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T2" keywords="Trace" message="$(string.Event.1025)"/>
+          <event value="1026" version="0" symbol="Event1026" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T2" keywords="Trace" message="$(string.Event.1026)"/>
+          <event value="1027" version="0" symbol="CellRPCHandler_RpcSetFriendlyName" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T31" keywords="Trace" message="$(string.Event.1027)"/>
+          <event value="1028" version="0" symbol="CellRPCHandler_RpcSwitchToNextCDMANetwork" level="win:Informational" channel="Debug" task="CellRPCHandler" template="T38" keywords="Trace" message="$(string.Event.1028)"/>
+          <event value="1100" version="0" symbol="WnfRepository_CreateWnfStateName_Failed" level="win:Error" channel="Debug" task="WnfRepository" template="T1" keywords="Error" message="$(string.Event.1100)"/>
+          <event value="1101" version="0" symbol="WnfRepository_BufferInsufficient" level="win:Error" channel="Debug" task="WnfRepository" template="T11" keywords="Error" message="$(string.Event.1101)"/>
+          <event value="1102" version="0" symbol="WnfRepository_QueryWnfStateData_Failed" level="win:Error" channel="Debug" task="WnfRepository" template="T39" keywords="Error" message="$(string.Event.1102)"/>
+          <event value="1103" version="0" symbol="WnfRepository_PublishWnfStateData_Failed" level="win:Error" channel="Debug" task="WnfRepository" template="T1" keywords="Error" message="$(string.Event.1103)"/>
+          <event value="1104" version="0" symbol="WnfRepository_DeleteWnfStateName_Failed" level="win:Error" channel="Debug" task="WnfRepository" template="T1" keywords="Error" message="$(string.Event.1104)"/>
+          <event value="1200" version="0" symbol="CPolicy_CT_RUIM_Detected" level="win:Informational" channel="Debug" task="CPolicyEnforcer" keywords="Trace" message="$(string.Event.1200)"/>
+          <event value="1201" version="0" symbol="CPolicy_CanStateNotIdle" level="win:Informational" channel="Debug" task="CPolicyEnforcer" template="T1" keywords="Trace" message="$(string.Event.1201)"/>
+          <event value="1202" version="0" symbol="CPolicy_SprintFoundinAllowList" level="win:Error" channel="Debug" task="CPolicyEnforcer" template="T9" keywords="Error" message="$(string.Event.1202)"/>
+          <event value="1203" version="0" symbol="CPolicy_SprintFoundinBlockList" level="win:Informational" channel="Debug" task="CPolicyEnforcer" template="T9" keywords="Trace" message="$(string.Event.1203)"/>
+          <event value="1204" version="0" symbol="CPolicy_SprintSimPersoLock" level="win:Informational" channel="Debug" task="CPolicyEnforcer" template="T40" keywords="Trace" message="$(string.Event.1204)"/>
+          <event value="1205" version="0" symbol="CPolicy_CheckReenforcePolicy" level="win:Informational" channel="Debug" task="CPolicyEnforcer" template="T41" keywords="Trace" message="$(string.Event.1205)"/>
+          <event value="1206" version="0" symbol="CPolicy_DMCSPProvisioningComplete" level="win:Informational" channel="Debug" task="CPolicyEnforcer" template="T2" keywords="Trace" message="$(string.Event.1206)"/>
+          <event value="1207" version="0" symbol="CPolicy_DisabledApp_Detected" level="win:Informational" channel="Debug" task="CPolicyEnforcer" template="T42" keywords="Trace" message="$(string.Event.1207)"/>
+          <event value="1300" version="0" symbol="Event1300" level="win:Error" channel="Debug" task="ProximityPower" template="T1" keywords="Error" message="$(string.Event.1300)"/>
+          <event value="1301" version="0" symbol="Event1301" level="win:Informational" channel="Debug" task="ProximityPower" template="T14" keywords="StateChange" message="$(string.Event.1301)"/>
+          <event value="1302" version="0" symbol="Event1302" level="win:Error" channel="Debug" task="ProximityPower" template="T1" keywords="Error" message="$(string.Event.1302)"/>
+          <event value="1400" version="0" symbol="CellCoreUpdate_InvalidHR" level="win:Warning" channel="Debug" task="CellCoreUpdate" template="T17" keywords="Error" message="$(string.Event.1400)"/>
+          <event value="1401" version="0" symbol="Event1401" level="win:Warning" channel="Debug" task="CellCoreUpdate" template="T43" keywords="Error" message="$(string.Event.1401)"/>
+          <event value="1410" version="0" symbol="Event1410" level="win:Informational" channel="Debug" task="SettingMigrate" template="T44" keywords="Trace" message="$(string.Event.1410)"/>
+          <event value="1411" version="0" symbol="Event1411" level="win:Verbose" channel="Debug" task="SettingMigrate" template="T0" keywords="Trace" message="$(string.Event.1411)"/>
+          <event value="1412" version="0" symbol="Event1412" level="win:Error" channel="Debug" task="SettingMigrate" template="T45" keywords="Error" message="$(string.Event.1412)"/>
+          <event value="1413" version="0" symbol="Event1413" level="win:Error" channel="Debug" task="SettingMigrate" template="T46" keywords="Error" message="$(string.Event.1413)"/>
+          <event value="1414" version="0" symbol="Event1414" level="win:Informational" channel="Debug" task="SettingMigrate" template="T44" keywords="Trace" message="$(string.Event.1414)"/>
+          <event value="1415" version="0" symbol="Event1415" level="win:Error" channel="Debug" task="SettingMigrate" template="T47" keywords="Error" message="$(string.Event.1415)"/>
+          <event value="1416" version="0" symbol="Event1416" level="win:Error" channel="Debug" task="SettingMigrate" template="T45" keywords="Error" message="$(string.Event.1416)"/>
+          <event value="1417" version="0" symbol="Event1417" level="win:Informational" channel="Debug" task="SettingMigrate" template="T48" keywords="Trace" message="$(string.Event.1417)"/>
+          <event value="1418" version="0" symbol="Event1418" level="win:Error" channel="Debug" task="SettingMigrate" template="T45" keywords="Error" message="$(string.Event.1418)"/>
+          <event value="1419" version="0" symbol="Event1419" level="win:Verbose" channel="Debug" task="SettingMigrate" template="T49" keywords="Trace" message="$(string.Event.1419)"/>
+          <event value="1420" version="0" symbol="Event1420" level="win:Error" channel="Debug" task="SettingMigrate" template="T47" keywords="Error" message="$(string.Event.1420)"/>
+          <event value="1421" version="0" symbol="Event1421" level="win:Error" channel="Debug" task="SettingMigrate" template="T50" keywords="Error" message="$(string.Event.1421)"/>
+          <event value="1422" version="0" symbol="Event1422" level="win:Informational" channel="Debug" task="SettingMigrate" template="T48" keywords="Trace" message="$(string.Event.1422)"/>
+          <event value="1425" version="0" symbol="Event1425" level="win:Informational" channel="Debug" task="SettingMigrate" keywords="Trace" message="$(string.Event.1425)"/>
+          <event value="1426" version="0" symbol="Event1426" level="win:Informational" channel="Debug" task="SettingMigrate" keywords="Trace" message="$(string.Event.1426)"/>
+          <event value="1427" version="0" symbol="Event1427" level="win:Informational" channel="Debug" task="SettingMigrate" keywords="Trace" message="$(string.Event.1427)"/>
+          <event value="1428" version="0" symbol="Event1428" level="win:Informational" channel="Debug" task="SettingMigrate" template="T51" keywords="Trace" message="$(string.Event.1428)"/>
+          <event value="1429" version="0" symbol="Event1429" level="win:Error" channel="Debug" task="SettingMigrate" template="T49" keywords="Error" message="$(string.Event.1429)"/>
+          <event value="1430" version="0" symbol="Event1430" level="win:Error" channel="Debug" task="SettingMigrate" template="T44" keywords="Error" message="$(string.Event.1430)"/>
+          <event value="1431" version="0" symbol="Event1431" level="win:Verbose" channel="Debug" task="SettingMigrate" template="T49" keywords="Trace" message="$(string.Event.1431)"/>
+          <event value="1500" version="0" symbol="CellManagerArd_WorldModeArd_LaunchFailed" level="win:Error" channel="Debug" task="CellManagerArd" template="T52" keywords="Error" message="$(string.Event.1500)"/>
+          <event value="1501" version="0" symbol="CellManagerArd_WorldModeArd_Launch" level="win:Informational" channel="Debug" task="CellManagerArd" template="T52" keywords="Trace" message="$(string.Event.1501)"/>
+          <event value="1502" version="0" symbol="CellManagerArd_SuggestModeChangeArd_LaunchFailed" level="win:Error" channel="Debug" task="CellManagerArd" template="T53" keywords="Error" message="$(string.Event.1502)"/>
+          <event value="1503" version="0" symbol="CellManagerArd_SuggestModeChangeArd_Launch" level="win:Informational" channel="Debug" task="CellManagerArd" template="T53" keywords="Trace" message="$(string.Event.1503)"/>
+          <event value="1504" version="0" symbol="CellManagerArd_DataSimChangedArd_LaunchFailed" level="win:Error" channel="Debug" task="CellManagerArd" keywords="Error" message="$(string.Event.1504)"/>
+          <event value="1505" version="0" symbol="CellManagerArd_DataSimChangedArd_Launch" level="win:Informational" channel="Debug" task="CellManagerArd" keywords="Trace" message="$(string.Event.1505)"/>
+          <event value="1509" version="0" symbol="CellManagerArd_ManualRegArd_Invalid_SlotIndex" level="win:Error" channel="Debug" task="CellManagerArd" template="T9" keywords="Error" message="$(string.Event.1509)"/>
+          <event value="1510" version="0" symbol="CellManagerArd_ManualRegArd_NoUiccFriendlyNameFoundError" level="win:Error" channel="Debug" task="CellManagerArd" template="T9" keywords="Error" message="$(string.Event.1510)"/>
+          <event value="1511" version="0" symbol="CellManagerArd_ManualNetworkSelectionOnSoftSwap_LaunchFailed" level="win:Error" channel="Debug" task="CellManagerArd" keywords="Error" message="$(string.Event.1511)"/>
+          <event value="1512" version="0" symbol="CellManagerArd_ManualNetworkSelectionOnSoftSwap_Launch" level="win:Informational" channel="Debug" task="CellManagerArd" keywords="Trace" message="$(string.Event.1512)"/>
+          <event value="1513" version="0" symbol="Event1513" level="win:Error" channel="Debug" task="CellManagerArd" template="T54" keywords="Error" message="$(string.Event.1513)"/>
+          <event value="1514" version="0" symbol="Event1514" level="win:Informational" channel="Debug" task="CellManagerArd" keywords="Trace" message="$(string.Event.1514)"/>
+          <event value="1515" version="0" symbol="Event1515" level="win:Informational" channel="Debug" task="CellManagerArd" template="T55" keywords="Trace" message="$(string.Event.1515)"/>
+          <event value="1516" version="0" symbol="Event1516" level="win:Informational" channel="Debug" task="CellManagerArd" keywords="Trace" message="$(string.Event.1516)"/>
+          <event value="1517" version="0" symbol="Event1517" level="win:Error" channel="Debug" task="CellManagerArd" template="T4" keywords="Error" message="$(string.Event.1517)"/>
+          <event value="1518" version="0" symbol="Event1518" level="win:Error" channel="Debug" task="CellManagerArd" keywords="Error" message="$(string.Event.1518)"/>
+          <event value="1519" version="0" symbol="Event1519" level="win:Error" channel="Debug" task="CellManagerArd" keywords="Error" message="$(string.Event.1519)"/>
+          <event value="1520" version="0" symbol="Event1520" level="win:Informational" channel="Debug" task="CellManagerArd" keywords="Trace" message="$(string.Event.1520)"/>
+          <event value="1521" version="0" symbol="Event1521" level="win:Informational" channel="Debug" task="CellManagerArd" keywords="Trace" message="$(string.Event.1521)"/>
+          <event value="1522" version="0" symbol="CellManagerArd_NoUiccFriendlyNameFoundError" level="win:Error" channel="Debug" task="CellManagerArd" template="T2" keywords="Error" message="$(string.Event.1522)"/>
+          <event value="1523" version="0" symbol="CellManagerArd_DataSimChangedWithPreferenceArd_LaunchFailed" level="win:Error" channel="Debug" task="CellManagerArd" keywords="Error" message="$(string.Event.1523)"/>
+          <event value="1524" version="0" symbol="CellManagerArd_DataSimChangedWithPreferenceArd_Launch" level="win:Informational" channel="Debug" task="CellManagerArd" keywords="Trace" message="$(string.Event.1524)"/>
+          <event value="1525" version="0" symbol="CellManagerArd_DataSimChangedWithPreferenceArd_NoSPN" level="win:Informational" channel="Debug" task="CellManagerArd" template="T2" keywords="Trace" message="$(string.Event.1525)"/>
+          <event value="1526" version="0" symbol="CellManagerArd_WifiCallingEmergencyCallWarningARD_LaunchFailed" level="win:Error" channel="Debug" task="CellManagerArd" keywords="Error" message="$(string.Event.1526)"/>
+          <event value="1527" version="0" symbol="CellManagerArd_WifiCallingEmergencyCallWarningARD_Launch" level="win:Informational" channel="Debug" task="CellManagerArd" keywords="Trace" message="$(string.Event.1527)"/>
+          <event value="1600" version="0" symbol="Event1600" level="win:Error" channel="Debug" task="WPRegistrationPolicy" template="T9" keywords="Error" message="$(string.Event.1600)"/>
+          <event value="1601" version="0" symbol="Event1601" level="win:Error" channel="Debug" task="WPRegistrationPolicy" template="T9" keywords="Error" message="$(string.Event.1601)"/>
+          <event value="1602" version="0" symbol="Event1602" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T9" keywords="Trace" message="$(string.Event.1602)"/>
+          <event value="1603" version="0" symbol="Event1603" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T14" keywords="Trace" message="$(string.Event.1603)"/>
+          <event value="1604" version="0" symbol="Event1604" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T9" keywords="Trace" message="$(string.Event.1604)"/>
+          <event value="1605" version="0" symbol="Event1605" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T2" keywords="Trace" message="$(string.Event.1605)"/>
+          <event value="1606" version="0" symbol="Event1606" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T14" keywords="Trace" message="$(string.Event.1606)"/>
+          <event value="1607" version="0" symbol="Event1607" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" keywords="Trace" message="$(string.Event.1607)"/>
+          <event value="1608" version="0" symbol="Event1608" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T2" keywords="Trace" message="$(string.Event.1608)"/>
+          <event value="1609" version="0" symbol="Event1609" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T2" keywords="Trace" message="$(string.Event.1609)"/>
+          <event value="1610" version="0" symbol="Event1610" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T2" keywords="Trace" message="$(string.Event.1610)"/>
+          <event value="1611" version="0" symbol="WPRegistrationPolicy_ReconfiguringCanPerStoredData" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T9" keywords="Trace" message="$(string.Event.1611)"/>
+          <event value="1612" version="0" symbol="Event1612" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T56" keywords="Trace" message="$(string.Event.1612)"/>
+          <event value="1613" version="0" symbol="Event1613" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" keywords="Trace" message="$(string.Event.1613)"/>
+          <event value="1614" version="0" symbol="WPRegistrationPolicy_MoreThanOneUiccInOneSlot" level="win:Error" channel="Debug" task="WPRegistrationPolicy" template="T2" keywords="Error" message="$(string.Event.1614)"/>
+          <event value="1615" version="0" symbol="WPRegistrationPolicy_SlotDataInsertionFailed" level="win:Error" channel="Debug" task="WPRegistrationPolicy" template="T2" keywords="Error" message="$(string.Event.1615)"/>
+          <event value="1616" version="0" symbol="WPRegistrationPolicy_SlotDataNoFound" level="win:Error" channel="Debug" task="WPRegistrationPolicy" template="T9" keywords="Error" message="$(string.Event.1616)"/>
+          <event value="1617" version="0" symbol="WPRegistrationPolicy_CanDataInsertionFailed" level="win:Error" channel="Debug" task="WPRegistrationPolicy" template="T9" keywords="Error" message="$(string.Event.1617)"/>
+          <event value="1618" version="0" symbol="WPRegistrationPolicy_CanDataNoFound" level="win:Error" channel="Debug" task="WPRegistrationPolicy" template="T9" keywords="Error" message="$(string.Event.1618)"/>
+          <event value="1619" version="0" symbol="WPRegistrationPolicy_TooManyConfiguredLines" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T9" keywords="Trace" message="$(string.Event.1619)"/>
+          <event value="1620" version="0" symbol="WPRegistrationPolicy_ZeroWnfConfiguredLinesButNonZeroUsefulLines" level="win:Error" channel="Debug" task="WPRegistrationPolicy" template="T11" keywords="Error" message="$(string.Event.1620)"/>
+          <event value="1621" version="0" symbol="WPRegistrationPolicy_NewConfigCansRequestWhenActiveRequestAlive" level="win:Warning" channel="Debug" task="WPRegistrationPolicy" keywords="Trace" message="$(string.Event.1621)"/>
+          <event value="1622" version="0" symbol="WPRegistrationPolicy_ResetCanConfigurationDueToPendingRequest" level="win:Warning" channel="Debug" task="WPRegistrationPolicy" keywords="Trace" message="$(string.Event.1622)"/>
+          <event value="1623" version="0" symbol="WPRegistrationPolicy_PreferredDataProviderKeyValue" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T49" keywords="Trace" message="$(string.Event.1623)"/>
+          <event value="1624" version="0" symbol="WPRegistrationPolicy_ConfigureDataAffinityOnImsiDetection" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T57" keywords="Trace" message="$(string.Event.1624)"/>
+          <event value="1625" version="0" symbol="WPRegistrationPolicy_ShouldConfigureLinesForCan" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T30" keywords="Trace" message="$(string.Event.1625)"/>
+          <event value="1626" version="0" symbol="WPRegistrationPolicy_SupportedSystemTypes" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T17" keywords="Trace" message="$(string.Event.1626)"/>
+          <event value="1627" version="0" symbol="WPRegistrationPolicy_DataCanPowerState" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T30" keywords="Trace" message="$(string.Event.1627)"/>
+          <event value="1628" version="0" symbol="WPRegistrationPolicy_DataSlotAndCanSelection" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T58" keywords="Trace" message="$(string.Event.1628)"/>
+          <event value="1629" version="0" symbol="WPRegistrationPolicy_FoundAppInLines" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T17" keywords="Trace" message="$(string.Event.1629)"/>
+          <event value="1630" version="0" symbol="WPRegistrationPolicy_AppAddedToUsefulLines" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T17" keywords="Trace" message="$(string.Event.1630)"/>
+          <event value="1631" version="0" symbol="WPRegistrationPolicy_CanConfigurationDetails" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T59" keywords="Trace" message="$(string.Event.1631)"/>
+          <event value="1632" version="0" symbol="WPRegistrationPolicy_ForcingCanConfiguration" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" keywords="Trace" message="$(string.Event.1632)"/>
+          <event value="1633" version="0" symbol="WPRegistrationPolicy_PreventingSoftswap" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T9" keywords="Trace" message="$(string.Event.1633)"/>
+          <event value="1634" version="0" symbol="WPRegistrationPolicy_DisableDataRoaming" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" keywords="Trace" message="$(string.Event.1634)"/>
+          <event value="1700" version="0" symbol="CanContainer_InitCanState" level="win:Informational" channel="Debug" task="CanContainer" template="T60" keywords="Trace" message="$(string.Event.1700)"/>
+          <event value="1701" version="0" symbol="CanContainer_ChangeCanState" level="win:Informational" channel="Debug" task="CanContainer" template="T61" keywords="Trace" message="$(string.Event.1701)"/>
+          <event value="1702" version="0" symbol="CanContainer_KeepCurrentCanState" level="win:Informational" channel="Debug" task="CanContainer" template="T60" keywords="Trace" message="$(string.Event.1702)"/>
+          <event value="1703" version="0" symbol="CanContainer_SetExecutorPowerStateNoOp" level="win:Warning" channel="Debug" task="CanContainer" template="T62" keywords="Trace" message="$(string.Event.1703)"/>
+          <event value="1704" version="0" symbol="Event1704" level="win:Informational" channel="Debug" task="CanContainer" template="T41" keywords="Trace" message="$(string.Event.1704)"/>
+          <event value="1705" version="0" symbol="CanContainer_FirstExecutorRFnotificationIgnored" level="win:Informational" channel="Debug" task="CanContainer" template="T11" keywords="Trace" message="$(string.Event.1705)"/>
+          <event value="1706" version="0" symbol="CanContainer_SwapCanSettingsForSoftSwap" level="win:Informational" channel="Debug" task="CanContainer" template="T63" keywords="Trace" message="$(string.Event.1706)"/>
+          <event value="1707" version="0" symbol="CanContainer_MVProviCompleteImsiUnpublished" level="win:Informational" channel="Debug" task="CanContainer" template="T2" keywords="Trace" message="$(string.Event.1707)"/>
+          <event value="1708" version="0" symbol="CanContainer_ReloadMVSettingWithImsi" level="win:Informational" channel="Debug" task="CanContainer" template="T64" keywords="Trace" message="$(string.Event.1708)"/>
+          <event value="1709" version="0" symbol="CanContainer_ResendSystemPreferences" level="win:Informational" channel="Debug" task="CanContainer" template="T23" keywords="Trace" message="$(string.Event.1709)"/>
+          <event value="1710" version="0" symbol="CanContainer_CancellingGetOperatorList" level="win:Informational" channel="Debug" task="CanContainer" template="T2" keywords="Trace" message="$(string.Event.1710)"/>
+          <event value="1711" version="0" symbol="Event1711" level="win:Informational" channel="Debug" task="CanContainer" template="T30" keywords="Trace" message="$(string.Event.1711)"/>
+          <event value="1712" version="0" symbol="CanContainer_InvalidSystemPreference" level="win:Error" channel="Debug" task="CanContainer" template="T2" keywords="Error" message="$(string.Event.1712)"/>
+          <event value="1713" version="0" symbol="CanContainer_ClearAllCanWNF" level="win:Informational" channel="Debug" task="CanContainer" template="T2" keywords="Trace" message="$(string.Event.1713)"/>
+          <event value="1714" version="0" symbol="CanContainer_ClearAllCanWNFDueToNoConfiguredLine" level="win:Informational" channel="Debug" task="CanContainer" template="T2" keywords="Trace" message="$(string.Event.1714)"/>
+          <event value="1715" version="0" symbol="CanContainer_NoImsiForRoamingFilter" level="win:Informational" channel="Debug" task="CanContainer" template="T2" keywords="Trace" message="$(string.Event.1715)"/>
+          <event value="1716" version="0" symbol="CanContainer_RegistrationStatusReported" level="win:Informational" channel="Debug" task="CanContainer" template="T65" keywords="Trace" message="$(string.Event.1716)"/>
+          <event value="1717" version="0" symbol="CanContainer_SubscriberNumberChanged" level="win:Informational" channel="Debug" task="CanContainer" template="T9" keywords="Trace" message="$(string.Event.1717)"/>
+          <event value="1718" version="0" symbol="Event1718" level="win:Informational" channel="Debug" task="CanContainer" template="T2" keywords="Trace" message="$(string.Event.1718)"/>
+          <event value="1719" version="0" symbol="Event1719" level="win:Informational" channel="Debug" task="CanContainer" template="T2" keywords="Trace" message="$(string.Event.1719)"/>
+          <event value="1720" version="0" symbol="CanContainer_CancelGetOperatorListFailed" level="win:Error" channel="Debug" task="CanContainer" template="T17" keywords="Error" message="$(string.Event.1720)"/>
+          <event value="1721" version="0" symbol="CanContainer_DataActivityPossiblyChanged" level="win:Informational" channel="Debug" task="CanContainer" template="T41" keywords="Trace" message="$(string.Event.1721)"/>
+          <event value="1722" version="0" symbol="CanContainer_RegistrationTriggerMV" level="win:Informational" channel="Debug" task="CanContainer" template="T41" keywords="Trace" message="$(string.Event.1722)"/>
+          <event value="1723" version="0" symbol="CanContainer_ShouldConfigureLines_DifferentUiccId" level="win:Informational" channel="Debug" task="CanContainer" template="T66" keywords="Trace" message="$(string.Event.1723)"/>
+          <event value="1724" version="0" symbol="CanContainer_ShouldConfigureLines_NoLines" level="win:Informational" channel="Debug" task="CanContainer" template="T9" keywords="Trace" message="$(string.Event.1724)"/>
+          <event value="1725" version="0" symbol="CanContainer_ShouldConfigureLines_DifferentHUiccApp" level="win:Informational" channel="Debug" task="CanContainer" template="T23" keywords="Trace" message="$(string.Event.1725)"/>
+          <event value="1726" version="0" symbol="CanContainer_AvoidStayInWifiOnlyMode_APMOFF" level="win:Informational" channel="Debug" task="CanContainer" template="T67" keywords="Trace" message="$(string.Event.1726)"/>
+          <event value="1727" version="0" symbol="CanContainer_RegistrationStatusOverwritten" level="win:Informational" channel="Debug" task="CanContainer" template="T9" keywords="Trace" message="$(string.Event.1727)"/>
+          <event value="1728" version="0" symbol="CanContainer_SetTransientDataEnablementPolicy" level="win:Informational" channel="Debug" task="CanContainer" template="T30" keywords="Trace" message="$(string.Event.1728)"/>
+          <event value="1729" version="0" symbol="CanContainer_ChangingModemPowerBecauseOfWifiCalling" level="win:Informational" channel="Debug" task="CanContainer" template="T26" keywords="Trace" message="$(string.Event.1729)"/>
+          <event value="1730" version="0" symbol="CanContainer_WifiCallingSetToCellOnlyDueToIkeService" level="win:Informational" channel="Debug" task="CanContainer" template="T2" keywords="Trace" message="$(string.Event.1730)"/>
+          <event value="1731" version="0" symbol="CanContainer_SetWifiCallingPreferences" level="win:Informational" channel="Debug" task="CanContainer" template="T68" keywords="Trace" message="$(string.Event.1731)"/>
+          <event value="1800" version="0" symbol="ApnSettingsStore_DecryptApnPasswordFailed" level="win:Informational" channel="Debug" task="ApnSettingsStore" template="T69" keywords="Trace" message="$(string.Event.1800)"/>
+          <event value="1801" version="0" symbol="ApnSettingsStore_ZeroSizeOfStoredApn" level="win:Informational" channel="Debug" task="ApnSettingsStore" template="T70" keywords="Trace" message="$(string.Event.1801)"/>
+          <event value="1802" version="0" symbol="ApnSettingsStore_CorruptedStoredApn" level="win:Error" channel="Debug" task="ApnSettingsStore" template="T70" keywords="Error" message="$(string.Event.1802)"/>
+          <event value="1900" version="0" symbol="Event1900" level="win:Error" channel="Debug" task="CmHelper" template="T68" keywords="Error" message="$(string.Event.1900)"/>
+          <event value="1901" version="0" symbol="Event1901" level="win:Error" channel="Debug" task="CmHelper" template="T2" keywords="Error" message="$(string.Event.1901)"/>
+          <event value="1902" version="0" symbol="Event1902" level="win:Error" channel="Debug" task="CmHelper" template="T71" keywords="Error" message="$(string.Event.1902)"/>
+          <event value="1903" version="0" symbol="Event1903" level="win:Error" channel="Debug" task="CmHelper" template="T72" keywords="Error" message="$(string.Event.1903)"/>
+          <event value="1904" version="0" symbol="Event1904" level="win:Error" channel="Debug" task="CmHelper" template="T73" keywords="Error" message="$(string.Event.1904)"/>
+          <event value="1905" version="0" symbol="Event1905" level="win:Error" channel="Debug" task="CmHelper" template="T68" keywords="Error" message="$(string.Event.1905)"/>
+          <event value="1906" version="0" symbol="Event1906" level="win:Error" channel="Debug" task="CmHelper" template="T68" keywords="Error" message="$(string.Event.1906)"/>
+          <event value="1907" version="0" symbol="Event1907" level="win:Error" channel="Debug" task="CmHelper" template="T73" keywords="Error" message="$(string.Event.1907)"/>
+          <event value="1908" version="0" symbol="Event1908" level="win:Error" channel="Debug" task="CmHelper" template="T74" keywords="Error" message="$(string.Event.1908)"/>
+          <event value="1909" version="0" symbol="Event1909" level="win:Error" channel="Debug" task="CmHelper" template="T75" keywords="Error" message="$(string.Event.1909)"/>
+          <event value="1910" version="0" symbol="Event1910" level="win:Error" channel="Debug" task="CmHelper" template="T75" keywords="Error" message="$(string.Event.1910)"/>
+          <event value="1911" version="0" symbol="Event1911" level="win:Error" channel="Debug" task="CmHelper" keywords="Error" message="$(string.Event.1911)"/>
+          <event value="1912" version="0" symbol="Event1912" level="win:Informational" channel="Debug" task="CmHelper" template="T76" keywords="Trace" message="$(string.Event.1912)"/>
+          <event value="1913" version="0" symbol="Event1913" level="win:Informational" channel="Debug" task="CmHelper" template="T76" keywords="Trace" message="$(string.Event.1913)"/>
+          <event value="1914" version="0" symbol="Event1914" level="win:Error" channel="Debug" task="CmHelper" template="T2" keywords="Error" message="$(string.Event.1914)"/>
+          <event value="1915" version="0" symbol="Event1915" level="win:Error" channel="Debug" task="CmHelper" template="T2" keywords="Error" message="$(string.Event.1915)"/>
+          <event value="1916" version="0" symbol="Event1916" level="win:Error" channel="Debug" task="CmHelper" keywords="Error" message="$(string.Event.1916)"/>
+          <event value="1917" version="0" symbol="Event1917" level="win:Error" channel="Debug" task="CmHelper" template="T2" keywords="Error" message="$(string.Event.1917)"/>
+          <event value="1918" version="0" symbol="Event1918" level="win:Error" channel="Debug" task="CmHelper" template="T77" keywords="Error" message="$(string.Event.1918)"/>
+          <event value="1919" version="0" symbol="Event1919" level="win:Informational" channel="Debug" task="CmHelper" template="T2" keywords="Trace" message="$(string.Event.1919)"/>
+          <event value="1920" version="0" symbol="Event1920" level="win:Informational" channel="Debug" task="CmHelper" template="T9" keywords="Trace" message="$(string.Event.1920)"/>
+          <event value="1921" version="0" symbol="Event1921" level="win:Error" channel="Debug" task="CmHelper" template="T78" keywords="Error" message="$(string.Event.1921)"/>
+          <event value="1922" version="0" symbol="Event1922" level="win:Error" channel="Debug" task="CmHelper" template="T79" keywords="Error" message="$(string.Event.1922)"/>
+          <event value="1923" version="0" symbol="Event1923" level="win:Error" channel="Debug" task="CmHelper" template="T80" keywords="Error" message="$(string.Event.1923)"/>
+          <event value="2000" version="0" symbol="Event2000" level="win:Informational" channel="Debug" task="CPhoneHelper" template="T4" keywords="Trace" message="$(string.Event.2000)"/>
+          <event value="2001" version="0" symbol="Event2001" level="win:Informational" channel="Debug" task="CPhoneHelper" template="T4" keywords="Trace" message="$(string.Event.2001)"/>
+          <event value="2002" version="0" symbol="CPhoneHelper_PublishingSimSecWnfState" level="win:Informational" channel="Debug" task="CPhoneHelper" template="T2" keywords="Trace" message="$(string.Event.2002)"/>
+          <event value="2100" version="0" symbol="CRoamingFilter_3GPP2SIDMCCOEMMappingTable" level="win:Informational" channel="Debug" task="CRoamingFilter" template="T81" keywords="Trace" message="$(string.Event.2100)"/>
+          <event value="2200" version="0" symbol="Event2200" level="win:Informational" channel="Debug" task="ApnUpdate" keywords="Trace" opcode="win:Start" message="$(string.Event.2200)"/>
+          <event value="2201" version="0" symbol="ApnUpdate_Stops" level="win:Informational" channel="Debug" task="ApnUpdate" keywords="Trace" opcode="win:Stop" message="$(string.Event.2201)"/>
+          <event value="2202" version="0" symbol="Event2202" level="win:Informational" channel="Debug" task="ApnUpdate" template="T13" keywords="Trace" message="$(string.Event.2202)"/>
+          <event value="2203" version="0" symbol="Event2203" level="win:Error" channel="Debug" task="ApnUpdate" template="T4" keywords="Error" message="$(string.Event.2203)"/>
+          <event value="2204" version="0" symbol="Event2204" level="win:Informational" channel="Debug" task="ApnUpdate" template="T13" keywords="Trace" message="$(string.Event.2204)"/>
+          <event value="2205" version="0" symbol="Event2205" level="win:Error" channel="Debug" task="ApnUpdate" template="T4" keywords="Error" message="$(string.Event.2205)"/>
+          <event value="2206" version="0" symbol="Event2206" level="win:Informational" channel="Debug" task="ApnUpdate" template="T8" keywords="Error" message="$(string.Event.2206)"/>
+          <event value="2207" version="0" symbol="Event2207" level="win:Informational" channel="Debug" task="ApnUpdate" template="T8" keywords="Error" message="$(string.Event.2207)"/>
+          <event value="2208" version="0" symbol="Event2208" level="win:Error" channel="Debug" task="ApnUpdate" template="T8" keywords="Error" message="$(string.Event.2208)"/>
+          <event value="2209" version="0" symbol="Event2209" level="win:Error" channel="Debug" task="ApnUpdate" template="T8" keywords="Error" message="$(string.Event.2209)"/>
+          <event value="2300" version="0" symbol="CellularModemContainer_SoftSwapFailsDueToTransientModemState" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T26" keywords="Trace" message="$(string.Event.2300)"/>
+          <event value="2301" version="0" symbol="CellularModemContainer_RestoreModemPowerStateFailed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T82" keywords="Error" message="$(string.Event.2301)"/>
+          <event value="2302" version="0" symbol="CellularModemContainer_RestoreModemPowerAfterSoftSwap" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.2302)"/>
+          <event value="2303" version="0" symbol="CellularModemContainer_SetSlotDataAffinityIgnored" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.2303)"/>
+          <event value="2304" version="0" symbol="Event2304" level="win:Error" channel="Debug" task="CellularModemContainer" template="T68" keywords="Error" message="$(string.Event.2304)"/>
+          <event value="2305" version="0" symbol="CellularModemContainer_SameUICCButPreferencesToSet" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.2305)"/>
+          <event value="2306" version="0" symbol="CellularModemContainer_SetCellularDataRoamingState" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T83" keywords="Trace" message="$(string.Event.2306)"/>
+          <event value="2307" version="0" symbol="CellularModemContainer_CanConfigurationSetComplete" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.2307)"/>
+          <event value="2308" version="0" symbol="CellularModemContainer_PublishCanConfigurationSetFailure" level="win:Error" channel="Debug" task="CellularModemContainer" template="T4" keywords="Error" message="$(string.Event.2308)"/>
+          <event value="2309" version="0" symbol="CellularModemContainer_UiFactoryCoCreateInstanceFailed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T4" keywords="Error" message="$(string.Event.2309)"/>
+          <event value="2310" version="0" symbol="CellularModemContainer_ProductFeaturesCoCreateInstanceFailed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T4" keywords="Error" message="$(string.Event.2310)"/>
+          <event value="2311" version="0" symbol="CellularModemContainer_TurningOnCan0DualSlotNoSim" level="win:Informational" channel="Debug" task="CellularModemContainer" keywords="Trace" message="$(string.Event.2311)"/>
+          <event value="2312" version="0" symbol="Event2312" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T84" keywords="Trace" message="$(string.Event.2312)"/>
+          <event value="2313" version="0" symbol="CellularModemContainer_WillDisableCellularData" level="win:Informational" channel="Debug" task="WPRegistrationPolicy" template="T85" keywords="Trace" message="$(string.Event.2313)"/>
+          <event value="2314" version="0" symbol="CellularModemContainer_RegisterForModemResetChanges" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.2314)"/>
+          <event value="2315" version="0" symbol="CellularModemContainer_UnregisterForModemResetChanges" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.2315)"/>
+          <event value="2316" version="0" symbol="CellularModemContainer_ModemResetStatePublished" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T29" keywords="Trace" message="$(string.Event.2316)"/>
+          <event value="2317" version="0" symbol="CellularModemContainer_SetDataEnabledStateFailed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T68" keywords="Error" message="$(string.Event.2317)"/>
+          <event value="2318" version="0" symbol="CellularModemContainer_SetDataRoamingStateFailed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T86" keywords="Error" message="$(string.Event.2318)"/>
+          <event value="2319" version="0" symbol="Event2319" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T83" keywords="Trace" message="$(string.Event.2319)"/>
+          <event value="2320" version="0" symbol="CellularModemContainer_GetDataRoamingStateFailed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T68" keywords="Error" message="$(string.Event.2320)"/>
+          <event value="2321" version="0" symbol="CellularModemContainer_WwanWnfReceived" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.2321)"/>
+          <event value="2322" version="0" symbol="CellularModemContainer_UpdateCurrRoamingState" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T83" keywords="Trace" message="$(string.Event.2322)"/>
+          <event value="2323" version="0" symbol="CellularModemContainer_NoCachedIntendedRoamingState" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T2" keywords="Trace" message="$(string.Event.2323)"/>
+          <event value="2324" version="0" symbol="CellularModemContainer_SameRoamingStateNoChange" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T83" keywords="Trace" message="$(string.Event.2324)"/>
+          <event value="2325" version="0" symbol="CellularModemContainer_GetDataEnabledStateFromWnf" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T14" keywords="Trace" message="$(string.Event.2325)"/>
+          <event value="2326" version="0" symbol="CellularModemContainer_GetDataEnabledStateFromWwan" level="win:Informational" channel="Debug" task="CellularModemContainer" template="T14" keywords="Trace" message="$(string.Event.2326)"/>
+          <event value="2327" version="0" symbol="CellularModemContainer_GetDataEnabledStateFromWwanFailed" level="win:Error" channel="Debug" task="CellularModemContainer" template="T4" keywords="Error" message="$(string.Event.2327)"/>
+        </events>
+      </provider>
+    </events>
+  </instrumentation>
+  <localization>
+    <resources culture="en-US">
+      <stringTable>
+        <string id="Map.APMPowerState.0" value="AIRPLANEMODE_POWER_OFF"/>
+        <string id="Map.APMPowerState.1" value="AIRPLANEMODE_POWER_ON"/>
+        <string id="Map.APMPowerState.2" value="AIRPLANEMODE_POWER_GOING_OFF"/>
+        <string id="Map.APMPowerState.3" value="AIRPLANEMODE_POWER_GOING_ON"/>
+        <string id="Map.APMState.0" value="AIRPLANEMODE_OFF"/>
+        <string id="Map.APMState.1" value="AIRPLANEMODE_ON"/>
+        <string id="Map.APMState.2" value="AIRPLANEMODE_GOING_OFF"/>
+        <string id="Map.APMState.3" value="AIRPLANEMODE_GOING_ON"/>
+        <string id="Map.APMStateDevices.0" value="AIRPLANEMODE_MODEM1"/>
+        <string id="Map.APMStateDevices.1" value="AIRPLANEMODE_MODEM2"/>
+        <string id="Map.APMStateDevices.2" value="AIRPLANEMODE_WIFI"/>
+        <string id="Map.APMStateDevices.3" value="AIRPLANEMODE_BLUETOOTH"/>
+        <string id="Map.APMStateDevices.4" value="AIRPLANEMODE_NFC"/>
+        <string id="Map.APMStateDevices.5" value="AIRPLANEMODE_INVALIDDEVICE"/>
+        <string id="Map.ARDType.0" value="ARD_TYPE_UNKNOWN"/>
+        <string id="Map.ARDType.1" value="ARD_TYPE_WORLDMODE_GLOBAL"/>
+        <string id="Map.ARDType.2" value="ARD_TYPE_WORLDMODE_GSM"/>
+        <string id="Map.ARDType.3" value="ARD_TYPE_WORLDMODE_CDMA"/>
+        <string id="Map.ARDType.4" value="ARD_TYPE_MANUALREGISTRATIONFAILED"/>
+        <string id="Map.ARDType.5" value="ARD_TYPE_PROVUPDATE_AIRPLANEFAILED_PHONE"/>
+        <string id="Map.ARDType.6" value="ARD_TYPE_PROVUPDATE_AIRPLANEFAILED_SIM"/>
+        <string id="Map.ARDType.7" value="ARD_TYPE_PROVUPDATE_ACTIVATING_PHONE"/>
+        <string id="Map.ARDType.8" value="ARD_TYPE_PROVUPDATE_ACTIVATING_SIM"/>
+        <string id="Map.ARDType.9" value="ARD_TYPE_PROVUPDATE_FAILED_PHONE"/>
+        <string id="Map.ARDType.a" value="ARD_TYPE_PROVUPDATE_FAILED_SIM"/>
+        <string id="Map.ARDType.b" value="ARD_TYPE_PROVUPDATE_SUCCEEDED_PHONE"/>
+        <string id="Map.ARDType.c" value="ARD_TYPE_PROVUPDATE_SUCCEEDED_SIM"/>
+        <string id="Map.ARDType.d" value="ARD_TYPE_SIMCHANGE"/>
+        <string id="Map.ARDType.e" value="ARD_TYPE_MANUALNETWORKSELECTION_ON_SOFTSWAP"/>
+        <string id="Map.ARDType.f" value="ARD_TYPE_SUGGESTGLOBALMODE"/>
+        <string id="Map.ARDType.10" value="ARD_TYPE_DATASIMCHANGEWITHPREFERENCE"/>
+        <string id="Map.ARDType.11" value="ARD_TYPE_DATAROAMSETTING_WARNING"/>
+        <string id="Map.CanState.1" value="CAN_STATE_IDLE"/>
+        <string id="Map.CanState.2" value="CAN_STATE_SCANNING"/>
+        <string id="Map.CanState.3" value="CAN_STATE_SAVING_REGISTRATION_PREFS"/>
+        <string id="Map.CanState.4" value="CAN_STATE_TURNING_OFF"/>
+        <string id="Map.CanState.5" value="CAN_STATE_TURNING_ON"/>
+        <string id="Map.CanState.6" value="CAN_STATE_OFF"/>
+        <string id="Map.CellularDataRoamingSetting.0" value="NoRoaming"/>
+        <string id="Map.CellularDataRoamingSetting.1" value="RoamingDomesticOnly"/>
+        <string id="Map.CellularDataRoamingSetting.2" value="RoamingAllowed"/>
+        <string id="Map.CellularVoiceLinePreference.1" value="CellularVoiceLine_NoPreference"/>
+        <string id="Map.CellularVoiceLinePreference.2" value="CellularVoiceLine_Slot0"/>
+        <string id="Map.CellularVoiceLinePreference.3" value="CellularVoiceLine_Slot1"/>
+        <string id="Map.CmResult.0" value="CMRE_SUCCESS"/>
+        <string id="Map.CmResult.32c8" value="CMRE_INVALID_REQUIREMENTS"/>
+        <string id="Map.CmResult.32c9" value="CMRE_INVALID_PREFERENCES"/>
+        <string id="Map.CmResult.32ca" value="CMRE_INVALID_SESSION"/>
+        <string id="Map.CmResult.32cb" value="CMRE_INVALID_CONNECTION"/>
+        <string id="Map.CmResult.32cc" value="CMRE_INVALID_CONNECTION_TYPE"/>
+        <string id="Map.CmResult.32cd" value="CMRE_INVALID_DEVICE"/>
+        <string id="Map.CmResult.32ce" value="CMRE_INVALID_PARAMETER"/>
+        <string id="Map.CmResult.32cf" value="CMRE_INVALID_VERSION"/>
+        <string id="Map.CmResult.32d0" value="CMRE_INVALID_HOST"/>
+        <string id="Map.CmResult.32d1" value="CMRE_INCONSISTENT_CONFIGURATION"/>
+        <string id="Map.CmResult.32d2" value="CMRE_INSUFFICIENT_BUFFER"/>
+        <string id="Map.CmResult.32d3" value="CMRE_CONNECTION_ITERATION_NOT_STARTED"/>
+        <string id="Map.CmResult.32d4" value="CMRE_NO_CONNECTIONS"/>
+        <string id="Map.CmResult.32d5" value="CMRE_HOST_ADDRESS_ITERATION_NOT_STARTED"/>
+        <string id="Map.CmResult.32d6" value="CMRE_NO_HOST_ADDRESSES"/>
+        <string id="Map.CmResult.32d7" value="CMRE_CONNECTION_ACQUIRE_FAILED"/>
+        <string id="Map.CmResult.32d8" value="CMRE_CONNECTION_RESOURCE_CONFLICT"/>
+        <string id="Map.CmResult.32d9" value="CMRE_CONNECTION_ALREADY_ACQUIRED"/>
+        <string id="Map.CmResult.32da" value="CMRE_CONNECTION_NOT_ACQUIRED"/>
+        <string id="Map.CmResult.32db" value="CMRE_CONNECTION_NOT_RELEASED"/>
+        <string id="Map.CmResult.32dc" value="CMRE_CONNECTION_RELEASE_FAILED"/>
+        <string id="Map.CmResult.32dd" value="CMRE_CONNECTION_ALREADY_EXISTS"/>
+        <string id="Map.CmResult.32de" value="CMRE_CONNECTION_DOES_NOT_EXIST"/>
+        <string id="Map.CmResult.32df" value="CMRE_CONNECTION_AUTHENTICATION_FAILED"/>
+        <string id="Map.CmResult.32e0" value="CMRE_NOT_ALLOWED"/>
+        <string id="Map.CmResult.32e1" value="CMRE_NO_NOTIFICATIONS"/>
+        <string id="Map.CmResult.32e2" value="CMRE_NO_POLICIES"/>
+        <string id="Map.CmResult.32e3" value="CMRE_OUT_OF_MEMORY"/>
+        <string id="Map.CmResult.32e4" value="CMRE_PENDING"/>
+        <string id="Map.CmResult.32e5" value="CMRE_ACCESS_DENIED"/>
+        <string id="Map.CmResult.32e6" value="CMRE_NOT_SUPPORTED"/>
+        <string id="Map.CmResult.32e7" value="CMRE_NOT_IMPLEMENTED"/>
+        <string id="Map.CmResult.32e8" value="CMRE_UNEXPECTED"/>
+        <string id="Map.CmResult.32e9" value="CMRE_NOT_INITIALIZED"/>
+        <string id="Map.CmResult.32ea" value="CMRE_CONNECTION_FAILED_TO_ASSOCIATE"/>
+        <string id="Map.CmResult.32eb" value="CMRE_CONNECTION_IP_NOT_FOUND"/>
+        <string id="Map.CmResult.32ec" value="CMRE_SERVICE_UNAVAILABLE"/>
+        <string id="Map.CmSelectionType.0" value="CMST_CONNECTION_ALL"/>
+        <string id="Map.CmSelectionType.1" value="CMST_CONNECTION_NAME"/>
+        <string id="Map.CmSelectionType.2" value="CMST_CONNECTION_TYPE"/>
+        <string id="Map.CmSelectionType.3" value="CMST_CONNECTION_DEVICE_TYPE"/>
+        <string id="Map.CmSelectionType.4" value="CMST_CONNECTION_NETWORK_TYPE"/>
+        <string id="Map.CmSelectionType.5" value="CMST_CONNECTION_CHARACTERISTIC"/>
+        <string id="Map.CmSelectionType.6" value="CMST_CONNECTION_DEVICE_TYPE_AND_CHARACTERISTIC"/>
+        <string id="Map.CmSelectionType.7" value="CMST_LAST"/>
+        <string id="Map.ModemPowerState.1" value="MODEM_POWER_OFF"/>
+        <string id="Map.ModemPowerState.2" value="MODEM_POWER_GOING_ON"/>
+        <string id="Map.ModemPowerState.3" value="MODEM_POWER_ON"/>
+        <string id="Map.ModemPowerState.4" value="MODEM_POWER_GOING_OFF"/>
+        <string id="Map.ModemPowerState.5" value="MODEM_POWER_SHUTING_DOWN"/>
+        <string id="Map.PowerStateChangeReason.0" value="user-choice"/>
+        <string id="Map.PowerStateChangeReason.1" value="emergency-call"/>
+        <string id="Map.PowerStateChangeReason.2" value="wifi-call"/>
+        <string id="Map.RILCDMAAvoidReqType.1" value="RIL_AVOID_SYS_IDLE"/>
+        <string id="Map.RILCDMAAvoidReqType.2" value="RIL_AVOID_SYS_CLR_LIST"/>
+        <string id="Map.RILPsMediaPreference.0" value="RIL_PSMPREF_UNKNOWN"/>
+        <string id="Map.RILPsMediaPreference.1" value="RIL_PSMPREF_WIFIONLY"/>
+        <string id="Map.RILPsMediaPreference.2" value="RIL_PSMPREF_WIFIPREFERRED"/>
+        <string id="Map.RILPsMediaPreference.3" value="RIL_PSMPREF_CELLONLY"/>
+        <string id="Map.RILPsMediaPreference.4" value="RIL_PSMPREF_CELLPREFERRED"/>
+        <string id="Map.RILRegStat.0" value="RIL_REGSTAT_UNKNOWN"/>
+        <string id="Map.RILRegStat.1" value="RIL_REGSTAT_UNREGISTERED"/>
+        <string id="Map.RILRegStat.2" value="RIL_REGSTAT_HOME"/>
+        <string id="Map.RILRegStat.3" value="RIL_REGSTAT_ATTEMPTING"/>
+        <string id="Map.RILRegStat.4" value="RIL_REGSTAT_DENIED"/>
+        <string id="Map.RILRegStat.5" value="RIL_REGSTAT_ROAMING"/>
+        <string id="Map.RILRegStat.6" value="RIL_REGSTAT_ROAMING_DOMESTIC"/>
+        <string id="Map.RILSetSystemSelectionPrefsFlag.1" value="RIL_SSSPFLAG_APPLYIMMEDIATELY"/>
+        <string id="Map.RILSetSystemSelectionPrefsFlag.2" value="RIL_SSSPFLAG_ENFORCESCAN"/>
+        <string id="Map.RILSystemType.0" value="RIL_SYSTEMTYPE_NONE"/>
+        <string id="Map.RILSystemType.1" value="RIL_SYSTEMTYPE_1XRTT"/>
+        <string id="Map.RILSystemType.2" value="RIL_SYSTEMTYPE_EVDO"/>
+        <string id="Map.RILSystemType.3" value="RIL_SYSTEMTYPE_CDMA"/>
+        <string id="Map.RILSystemType.4" value="RIL_SYSTEMTYPE_GSM"/>
+        <string id="Map.RILSystemType.8" value="RIL_SYSTEMTYPE_UMTS"/>
+        <string id="Map.RILSystemType.c" value="RIL_SYSTEMTYPE_GSMUMTS"/>
+        <string id="Map.RILSystemType.10" value="RIL_SYSTEMTYPE_LTE"/>
+        <string id="Map.RILSystemType.20" value="RIL_SYSTEMTYPE_TDSCDMA"/>
+        <string id="Map.RILSystemType.24" value="RIL_SYSTEMTYPE_GSMTDS"/>
+        <string id="Map.RILSystemType.2c" value="RIL_SYSTEMTYPE_GSMUMTSTDS"/>
+        <string id="Map.RILSystemType.3c" value="RIL_SYSTEMTYPE_3GPP"/>
+        <string id="Map.RILSystemType.3f" value="RIL_SYSTEMTYPE_ALL"/>
+        <string id="Map.RILUICCAppType.1" value="RIL_UICCAPPTYPE_UNKNOWN"/>
+        <string id="Map.RILUICCAppType.2" value="RIL_UICCAPPTYPE_MF"/>
+        <string id="Map.RILUICCAppType.3" value="RIL_UICCAPPTYPE_MF_SIM"/>
+        <string id="Map.RILUICCAppType.4" value="RIL_UICCAPPTYPE_MF_RUIM"/>
+        <string id="Map.RILUICCAppType.5" value="RIL_UICCAPPTYPE_USIM"/>
+        <string id="Map.RILUICCAppType.6" value="RIL_UICCAPPTYPE_CSIM"/>
+        <string id="Map.RILUICCAppType.7" value="RIL_UICCAPPTYPE_ISIM"/>
+        <string id="Map.RILUICCSlotState.1" value="RIL_UICCSLOT_OFF_EMPTY"/>
+        <string id="Map.RILUICCSlotState.2" value="RIL_UICCSLOT_OFF"/>
+        <string id="Map.RILUICCSlotState.3" value="RIL_UICCSLOT_EMPTY"/>
+        <string id="Map.RILUICCSlotState.4" value="RIL_UICCSLOT_NOT_READY"/>
+        <string id="Map.RILUICCSlotState.5" value="RIL_UICCSLOT_ACTIVE"/>
+        <string id="Map.RILUICCSlotState.6" value="RIL_UICCSLOT_ERROR"/>
+        <string id="Map.RilRadioConfigurationType.1" value="RIL_RADIOTYPE_SINGLE"/>
+        <string id="Map.RilRadioConfigurationType.2" value="RIL_RADIOTYPE_MULTIMODE"/>
+        <string id="Map.RilRadioConfigurationType.3" value="RIL_RADIOTYPE_1XCSFB"/>
+        <string id="Map.RilRadioConfigurationType.4" value="RIL_RADIOTYPE_SVLTE"/>
+        <string id="Map.RilRadioConfigurationType.5" value="RIL_RADIOTYPE_DUALSTANDBY"/>
+        <string id="Map.RilRadioConfigurationType.6" value="RIL_RADIOTYPE_DUALACTIVE"/>
+        <string id="Map.RilRadioConfigurationType.7" value="RIL_RADIOTYPE_SGLTE"/>
+        <string id="Map.RilRadioConfigurationType.8" value="RIL_RADIOTYPE_SVLTE_DUALACTIVE"/>
+        <string id="Map.RilRadioConfigurationType.9" value="RIL_RADIOTYPE_SGLTE_DUALACTIVE"/>
+        <string id="Map.SimPersoLockType.0" value="SprintPersoLock_Disabled"/>
+        <string id="Map.SimPersoLockType.1" value="SimPersoLockType_AllowListOnly"/>
+        <string id="Map.SimPersoLockType.2" value="SimPersoLockType_AllowAndBlockList"/>
+        <string id="Map.SlotAffinityForInternetData.0" value="Automatic"/>
+        <string id="Map.SlotAffinityForInternetData.1" value="Slot0"/>
+        <string id="Map.SlotAffinityForInternetData.2" value="Slot1"/>
+        <string id="Event.1" value="FATAL ERROR encountered in file [%1] at line [%2]. Process will terminate."/>
+        <string id="Event.101" value="[CellManager:ServiceMain] RegisterStopCallback failed with error: [%1]. Exiting..."/>
+        <string id="Event.102" value="[CellManager:ServiceMain] ServiceMain called with invalid argument. Exiting..."/>
+        <string id="Event.103" value="[CellManager:ServiceMain] RegisterServiceCtrlHandlerEx failed. Exiting..."/>
+        <string id="Event.104" value="[CellManager:ServiceMain] CreateEvent failed. Exiting..."/>
+        <string id="Event.105" value="[CellManager:Servicemain] Cellular shutdown timed out after %1 ms"/>
+        <string id="Event.106" value="[CellManager:Servicemain] WaitForSingleObject failed waiting for m_hInitDoneEvent."/>
+        <string id="Event.107" value="[CellManager:Servicemain] CreateEvent failed for %1 with hr = %2."/>
+        <string id="Event.108" value="[CellManager:Servicemain] UnregisterWaitEx failed with hr = %1 (should not be equal to ERROR_IO_PENDING)."/>
+        <string id="Event.109" value="[CellManager:Servicemain] CellManager service starting..."/>
+        <string id="Event.110" value="[CellManager:Servicemain] CellManager service asked to stop"/>
+        <string id="Event.111" value="[CellManager:Servicemain] CellManager service indicated to SCM that it has stopped."/>
+        <string id="Event.112" value="[CellManager:Servicemain] TraceLoggingRegister failed with result = %1. Exiting..."/>
+        <string id="Event.113" value="[CellManager:ServiceMain] WifiOnly SKU is running"/>
+        <string id="Event.200" value="[CellManager:CellService] Out of memory while creating new instance."/>
+        <string id="Event.201" value="[CellManager:CellService] ICellular CoCreateInstance failed with error: [%1]"/>
+        <string id="Event.202" value="[CellManager:CellService] RegisterForModemExistenceChanges failed with error: [%1]"/>
+        <string id="Event.203" value="[CellManager:CellService] Cannot find modem [%2] at line [%1]"/>
+        <string id="Event.204" value="[CellManager:CellService] Listening for modems..."/>
+        <string id="Event.205" value="[CellManager:CellService] Instance destroyed."/>
+        <string id="Event.206" value="[CellManager:CellService] Added modem[%1] with ID: [%2]"/>
+        <string id="Event.207" value="[CellManager:CellService] Removed modem: [%2] (Remaining: [%1])"/>
+        <string id="Event.208" value="[CellManager:CellService] Modem existance done. Total number of modems: [%1]"/>
+        <string id="Event.209" value="[CellManager:CellService] CellUx launched."/>
+        <string id="Event.210" value="[CellManager:CellService] Launching Cellux failed with error: [%1]"/>
+        <string id="Event.211" value="[CellManager:CellService] Emergency dialer launched."/>
+        <string id="Event.212" value="[CellManager:CellService] Launching emergency-dialer failed with error: [%1]"/>
+        <string id="Event.213" value="[CellManager:CellService] Screen ON, notification enabled."/>
+        <string id="Event.214" value="[CellManager:CellService] Screen OFF, notification disabled."/>
+        <string id="Event.215" value="[CellManager:CellService] Monitor notification registration failed with error: [%1]"/>
+        <string id="Event.216" value="[CellManager:CellService] ManagePrivilege: Could not [%3] (Enable=true/Disable=false) privilege [%2], due to error:[%1]"/>
+        <string id="Event.217" value="[CellManager:CElevateThreadToken] ManagePrivilege: Could not elevate to privilege [0x%2], due to error:[0x%1]"/>
+        <string id="Event.218" value="[CellManager:CElevateThreadToken] CElevateThreadToken::~CElevateThreadToken: SetThreadToken(NULL, NULL) failed"/>
+        <string id="Event.219" value="[CellManager:CellService] The modem with index = %1 is shutting down."/>
+        <string id="Event.220" value="[CellManager:CellService] CCmHelper::SetInternetApnSettings failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.221" value="[CellManager:CellService] CApnSettingsStore::SaveInternetApnSettingsToCellularDataStore failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.222" value="[CellManager:CellService] CCmHelper::GetInternetApnSettings failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.223" value="[CellManager:CellService] CApnSettingsStore::LoadInternetApnSettingsFromCellularDataStore failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.224" value="[CellManager:CellService] CCmHelper::SetMmsApnSettings failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.225" value="[CellManager:CellService] CApnSettingsStore::SaveMmsApnSettingsToCellularDataStore failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.226" value="[CellManager:CellService] CCmHelper::GetMmsApnSettings failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.227" value="[CellManager:CellService] CApnSettingsStore::LoadMmsApnSettingsToCellularDataStore failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.228" value="[CellManager:CellService] CCmHelper::DeleteInternetApnSettings failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.229" value="[CellManager:CellService] CApnSettingsStore::InvalidateInternetApnSettingsInCellularDataStore failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.230" value="[CellManager:CellService] CCmHelper::DeleteMmsApnSettings failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.231" value="[CellManager:CellService] CApnSettingsStore::InvalidateMmsApnSettingsInCellularDataStore failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.232" value="[CellManager:CellService] SetNotificationFilter FilterState[%1] FilterMask[%2]"/>
+        <string id="Event.233" value="[CellManager] %1: RtlUnsubscribeWnfNotificationWaitForCompletion has been called at line %2."/>
+        <string id="Event.234" value="[CellManager:CellService] CellService::Dispatch_OnModemAdded is called while CellManager service is stopping."/>
+        <string id="Event.235" value="[CellManager:CellService] CellService::Dispatch_OnModemExistenceDone is called while CellManager service is stopping."/>
+        <string id="Event.236" value="[CellManager:CellService] WnfNotificationCallback: CmService is ready and g_dwWnfCspWwanPlusReadynessState = %1."/>
+        <string id="Event.237" value="[CellManager:CellService] Multivariant WNF change notif with error (Buffer %1 Length %2)."/>
+        <string id="Event.238" value="[CellManager:CellService] Multivariant WNF change notif (cSessions %1)."/>
+        <string id="Event.239" value="[CellManager:CellService] Multivariant WNF change notif (Session# %1 idxSlot %2 State %3)."/>
+        <string id="Event.240" value="[CellManager:CellService] Failed to get the APN password from the UICC Data Store for slot %1 (ICCID = %4, length = %3) with hr = %2 at line %5."/>
+        <string id="Event.241" value="[CellManager:CellService] The Apollo-to-Blue APN update starts."/>
+        <string id="Event.242" value="[CellManager:CellService] The Apollo-to-Blue APN update stops."/>
+        <string id="Event.243" value="[CellManager:CellService] Get the Apollo Internet APN for update (ICCID = %2, length = %1)."/>
+        <string id="Event.244" value="[CellManager:CellService] Failed to get the Apollo Internet APN password from the CellUX reg key with hr = %1."/>
+        <string id="Event.245" value="[CellManager:CellService] Get the Apollo MMS APN for update (ICCID = %2, length = %1)."/>
+        <string id="Event.246" value="[CellManager:CellService] Failed to get the Apollo MMS APN password from the CellUX reg key with hr = %1."/>
+        <string id="Event.247" value="[CellManager:CellService] There are [%1] active WNF notifications on CellManager unload. A crash is imminent"/>
+        <string id="Event.248" value="[CellManager:CellService] Cellular data is disabled successfully when m_fCmServiceIsReady = %1 since the previous data SIM is gone."/>
+        <string id="Event.249" value="[CellManager:CellService] Dismiss the Data-SIM-Changed ARD since the user enables the cellular data after CellManager disables it."/>
+        <string id="Event.250" value="[CellManager:CellService] OnWnfNotification: unexpected WNF state name (= %1, %2)."/>
+        <string id="Event.251" value="[CellManager:CellService] RRegisterForEmergencyModeChanges failed with error: [%1]"/>
+        <string id="Event.252" value="[CellManager:CellService] Listening for emergency mode..."/>
+        <string id="Event.253" value="[CellManager:CellService] Emergency Mode change to [%1]"/>
+        <string id="Event.300" value="[CellManager:APMService] RtlQueryWnfStateDataWifi failed with error: [%1]"/>
+        <string id="Event.301" value="[CellManager:APMService] RtlSubscribeWnfStateChangeNotification failed with error: [%1]"/>
+        <string id="Event.302" value="[CellManager:APMService] Attempt to set invalid state: [%1]"/>
+        <string id="Event.303" value="[CellManager:APMService] Cannot change APM state to [%1] while it is [%2]"/>
+        <string id="Event.304" value="[CellManager:APMService] OnCellularPowerChanges InvalidInput. Buffer length - [%1], Buffer - [%2]"/>
+        <string id="Event.305" value="[CellManager:APMService] OnWiFiPowerChanges InvalidInput. Buffer length - [%1], Buffer - [%2]"/>
+        <string id="Event.306" value="[CellManager:APMService] Invalid APM instance at line [%1]."/>
+        <string id="Event.307" value="[CellManager:APMService] APM Power State changed for device [%1] to [%2]"/>
+        <string id="Event.308" value="[CellManager:APMService] Saving APM Power State [%1]"/>
+        <string id="Event.309" value="[CellManager:APMService] Registry Error [%2] for [%3] on line [%1]"/>
+        <string id="Event.310" value="[CellManager:APMService] Error while Loading APL Power State. Resorting to [%1]"/>
+        <string id="Event.311" value="[CellManager:APMService] Loaded APM Power State [%1]"/>
+        <string id="Event.312" value="[CellManager:APMService] Setting device [%1] to status [%2]"/>
+        <string id="Event.313" value="[CellManager:APMService] Setting WiFiRadioState failed with error: [%1]"/>
+        <string id="Event.314" value="[CellManager:APMService] APM Power State publish failed with error [%1]"/>
+        <string id="Event.315" value="[CellManager:APMService] APM Power State details publish failed with error [%1]"/>
+        <string id="Event.316" value="[CellManager:APMService] Cannot change APM state while the state is [%1]"/>
+        <string id="Event.317" value="[CellManager:APMService] Received WiFi power change from WNF. New state: [%1]"/>
+        <string id="Event.318" value="[CellManager:APMService] WifiUserHandle_GetPowerStateEx PowerState [%1] PowerFlag [%2]"/>
+        <string id="Event.319" value="[CellManager:APMService] WifiUserHandle_GetPowerStateEx failed with error [%1]"/>
+        <string id="Event.320" value="[CellManager:APMService] Publish APM Power State in WNF with APM State [%1] Power State [%2]"/>
+        <string id="Event.321" value="[CellManager:APMService] Error while Loading APL State. Resorting to [%1]"/>
+        <string id="Event.322" value="[CellManager:APMService] Loaded APM State [%1]"/>
+        <string id="Event.323" value="[CellManager:APMService] Publish APM State [%1]"/>
+        <string id="Event.324" value="[CellManager:APMService] Saving APM State [%1]"/>
+        <string id="Event.400" value="[CellManager:BTPower] RegisterPowerChanges failed with error [%1]"/>
+        <string id="Event.401" value="[CellManager:BTPower] SetBTPowerState BTConnectionManager ptr Invalid."/>
+        <string id="Event.402" value="[CellManager:BTPower] Setting BT power state to [%1]"/>
+        <string id="Event.403" value="[CellManager:BTPower] SetBTPowerState failed with error [%1]"/>
+        <string id="Event.404" value="[CellManager:BTPower] RadioStateChanged APMService ptr Invalid."/>
+        <string id="Event.500" value="[CellManager:ModemInitializationState] Start."/>
+        <string id="Event.501" value="[CellManager:ModemInitializationState] Stop."/>
+        <string id="Event.600" value="[CellManager:SetModemPowerState] Start."/>
+        <string id="Event.601" value="[CellManager:SetModemPowerState] Stop."/>
+        <string id="Event.700" value="[CellManager:ScanForAvailableOperators] Start."/>
+        <string id="Event.701" value="[CellManager:ScanForAvailableOperators] Stop."/>
+        <string id="Event.800" value="[CellManager:SaveRegistrationPreferences] Start."/>
+        <string id="Event.801" value="[CellManager:SaveRegistrationPreferences] Stop."/>
+        <string id="Event.802" value="[CellManager:CMC] Calling Set System Selection Preferences, system type = [%1], auto selection = [%2], roaming = [%3]"/>
+        <string id="Event.803" value="[CellManager:CMC] Setting modified preferences for LTE downgrade while roaming feature, system type = [%1], auto selection = [%2], roaming = [%3]"/>
+        <string id="Event.900" value="[CellManager:CMC] Modem [%1] registered for can availability changes"/>
+        <string id="Event.901" value="[CellManager:CMC] Modem [%1] registered for equipment state changes"/>
+        <string id="Event.902" value="[CellManager:CMC] Can [%1] registered for NITZ notification"/>
+        <string id="Event.903" value="[CellManager:CMC] Modem [%1] registered for slot changes"/>
+        <string id="Event.904" value="[CellManager:CMC] Added can[%1] with ID: [%2]"/>
+        <string id="Event.905" value="[CellManager:CMC] Removed can[%2] (Remaining: [%1])"/>
+        <string id="Event.906" value="[CellManager:CMC] OnCanDone called for Modem [%1]"/>
+        <string id="Event.907" value="[CellManager:CMC] Added Slot[%1] for Modem [%2]"/>
+        <string id="Event.908" value="[CellManager:CMC] Removed Slot[%1] from Modem [%2]"/>
+        <string id="Event.909" value="[CellManager:CMC] Slot existance done"/>
+        <string id="Event.910" value="[CellManager:CMC] Slot[%2] of Modem [%1] changed state to [%3]"/>
+        <string id="Event.911" value="[CellManager:CMC] Slot[%1] of Modem [%2] added UICC"/>
+        <string id="Event.912" value="[CellManager:CMC] Slot[%1] of Modem [%2] removed UICC"/>
+        <string id="Event.913" value="[CellManager:CMC] Modem [%1] added new App[hUICCAPP =%3], type is %4. Total number of Apps - [%2]"/>
+        <string id="Event.914" value="[CellManager:CMC] Modem [%1] removed App[hUICCAPP = %3], type is %4. Total number of Apps - [%2]"/>
+        <string id="Event.915" value="[CellManager:CMC] Non Line type. QI returned NULL since the app wasn't of the type(or implements) ILine. This app will only be used for reporting card info."/>
+        <string id="Event.916" value="[CellManager:CMC] App Fetch Done"/>
+        <string id="Event.917" value="[CellManager:CMC] Setting equipment state: [%1] for modem: [%2] "/>
+        <string id="Event.918" value="[CellManager:CMC] On NITZ Notification"/>
+        <string id="Event.919" value="[CellManager:CMC] StartCanRegistration failed with error: [%1]"/>
+        <string id="Event.920" value="[CellManager:CMC] OnFinished SetExecutorConfig failed with error: [%1]"/>
+        <string id="Event.921" value="[CellManager:CMC] OnFinished SetPreferences failed with error: [%1]"/>
+        <string id="Event.922" value="[CellManager:CMC] OnFinished SetEQState failed with error: [%1]"/>
+        <string id="Event.923" value="[CellManager:CMC] OnAvailableOperatorList failed. Could not publish CAN AvailableOperators to WNF with error: [%1]"/>
+        <string id="Event.924" value="[CellManager:CMC] OnAvailableOperatorList failed. Could not publish CAN state preferences to WNF with error: [%1]"/>
+        <string id="Event.925" value="[CellManager:CMC] Invalid modem power state [%1] supplied to SetPowerState"/>
+        <string id="Event.926" value="[CellManager:CMC] Power state changed to [%2] for modem [%1]"/>
+        <string id="Event.927" value="[CellManager:CMC] Registration status changed to [%1] with system type [%2] for operator [%3]"/>
+        <string id="Event.928" value="[CellManager:CMC] Signal quality changed. Number of bars = [%1]"/>
+        <string id="Event.929" value="[CellManager:CMC] Invalid HRESULT [%2] at line [%1]"/>
+        <string id="Event.930" value="[CellManager:CMC] Could not publish RegistrationPreferences to WNF for executor [%1] due to error [%2]"/>
+        <string id="Event.931" value="[CellManager:CMC] Successfully set executor config for Can[%1]."/>
+        <string id="Event.932" value="[CellManager:CMC] Successfully set system selection preferences for Can[%1]."/>
+        <string id="Event.933" value="[CellManager:CMC] Successfully set equipment state."/>
+        <string id="Event.934" value="[CellManager:CMC] On ProvisionStatus Notification hr : [%1], status update : [%2], new phase : [%3]"/>
+        <string id="Event.935" value="[CellManager:CMC] Requesting perso check status on UICC App [%1]"/>
+        <string id="Event.936" value="[CellManager:CMC] Perso check notification - Passed. Requesting status for perso feature [%1]"/>
+        <string id="Event.937" value="[CellManager:CMC] Perso check notification - Failed for perso feature [%1]"/>
+        <string id="Event.938" value="[CellManager:CMC] Getting Perso deactivation state for feature [%1]"/>
+        <string id="Event.939" value="[CellManager:CMC] Perso deactivation state checks for feature [%1] passed"/>
+        <string id="Event.940" value="[CellManager:CMC] Perso deactivation state checks for feature [%1] reports that that it needs [%2]"/>
+        <string id="Event.941" value="[CellManager:CMC] Perso deactivation state checks ended with all passed"/>
+        <string id="Event.942" value="[CellManager:CMC] Calling SetExecutorConfig for Can[%1] with total apps = [%2], apps [%3] and [%4]"/>
+        <string id="Event.943" value="[CellManager:CMC] UICC swapped! Preferences will be reverted to defaults. Can Power will be changed based on fSlotHasUicc"/>
+        <string id="Event.944" value="[CellManager:CMC] Same UICC detected and possible system types not changed! Skipping setting preferences; modem to reuse previously stored settings"/>
+        <string id="Event.945" value="[CellManager:CMC] System types possible is %1"/>
+        <string id="Event.946" value="[CellManager:CMC] RegisterForDataChanges huiccapp = [%1], uiccapptype = [%2]"/>
+        <string id="Event.947" value="[CellManager:CMC] UnregisterForDataChanges huiccapp = [%1], uiccapptype = [%2]"/>
+        <string id="Event.948" value="[CellManager:CMC] Read manual selection setting = [%2], uiccapp = [%1]"/>
+        <string id="Event.949" value="[CellManager:CMC] Failure in reading EF_CSP file uiccapp = [%1], hr = [%2], datasize = [%3], data = [%4]"/>
+        <string id="Event.950" value="[CellManager:CMC] Received datachange notification = [%2], uiccapp = [%1]"/>
+        <string id="Event.951" value="[CellManager:CMC] Publishing manual selection flag = [%3], canIndex = [%1], uiccapp = [%2]"/>
+        <string id="Event.952" value="[CellManager:CMC] ATT device setting = [%1]"/>
+        <string id="Event.953" value="[CellManager:CMC] UICC lock state in Slot[%1] being published as [%2]"/>
+        <string id="Event.954" value="[CellManager:CMC] IMSI (change) being reported and published."/>
+        <string id="Event.955" value="[CellManager:CMC] Could not create Manual Network Registration threadpool timer due to = [%1]."/>
+        <string id="Event.956" value="[CellManager:CMC] All UICCs Apps are fetched."/>
+        <string id="Event.957" value="[CellManager:CMC] Data affinty for Slot is being changed to [%1]"/>
+        <string id="Event.958" value="[CellManager:CMC] Preferred languages published for UICC in slot[%1]. Count of languages = [%2] "/>
+        <string id="Event.959" value="[CellManager:CMC] Radio type is published as [%1]"/>
+        <string id="Event.960" value="[CellManager:CMC] Pointer to the parent Cellular object is null; this means it was already released."/>
+        <string id="Event.961" value="[CellManager:CMC] Parent Cellular object doesn't have a datastore interface; QI failed;  please check the GUIDs for the the interfaces."/>
+        <string id="Event.962" value="[CellManager:CMC] Access to UICC datastore failed with error [%1]"/>
+        <string id="Event.963" value="[CellManager:CMC] Setting friendly name failed with error [%1]"/>
+        <string id="Event.964" value="[CellManager:CMC] The Radio-Type WNF is not published before deciding whether the World-Mode ARD will be launched."/>
+        <string id="Event.965" value="[CellManager:CMC] CCanContainer::OnExecutorConfigChanged: No line is found based on the HUICCAPP = %1"/>
+        <string id="Event.966" value="[CellManager:CMC] CCanContainer::OnExecutorConfigChanged: The slot affinity (= %1) returned here does not match the one (= %2) set in SetExecutorConfig."/>
+        <string id="Event.967" value="[CellManager:CMC] CCanContainer::OnExecutorConfigChanged: The ICCID for the UICC in slot %1 obtained from the first configured line does not match the one obtained from CUICCContainer."/>
+        <string id="Event.968" value="[CellManager:CMC] CCanContainer::OnExecutorConfigChanged: The slot affinity for can %1 is changed from %2 to %3."/>
+        <string id="Event.969" value="[CellManager:CMC] CCanContainer::OnExecutorConfigChanged: The number of configured lines for can %1 is changed from %2 to %3."/>
+        <string id="Event.970" value="[CellManager:CMC] CCanContainer::OnExecutorConfigChanged: The configured line WNF is cleared (probably due to the first boot). Will set SystemPreference null and change Can power based on fSlotHasUicc"/>
+        <string id="Event.971" value="[CellManager:CMC] The virtual card flag of the UICC in slot %1 is set to %2."/>
+        <string id="Event.972" value="[CellManager:CMC] The UICC in slot %2 is not found in m_hashUICCs at line %1."/>
+        <string id="Event.973" value="[CellManager:CMC] Modem [%1] registered for radio config in use changes"/>
+        <string id="Event.974" value="[CellManager:CMC] Modem [%1] registered for clear idle mode text"/>
+        <string id="Event.975" value="[CellManager:CMC] Modem [%1] unregistered for equipment state changes"/>
+        <string id="Event.976" value="[CellManager:CMC] Modem [%1] unregistered for radio config in use changes"/>
+        <string id="Event.977" value="[CellManager:CMC] Modem [%1] unregistered for clear idle mode text"/>
+        <string id="Event.978" value="[CellManager:CMC] Default SIM friendly name: %1."/>
+        <string id="Event.979" value="[CellManager:CMC] Dispatch_SetFriendlyName scanned all the UICCs and couldn't find a match for the received ICCID."/>
+        <string id="Event.980" value="[CellManager:CMC] EmbeddedDispatch_DeleteAndThenSetManualApnSettings: The existing manual Internet and MMS APNs have been deleted due to either the Apollo-to-Blue update or the UICC configuration change."/>
+        <string id="Event.981" value="[CellManager:CMC] EmbeddedDispatch_DeleteAndThenSetManualApnSettings: The manual Internet APN has been loaded from the UICC Data Store for ICCID = %2, length = %1."/>
+        <string id="Event.982" value="[CellManager:CMC] EmbeddedDispatch_DeleteAndThenSetManualApnSettings: Couldn't find the manual Internet APN in the UICC Data Store for ICCID = %2, length = %1."/>
+        <string id="Event.983" value="[CellManager:CMC] EmbeddedDispatch_DeleteAndThenSetManualApnSettings: Successfully set the manual Internet APN for ICCID = %2, length = %1."/>
+        <string id="Event.984" value="[CellManager:CMC] EmbeddedDispatch_DeleteAndThenSetManualApnSettings: Failed to set the manual Internet APN for ICCID = %2, length = %1."/>
+        <string id="Event.985" value="[CellManager:CMC] EmbeddedDispatch_DeleteAndThenSetManualApnSettings: The manual MMS APN has been loaded from the UICC Data Store for ICCID = %2, length = %1."/>
+        <string id="Event.986" value="[CellManager:CMC] EmbeddedDispatch_DeleteAndThenSetManualApnSettings: Couldn't find the manual MMS APN in the UICC Data Store for ICCID = %2, length = %1."/>
+        <string id="Event.987" value="[CellManager:CMC] EmbeddedDispatch_DeleteAndThenSetManualApnSettings: Successfully set the manual MMS APN for ICCID = %2, length = %1."/>
+        <string id="Event.988" value="[CellManager:CMC] EmbeddedDispatch_DeleteAndThenSetManualApnSettings: Failed to set the manual MMS APN for ICCID = %2, length = %1."/>
+        <string id="Event.989" value="[CellManager:CMC] Same UICC detected! But still set the registration preference since the manual selection mode is specified in the last-set registration preference."/>
+        <string id="Event.990" value="[CellManager:CMC] GetPersoDeactivationState fails for perso feature [%1] with hr = [%2]."/>
+        <string id="Event.991" value="[CellManager:CMC] Duplicate ICCID: UICC with this ICCID is already present in the system"/>
+        <string id="Event.992" value="[CellManager:CMC] Modem reports that it supports these Perso Features = [%2], hr = [%1]"/>
+        <string id="Event.993" value="[CellManager:CMC] Invalid slot index [%1] in OnGetATRCompletion."/>
+        <string id="Event.994" value="[CellManager:CMC] Published ATR = [%3] with length [%2] for slot [%1]."/>
+        <string id="Event.995" value="[CellManager:CMC] Successfully called into Wwan to set cellular data state to [%1]."/>
+        <string id="Event.996" value="[CellManager:CMC] CCanContainer::OnExecutorConfigChanged: The configured line WNF is NOT published yet (probably due to the first boot). Will set SystemPreference null and change Can power based on fSlotHasUicc"/>
+        <string id="Event.997" value="[CellManager:CMC] OnWnfNotifcation: unexpected WNF state name (= %1, %2)"/>
+        <string id="Event.998" value="[CellManager:CMC] CspWwan is ready and g_dwWnfCspWwanPlusReadynessState = %1."/>
+        <string id="Event.999" value="[CellManager:CMC] Try to turn off the modem power before a soft-swap starts."/>
+        <string id="Event.1000" value="[CellManager:CellRPCHandler] RpcInitialize : RpcServerUseProtseq failed with error: [%1]"/>
+        <string id="Event.1001" value="[CellManager:CellRPCHandler] RpcInitialize : RpcServerRegisterIfEx failed with error: [%1]"/>
+        <string id="Event.1002" value="[CellManager:CellRPCHandler] RpcInitialize : RpcServerInqBindings failed with error: [%1]"/>
+        <string id="Event.1003" value="[CellManager:CellRPCHandler] RpcInitialize : RpcEpRegister failed with error: [%1]"/>
+        <string id="Event.1004" value="[CellManager:CellRPCHandler] RpcInitialize : RpcEpUnregister failed with error: [%1]"/>
+        <string id="Event.1005" value="[CellManager:CellRPCHandler] RpcInitialize : BindingVectorFree failed with error: [%1]"/>
+        <string id="Event.1006" value="[CellManager:CellRPCHandler] RpcInitialize : RpcServerUnregisterIfEx failed with error: [%1]"/>
+        <string id="Event.1007" value="[CellManager:CellRPCHandler] SetPowerState [%2] on radioID [%1] with reason [%3]"/>
+        <string id="Event.1008" value="[CellManager:CellRPCHandler] SetAirplaneModeState [%1]"/>
+        <string id="Event.1009" value="[CellManager:CellRPCHandler] ScanForAvailableOperators on radioID [%1], canID [%2] with RILSysType [%3]"/>
+        <string id="Event.1010" value="[CellManager:CellRPCHandler] SaveRegistrationPreferences on radioID [%1], canID [%2], HUICCAP [%3], Lines [%4], RILSYSTEMSELECTIONPREFS ptr [%5] and RILSetSystemSelectionPrefsFlag [%6]"/>
+        <string id="Event.1011" value="[CellManager:CellRPCHandler] RpcInitialize : Invalid Transport Security Descriptor"/>
+        <string id="Event.1012" value="[CellManager:CellRPCHandler] RpcInitialize : Invalid Interface Security Descriptor"/>
+        <string id="Event.1013" value="[CellManager:CellRPCHandler] RpcInitialize : RpcServerRegisterIf3 failed with error: [%1]"/>
+        <string id="Event.1014" value="[CellManager:CellRPCHandler] Setting Internet APN settings for slot[%1]"/>
+        <string id="Event.1015" value="[CellManager:CellRPCHandler] Getting Internet APN settings for slot[%1]"/>
+        <string id="Event.1016" value="[CellManager:CellRPCHandler] Setting MMS APN settings for slot[%1]"/>
+        <string id="Event.1017" value="[CellManager:CellRPCHandler] Getting MMS APN settings for slot[%1]"/>
+        <string id="Event.1018" value="[CellManager:CellRPCHandler] Setting cellular data roaming settings to [%1]"/>
+        <string id="Event.1019" value="[CellManager:CellRPCHandler] Getting cellular data roaming settings..."/>
+        <string id="Event.1020" value="[CellManager:CellRPCHandler] Setting cellular data enabled state to [%1]"/>
+        <string id="Event.1021" value="[CellManager:CellRPCHandler] Getting cellular data enabled state ..."/>
+        <string id="Event.1022" value="[CellManager:CellRPCHandler] Deleting Internet APN settings for slot[%1]"/>
+        <string id="Event.1023" value="[CellManager:CellRPCHandler] Deleting MMS APN settings for slot[%1]"/>
+        <string id="Event.1024" value="[CellManager:CellRPCHandler] Setting can RF power state to [%1] because of [%2]"/>
+        <string id="Event.1025" value="[CellManager:CellRPCHandler] Setting data affinity to slot [%1]"/>
+        <string id="Event.1026" value="[CellManager:CellRPCHandler] Setting voice line preferences to [%1]"/>
+        <string id="Event.1027" value="[CellManager:CellRPCHandler] Setting SIM's friendly name to [%1]"/>
+        <string id="Event.1028" value="[CellManager:CellRPCHandler] AvoidCDMASystem on radioID [%1], canID [%2] with RILCDMAAVOIDANCEREQUESTYPE [%3]"/>
+        <string id="Event.1100" value="[CellManager:WnfRepository] Could not create WNF State Name due to error [%1]"/>
+        <string id="Event.1101" value="[CellManager:WnfRepository] Insufficient buffer at line [%1]. Provided - [%2], Expected at least - [%3]"/>
+        <string id="Event.1102" value="[CellManager:WnfRepository] Error [%1] while querying WNF State Data {%2, %3}"/>
+        <string id="Event.1103" value="[CellManager:WnfRepository] Could not publish Wnf State Data due to error [%1]"/>
+        <string id="Event.1104" value="[CellManager:WnfRepository] Could not delete WNF State Name due to error [%1]"/>
+        <string id="Event.1200" value="[CellManager:CPolicyEnforcer] China Telecom RUIM card detected."/>
+        <string id="Event.1201" value="[CellManager:CPolicyEnforcer] Can State reported is [%1]. Policies will not run until state returns to Idle."/>
+        <string id="Event.1202" value="[CellManager:CPolicyEnforcer] MCC,MNC [%1, %2] found in Allow List"/>
+        <string id="Event.1203" value="[CellManager:CPolicyEnforcer] MCC,MNC [%1, %2] found in Block List"/>
+        <string id="Event.1204" value="[CellManager:CPolicyEnforcer] Sprint Perso lock is specified as [%1]"/>
+        <string id="Event.1205" value="[CellManager:CPolicyEnforcer] Recheck after MV provisioning complete [fCardLockEnforced %1 fRemove3GPPLine %2 dwSlotIndexTurnedOff %3 cLines %4]"/>
+        <string id="Event.1206" value="[CellManager:CPolicyEnforcer] DMCSPProvisioningComplete WNF received [state %1]"/>
+        <string id="Event.1207" value="[CellManager:CPolicyEnforcer] Disabled app [%1] detected in slot index: [%2] configured to CAN index: [3]."/>
+        <string id="Event.1300" value="[CellManager:ProximityPower] RegisterPowerChanges failed with error [%1]"/>
+        <string id="Event.1301" value="[CellManager:ProximityPower] Setting power state to [%1]"/>
+        <string id="Event.1302" value="[CellManager:ProximityPower] SetPowerState failed with error [%1]"/>
+        <string id="Event.1400" value="[CellManager:CellCoreUpdate] Invalid HRESULT [%2] at line [%1]"/>
+        <string id="Event.1401" value="[CellManager:CellCoreUpdate] %1: %2 updated successfully"/>
+        <string id="Event.1410" value="[CellManager:SettingMigrator] DWORD setting at (%1: %2) read successfully (%3)"/>
+        <string id="Event.1411" value="[CellManager:SettingMigrator] DWORD setting at (%1: %2) not existing"/>
+        <string id="Event.1412" value="[CellManager:SettingMigrator] DWORD setting at (%1: %2) Read Failed (%3 %4)"/>
+        <string id="Event.1413" value="[CellManager:SettingMigrator] DWORD setting at (%1: %2) wrong size (%3, %4)"/>
+        <string id="Event.1414" value="[CellManager:SettingMigrator] DWORD setting at (%1: %2) set successfully (%3)"/>
+        <string id="Event.1415" value="[CellManager:SettingMigrator] setting subkey path at (%1) creation failed (%2 %3)"/>
+        <string id="Event.1416" value="[CellManager:SettingMigrator] DWORD setting at (%1: %2) set fialed (%3 %4)"/>
+        <string id="Event.1417" value="[CellManager:SettingMigrator] SZ setting at (%1: %2) set successfully (%3)"/>
+        <string id="Event.1418" value="[CellManager:SettingMigrator] DWORD setting at (%1: %2) deletion Failed (%3 %4)"/>
+        <string id="Event.1419" value="[CellManager:SettingMigrator] DWORD setting path at (%1) not existing"/>
+        <string id="Event.1420" value="[CellManager:SettingMigrator] DWORD setting path at (%1) open Failed (%2 %3)"/>
+        <string id="Event.1421" value="[CellManager:SettingMigrator] Setting subtree (%1) copy (%2 --&gt; %3) failed (%4 %5)"/>
+        <string id="Event.1422" value="[CellManager:SettingMigrator] Setting subtree (%1) copied (%2 --&gt; %3)"/>
+        <string id="Event.1425" value="[CellManager:SettingMigrator] Entry "/>
+        <string id="Event.1426" value="[CellManager:SettingMigrator] Exit MV enabled "/>
+        <string id="Event.1427" value="[CellManager:SettingMigrator] Exit previously migrated "/>
+        <string id="Event.1428" value="[CellManager:SettingMigrator] state (%1) published with result (%2 %3)"/>
+        <string id="Event.1429" value="[CellManager:SettingMigrator] wrong roaming table type (%1)"/>
+        <string id="Event.1430" value="[CellManager:SettingMigrator] wrong setting reg (%1: %2) type (%3)"/>
+        <string id="Event.1431" value="[CellManager:SettingMigrator] DWORD setting path at (%1) not existing at Copy"/>
+        <string id="Event.1500" value="[CellManager:ARD] World-Mode ARD (dwSystemType = %1 and ardType = %2): Failed to launch."/>
+        <string id="Event.1501" value="[CellManager:ARD] World-Mode ARD (dwSystemType = %1 and ardType = %2): Will be launched when the Shell is ready."/>
+        <string id="Event.1502" value="[CellManager:ARD] Suggest-Mode-Change ARD (dwExecutorIndex = %1, dwSlotIndex = %2 and ARDType: %3): Failed to launch."/>
+        <string id="Event.1503" value="[CellManager:ARD] Suggest-Mode-Change ARD (dwExecutorIndex = %1, dwSlotIndex = %2 and ARDType: %3): Will be launched when the Shell is ready."/>
+        <string id="Event.1504" value="[CellManager:ARD] Data-SIM-Changed ARD: Failed to launch."/>
+        <string id="Event.1505" value="[CellManager:ARD] Data-SIM-Changed ARD: Will be launched when the Shell is ready."/>
+        <string id="Event.1509" value="[CellManager:ARD] Manual-Registration-Failed ARD: dwSlotIndex (= %1) is greater than MAXNUM_SLOTS (= %2)."/>
+        <string id="Event.1510" value="[CellManager:ARD] Manual-Registration-Failed ARD: no UICC friendly name is found for dwSlotIndex = %1 and dwExecutorIndex = %2."/>
+        <string id="Event.1511" value="[CellManager:ARD] ManualNetworkSelection-On-SoftSwap ARD: Failed to launch"/>
+        <string id="Event.1512" value="[CellManager:ARD] ManualNetworkSelection-On-SoftSwap ARD: Failed to launch"/>
+        <string id="Event.1513" value="[CellManager:ARD] HandleWnfShellReadyStatic: Invalid buffer length (= %1 != sizeof(DWORD)) or null buffer (= %2) or null callback context (= %3)"/>
+        <string id="Event.1514" value="[CellManager:ARD] HandleWnfShellReady: The ARD dialog is displayed since the Shell is ready and the ARD is not dismissed by its creator"/>
+        <string id="Event.1515" value="[CellManager:ARD] HandleWnfShellReady: The ARD dialog is not displayed since the ARD has unsubscribed to the Shell-Ready WNF (m_pWnfShellReady = %1) or the ARD is dismissed by its creator (m_fDismissedByCreator = %2)"/>
+        <string id="Event.1516" value="[CellManager:ARD] HandleWnfShellReady: Get the Shell-Ready WNF callback but the Shell is NOT ready"/>
+        <string id="Event.1517" value="[CellManager:ARD] Launch: Failed to subscribe to the Shell-Ready WNF with hr = %1"/>
+        <string id="Event.1518" value="[CellManager:ARD] SetParametersAndDisplay: Failed to create the wait object via CreateThreadpoolWait"/>
+        <string id="Event.1519" value="[CellManager:ARD] SetParametersAndDisplay: Failed to create the ARD dialog"/>
+        <string id="Event.1520" value="[CellManager:ARD] DismissByCreator: The ARD dialog is dismissed by the ARD creator"/>
+        <string id="Event.1521" value="[CellManager:ARD] DismissByUser: The ARD dialog is dimissed by the user"/>
+        <string id="Event.1522" value="[CellManager:ARD] ARD: no UICC friendly name is found for dwSlotIndex = %1."/>
+        <string id="Event.1523" value="[CellManager:ARD] Data-SIM-Changed With Preference ARD: Failed to launch."/>
+        <string id="Event.1524" value="[CellManager:ARD] Data-SIM-Changed With Preference ARD: Will be launched when the Shell is ready."/>
+        <string id="Event.1525" value="[CellManager:ARD] Data-SIM-Changed With Preference ARD: No SPN published yet for dwSlotIndex %1."/>
+        <string id="Event.1526" value="[CellManager:ARD] Wifi Calling Emergency Call Warning ARD: Failed to launch"/>
+        <string id="Event.1527" value="[CellManager:ARD] Wifi Calling Emergency Call Warning ARD: Launched successfully"/>
+        <string id="Event.1600" value="[CellManager:WPRegistration] dwSlotIndex (= %1) of uiccsInSlots is greater than MAXNUM_SLOTS (= %2)."/>
+        <string id="Event.1601" value="[CellManager:WPRegistration] dwExecutorIndex (= %1) of uiccForCans is greater than MAXNUM_EXECUTORS (= %2)."/>
+        <string id="Event.1602" value="[CellManager:WPRegistration] Running registration logic with [%1] cans and [%2] UICCs"/>
+        <string id="Event.1603" value="[CellManager:WPRegistration] Previous UICCs existed? Answer = [%1]"/>
+        <string id="Event.1604" value="[CellManager:WPRegistration] Previously configured UICC found in slot [%1] for can[%2]"/>
+        <string id="Event.1605" value="[CellManager:WPRegistration] Previously configured UICC not found for can [%1]"/>
+        <string id="Event.1606" value="[CellManager:WPRegistration] Change needed for desired slot affinity = [%1]"/>
+        <string id="Event.1607" value="[CellManager:WPRegistration] No UICCs left for unconfigured cans"/>
+        <string id="Event.1608" value="[CellManager:WPRegistration] Skipping configuring can [%1]"/>
+        <string id="Event.1609" value="[CellManager:WPRegistration] Chosen lines for can[%1] are not from same UICC."/>
+        <string id="Event.1610" value="[CellManager:WPRegistration] Number of configured lines for can [%1] are less than the ideal count."/>
+        <string id="Event.1611" value="[CellManager:WPRegistration] Reconfiguring can[%1] per stored data with [%2] lines"/>
+        <string id="Event.1612" value="[CellManager:WPRegistration] Configuring can[%1] with [%2] lines. Change due to slot affinity is [%3]"/>
+        <string id="Event.1613" value="[CellManager:WPRegistration] Will disable the cellular data since the previous data SIM is gone."/>
+        <string id="Event.1614" value="[CellManager:WPRegistration] There is more than one UICC in slot %1 and the second UICC is ignored."/>
+        <string id="Event.1615" value="[CellManager:WPRegistration] Failed to insert a no-UICC SLOTDATA for slot %1 into m_hashSlotData."/>
+        <string id="Event.1616" value="[CellManager:WPRegistration] Cannot find the SLOTDATA in m_hashSlotData for slot %1 at line %2."/>
+        <string id="Event.1617" value="[CellManager:WPRegistration] Failed to insert a CANDATA for can %1 into m_hashCanData at line %2."/>
+        <string id="Event.1618" value="[CellManager:WPRegistration] Cannot find the CANDATA in m_hashCanData for can %1 at line %2."/>
+        <string id="Event.1619" value="[CellManager:WPRegistration] CWPRegistrationPolicy::ConfigureCan: The number %1 of lines to be configured is greater than MAXNUM_EXECUTOR_APPS = %2."/>
+        <string id="Event.1620" value="[CellManager:WPRegistration] Number of configured lines in the WNF = 0 but number of useful lines in the UICC = %1 for slot %2 and can %3."/>
+        <string id="Event.1621" value="[CellManager:WPRegistration] A new config request comes in while handling existing one. Set m_fNeedToResetCanConfigs to true"/>
+        <string id="Event.1622" value="[CellManager:WPRegistration] Reset Can configuration since a new request is pending. (m_fNeedToResetCanConfigs==true)"/>
+        <string id="Event.1623" value="[CellManager:WPRegistration] Preferred data providers: [%1]"/>
+        <string id="Event.1624" value="[CellManager:WPRegistration] Configure data affinity on Imsi detection, SlotIndex=[%1], ConfigureDataBasedOnMccMncPreference [%2], IsDataSimChanged=[%3], IsPreferredData=[%4], InitialDataEnabledState=[%5], IsPrimaryForData=[%6]"/>
+        <string id="Event.1625" value="[CellManager:WPRegistration] ConfigureCan. CanIndex=%1. Should configure lines? [%2]"/>
+        <string id="Event.1626" value="[CellManager:WPRegistration] Supported System Types for Can %1: %2"/>
+        <string id="Event.1627" value="[CellManager:WPRegistration] PowerState of data can %1 is %2"/>
+        <string id="Event.1628" value="[CellManager:WPRegistration] Can-Slot affinity is %1; Data Can is %2; Data Can has changed: [%3]"/>
+        <string id="Event.1629" value="[CellManager:WPRegistration] [Slot %1] Found app %2 in lines"/>
+        <string id="Event.1630" value="[CellManager:WPRegistration] [Slot %1] Added app %2 to useful lines"/>
+        <string id="Event.1631" value="[CellManager:WPRegistration] UICCs changed: %1; Previous data UICC present: %2; Executor softswap: %3; Slot-can affinity change: %4; UICC App Changed: %5"/>
+        <string id="Event.1632" value="[CellManager:WPRegistration] Forcing Can Configuration; Skipping ShouldConfigureLines check."/>
+        <string id="Event.1633" value="[CellManager:WPRegistration] Preventing soft swap for executor %1. Registration preferences for executor %2 are empty."/>
+        <string id="Event.1634" value="[CellManager:WPRegistration] Disable data roaming on both executors since there is a UICC change."/>
+        <string id="Event.1700" value="[CellManager:CanContainer:CanIndex=%1:Line=%2] Set the initial can state to %3"/>
+        <string id="Event.1701" value="[CellManager:CanContainer:CanIndex=%1:Line=%2] Change Can state from %3 to %4"/>
+        <string id="Event.1702" value="[CellManager:CanContainer:CanIndex=%1:Line=%2] Keep the current Can state %3"/>
+        <string id="Event.1703" value="[CellManager:CanContainer:CanIndex=%1:Line=%2] SetExecutorPowerState won't change the rf state due to the current Can state %3, (hr=%4)"/>
+        <string id="Event.1704" value="[CellManager:CanContainer:CanIndex=%1:Line=%2] pPreference-&gt;cbSize = %3, preference-&gt;dwMode = %4"/>
+        <string id="Event.1705" value="[CellManager:CanContainer:CanIndex=%1:Line=%2] OnExecutorRFStateChanged: the first notification by query is ignored. Executor RF state = %3"/>
+        <string id="Event.1706" value="[CellManager:CanContainer:CanIndex=%1:Line=%2] OnExecutorConfigChanged: Second config done for Softswap. Can RF=%3, dwMode=%4, roamingState=%5. Time to swap SystemPreference and Can Power."/>
+        <string id="Event.1707" value="[CellManager:CanContainer:CanIndex=%1] MVProviComplete callback while Imsi Unpublished"/>
+        <string id="Event.1708" value="[CellManager:CanContainer:CanIndex=%1] ReloadMVSettingWithImsi cImsi %2 Imsi0 %3 Imsi1 %4"/>
+        <string id="Event.1709" value="[CellManager:CanContainer:CanIndex=%1] Setting system preferences due to MV. CurrentSystemTypes were [%3]; ExcludedSystemTypes = [%2]"/>
+        <string id="Event.1710" value="[CellManager:CanContainer:CanIndex=%1] Canceling any pending requests to GetOperatorList"/>
+        <string id="Event.1711" value="[CellManager:CanContainer:CanIndex=%1] Changing IMS configuration to %2"/>
+        <string id="Event.1712" value="[CellManager:CanContainer:CanIndex=%1] SetupPreferences. pPreference is invalid."/>
+        <string id="Event.1713" value="[CellManager:CanContainer:CanIndex=%1] OnExecutorConfigChanged. Clear all Can WNF"/>
+        <string id="Event.1714" value="[CellManager:CanContainer:CanIndex=%1] OnExecutorConfigChanged. Clear all Can WNF since there is no configured line."/>
+        <string id="Event.1715" value="[CellManager:CanContainer:CanIndex=%1] IMSI was not available for roaming filter"/>
+        <string id="Event.1716" value="[CellManager:CanContainer:CanIndex=%1] Registration status changed to [%2] with system type [%3] for operator [%4]"/>
+        <string id="Event.1717" value="[CellManager:CanContainer:CanIndex=%1] Subscriber number(s) changed, count of numbers reported are [%2]"/>
+        <string id="Event.1718" value="[CellManager:CanContainer:CanIndex=%1] Successfully disable cellular data when the network scan starts."/>
+        <string id="Event.1719" value="[CellManager:CanContainer:CanIndex=%1] Successfully enable cellular data when the network scan stops or is cancelled."/>
+        <string id="Event.1720" value="[CellManager:CanContainer:CanIndex=%1] CCan::CancelGetOperatorList() failed with hr = %2"/>
+        <string id="Event.1721" value="[CellManager:CanContainer:CanIndex=%1] Change in data activity. Previous system type=[%2], current system type=[%3]. Triggering WNF, count=[%4]."/>
+        <string id="Event.1722" value="[CellManager:CanContainer:CanIndex=%1] Registration changed triggering MV. Roaming=[%2], MCC=[%3], MNC=[%4]"/>
+        <string id="Event.1723" value="[CellManager:CanContainer:CanIndex=%1] We should configure lines because UICCIDs are different. ICCID (= %3, length = %2) does not match the expected ICCID (= %5, length = %4)"/>
+        <string id="Event.1724" value="[CellManager:CanContainer:CanIndex=%1] We should configure lines because there are no lines. Can state=[%2]"/>
+        <string id="Event.1725" value="[CellManager:CanContainer:CanIndex=%1] We should configure liens because hUiccapps are different. configured hUiccApp=[%2], new hUiccApp=[%3]"/>
+        <string id="Event.1726" value="[CellManager:CanContainer:CanIndex=%1] AvoidStayInWifiOnlyMode: We found Wifi only set when APM off.Set ims service [%2] to New Perfernce [%3]"/>
+        <string id="Event.1727" value="[CellManager:CanContainer:CanIndex=%1] System Type [%2] was overwritten With 1x"/>
+        <string id="Event.1728" value="[CellManager:CanContainer:CanIndex=%1] Set the transient data enablement policy to %2 due to a network scan"/>
+        <string id="Event.1729" value="[CellManager:CanContainer:CanIndex=%1] Modem power state going to be changed to %2 because of WifiCalling"/>
+        <string id="Event.1730" value="[CellManager:CanContainer:CanIndex=%1] wifi calling preferences is changed to cellular only because ikeext service is running"/>
+        <string id="Event.1731" value="[CellManager:CanContainer] wifi calling preferences is changed to %2, hr = %1"/>
+        <string id="Event.1800" value="[CellManager:ApnSettingsStore] DecryptApnPassword failed for the %1 APN (ICCID = %4, length = %3) with hr = %2 probably because the APN does not have a password"/>
+        <string id="Event.1801" value="[CellManager:ApnSettingsStore] The size of the stored %1 APN (ICCID = %3, length = %2) is 0 probably because an APN has been added and then deleted"/>
+        <string id="Event.1802" value="[CellManager:ApnSettingsStore] The stored %1 APN (ICCID = %3, length = %2) is corrupted"/>
+        <string id="Event.1900" value="[CellManager:CmHelper] StringCchCopy failed with hr = %1 at line %2"/>
+        <string id="Event.1901" value="[CellManager:CmHelper] memcpy_s failed at line %1"/>
+        <string id="Event.1902" value="[CellManager:CmHelper] The CM API %1 failed with the CmResult = %4 for ICCID = %3 (length = %2) at line %5"/>
+        <string id="Event.1903" value="[CellManager:CmHelper] %1: The actual ICCID (= %3, length = %2) does not match the expected ICCID (= %5, length = %4)"/>
+        <string id="Event.1904" value="[CellManager:CmHelper] The Proxy API %1 failed with hr = %4 for ICCID = %3 (length = %2) at line %5"/>
+        <string id="Event.1905" value="[CellManager:CmHelper] StringCchCopyN failed with hr = %1 at line %2"/>
+        <string id="Event.1906" value="[CellManager:CmHelper] StringCchPrintf failed with hr = %1 at line %2"/>
+        <string id="Event.1907" value="[CellManager:CmHelper] The MMS-APN-related API %1 failed with hr = %4 for ICCID = %3 (length = %2) at line %5"/>
+        <string id="Event.1908" value="[CellManager:CmHelper] The CM API %1 failed with the CmResult = %2 at line %3"/>
+        <string id="Event.1909" value="[CellManager:CmHelper] The Proxy API %1 failed with hr = %2 at line %3"/>
+        <string id="Event.1910" value="[CellManager:CmHelper] The Reg API %1 failed with hr = %2 at line %3"/>
+        <string id="Event.1911" value="[CellManager:CmHelper] GetPasswordFromRegistry: The data type of the reg value is not REG_BINARY as expected"/>
+        <string id="Event.1912" value="[CellManager:CmHelper] SetDataEnabledStateInCM: succeeds setting the disable policy via CmUpdatePolicyConfig with cConnections = %1 and selectionType = %2"/>
+        <string id="Event.1913" value="[CellManager:CmHelper] GetDataEnabledStateInCM: CmGetPolicyConfig returns the cellular disable policy with cConnections = %1 and selectionType = %2"/>
+        <string id="Event.1914" value="[CellManager:CmHelper] GetDataEnabledStateInCM: CmGetPolicyConfig returns more than one cellular disable policies with cConnections = %1"/>
+        <string id="Event.1915" value="[CellManager:CmHelper] GetDataEnabledStateInCM: CmGetPolicyConfig returns the disable policies with cConnections = %1 but no cellular disable policy"/>
+        <string id="Event.1916" value="[CellManager:CmHelper] GetDataEnabledStateInCM: CmGetPolicyConfig returns no disable policy with cConnections = 0 for dual-slot devices"/>
+        <string id="Event.1917" value="[CellManager:CmHelper] Too many exclusive connections = %1"/>
+        <string id="Event.1918" value="[CellManager:CmHelper] For slot %1, the APN connection is still in the exclusive policy after CmDeleteConnectionConfig and we fail to delete it with cmResult = %2"/>
+        <string id="Event.1919" value="[CellManager:CmHelper] For slot %1, the APN connection has been deleted in the exclusive policy before CmDeleteConnectionConfig returns"/>
+        <string id="Event.1920" value="[CellManager:CmHelper] For slot %1, the APN connection still exists in the exclusive policy which has %2 connections after CmDeleteConnectionConfig returns"/>
+        <string id="Event.1921" value="[CellManager:CmHelper] The CM API %1 failed for connection %2 with the CmResult = %5 for ICCID = %4 (length = %3) at line %6"/>
+        <string id="Event.1922" value="[CellManager:CmHelper] The CM API %1 failed for connection %2 with the CmResult = %3 at line %4"/>
+        <string id="Event.1923" value="[CellManager:CmHelper] The Proxy API %1 failed for connection %2 with retVal = %3 at line %4"/>
+        <string id="Event.2000" value="[CellManager:CPhoneHelper] [DEPRECATED!] Called Phone API to show SimSec/No-SIM dialogs, hr =[%1]"/>
+        <string id="Event.2001" value="[CellManager:CPhoneHelper] [DEPRECATED!] Called Phone API to wait SimSec to be ready, hr =[%1]"/>
+        <string id="Event.2002" value="[CellManager:CPhoneHelper] Publishing the SimSec WNF state for Slot[%1] for Phone to show UI."/>
+        <string id="Event.2100" value="[CellManager::CRoamingFilter] PopulateSIDMCCMappingExceptionTable: Found %2 in %1 Table"/>
+        <string id="Event.2200" value="[CellManager:CellularModemContainer] The Apollo-to-Blue APN update starts."/>
+        <string id="Event.2201" value="[CellManager:CellularModemContainer] The Apollo-to-Blue APN update stops."/>
+        <string id="Event.2202" value="[CellManager:CellularModemContainer] Get the Apollo Internet APN for APN update (ICCID = %2, length = %1)."/>
+        <string id="Event.2203" value="[CellManager:CellularModemContainer] APN update: Failed to get the Apollo Internet APN password from the CellUX reg key with hr = %1."/>
+        <string id="Event.2204" value="[CellManager:CellularModemContainer] Get the Apollo MMS APN for APN update (ICCID = %2, length = %1)."/>
+        <string id="Event.2205" value="[CellManager:CellularModemContainer] APN update: Failed to get the Apollo MMS APN password from the CellUX reg key with hr = %1."/>
+        <string id="Event.2206" value="[CellManager:CellularModemContainer] APN update: CCmHelper::GetInternetApnSettings failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.2207" value="[CellManager:CellularModemContainer] APN update: CCmHelper::GetMmsApnSettings failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.2208" value="[CellManager:CellularModemContainer] APN update: CApnSettingsStore::SaveInternetApnSettingsToCellularDataStore failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.2209" value="[CellManager:CellularModemContainer] APN update: CApnSettingsStore::SaveMmsApnSettingsToCellularDataStore failed for slot %1 (ICCID = %4, length = %3) with hr = %2."/>
+        <string id="Event.2300" value="[CellManager:CMC] The slot affinity can't be changed to %1 because the current modem power state is %2."/>
+        <string id="Event.2301" value="[CellManager:CMC] Failed to restore the modem power state to the user-preferred one %1 with hr = %2."/>
+        <string id="Event.2302" value="[CellManager:CMC] Restore the modem power state to ON after a soft-swap ends."/>
+        <string id="Event.2303" value="[CellManager:CMC] The SetDataAffinityforSlot call is ignored because the current data slot index is already %1."/>
+        <string id="Event.2304" value="[CellManager:CMC] GetNonDataSlotIndex failed with hr = %1 when SetDataAffinityforSlot is called with the slot index %2."/>
+        <string id="Event.2305" value="[CellManager:CMC] Same UICC detected and possible system types changed! Preferences will be reverted to defaults."/>
+        <string id="Event.2306" value="[CellManager:CMC] Successfully called into Wwan to set cellular data roaming state to [%2] on executor %1."/>
+        <string id="Event.2307" value="[CellManager:CMC] Can configurations complete for this set. Publishing to Wnf"/>
+        <string id="Event.2308" value="[CellManager:CMC] Failure while attempting to publish can configurations complete. HRESULT [%1]"/>
+        <string id="Event.2309" value="[CellManager:CMC] ICellManagerUiFactory CoCreateInstance failed with error: [%1]"/>
+        <string id="Event.2310" value="[CellManager:CMC] ICellManagerProductFeatures CoCreateInstance failed with error: [%1]"/>
+        <string id="Event.2311" value="[CellManager:CMC] NO SIMs were detected in a dual-slot device. Turning on Can0."/>
+        <string id="Event.2312" value="[CellManager:CMC] SupportedSystemTypes is published on Can [%1] as [%2]"/>
+        <string id="Event.2313" value="[CellManager:WPRegistration] Setting Cellular Data State: %1; Show ARD: %2; Publish WNF: %3"/>
+        <string id="Event.2314" value="[CellManager:CMC] Modem [%1] registered for modem reset changes"/>
+        <string id="Event.2315" value="[CellManager:CMC] Modem [%1] unregistered for modem reset changes"/>
+        <string id="Event.2316" value="[CellManager:CMC] Modem reset state is published as [%1]"/>
+        <string id="Event.2317" value="[CellManager:CMC] SetDataEnabledState failed with hr = %1 on the data executor %2."/>
+        <string id="Event.2318" value="[CellManager:CMC] SetExecutorDataRoamingState failed with hr = %1 and roaming state = %3 on executor %2."/>
+        <string id="Event.2319" value="[CellManager:CMC] Get the current data roaming state (= %2) of executor %1."/>
+        <string id="Event.2320" value="[CellManager:CMC] GetExecutorDataRoamingState failed with hr = %1 on executor %2."/>
+        <string id="Event.2321" value="[CellManager:CMC] Received the WwanObjectList WNF with %1 object entries."/>
+        <string id="Event.2322" value="[CellManager:CMC] Update the current roaming state of executor %1 to %2."/>
+        <string id="Event.2323" value="[CellManager:CMC] Executor %1 doesn't have a cached intended roaming state."/>
+        <string id="Event.2324" value="[CellManager:CMC] The current roaming state of executor %1 is the same as the cached intended one = %2."/>
+        <string id="Event.2325" value="[CellManager:CMC] Get the data enabled state = %1 from WNF."/>
+        <string id="Event.2326" value="[CellManager:CMC] Get the data enabled state = %1 from WWAN."/>
+        <string id="Event.2327" value="[CellManager:CMC] Failed to get the data enabled state from WWAN with hr = %1."/>
+      </stringTable>
+    </resources>
+  </localization>
+</instrumentationManifest>

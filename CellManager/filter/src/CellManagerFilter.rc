@@ -1,0 +1,10 @@
+#include <windows.h>
+#include <ntverp.h>
+
+#define VER_FILETYPE VFT_DRV
+#define VER_FILESUBTYPE VFT2_DRV_NETWORK
+#define VER_FILEDESCRIPTION_STR "Cell Manager Modem Filter"
+#define VER_INTERNALNAME_STR "CellManagerFilter.sys"
+#define VER_ORIGINALFILENAME_STR "CellManagerFilter.sys"
+
+#include "common.ver"

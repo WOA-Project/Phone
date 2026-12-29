@@ -1,0 +1,77 @@
+//
+// Types of the cellular API that also travel over the CellManager interface.
+// The names of the values are those of the value maps in the provider
+// Microsoft-WindowsPhone-Net-Cellcore-CellManager.
+//
+
+import "oaidl.idl";
+import "rilapitypes.idl";
+
+typedef enum MODEMPOWERSTATE
+{
+    MODEM_POWER_OFF = 1,
+    MODEM_POWER_GOING_ON = 2,
+    MODEM_POWER_ON = 3,
+    MODEM_POWER_GOING_OFF = 4,
+    MODEM_POWER_SHUTING_DOWN = 5
+} MODEMPOWERSTATE;
+
+typedef enum PowerStateChangeReason
+{
+    PowerStateChangeReason_UserChoice = 0,
+    PowerStateChangeReason_EmergencyCall = 1,
+    PowerStateChangeReason_WifiCall = 2
+} PowerStateChangeReason;
+
+typedef enum _CellularPSMediaConfigurationSetter
+{
+    CellularPSMediaConfigurationSetter_0 = 0,
+    CellularPSMediaConfigurationSetter_1 = 1,
+    CellularPSMediaConfigurationSetter_2 = 2,
+    CellularPSMediaConfigurationSetter_3 = 3
+} CellularPSMediaConfigurationSetter;
+
+typedef enum CellularDataRoamingSetting
+{
+    NoRoaming = 0,
+    RoamingDomesticOnly = 1,
+    RoamingAllowed = 2
+} CellularDataRoamingSetting;
+
+typedef enum SlotAffinityForInternetData
+{
+    SlotAffinityForInternetData_Automatic = 0,
+    SlotAffinityForInternetData_Slot0 = 1,
+    SlotAffinityForInternetData_Slot1 = 2
+} SlotAffinityForInternetData;
+
+typedef enum CellManagerArdType
+{
+    ARD_TYPE_UNKNOWN = 0,
+    ARD_TYPE_WORLDMODE_GLOBAL = 1,
+    ARD_TYPE_WORLDMODE_GSM = 2,
+    ARD_TYPE_WORLDMODE_CDMA = 3,
+    ARD_TYPE_MANUALREGISTRATIONFAILED = 4,
+    ARD_TYPE_PROVUPDATE_AIRPLANEFAILED_PHONE = 5,
+    ARD_TYPE_PROVUPDATE_AIRPLANEFAILED_SIM = 6,
+    ARD_TYPE_PROVUPDATE_ACTIVATING_PHONE = 7,
+    ARD_TYPE_PROVUPDATE_ACTIVATING_SIM = 8,
+    ARD_TYPE_PROVUPDATE_FAILED_PHONE = 9,
+    ARD_TYPE_PROVUPDATE_FAILED_SIM = 10,
+    ARD_TYPE_PROVUPDATE_SUCCEEDED_PHONE = 11,
+    ARD_TYPE_PROVUPDATE_SUCCEEDED_SIM = 12,
+    ARD_TYPE_SIMCHANGE = 13,
+    ARD_TYPE_MANUALNETWORKSELECTION_ON_SOFTSWAP = 14,
+    ARD_TYPE_SUGGESTGLOBALMODE = 15,
+    ARD_TYPE_DATASIMCHANGEWITHPREFERENCE = 16,
+    ARD_TYPE_DATAROAMSETTING_WARNING = 17,
+    ARD_TYPE_PSMEDIAPREFERENCES = 18,
+    ARD_TYPE_WIFICALLING_EMERGENCYCALL_WARNING = 19
+} CellManagerArdType;
+
+typedef struct _CELLULAR_PS_MEDIA_CONFIGURATION
+{
+    DWORD dwRegistrations;
+    DWORD dwMediaPreference;
+    DWORD dwServiceType;
+} CELLULAR_PS_MEDIA_CONFIGURATION;

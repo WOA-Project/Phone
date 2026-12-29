@@ -1,0 +1,4 @@
+LIBRARY api-ms-win-security-accesshlpr-l1-1-0
+EXPORTS
+    QueryTransientObjectSecurityDescriptor
+    FreeTransientObjectSecurityDescriptor

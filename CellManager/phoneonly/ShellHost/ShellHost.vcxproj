@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F3D315FA-6AE3-4DFE-B969-2600CF3C50A0}</ProjectGuid>
+    <RootNamespace>ShellHost</RootNamespace>
+    <ComponentDir>$(MSBuildThisFileDirectory)</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <PropertyGroup>
+    <GenerateManifest>true</GenerateManifest>
+    <EmbedManifest>true</EmbedManifest>
+    <CallingDir>$(ComponentDir)..\18362-CallWindow\</CallingDir>
+    <OriginalPages>$(ComponentDir)..\..\..\Phone\Components\InCallHost\native\</OriginalPages>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PreprocessorDefinitions>NOMINMAX;WINRT_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(CallingDir)container;$(CallingDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>delayimp.lib;windowsapp.lib;runtimeobject.lib;ole32.lib;user32.lib;shcore.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <DelayLoadDLLs>CallWindowServices.dll;CallingShellPresenters.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
+    </Link>
+    <Manifest>
+      <AdditionalManifestFiles>ShellHost.manifest</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\18362-CallWindow\src\Calls.cpp" />
+    <ClCompile Include="..\18362-CallWindow\src\Page.cpp" />
+    <ClCompile Include="..\18362-CallWindow\src\Input.cpp" />
+    <ClCompile Include="..\shared\ShellResources.cpp" />
+    <ClCompile Include="src\Main.cpp" />
+    <ClCompile Include="src\Volume.cpp" />
+    <ClInclude Include="include\Surface.h" />
+    <ClCompile Include="..\18362-CallWindow\src\SimLock.cpp" />
+    <ClCompile Include="..\18362-CallWindow\src\Placement.cpp" />
+    <ClCompile Include="..\18362-CallWindow\src\Transitions.cpp" />
+    <None Include="ShellHost.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\18362-CallWindow\CallWindowServices.vcxproj">
+      <Project>{016487A4-B713-4D05-B6D8-7DA2792FA394}</Project>
+      <LinkLibraryDependencies>true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\CallingShellPresenters\CallingShellPresenters.vcxproj">
+      <Project>{C97F4C0A-6A18-4968-AA8C-8EDC030350BD}</Project>
+      <LinkLibraryDependencies>true</LinkLibraryDependencies>
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Phone\Shared\PhoneOm\PhoneOm.vcxproj">
+      <Project>{0D408FB2-0C7E-5740-BC14-8BDE6D2EC6B8}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <NativeFile Include="$(CallingDir)build\$(Platform)\$(Configuration)\CallWindowServices.dll" />
+    <!-- These are only page assets. Never copy the legacy presenter, host or its adapters. -->
+    <NativeFile Include="$(OriginalPages)WindowsInternal.ComposableShell.Experiences.CallingControls.dll" />
+    <NativeFile Include="$(OriginalPages)ShellComponents.Calling*.pri;$(OriginalPages)ShellComponents.pri" />
+    <NativeFile Include="$(OriginalPages)ShellComponents.Calling.pri">
+      <TargetPath>resources.pri</TargetPath>
+    </NativeFile>
+    <NativeFile Include="$(OriginalPages)*.ttf">
+      <TargetPath>Assets\Fonts\%(Filename)%(Extension)</TargetPath>
+    </NativeFile>
+    <NativeFile Include="$(PhoneCommonDir)native\Phoneutil.dll" />
+    <!-- Original 19041 helpers used by the presenter's text reply commands. -->
+    <NativeFile Include="$(CallingDir)native\MessagingSmsTransport.dll" />
+    <NativeFile Include="$(CallingDir)native\en-US\MessagingSmsTransport.dll.mui">
+      <TargetPath>en-US\MessagingSmsTransport.dll.mui</TargetPath>
+    </NativeFile>
+    <NativeFile Include="$(PhoneCommonDir)..\PhoneOm\build\$(Platform)\$(Configuration)\PhoneOm.dll" />
+    <NativeFile Include="$(ComponentDir)..\CallingShellPresenters\build\$(Platform)\$(Configuration)\CallingShellPresenters.dll" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Cpp.targets" />
+</Project>

@@ -1,0 +1,7 @@
+LIBRARY wwapi
+EXPORTS
+    WwanCloseHandle
+    WwanEnumerateInterfaces
+    WwanFreeMemory
+    WwanOpenHandle
+    WwanQueryInterface

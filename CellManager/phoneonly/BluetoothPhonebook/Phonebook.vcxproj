@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{CBE1E663-46D2-4A40-83BB-4460815531EF}</ProjectGuid>
+    <RootNamespace>Phonebook</RootNamespace>
+    <ComponentDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <ItemGroup>
+    <ClInclude Include="Consent.h" />
+    <ClInclude Include="Channel.h" />
+    <ClInclude Include="Profile.h" />
+    <ClInclude Include="Prompt.h" />
+    <ClInclude Include="WindowsProfile.h" />
+    <ClInclude Include="Contacts.h" />
+    <ClInclude Include="Folders.h" />
+    <ClInclude Include="Listing.h" />
+    <ClInclude Include="Request.h" />
+    <ClInclude Include="Session.h" />
+    <ClInclude Include="Stub.h" />
+    <ClCompile Include="Folders.cpp" />
+    <ClCompile Include="Contacts.cpp" />
+    <ClCompile Include="Channel.cpp" />
+    <ClCompile Include="Profile.cpp" />
+    <ClCompile Include="Prompt.cpp" />
+    <ClCompile Include="WindowsProfile.cpp" />
+    <None Include="en-US\Phonebook.rc" />
+    <ClCompile Include="Listing.cpp" />
+    <ClCompile Include="Request.cpp" />
+    <ClCompile Include="Session.cpp" />
+    <ClCompile Include="Stub.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

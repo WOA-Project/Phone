@@ -1,0 +1,4 @@
+LIBRARY ModemSettings
+EXPORTS
+    DllCanUnloadNow   PRIVATE
+    DllGetClassObject PRIVATE

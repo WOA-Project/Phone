@@ -1,0 +1,63 @@
+/*++
+
+Module Name:
+
+    PhoneFrontPublic.idl
+
+Abstract:
+
+    The functions of PhoneRpc\PublicInterface that newer phone services do not have, see
+    PhoneFront.idl.
+
+--*/
+
+import "wtypes.idl";
+
+const int FrontMaximumName = 512;
+
+typedef struct
+{
+    [string, unique] LPWSTR Family;
+    [string, unique] LPWSTR Name;
+} FRONT_APP;
+
+[
+    uuid(29d19b55-493c-455b-9211-fc19a880b39d),
+    version(1.0),
+    pointer_default(unique)
+]
+interface PhoneFrontPublic
+{
+    HRESULT FrontCallVoicemail([in] handle_t binding, [in] const GUID *line);
+
+    HRESULT FrontGetRecordingState([in] handle_t binding, [in] const GUID *line, [out] int *state);
+
+    HRESULT FrontIsEmergencyNumber([in] handle_t binding, [in, string] LPCWSTR number, [out] int *emergency);
+
+    HRESULT FrontAskDevice([in] handle_t binding, [in] DWORD question, [out] int *answer);
+
+    HRESULT FrontGetRecordingApps([in] handle_t binding, [out] int *supported, [out] int *chosen,
+                                  [in, range(1, FrontMaximumName)] DWORD size,
+                                  [out, size_is(size), string] LPWSTR preferred, [out] DWORD *count,
+                                  [out, size_is(, *count)] FRONT_APP **apps);
+
+    HRESULT FrontSetRecordingApp([in] handle_t binding, [in, string] LPCWSTR family);
+
+    HRESULT FrontIsVideoCallingEnabled([in] handle_t binding, [in] const GUID *line, [out] int *enabled);
+
+    HRESULT FrontGetVideoCapabilities([in] handle_t binding, [in] const GUID *defaultLine,
+                                      [in, string] LPCWSTR number, [out] int *capabilities);
+
+    typedef struct FRONT_SIM_DETAILS
+    {
+        int SimState; // 0 to 7, not the numbers of PhoneSimState
+        int SimSlot;
+        int ModemOn;
+        int RejectCode;
+    } FRONT_SIM_DETAILS;
+
+    HRESULT FrontGetSimDetails([in] handle_t binding, [in] const GUID *line, [out] FRONT_SIM_DETAILS *details);
+    HRESULT FrontGetPlaceText([in] handle_t binding, [in] DWORD which, [in] const GUID *line,
+                              [in, range(1, FrontMaximumName)] DWORD size,
+                              [out, size_is(size), string] LPWSTR text);
+}

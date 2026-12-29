@@ -1,0 +1,6 @@
+LIBRARY "ext-ms-onecore-orientation-l1-1-0.dll"
+EXPORTS
+    DeviceOrientationDeinit
+    DeviceOrientationInit
+    DeviceOrientationStart
+    DeviceOrientationStop

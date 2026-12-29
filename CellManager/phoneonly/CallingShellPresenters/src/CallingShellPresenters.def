@@ -1,0 +1,4 @@
+LIBRARY CallingShellPresenters
+EXPORTS
+    CreateCallingShellPresenterStore @1
+    ActivateCallStoreWrapper @2

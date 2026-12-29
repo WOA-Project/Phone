@@ -1,0 +1,127 @@
+//
+// The interface CellularAPI.dll, the cellular settings providers and the
+// settings pages call. Rebuilt from the marshalling tables of wwansvc.dll
+// 18908: method order, parameters and types are those on the wire.
+//
+
+import "oaidl.idl";
+import "rilapitypes.idl";
+import "CellularTypes.idl";
+
+[
+    uuid(de2daf3b-5c16-4613-b204-d810ee629d9e),
+    version(1.0),
+    pointer_default(unique)
+]
+interface CellManager
+{
+    // 0
+    long RpcSetPowerState(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] MODEMPOWERSTATE powerState,
+        [in] PowerStateChangeReason reason);
+
+    // 1
+    long RpcScanForAvailableOperators(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] GUID canId,
+        [in] RILSYSTEMTYPE systemType);
+
+    // 2
+    long RpcSaveRegistrationPreferences(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] GUID canId,
+        [in, ref] RILSYSTEMSELECTIONPREFS_V2 *preferences,
+        [in] RILSETSYSTEMSELECTIONPREFSFLAG flags);
+
+    // 3
+    long RpcGet2GSupportSettings(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] GUID canId,
+        [out] BOOL *supported,
+        [out] BOOL *enabled);
+
+    // 4
+    long RpcInform2GSettingsChanges(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] GUID canId);
+
+    // 5
+    long RpcSetCanPowerState(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] GUID canId,
+        [in] BOOL powerOn,
+        [in] PowerStateChangeReason reason);
+
+    // 6
+    long RpcSetLocationUpdateFilterOverride(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] BOOL filterOverride);
+
+    // 7
+    long RpcSetDataAffinityForSlot(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] unsigned long slotIndex);
+
+    // 8
+    long RpcSetFriendlyName(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in, ref, size_is(iccIdSize)] byte *iccId,
+        [in] unsigned long iccIdSize,
+        [in, ref, string] const wchar_t *friendlyName);
+
+    // 9
+    long RpcArdActivated(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] unsigned long ardType,
+        [in] unsigned long slotIndex);
+
+    // 10
+    long RpcSavePin(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in, ref, size_is(iccIdSize)] byte *iccId,
+        [in] unsigned long iccIdSize,
+        [in] RILUICCKEYREF keyRef,
+        [in, ref, string] const char *pin);
+
+    // 11
+    long RpcGetMccFromSidNid(
+        [in] handle_t hBinding,
+        [in] unsigned long sid,
+        [in] unsigned long nid,
+        [out] unsigned long *mcc);
+
+    // 12
+    long RpcSwitchToNextCDMANetwork(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] GUID canId,
+        [in] RILCDMAAVOIDANCEREQUESTYPE requestType);
+
+    // 13
+    long RpcUpdateIWLANPreferences(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] GUID canId,
+        [in] RILPSMEDIAPREFERENCE preference);
+
+    // 14
+    long RpcSavePSMediaPreferences(
+        [in] handle_t hBinding,
+        [in] GUID modemId,
+        [in] GUID canId,
+        [in, ref, size_is(configurationsSize)] byte *configurations,
+        [in] unsigned long configurationsSize,
+        [in] CellularPSMediaConfigurationSetter setter);
+}

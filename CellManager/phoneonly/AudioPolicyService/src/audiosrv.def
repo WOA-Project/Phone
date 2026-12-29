@@ -1,0 +1,5 @@
+; What AudioPolicy.dll takes from the service DLL of Windows
+LIBRARY audiosrv.dll
+EXPORTS
+    ServiceMain
+    SvchostPushServiceGlobals

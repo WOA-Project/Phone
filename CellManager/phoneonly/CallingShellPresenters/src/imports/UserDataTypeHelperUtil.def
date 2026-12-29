@@ -1,0 +1,4 @@
+LIBRARY "UserDataTypeHelperUtil.dll"
+EXPORTS
+    FormatPoomIdToString
+    UsOidToContactUdmId

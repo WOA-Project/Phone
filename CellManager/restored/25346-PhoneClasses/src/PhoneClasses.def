@@ -1,0 +1,5 @@
+LIBRARY PhoneClasses.dll
+
+EXPORTS
+    DllGetActivationFactory PRIVATE
+    DllCanUnloadNow         PRIVATE

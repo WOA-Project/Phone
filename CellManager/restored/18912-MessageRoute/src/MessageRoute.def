@@ -1,0 +1,4 @@
+LIBRARY MessageRoute
+EXPORTS
+    ServiceMain               = RouteServiceMain
+    SvchostPushServiceGlobals = RoutePushServiceGlobals

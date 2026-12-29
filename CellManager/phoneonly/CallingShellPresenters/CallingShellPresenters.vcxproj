@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C97F4C0A-6A18-4968-AA8C-8EDC030350BD}</ProjectGuid>
+    <RootNamespace>CallingShellPresenters</RootNamespace>
+    <ComponentDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ComponentDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <ModuleDefinitionFile>$(ComponentDir)src\CallingShellPresenters.def</ModuleDefinitionFile>
+      <AdditionalDependencies>$(IntDir)MessagingDataModel2.lib;$(IntDir)MessagingSmsTransport.lib;$(IntDir)PhoneOm.lib;$(IntDir)PhoneUtil.lib;$(IntDir)RMCLIENT.lib;$(IntDir)UserDataTypeHelperUtil.lib;$(IntDir)ext-ms-onecore-orientation-l1-1-0.lib;onecore.lib;shell32.lib;shlwapi.lib;delayimp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <DelayLoadDLLs>ext-ms-onecore-orientation-l1-1-0.dll;MessagingDataModel2.dll;MessagingSmsTransport.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
+    </Link>
+    <PreLinkEvent>
+      <Command>lib.exe /nologo /machine:arm64 /def:"$(ComponentDir)src\imports\MessagingDataModel2.def" /out:"$(IntDir)MessagingDataModel2.lib"
+lib.exe /nologo /machine:arm64 /def:"$(ComponentDir)src\imports\MessagingSmsTransport.def" /out:"$(IntDir)MessagingSmsTransport.lib"
+lib.exe /nologo /machine:arm64 /def:"$(ComponentDir)src\imports\PhoneOm.def" /out:"$(IntDir)PhoneOm.lib"
+lib.exe /nologo /machine:arm64 /def:"$(ComponentDir)src\imports\PhoneUtil.def" /out:"$(IntDir)PhoneUtil.lib"
+lib.exe /nologo /machine:arm64 /def:"$(ComponentDir)src\imports\RMCLIENT.def" /out:"$(IntDir)RMCLIENT.lib"
+lib.exe /nologo /machine:arm64 /def:"$(ComponentDir)src\imports\UserDataTypeHelperUtil.def" /out:"$(IntDir)UserDataTypeHelperUtil.lib"
+lib.exe /nologo /machine:arm64 /def:"$(ComponentDir)src\imports\ext-ms-onecore-orientation-l1-1-0.def" /out:"$(IntDir)ext-ms-onecore-orientation-l1-1-0.lib"</Command>
+    </PreLinkEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\BootDelayNotifier.cpp" />
+    <ClCompile Include="src\CallDropToast.cpp" />
+    <ClCompile Include="src\CallInfoItem.cpp" />
+    <ClCompile Include="src\CallInfoItemCommands.cpp" />
+    <ClCompile Include="src\CallInfoItemUpdate.cpp" />
+    <ClCompile Include="src\CallMonitor.cpp" />
+    <ClCompile Include="src\CallMonitorVideo.cpp" />
+    <ClCompile Include="src\CallProgressPresenter.cpp" />
+    <ClCompile Include="src\CallProgressPresenterButtons.cpp" />
+    <ClCompile Include="src\CallProgressPresenterConference.cpp" />
+    <ClCompile Include="src\CallProgressPresenterEvents.cpp" />
+    <ClCompile Include="src\CallProgressPresenterKeypad.cpp" />
+    <ClCompile Include="src\CallProgressPresenterOrientation.cpp" />
+    <ClCompile Include="src\CallProgressPresenterText.cpp" />
+    <ClCompile Include="src\CallProgressPresenterTexts.cpp" />
+    <ClCompile Include="src\CallProgressPresenterTimers.cpp" />
+    <ClCompile Include="src\CallProgressPresenterVideo.cpp" />
+    <ClCompile Include="src\CallReminder.cpp" />
+    <ClCompile Include="src\CameraPicker.cpp" />
+    <ClCompile Include="src\ConferenceInfoItem.cpp" />
+    <ClCompile Include="src\Controller.cpp" />
+    <ClCompile Include="src\ControllerCalls.cpp" />
+    <ClCompile Include="src\ControllerCommands.cpp" />
+    <ClCompile Include="src\ControllerIncoming.cpp" />
+    <ClCompile Include="src\ControllerMinimized.cpp" />
+    <ClCompile Include="src\ControllerSystem.cpp" />
+    <ClCompile Include="src\DelayLoad.cpp" />
+    <ClCompile Include="src\IncomingCallChanges.cpp" />
+    <ClCompile Include="src\IncomingCallPage.cpp" />
+    <ClCompile Include="src\IncomingCallPresenter.cpp" />
+    <ClCompile Include="src\IncomingCallRingtoneManager.cpp" />
+    <ClCompile Include="src\IncomingCallRingtoneManagerSound.cpp" />
+    <ClCompile Include="src\Launcher.cpp" />
+    <ClCompile Include="src\ListModel.cpp" />
+    <ClCompile Include="src\ListPicker.cpp" />
+    <ClCompile Include="src\MinimizedCallPresenter.cpp" />
+    <ClCompile Include="src\NoticePresenter.cpp" />
+    <ClCompile Include="src\PageText.cpp" />
+    <ClCompile Include="src\PhoneSettings.cpp" />
+    <ClCompile Include="src\Platform.cpp" />
+    <ClCompile Include="src\PresenterDispatcher.cpp" />
+    <ClCompile Include="src\ProximitySensor.cpp" />
+    <ClCompile Include="src\RemindMePresenter.cpp" />
+    <ClCompile Include="src\ResourceText.cpp" />
+    <ClCompile Include="src\RingtonePlayer.cpp" />
+    <ClCompile Include="src\Sequence.cpp" />
+    <ClCompile Include="src\ShellStates.cpp" />
+    <ClCompile Include="src\SimSettings.cpp" />
+    <ClCompile Include="src\Store.cpp" />
+    <ClCompile Include="src\SystemDialog.cpp" />
+    <ClCompile Include="src\SystemDialogXml.cpp" />
+    <ClCompile Include="src\Text.cpp" />
+    <ClCompile Include="src\TextReplyPresenter.cpp" />
+    <ClCompile Include="src\VideoCallAgent.cpp" />
+    <ClCompile Include="src\VideoCallPresenter.cpp" />
+    <ClCompile Include="src\VideoCallView.cpp" />
+    <ClCompile Include="src\VideoRequestPresenter.cpp" />
+    <ClCompile Include="src\WorkQueue.cpp" />
+    <ClCompile Include="src\Wrapper.cpp" />
+    <ResourceCompile Include="src\CallingShellPresenters.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

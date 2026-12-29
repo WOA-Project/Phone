@@ -1,0 +1,5 @@
+; What MessageRoute.dll takes from the service DLL of Windows
+LIBRARY SmsRouterSvc.dll
+EXPORTS
+    ServiceMain
+    SvchostPushServiceGlobals

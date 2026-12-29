@@ -1,0 +1,6 @@
+LIBRARY CallWindowServices
+EXPORTS
+    DllCanUnloadNow PRIVATE
+    DllGetActivationFactory PRIVATE
+    AttachCallServices
+    DetachCallServices

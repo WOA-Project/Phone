@@ -1,0 +1,5 @@
+LIBRARY CallNotice.dll
+
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow   PRIVATE

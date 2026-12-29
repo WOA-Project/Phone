@@ -1,0 +1,3 @@
+LIBRARY "MessagingDataModel2.DLL"
+EXPORTS
+    MessagingMultiSimConverter_CreateInstanceWithPhoneOM

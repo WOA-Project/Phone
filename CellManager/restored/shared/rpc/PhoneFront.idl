@@ -1,0 +1,133 @@
+/*++
+
+Module Name:
+
+    PhoneFront.idl
+
+Abstract:
+
+    The functions that the phone service had for apps, and that newer ones do not have any more.
+    LineFactoryShim.dll offers them from inside the phone service, and the PhoneOm.dll beside it
+    is the client. The original interfaces keep their ids in Windows, with other functions, so
+    these are new ones.
+
+    There are two, as in the original, because the access is not the same: this one was
+    PhoneRpc\InternalInterface, and that in PhoneFrontPublic.idl PhoneRpc\PublicInterface.
+
+    The factory for lines of a SIM and that for IMS lines can each have such a server in one
+    process. The object id of the binding is the class id of the factory.
+
+--*/
+
+import "wtypes.idl";
+
+const int FrontMaximumText = 512;
+const int FrontMaximumSetting = 256;
+const int FrontMaximumEvents = 64;
+const int FrontMaximumInputs = 64;
+
+//
+// NOTIFICATION_USER_INPUT_DATA
+//
+typedef struct
+{
+    [string, unique] LPWSTR Key;
+    [string, unique] LPWSTR Value;
+} FRONT_INPUT;
+
+typedef struct
+{
+    int Event;
+    GUID Line;
+    DWORD Value;
+} FRONT_NOTICE;
+
+[
+    uuid(76c0f9d4-796f-427b-a334-6b314319e0ae),
+    version(1.0),
+    pointer_default(unique)
+]
+interface PhoneFrontInternal
+{
+    typedef [context_handle] void *FRONT_LISTENER;
+
+    HRESULT FrontCallCommand([in] handle_t binding, [in] DWORD verb, [in] DWORD callId, [in] DWORD other);
+
+    HRESULT FrontSendText([in] handle_t binding, [in] DWORD callId, [in, string] LPCWSTR text);
+
+    HRESULT FrontLineCommand([in] handle_t binding, [in] DWORD command, [in] const GUID *line, [in] DWORD value);
+
+    HRESULT FrontAskLine([in] handle_t binding, [in] DWORD question, [in] const GUID *line, [out] int *first,
+                         [out] DWORD *second);
+
+    HRESULT FrontGetLineText([in] handle_t binding, [in] DWORD which, [in] const GUID *line,
+                             [in, range(1, FrontMaximumText)] DWORD size, [out, size_is(size), string] LPWSTR text);
+
+    HRESULT FrontSaveVoicemailPassword([in] handle_t binding, [in] const GUID *line, [in, string] LPCWSTR password);
+
+    HRESULT FrontModifyLineSetting([in] handle_t binding, [in] const GUID *line, [in] int setting,
+                                   [in, range(0, FrontMaximumSetting)] DWORD size,
+                                   [in, size_is(size)] const BYTE *data);
+
+    HRESULT FrontGetComponentInfo([in] handle_t binding, [in] const GUID *line, [out] BYTE info[268]);
+
+    HRESULT FrontGetVoicemailAccessor([in] handle_t binding, [in] const GUID *line, [out] GUID *classId,
+                                      [out, string] WCHAR text[260]);
+
+    HRESULT FrontGetVoicemailNumbers([in] handle_t binding, [in, string] LPCWSTR line,
+                                     [in, range(1, FrontMaximumText)] DWORD numberSize,
+                                     [out, size_is(numberSize), string] LPWSTR number,
+                                     [in, range(1, FrontMaximumText)] DWORD ownSize,
+                                     [out, size_is(ownSize), string] LPWSTR own, [out] int *overridden);
+
+    //
+    // The prefix for calls to other countries: from "+" to it, or back
+    //
+    HRESULT FrontMapPrefix([in] handle_t binding, [in] int toPlus, [in, string] LPCWSTR number,
+                           [in, string, unique] LPCWSTR operatorNumber, [in] const GUID *defaultLine,
+                           [in, range(1, FrontMaximumText)] DWORD size,
+                           [out, size_is(size), string] LPWSTR result);
+
+    HRESULT FrontGetAssistedNumber([in] handle_t binding, [in, string] LPCWSTR number, [in] int international,
+                                   [in, string] LPCWSTR operatorNumber,
+                                   [in, range(1, FrontMaximumText)] DWORD size,
+                                   [out, size_is(size), string] LPWSTR result);
+
+    HRESULT FrontGetAssistedDialSetting([in] handle_t binding, [out] int *setting);
+
+    HRESULT FrontGetAggregateBranding([in] handle_t binding, [out] int *known, [out] int *color);
+
+    //
+    // The two structures as they were in 23595
+    //
+    HRESULT FrontGetLineInfo([in] handle_t binding, [in] const GUID *line, [out] BYTE info[1756]);
+
+    HRESULT FrontGetLineServiceInfo([in] handle_t binding, [in] const GUID *line, [out] BYTE info[316]);
+
+    //
+    // Windows does not tell any more which calls are a conference.
+    //
+    HRESULT FrontGetConferenceCalls([in] handle_t binding, [in] DWORD conference, [out] DWORD *count,
+                                    [out] DWORD calls[16]);
+
+    //
+    // Notices wait here until the client gets them. The event with that name says that there is one.
+    //
+    HRESULT FrontAdvise([in] handle_t binding, [in, range(0, FrontMaximumEvents)] DWORD count,
+                        [in, size_is(count), unique] const int *events, [out] GUID *eventName,
+                        [out] FRONT_LISTENER *listener);
+
+    HRESULT FrontGetNotice([in] FRONT_LISTENER listener, [out] FRONT_NOTICE *notice, [out] int *lost);
+
+    HRESULT FrontUnadvise([in, out] FRONT_LISTENER *listener);
+
+    //
+    // Answers to notices of other programs, by the id of the notice
+    //
+    HRESULT FrontStoreNoticeAnswer([in] handle_t binding, [in, string] LPCWSTR id, [in, string] LPCWSTR arguments,
+                                   [in, range(0, FrontMaximumInputs)] DWORD count,
+                                   [in, size_is(count), unique] const FRONT_INPUT *inputs);
+
+    HRESULT FrontTakeNoticeAnswer([in] handle_t binding, [in, string] LPCWSTR id, [out, string] LPWSTR *arguments,
+                                  [out] DWORD *count, [out, size_is(, *count)] FRONT_INPUT **inputs);
+}

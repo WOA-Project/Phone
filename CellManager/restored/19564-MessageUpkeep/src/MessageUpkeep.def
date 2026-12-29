@@ -1,0 +1,4 @@
+LIBRARY MessageUpkeep
+EXPORTS
+    DllCanUnloadNow   PRIVATE
+    DllGetClassObject PRIVATE

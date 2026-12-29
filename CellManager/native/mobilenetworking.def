@@ -1,0 +1,8 @@
+LIBRARY MobileNetworking
+EXPORTS
+    GetPersistentRegPath
+    PersistentRegPathCreateKey
+    PersistentRegPathGetDWORD
+    PersistentRegPathGetValue
+    PersistentRegPathOpenKey
+    PersistentRegPathSetDWORD

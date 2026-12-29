@@ -1,0 +1,4 @@
+LIBRARY api-ms-win-service-private-l1-1-0
+EXPORTS
+    SubscribeServiceChangeNotifications
+    UnsubscribeServiceChangeNotifications

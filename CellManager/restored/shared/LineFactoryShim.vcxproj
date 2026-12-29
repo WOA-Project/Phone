@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{5E6C0B1D-2F38-4A9C-8E57-90C3D7A41B62}</ProjectGuid>
+    <RootNamespace>LineFactoryShim</RootNamespace>
+    <ComponentDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\Phone\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ComponentDir)include;$(ComponentDir)..\PhoneOm\include;$(IntDir)rpc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Midl>
+      <TargetEnvironment>ARM64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)rpc\</OutputDirectory>
+      <HeaderFileName>%(Filename)_h.h</HeaderFileName>
+      <ServerStubFile>%(Filename)_s.c</ServerStubFile>
+      <ClientStubFile>%(Filename)_c.c</ClientStubFile>
+      <GenerateTypeLibrary>false</GenerateTypeLibrary>
+      <AdditionalOptions>/use_epv /prefix server Serve /robust %(AdditionalOptions)</AdditionalOptions>
+      <WarningLevel>1</WarningLevel>
+    </Midl>
+    <Link>
+      <ModuleDefinitionFile>$(ComponentDir)LineFactoryShim.def</ModuleDefinitionFile>
+      <AdditionalDependencies>onecore.lib;rpcrt4.lib;shell32.lib;shlwapi.lib;delayimp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <DelayLoadDLLs>shell32.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\AudioPlayer.cpp" />
+    <ClCompile Include="src\CallAudio.cpp" />
+    <ClCompile Include="src\CallHistory.cpp" />
+    <ClCompile Include="src\CallNames.cpp" />
+    <ClCompile Include="src\CallProgress.cpp" />
+    <ClCompile Include="src\CallQuestions.cpp" />
+    <ClCompile Include="src\CallRecorder.cpp" />
+    <ClCompile Include="src\CodeDialer.cpp" />
+    <ClCompile Include="src\ContactLookup.cpp" />
+    <ClCompile Include="src\DialAssist.cpp" />
+    <ClCompile Include="src\Convert.cpp" />
+    <ClCompile Include="src\DialParser.cpp" />
+    <ClCompile Include="src\EmergencyMode.cpp" />
+    <ClCompile Include="src\HistoryStore.cpp" />
+    <ClCompile Include="src\LineFacts.cpp" />
+    <ClCompile Include="src\LineFactoryShim.cpp" />
+    <ClCompile Include="src\Lines.cpp" />
+    <ClCompile Include="src\Loader.cpp" />
+    <ClCompile Include="src\Notice.cpp" />
+    <ClCompile Include="src\NoticeAnswers.cpp" />
+    <ClCompile Include="src\NoticeForward.cpp" />
+    <ClCompile Include="src\NoticeToast.cpp" />
+    <ClCompile Include="..\PhoneOm\src\Server.cpp" />
+    <ClCompile Include="src\PhoneCommands.cpp" />
+    <ClCompile Include="src\PhoneEvents.cpp" />
+    <ClCompile Include="src\PhoneFront.cpp" />
+    <ClCompile Include="src\PhoneFrontServer.cpp" />
+    <ClCompile Include="src\PhoneSettings.cpp" />
+    <ClCompile Include="src\PhoneUtil.cpp" />
+    <ClCompile Include="src\PhoneWnfPublisher.cpp" />
+    <ClCompile Include="src\QuietHours.cpp" />
+    <ClCompile Include="src\QuietHoursAccess.cpp" />
+    <ClCompile Include="src\QuietHoursRules.cpp" />
+    <ClCompile Include="src\RcsPresence.cpp" />
+    <ClCompile Include="src\RecorderSystem.cpp" />
+    <ClCompile Include="src\RecordingControl.cpp" />
+    <ClCompile Include="src\ServiceCodeText.cpp" />
+    <ClCompile Include="src\ServiceShape.cpp" />
+    <ClCompile Include="src\ShellEvents.cpp" />
+    <ClCompile Include="src\SimPinPrompt.cpp" />
+    <ClCompile Include="src\SpecialNumberList.cpp" />
+    <ClCompile Include="src\SystemEventTriggers.cpp" />
+    <ClCompile Include="src\Tones.cpp" />
+    <ClCompile Include="src\VideoPublisher.cpp" />
+    <ClCompile Include="src\WorkQueue.cpp" />
+    <ClCompile Include="$(IntDir)rpc\PhoneFront_c.c;$(IntDir)rpc\PhoneFront_s.c;$(IntDir)rpc\PhoneFrontPublic_s.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <Midl Include="rpc\PhoneFront.idl;rpc\PhoneFrontPublic.idl" />
+    <ResourceCompile Include="src\LineFactoryShim.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

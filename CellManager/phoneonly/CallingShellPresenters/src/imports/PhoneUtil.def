@@ -1,0 +1,17 @@
+LIBRARY "PhoneUtil.dll"
+EXPORTS
+    CreateAudioHardwareHelper
+    CreateBrandingInfo
+    FreeTextReplyPresetMessages
+    Get3GPPInCallToneDefault
+    Get3GPPInCallToneForTypeAndMcc
+    GetDisplayNameFromCallInformation
+    GetDisplayNumberWithLeftToRightMarker
+    GetSignedInUserForAppActivation
+    GetTextReplyPresetMessages
+    GetTimeDeltaFormat
+    IsEqualWnfStateNameHelper
+    IsTTYEnabled
+    OneShotTimer_CreateInstance
+    PhoneLineIdToString
+    PhoneLineIdToUrlEscapedString

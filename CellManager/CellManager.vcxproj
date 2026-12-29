@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8B0A3C52-7E1D-4F7B-9C35-2B6D1A40E918}</ProjectGuid>
+    <RootNamespace>CellManager</RootNamespace>
+    <ComponentDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))</ComponentDir>
+  </PropertyGroup>
+  <Import Project="..\Phone\Shared\PhoneCommon\msbuild\Phone.Toolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseOfAtl>Static</UseOfAtl>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\Phone\Shared\PhoneCommon\msbuild\Phone.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_ATL_NO_AUTOMATIC_NAMESPACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- The recovered modem and SIM layouts include release-sized STL containers. -->
+      <PreprocessorDefinitions Condition="'$(Configuration)' == 'Debug'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ConformanceMode>true</ConformanceMode>
+      <DisableSpecificWarnings>4100;4201;4324;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <TreatWarningAsError>false</TreatWarningAsError>
+    </ClCompile>
+    <Midl>
+      <TargetEnvironment>ARM64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+      <AdditionalIncludeDirectories>$(ComponentDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <GenerateTypeLibrary>false</GenerateTypeLibrary>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <GenerateClientFiles>None</GenerateClientFiles>
+    </Midl>
+    <Link>
+      <ModuleDefinitionFile>$(ComponentDir)native\CellManager.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(IntDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>onecore.lib;ntdll.lib;rpcrt4.lib;accesshlpr.lib;serviceprivate.lib;mobilenetworking.lib;wwapi.lib;shtaskpool.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(IntDir);$(ComponentDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\*.cpp" Exclude="src\pch.cpp" />
+    <ClCompile Include="executor\*.cpp" />
+    <ClCompile Include="src\pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(IntDir)CellManagerRpc_s.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\*.h" />
+    <None Include="native\*.def" />
+    <None Include="include\rilapitypes.idl" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="include\CellularTypes.idl" />
+    <Midl Include="rpc\CellManagerRpc.idl">
+      <ServerStubFile>CellManagerRpc_s.c</ServerStubFile>
+    </Midl>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\CellManager.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="events\CellManagerEvents.man">
+      <Command>mc.exe -um -h "$(IntDir)." -r "$(IntDir)." -z CellManagerEvents "%(FullPath)"</Command>
+      <Outputs>$(IntDir)CellManagerEvents.h;$(IntDir)CellManagerEvents.rc</Outputs>
+      <Message>Events</Message>
+    </CustomBuild>
+    <CustomBuild Include="native\accesshlpr.def;native\serviceprivate.def;native\mobilenetworking.def;native\wwapi.def;native\shtaskpool.def">
+      <Command>lib.exe /nologo /machine:$(Platform) /def:"%(FullPath)" /out:"$(IntDir)%(Filename).lib"</Command>
+      <Outputs>$(IntDir)%(Filename).lib</Outputs>
+      <Message>Import library %(Filename)</Message>
+    </CustomBuild>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
