@@ -11,4 +11,4 @@ param([ValidateSet('Debug', 'Release')][string]$Configuration = 'Release')
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\..\PhoneCommon\scripts\PhoneBuild.ps1"
 
-Invoke-PhoneBuild "$PSScriptRoot\PhoneOm.sln" -Configuration $Configuration
+Invoke-PhoneBuild "$PSScriptRoot\PhoneOm.sln" -Configuration $Configuration -EwdkRoot (Find-Ewdk)

@@ -1,116 +1,155 @@
 LIBRARY PhoneOm
 EXPORTS
+    CreatePhoneRpcClient = PassCreatePhoneRpcClient
+    DllCanUnloadNow = PassDllCanUnloadNow PRIVATE
+    DllGetActivationFactory = PassDllGetActivationFactory PRIVATE
+    DllGetClassObject = PassDllGetClassObject PRIVATE
     DTMFModeListener_CreateInstance
-    PhoneAPIInitialize
-    PhoneAPIUninitialize
-    PhoneAcceptIncomingEx
+    GetBluetoothHandsFreeLineInfo = PassGetBluetoothHandsFreeLineInfo
+    IsCallOriginManagerSupported = PassIsCallOriginManagerSupported
+    PhoneAcceptIncoming = PassPhoneAcceptIncoming
+    PhoneAcceptIncomingEx = OlderAcceptIncomingEx ; CELLMANAGER-UPDATE
     PhoneAcceptUpgradingRealTimeTextCall
     PhoneAcceptVideo
     PhoneActivateVisualVoicemail
     PhoneAddListener
     PhoneAddVideo
+    PhoneAPIInitialize
+    PhoneAPIUninitialize
+    PhoneCallCapabilityAccessCheck = PassPhoneCallCapabilityAccessCheck
     PhoneCallVoicemail
     PhoneCancelNonSeamlessUpgrade
+    PhoneCheckLineOwnership = PassPhoneCheckLineOwnership
+    PhoneClearIdleCallsFromController = PassPhoneClearIdleCallsFromController
     PhoneConference
     PhoneConfirmNonSeamlessUpgrade
     PhoneDeactivateVisualVoicemail
+    PhoneDial = PassPhoneDial
     PhoneDowngradeFromRealTimeTextCall
-    PhoneDropAcceptEx
+    PhoneDropAccept = PassPhoneDropAccept
+    PhoneDropAcceptEx = OlderDropAcceptEx ; CELLMANAGER-UPDATE
     PhoneDropVideo
-    PhoneEnableBluetoothHandsFree
-    PhoneEnd
-    PhoneExecutePendingDtmfWait
+    PhoneEnableBluetoothHandsFree = PassPhoneEnableBluetoothHandsFree
+    PhoneEnd = PassPhoneEnd
+    PhoneEndEx = PassPhoneEndEx
+    PhoneExecutePendingDtmfWait = PassPhoneExecutePendingDtmfWait
     PhoneExitEmergencyMode
     PhoneExplicitCallTransfer
     PhoneFinishRecording
-    PhoneFlash
-    PhoneFreeCallInfo
+    PhoneFlash = PassPhoneFlash
+    PhoneFormatPhoneNumber = PassPhoneFormatPhoneNumber
+    PhoneFreeCallInfo = OlderFreeCallInfo ; CELLMANAGER-UPDATE
     PhoneFreeRecordingApplicationList
-    PhoneGetActiveAppByType
-    PhoneGetActiveSpamFilterApp
+    PhoneGetActiveAppByType = PassPhoneGetActiveAppByType
+    PhoneGetActiveSpamFilterApp = PassPhoneGetActiveSpamFilterApp
     PhoneGetAggregateBranding
-    PhoneGetAppListByType
+    PhoneGetAllCallsForDeviceId = PassPhoneGetAllCallsForDeviceId
+    PhoneGetAppListByType = PassPhoneGetAppListByType
     PhoneGetAssistedDialNumber
     PhoneGetAssistedDialSetting
-    PhoneGetAvailableActions
-    PhoneGetBluetoothHandsFreeState
+    PhoneGetAvailableActions = OlderGetAvailableActions ; CELLMANAGER-UPDATE
+    PhoneGetBlockPrivateNumbersSetting = PassPhoneGetBlockPrivateNumbersSetting
+    PhoneGetBlockUnknownNumbersSetting = PassPhoneGetBlockUnknownNumbersSetting
+    PhoneGetBluetoothHandsFreeState = PassPhoneGetBluetoothHandsFreeState
     PhoneGetBrandingText
-    PhoneGetCallCounts
-    PhoneGetCallInfo
-    PhoneGetCallsInConference
+    PhoneGetCallCounts = OlderGetCallCounts ; CELLMANAGER-UPDATE
+    PhoneGetCallInfo = OlderGetCallInfo ; CELLMANAGER-UPDATE
+    PhoneGetCallsInConference = OlderGetCallsInConference ; CELLMANAGER-UPDATE
+    PhoneGetCallState = PassPhoneGetCallState
     PhoneGetCellularApiComponentInfo
-    PhoneGetDefaultOutgoingLine
+    PhoneGetContactPictureHandle = PassPhoneGetContactPictureHandle
+    PhoneGetDefaultOutgoingLine = PassPhoneGetDefaultOutgoingLine
     PhoneGetDeviceRealTimeTextAutomaticEnabled
     PhoneGetDeviceRealTimeTextEnabled
     PhoneGetDeviceSupportsVideoCalling
-    PhoneGetLines
-    PhoneGetLinesEx
+    PhoneGetElapsedTime = PassPhoneGetElapsedTime
+    PhoneGetLinePublicInfo = PassPhoneGetLinePublicInfo
+    PhoneGetLinePublicSettings = PassPhoneGetLinePublicSettings
+    PhoneGetLines = PassPhoneGetLines
+    PhoneGetLinesEx = PassPhoneGetLinesEx
+    PhoneGetMute = PassPhoneGetMute
     PhoneGetNetworkAlert
     PhoneGetPreferredCallUpgradeLine
-    PhoneGetProviderLineInfo
-    PhoneGetProviderLineLockInfo
-    PhoneGetProviderLineServiceInfo
+    PhoneGetProviderLineInfo = OlderGetProviderLineInfo ; CELLMANAGER-UPDATE
+    PhoneGetProviderLineLockInfo = PassPhoneGetProviderLineLockInfo
+    PhoneGetProviderLineServiceInfo = OlderGetProviderLineServiceInfo ; CELLMANAGER-UPDATE
     PhoneGetProviderLineVvmConnectivityState
     PhoneGetRecordingApplications
-    PhoneGetState
+    PhoneGetShouldMuteKeypad
+    PhoneGetSpeaker = PassPhoneGetSpeaker
+    PhoneGetState = OlderGetState ; CELLMANAGER-UPDATE
     PhoneGetVideoCapabilities
     PhoneGetVideoCapabilitySharingSettings
     PhoneGetVisualVoicemailAccessor
     PhoneGetVisualVoicemailBranding
     PhoneGetVoicemailNumberAndOverrideInfo
-    PhoneGetWiredHeadsetState
+    PhoneGetWiredHeadsetState = PassPhoneGetWiredHeadsetState
+    PhoneHandleAppUninstallByType = PassPhoneHandleAppUninstallByType
     PhoneInitiateCallUpgrade
     PhoneInitiateRetrievalOfCIDRestrictionSupport
-    PhoneIsDtmfWaitPending
+    PhoneIsActionAvailable = PassPhoneIsActionAvailable
+    PhoneIsDtmfWaitPending = PassPhoneIsDtmfWaitPending
     PhoneIsEmergencyNumber
-    PhoneIsPhoneNumberInBlockList
+    PhoneIsImmediateDialString = PassPhoneIsImmediateDialString
+    PhoneIsPhoneNumberInBlockList = PassPhoneIsPhoneNumberInBlockList
     PhoneIsVideoCallingEnabled
     PhoneIsVideoCallingSwitchActionable
     PhoneIsVoiceRoamingRestrictionActive
     PhoneIsVvmSetupComplete
-    PhoneLineAddCapabilities
-    PhoneLineRemoveCapabilities
     PhoneMapIddPrefixToPlus
     PhoneMapPlusToDialingPrefix
     PhoneMarkDataAffinityNotificationSeen
     PhoneMarkVvmSetupComplete
+    PhoneModifyCallerIdSetting = PassPhoneModifyCallerIdSetting
     PhoneModifyCallForwarding
-    PhoneModifyCallerIdSetting
     PhoneModifyVideoCallingSetting
     PhoneModifyVoicemailAddress
-    PhoneNotificationHelper_CreateInstance
+    PhoneNotificationHelper_CreateInstance = PassPhoneNotificationHelper_CreateInstance
     PhonePauseRecording
     PhonePrivate
+    PhoneReinitiateCallerIdLookup
+    PhonePublicDial = PassPhonePublicDial
     PhoneRefreshCallForwardingState
     PhoneRefreshEcbmState
     PhoneRefreshVideoCallingSetting
-    PhoneReinitiateCallerIdLookup
-    PhoneRejectIncoming
+    PhoneRejectIncoming = PassPhoneRejectIncoming
+    PhoneRejectIncomingEx = PassPhoneRejectIncomingEx
+    PhoneRejectIncomingForTextReply = PassPhoneRejectIncomingForTextReply
     PhoneRejectVideo
     PhoneRemoveListener
     PhoneSaveVvmPassword
-    PhoneSendDTMF
-    PhoneSendDTMFStart
-    PhoneSendDTMFStop
+    PhoneSendDTMF = PassPhoneSendDTMF
+    PhoneSendDTMFStart = PassPhoneSendDTMFStart
+    PhoneSendDTMFStop = PassPhoneSendDTMFStop
     PhoneSendRealTimeTextData
-    PhoneSetActiveAppByType
-    PhoneSetActiveSpamFilterApp
+    PhoneSetActiveAppByType = PassPhoneSetActiveAppByType
+    PhoneSetActiveSpamFilterApp = PassPhoneSetActiveSpamFilterApp
+    PhoneSetBlockPrivateNumbersSetting = PassPhoneSetBlockPrivateNumbersSetting
+    PhoneSetBlockUnknownNumbersSetting = PassPhoneSetBlockUnknownNumbersSetting
+    PhoneSetBluetoothHfpCallAudioTransfer = PassPhoneSetBluetoothHfpCallAudioTransfer
+    PhoneSetCallerAsActiveAppByType = PassPhoneSetCallerAsActiveAppByType
+    PhoneSetCallOriginInfo = PassPhoneSetCallOriginInfo
+    PhoneSetFilterAppBlockList = PassPhoneSetFilterAppBlockList
     PhoneSetForegroundLine
-    PhoneSetHold
+    PhoneSetHold = PassPhoneSetHold
+    PhoneSetHoldEx = PassPhoneSetHoldEx
     PhoneSetLocalVideo
-    PhoneSetMute
+    PhoneSetMute = PassPhoneSetMute
     PhoneSetPreferredCallUpgradeLine
     PhoneSetRecordingApplication
-    PhoneSetSpeaker
+    PhoneSetReminderInfo = PassPhoneSetReminderInfo
+    PhoneSetSpeaker = PassPhoneSetSpeaker
     PhoneSetVideoCapabilitySharingSettings
     PhoneSetVideoPaused
-    PhoneSimGetPin2
-    PhoneSimNotifyPin2Available
+    PhoneSpamFilteringEnabled = PassPhoneSpamFilteringEnabled
     PhoneStartRecording
     PhoneStartVisualVoicemailSync
     PhoneSupportsLocalVvmConfig
-    PhoneSwap
+    PhoneSwap = PassPhoneSwap
+    PhoneSwapEx = PassPhoneSwapEx
     PhoneUpgradeToRealTimeTextCall
-    PhoneWaitForAPIReady
+    PhoneWaitForAPIReady = PassPhoneWaitForAPIReady
     RetrieveSystemNotificationCallbackPayload
-    ShouldPlayCallWaitingTone
+    ShouldPlayCallWaitingTone = PassShouldPlayCallWaitingTone
+    PhoneSimGetPin2 ; CELLMANAGER-UPDATE
+    PhoneSimNotifyPin2Available ; CELLMANAGER-UPDATE
