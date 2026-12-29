@@ -10,11 +10,11 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>When a group disappears: with its first setting, once none of its settings is left, or when its first setting says so.</summary>
 internal enum Collapse

@@ -10,17 +10,17 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Media;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Controls.Primitives;
+using Windows.UI.Xaml.Media;
 using Windows.Foundation;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>The parts of a page below each other. Boxes and lists have a preferred width and get narrower with the window.</summary>
 public partial class SettingColumn : Grid

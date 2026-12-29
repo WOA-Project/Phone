@@ -10,19 +10,19 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>What the buttons and links of a page can ask for.</summary>
 internal static class PageActions
 {
-    public static MainWindow Window { get; set; } = null!;
+    public static Shell Shell { get; set; } = null!;
 
     /// <summary>
     /// Opens the page of an entry. The pages of a SIM, an access point or another entry get their settings from the
@@ -30,6 +30,11 @@ internal static class PageActions
     /// </summary>
     public static async void Open(SettingNode source, string? name)
     {
+        if (!source.Current)
+        {
+            return;
+        }
+        long origin = Shell.NavigationVersion;
         if (source.Entry.Address != null)
         {
             await Windows.System.Launcher.LaunchUriAsync(new Uri(source.Entry.Address));
@@ -37,7 +42,8 @@ internal static class PageActions
         }
         if (source.Entry.Id.StartsWith(OwnSetting.VoicemailSetup, StringComparison.Ordinal))
         {
-            if (await source.ReadAsync("Address") is string address)
+            if (await source.ReadAsync("Address") is string address
+                && source.Current && origin == Shell.NavigationVersion)
             {
                 await Windows.System.Launcher.LaunchUriAsync(new Uri(address));
             }
@@ -51,6 +57,15 @@ internal static class PageActions
         SettingsDatabase? database = await source.GetDatabaseAsync(
             name == "ESim" ? "ESimSettingDataBase" : "DynamicSettingsDatabaseValue"
         );
+        if (!source.Current || origin != Shell.NavigationVersion || database?.Scope?.Current == false ||
+            (name == "CellularSim" && database == null))
+        {
+            if (database != null)
+            {
+                SettingsThread.Post(database.Close);
+            }
+            return;
+        }
         string title = name switch
         {
             "CellularSim" or "ESim" => source["SIMSettingTitle"] as string,
@@ -61,12 +76,16 @@ internal static class PageActions
                 as string,
             _ => PageCatalog.Get(name).Title ?? source["Description"] as string,
         } ?? "";
-        Window.Open(name, Texts.Find(title) ?? Texts.Resolve(title), database);
+        Shell.Open(name, Texts.Find(title) ?? Texts.Resolve(title), database, source.Scope);
     }
 
     /// <summary>A dialog of a setting. The setting decides what it shows and what its buttons say and do.</summary>
     public static async void ShowDialog(SettingNode node, string uid)
     {
+        if (!node.Current)
+        {
+            return;
+        }
         string template = node.Entry.Dialog ?? "";
         bool editor =
             template
@@ -75,8 +94,7 @@ internal static class PageActions
         bool dialogEnds = uid == "NetworkConnection"; // OK ends these; in the others the setting goes on to its next step
         var dialog = new ContentDialog
         {
-            XamlRoot = Window.Content.XamlRoot,
-            RequestedTheme = ((FrameworkElement)Window.Content).ActualTheme,
+            RequestedTheme = ((FrameworkElement)Shell.Content).ActualTheme,
             DefaultButton = ContentDialogButton.Primary,
             Content = new ScrollViewer
             {
@@ -163,22 +181,48 @@ internal static class PageActions
         dialog.SecondaryButtonClick += (_, _) => node.Cancel();
         System.ComponentModel.PropertyChangedEventHandler changed = (_, _) => Update();
         node.PropertyChanged += changed;
-        Update();
+        var queue = Windows.System.DispatcherQueue.GetForCurrentThread();
+        bool open = true;
+        void Retire() => queue.TryEnqueue(() =>
+        {
+            if (open)
+            {
+                dialog.Hide();
+            }
+        });
+        if (node.Scope != null)
+        {
+            node.Scope.Version.Retired += Retire;
+        }
         try
         {
+            if (!node.Current)
+            {
+                return;
+            }
+            Update();
             ContentDialogResult result = await dialog.ShowAsync();
+            if (!node.Current)
+            {
+                return;
+            }
             if (result == ContentDialogResult.None)
             {
                 node.Cancel(); // Esc
             }
             if (editor && result == ContentDialogResult.Primary)
             {
-                Window.GoBack();
+                Shell.GoBack();
             }
         }
         catch (System.Runtime.InteropServices.COMException) { } // another dialog is open
         finally
         {
+            open = false;
+            if (node.Scope != null)
+            {
+                node.Scope.Version.Retired -= Retire;
+            }
             node.PropertyChanged -= changed;
         }
     }
@@ -187,7 +231,7 @@ internal static class PageActions
     public static void CommitFocused()
     {
         if (
-            Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(Window.Content.XamlRoot)
+            Windows.UI.Xaml.Input.FocusManager.GetFocusedElement()
             is TextBox box
         )
         {
@@ -202,9 +246,9 @@ internal static class PageActions
             box.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
             return;
         }
-        for (int i = 0; i < Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(parent); i++)
+        for (int i = 0; i < Windows.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(parent); i++)
         {
-            Commit(Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(parent, i));
+            Commit(Windows.UI.Xaml.Media.VisualTreeHelper.GetChild(parent, i));
         }
     }
 
@@ -230,8 +274,7 @@ internal static class PageActions
         panel.Children.Add(again);
         var dialog = new ContentDialog
         {
-            XamlRoot = Window.Content.XamlRoot,
-            RequestedTheme = ((FrameworkElement)Window.Content).ActualTheme,
+            RequestedTheme = ((FrameworkElement)Shell.Content).ActualTheme,
             Title = Texts.Find("SystemSettings_Calls_Calls_LTEVideoCharges_Title"),
             Content = panel,
             CloseButtonText = Texts.Find(

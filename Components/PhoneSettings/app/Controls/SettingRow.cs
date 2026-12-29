@@ -10,17 +10,17 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Media;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Controls.Primitives;
+using Windows.UI.Xaml.Media;
 using Windows.Foundation;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// One setting. As a column it looks like in the original pages. With Beside, set by the look of Windows 11, the texts
@@ -71,9 +71,9 @@ public sealed partial class SettingRow : SettingColumn
         if (icon == null)
         {
             icon = new FontIcon { Style = Appearance.Style("TileIcon") };
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAccessibilityView(
+            Windows.UI.Xaml.Automation.AutomationProperties.SetAccessibilityView(
                 icon,
-                Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw
+                Windows.UI.Xaml.Automation.Peers.AccessibilityView.Raw
             );
             Children.Add(icon);
             Loaded += (_, _) =>
@@ -203,7 +203,7 @@ public sealed partial class SettingRow : SettingColumn
         return new Size(size.Width, Math.Max(size.Height, Least));
     }
 
-    private readonly Brush Clear = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+    private readonly Brush Clear = new SolidColorBrush(Windows.UI.Colors.Transparent);
 
     /// <summary>Decides where everything goes in this width and returns the height.</summary>
     /// <param name="measure">Not while arranging: a child that gets another size then makes the layout start again, without end.</param>

@@ -10,15 +10,15 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
-using Microsoft.UI.Xaml.Controls;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
+using Windows.UI.Xaml.Controls;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>The categories. The original describes them by pages that aren't here, so the names of the pages that are here do it.</summary>
 internal sealed class HomeView : View
@@ -40,7 +40,7 @@ internal sealed class HomeView : View
             };
             AutomationProperties.SetHeadingLevel(
                 title,
-                Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level1
+                Windows.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level1
             );
             search.Margin = new Thickness(0, 20, 0, 32);
             content.Children.Add(title);

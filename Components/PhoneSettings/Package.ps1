@@ -3,7 +3,7 @@
     Packs what Build.ps1 made into an .msixbundle, then unpacks it again and compares every file.
 
 .DESCRIPTION
-    Nothing is installed.
+    Nothing is installed. The two packages of Microsoft that the app needs go into the folder Dependencies next to it.
 
 .PARAMETER Certificate
     A .pfx without a password that signs the bundle. Its subject becomes the publisher. The certificate stores stay as
@@ -16,7 +16,7 @@
 param(
     [string]$Certificate,
     [string]$Publisher = 'CN=Placeholder',
-    [version]$Version = '1.0.0.0',
+    [version]$Version = '1.2.3.0',
     [string]$Configuration = 'Release',
     [string]$Destination = "$PSScriptRoot\build\package"
 )
@@ -37,6 +37,21 @@ if ($Certificate)
 if (!(Test-Path "$app\modules\CallsSettings.dll") -or !(Test-Path "$app\resources.pri"))
 {
     throw 'Run Build.ps1 first'
+}
+# A build on x64 can bring along a WebView2 runtime for the build machine.
+$reader = [System.IO.BinaryReader]::new([System.IO.File]::OpenRead("$app\Microsoft.Web.WebView2.Core.dll"))
+try
+{
+    $reader.BaseStream.Position = 0x3c
+    $reader.BaseStream.Position = $reader.ReadUInt32()
+    if ($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne 0xaa64)
+    {
+        throw 'The packaged WebView2 runtime must be ARM64. Rebuild with Build.ps1.'
+    }
+}
+finally
+{
+    $reader.Dispose()
 }
 
 $work = "$PSScriptRoot\build\obj\package"
@@ -89,7 +104,8 @@ Get-ChildItem "$work\Assets" -File | ForEach-Object { $files["Assets\$($_.Name)"
 foreach ($file in Get-ChildItem $app -Recurse -File)
 {
     $name = $file.FullName.Substring($app.Length + 1)
-    if ($file.Extension -ne '.pdb')
+    if ($file.Extension -notin '.pdb', '.appxrecipe' -and
+        $name -notin 'AppxManifest.xml', 'modules\NetworkMobileSettings29708.dll')
     {
         $files[$name] = $file.FullName
     }
@@ -108,6 +124,13 @@ if ($packed.Package.Identity.Publisher -ne $Publisher -or $packed.Package.Identi
     throw 'The manifest in the package is a different one'
 }
 Remove-Item -Recurse -Force "$work\check", "$work\bundle"
+
+$packages = if ($env:NUGET_PACKAGES) { $env:NUGET_PACKAGES } else { "$env:USERPROFILE\.nuget\packages" }
+$winui = ([xml](Get-Content -Raw "$PSScriptRoot\app\PhoneSettings.csproj")).SelectSingleNode('//PackageReference[@Include="Microsoft.UI.Xaml"]').Version
+$sdks = "${env:ProgramFiles(x86)}\Microsoft SDKs\Windows Kits\10\ExtensionSDKs"
+New-Item -ItemType Directory -Force "$Destination\Dependencies" | Out-Null
+Copy-Item "$packages\microsoft.ui.xaml\$winui\tools\AppX\arm64\Release\Microsoft.UI.Xaml.2.8.appx",
+    "$sdks\Microsoft.VCLibs\14.0\Appx\Retail\ARM64\Microsoft.VCLibs.ARM64.14.00.appx" "$Destination\Dependencies"
 
 $signed = if ($Certificate) { Add-Signature $bundle $Certificate } else { 'not signed' }
 "Packed: $bundle ($([math]::Round((Get-Item $bundle).Length / 1MB)) MB, $($files.Count) files, $signed)"

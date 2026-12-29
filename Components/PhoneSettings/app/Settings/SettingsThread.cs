@@ -10,13 +10,13 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
 using System.Collections.Concurrent;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// One MTA thread that makes every call into the setting DLLs. The calls can wait for the phone service, so they
@@ -37,7 +37,7 @@ internal static class SettingsThread
         })
         {
             IsBackground = true,
-            Name = "CallsSettings",
+            Name = "Settings",
         };
         thread.SetApartmentState(ApartmentState.MTA);
         thread.Start();
@@ -48,9 +48,11 @@ internal static class SettingsThread
     /// <summary>Waits until the work so far is done, for example a setting that has just been changed, but not for a call that hangs.</summary>
     public static void Finish(TimeSpan limit)
     {
-        using var done = new ManualResetEventSlim();
-        Work.Add(done.Set);
-        done.Wait(limit);
+        // A slow native lookup can outlast the caller's timeout. The queued
+        // action must still be safe to run after the caller has returned.
+        var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        Work.Add(done.SetResult);
+        done.Task.Wait(limit);
     }
 
     public static Task<T> Run<T>(Func<T> function)

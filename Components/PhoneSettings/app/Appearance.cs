@@ -10,13 +10,13 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
+using Windows.UI.Xaml;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// The two looks. Windows 11 has the one of its own Settings app, older versions keep the one of the original pages.

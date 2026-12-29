@@ -10,19 +10,19 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// --page name or ms-settings: address (or just the address), --read-only (nothing is written), --modules folder, --theme light|dark, --show-all (also what doesn't
 /// apply here), --dump file (writes what the pages show, then closes),
 /// --search text (opens the results),
-/// --look 10|11 (for tests: the look of the other Windows), --background (for tests: off the screen and without taking the focus)
+/// duowoa-phonesettings: address (the app's own, from a link or notification; the same names as ms-settings:),
+/// --look 10|11 (for tests: the look of the other Windows)
 /// </summary>
 internal sealed record Options(
     bool ReadOnly,
@@ -31,11 +31,19 @@ internal sealed record Options(
     string? Theme,
     bool ShowAll,
     string? Dump,
-    bool Background = false,
     string? Look = null,
     string? Search = null
 )
 {
+    private const string OwnAddress = "duowoa-phonesettings:";
+    private const string WindowsAddress = "ms-settings:";
+
+    /// <summary>The words of a command line; those with spaces are in quotation marks.</summary>
+    public static IEnumerable<string> Split(string line) =>
+        System
+            .Text.RegularExpressions.Regex.Matches(line, "\"([^\"]*)\"|\\S+")
+            .Select(word => word.Groups[1].Success ? word.Groups[1].Value : word.Value);
+
     public static Options Parse(IEnumerable<string> arguments)
     {
         var options = new Options(
@@ -47,12 +55,21 @@ internal sealed record Options(
             null
         );
         var queue = new Queue<string>(arguments);
+
+        // Anyone can open an address, a website too, so it only ever chooses the page.
+        if (
+            queue.TryPeek(out string? link)
+            && link.StartsWith(OwnAddress, StringComparison.OrdinalIgnoreCase)
+        )
+        {
+            return options with { Page = WindowsAddress + link[OwnAddress.Length..].Trim('/') };
+        }
+
         while (queue.TryDequeue(out string? argument))
         {
             options = argument.ToLowerInvariant() switch
             {
                 "--read-only" => options with { ReadOnly = true },
-                "--background" => options with { Background = true },
                 "--show-all" => options with { ShowAll = true },
                 "--modules" when queue.TryDequeue(out string? folder) => options with
                 {
@@ -72,7 +89,7 @@ internal sealed record Options(
                 {
                     Dump = Path.GetFullPath(file),
                 },
-                var address when address.StartsWith("ms-settings:") => options with
+                var address when address.StartsWith(WindowsAddress) => options with
                 {
                     Page = address,
                 },

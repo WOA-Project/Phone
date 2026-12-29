@@ -2,7 +2,7 @@
 
 Module Name:
 
-    MainWindow.Navigation.cs
+    Shell.Navigation.cs
 
 Abstract:
 
@@ -10,21 +10,22 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
-public sealed partial class MainWindow
+public sealed partial class Shell
 {
     private View Top => views.Peek();
+    internal long NavigationVersion { get; private set; }
 
     /// <summary>The page of the category that the shown one belongs to, for example Phone for its advanced settings.</summary>
     private PageView? MainPage =>
@@ -93,7 +94,7 @@ public sealed partial class MainWindow
                 name,
                 Texts.Find(PageCatalog.Get(name).Title!) ?? "",
                 null,
-                DispatcherQueue,
+                queue,
                 options.ShowAll
             )
         );
@@ -114,8 +115,16 @@ public sealed partial class MainWindow
     }
 
     /// <summary>Opens a page on top of the one with the link to it.</summary>
-    internal void Open(string name, string title, SettingsDatabase? database) =>
-        Push(new PageView(name, title, database, DispatcherQueue, options.ShowAll));
+    internal void Open(string name, string title, SettingsDatabase? database, SimScope? scope = null) =>
+        Push(new PageView(name, title, database, queue, options.ShowAll, scope));
+
+    internal void CloseRetiredSimPages()
+    {
+        while (views.Count > 1 && Top is PageView { Current: false })
+        {
+            GoBack();
+        }
+    }
 
     internal void GoBack()
     {

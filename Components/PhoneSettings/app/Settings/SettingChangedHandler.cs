@@ -10,7 +10,7 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
@@ -18,7 +18,7 @@ using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// A TypedEventHandler&lt;IInspectable, HSTRING&gt; for ISettingItem.SettingChanged, or a VectorChangedEventHandler. Both get the

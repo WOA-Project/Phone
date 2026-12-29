@@ -10,44 +10,21 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
 using System.Runtime.InteropServices;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 internal static unsafe partial class SettingsLibrary
 {
-    [StructLayout(LayoutKind.Sequential)]
-    private struct ActCtx
-    {
-        public uint Size,
-            Flags;
-        public char* Source;
-        public ushort Architecture,
-            Language;
-        public char* AssemblyDirectory,
-            ResourceName,
-            ApplicationName;
-        public nint Module;
-    }
-
     [DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true, ExactSpelling = true)]
     private static extern nint LoadLibraryExW(string name, nint file, uint flags);
 
     [DllImport("kernel32", SetLastError = true, ExactSpelling = true)]
     private static extern uint GetModuleFileNameW(nint module, char* name, uint size);
-
-    [DllImport("kernel32", SetLastError = true, ExactSpelling = true)]
-    private static extern nint CreateActCtxW(ActCtx* context);
-
-    [DllImport("kernel32", SetLastError = true, ExactSpelling = true)]
-    private static extern bool ActivateActCtx(nint context, out nint cookie);
-
-    [DllImport("kernel32", ExactSpelling = true)]
-    private static extern bool DeactivateActCtx(uint flags, nint cookie);
 
     [DllImport("kernel32", SetLastError = true, ExactSpelling = true)]
     private static extern bool VirtualProtect(
@@ -64,6 +41,9 @@ internal static unsafe partial class SettingsLibrary
     private static extern nint LocalFree(nint memory);
 
     [DllImport("combase", ExactSpelling = true)]
+    private static extern int RoGetActivationFactory(nint name, Guid* id, nint* result);
+
+    [DllImport("combase", ExactSpelling = true)]
     private static extern int CoCreateInstance(
         Guid* type,
         nint outer,
@@ -71,9 +51,6 @@ internal static unsafe partial class SettingsLibrary
         Guid* id,
         nint* result
     );
-
-    [DllImport("combase", ExactSpelling = true)]
-    private static extern int RoGetActivationFactory(nint name, Guid* id, nint* result);
 
     [DllImport("advapi32", CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern int RegOpenKeyExW(

@@ -10,17 +10,17 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Media;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Controls.Primitives;
+using Windows.UI.Xaml.Media;
 using Windows.Foundation;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>For a switch in the look of Windows 11: its text at the left end, and the switch at the right end after "On" or "Off".</summary>
 public static class SwitchLayout
@@ -77,6 +77,7 @@ public static class SwitchLayout
         if (Find(target, "HeaderContentPresenter") is { } header)
         {
             Grid.SetRowSpan(header, 2);
+            header.Margin = new Thickness(0, 0, Room + Beside, 0);
         }
         if (Find(target, "SwitchAreaGrid")?.Parent is not Grid area)
         {

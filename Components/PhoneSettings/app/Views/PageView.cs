@@ -10,15 +10,15 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Dispatching;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+using Windows.System;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>One open page: its settings, and the groups with their titles.</summary>
 internal sealed class PageView : View
@@ -30,6 +30,9 @@ internal sealed class PageView : View
     );
 
     private readonly SettingsDatabase? database;
+    private readonly SimScope? scope;
+    private readonly DispatcherQueue dispatcher;
+    internal bool Current => scope?.Current != false;
     private readonly List<Section> sections = [];
     private readonly HashSet<SettingNode> made = [];
     private readonly Dictionary<SettingNode, FrameworkElement> texts = [];
@@ -47,12 +50,15 @@ internal sealed class PageView : View
         string title,
         SettingsDatabase? database,
         DispatcherQueue dispatcher,
-        bool showAll
+        bool showAll,
+        SimScope? origin = null
     )
         : base(title)
     {
         Name = name;
         this.database = database;
+        this.dispatcher = dispatcher;
+        scope = origin ?? database?.Scope;
         this.showAll = showAll;
         var content = new StackPanel
         {
@@ -81,7 +87,7 @@ internal sealed class PageView : View
             var rows = new List<(SettingNode, ContentPresenter)>();
             foreach (Entry entry in group.Entries)
             {
-                var node = new SettingNode(entry, dispatcher);
+                var node = new SettingNode(entry, dispatcher, scope);
                 var view = new ContentPresenter
                 {
                     Visibility = Visibility.Collapsed,
@@ -110,6 +116,14 @@ internal sealed class PageView : View
             content.Children.Add(panel);
         }
         Content = content;
+        if (scope != null)
+        {
+            scope.Version.Retired += Retire;
+            if (!Current)
+            {
+                Retire();
+            }
+        }
         foreach (SettingNode node in Nodes)
         {
             SettingsThread.Post(() =>
@@ -132,7 +146,15 @@ internal sealed class PageView : View
     public IEnumerable<SettingNode> Nodes =>
         sections.SelectMany(section => section.Rows).Select(row => row.Node);
 
-    public override void Close() =>
+    private void Retire() =>
+        dispatcher.TryEnqueue(() => PageActions.Shell.CloseRetiredSimPages());
+
+    public override void Close()
+    {
+        if (scope != null)
+        {
+            scope.Version.Retired -= Retire;
+        }
         SettingsThread.Post(() =>
         {
             foreach (SettingNode node in Nodes)
@@ -141,6 +163,7 @@ internal sealed class PageView : View
             }
             database?.Close();
         });
+    }
 
     /// <summary>Scrolls to a setting and puts the focus on it, once it is there. Without the setting it is the first one of its group that is shown.</summary>
     public async void Reveal(string? id, string? group)
@@ -182,7 +205,7 @@ internal sealed class PageView : View
                     }
                 );
                 if (
-                    Microsoft.UI.Xaml.Input.FocusManager.FindFirstFocusableElement(view)
+                    Windows.UI.Xaml.Input.FocusManager.FindFirstFocusableElement(view)
                     is Control control
                 )
                 {

@@ -9,7 +9,7 @@
 
     All wording is that of the builds, except for the texts in $own: nothing in the builds says that something is missing.
 
-    CallsSettingsApp.csproj runs this when the texts or the code have changed.
+    PhoneSettings.csproj runs this when the texts or the code have changed.
 #>
 [CmdletBinding()]
 param(
@@ -120,9 +120,10 @@ foreach ($language in $languages)
 }
 
 $own = @{
-    'CallsSettingsApp_RecordingNotAvailable/DisplayName' = "Call recording isn't available on this device."
-    'CallsSettingsApp_ChatNotAvailable/DisplayName' = "Chat isn't available because this version of Windows doesn't include the chat service."
+    'PhoneSettings_RecordingNotAvailable/DisplayName' = "Call recording isn't available on this device."
+    'PhoneSettings_ChatNotAvailable/DisplayName' = "Chat isn't available because this version of Windows doesn't include the chat service."
 }
+
 foreach ($language in $languages.Name)
 {
     foreach ($text in $own.GetEnumerator())

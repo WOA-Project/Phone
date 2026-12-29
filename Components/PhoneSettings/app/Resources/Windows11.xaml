@@ -2,22 +2,31 @@
 <ResourceDictionary
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:l="using:CallsSettingsApp"
+  xmlns:l="using:PhoneSettings"
 >
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Light">
+      <Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
+      <Thickness x:Key="NavigationViewMinimalContentGridBorderThickness">0</Thickness>
+      <x:Double x:Key="NavigationViewItemOnLeftIconBoxHeight">20</x:Double>
       <StaticResource
         x:Key="BreadcrumbBarNormalForegroundBrush"
         ResourceKey="TextFillColorSecondaryBrush"
       /><StaticResource x:Key="BreadcrumbBarForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
+      <Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
+      <Thickness x:Key="NavigationViewMinimalContentGridBorderThickness">0</Thickness>
+      <x:Double x:Key="NavigationViewItemOnLeftIconBoxHeight">20</x:Double>
       <StaticResource
         x:Key="BreadcrumbBarNormalForegroundBrush"
         ResourceKey="TextFillColorSecondaryBrush"
       /><StaticResource x:Key="BreadcrumbBarForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
     </ResourceDictionary>
     <ResourceDictionary x:Key="HighContrast">
+      <Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
+      <Thickness x:Key="NavigationViewMinimalContentGridBorderThickness">0</Thickness>
+      <x:Double x:Key="NavigationViewItemOnLeftIconBoxHeight">20</x:Double>
       <StaticResource
         x:Key="BreadcrumbBarNormalForegroundBrush"
         ResourceKey="SystemColorHotlightColorBrush"
@@ -28,7 +37,6 @@
   <x:Double x:Key="BreadcrumbBarChevronFontSize">16</x:Double>
   <Thickness x:Key="BreadcrumbBarChevronPadding">11.5,4,11.5,0</Thickness>
   <FontWeight x:Key="BreadcrumbBarItemFontWeight">SemiBold</FontWeight>
-  <Thickness x:Key="ToggleSwitchTopHeaderMargin">0,0,112,0</Thickness>
   <Style x:Key="SettingCard" TargetType="l:SettingRow">
     <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
     <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
@@ -136,9 +144,6 @@
   <Style x:Key="LaterGroupTitle" TargetType="TextBlock" BasedOn="{StaticResource GroupTitle}">
     <Setter Property="Margin" Value="0,29,0,8" />
   </Style>
-  <Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
-  <Thickness x:Key="NavigationViewMinimalContentGridBorderThickness">0</Thickness>
-  <x:Double x:Key="NavigationViewItemOnLeftIconBoxHeight">20</x:Double>
   <Style x:Key="TitleSearchBox" TargetType="TextBox" BasedOn="{StaticResource AutoSuggestBoxTextBoxStyle}">
     <Setter Property="Padding" Value="38,4,6,6" />
   </Style>

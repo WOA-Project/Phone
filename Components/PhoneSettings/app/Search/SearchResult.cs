@@ -10,11 +10,11 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <param name="Setting">The setting it leads to, or null for a group or a page.</param>
 /// <param name="Words">What it is found by: its text and the keywords.</param>

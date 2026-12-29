@@ -10,15 +10,15 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
 using System.ComponentModel;
 using System.Windows.Input;
-using Microsoft.UI.Dispatching;
+using Windows.System;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// One setting as the templates see it: "{Binding [Name]}" is a named value of the setting, as in the original pages.
@@ -40,15 +40,25 @@ public sealed partial class SettingNode : INotifyPropertyChanged
     private readonly HashSet<string> waiting = []; // locked: values that are going to be read
     private readonly List<SettingNode> children = []; // settings thread
     private SettingItem? item; // settings thread
-    private (int, int)? sim; // settings thread: which SIM of how many
-    private bool closed,
-        selected;
+    private SimLocation? sim; // settings thread, captured when the connection appears
+    private readonly SimSource? connections;
+    private volatile bool closed;
+    private bool selected;
+
+    internal SimScope? Scope { get; private set; }
+    internal bool Current => !closed && Scope?.Current != false;
+    private bool CanAct() => Current && Scope?.Check() != false;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    internal SettingNode(Entry entry, DispatcherQueue dispatcher)
+    internal SettingNode(Entry entry, DispatcherQueue dispatcher, SimScope? scope = null)
     {
         Entry = entry;
+        Scope = scope;
+        if (entry.Id == "SystemSettings_Mobile_Cellular_Connections")
+        {
+            connections = new SimSource();
+        }
         this.dispatcher = dispatcher;
         InvokeCommand = new Command(_ =>
         {
@@ -96,16 +106,26 @@ public sealed partial class SettingNode : INotifyPropertyChanged
     /// <param name="addresses">What the page is called in the ms-settings: scheme.</param>
     internal void Load(SettingsDatabase? database, string[]? addresses)
     {
+        Scope ??= database?.Scope;
+        if (!Current)
+        {
+            return;
+        }
         SettingItem? found = null;
         int hr =
             database != null ? database.GetSetting(Entry.Id, out found) : SettingsLibrary.NotFound;
-        if (found == null)
+        if (found == null && Current)
         {
             int other = SettingsLibrary.GetSetting(Entry.Id, out found);
             if (other != SettingsLibrary.NotFound || database == null)
             {
                 hr = other;
             }
+        }
+        if (!Current)
+        {
+            found?.Close();
+            return;
         }
         if (Entry.Id == PageCatalog.ExtensionApps && found != null)
         {
@@ -147,6 +167,7 @@ public sealed partial class SettingNode : INotifyPropertyChanged
     internal void Close()
     {
         closed = true;
+        connections?.Changed("Value");
         foreach (SettingNode child in children)
         {
             child.Close();
@@ -157,7 +178,7 @@ public sealed partial class SettingNode : INotifyPropertyChanged
 
     private object? Read(string name)
     {
-        if (closed || item == null)
+        if (!Current || item == null || (name == "UpdateResult" && !CanAct()))
         {
             return null;
         }
@@ -174,18 +195,51 @@ public sealed partial class SettingNode : INotifyPropertyChanged
                 item.GetDescription(out string description);
                 return description;
         }
-        return item.Get(name, out object? value) < 0 ? null : Convert(value);
+        var version = StartSimRead(name);
+        return item.Get(name, out object? value) < 0 ? null : Convert(value, version);
     }
 
-    private object? Convert(object? value)
+    private SimSource.Version? StartSimRead(string name)
     {
+        if (connections == null || name != "Value")
+        {
+            return null;
+        }
+        // A vector notification and a setting notification can queue two
+        // reads before either starts. Give each set of rows its own lifetime,
+        // even if the second enumeration is incomplete or fails entirely.
+        for (int i = children.Count - 1; i >= 0; --i)
+        {
+            SettingNode child = children[i];
+            if (child.sim != null)
+            {
+                child.Scope?.Version.Retire();
+                child.Close();
+                children.RemoveAt(i);
+            }
+        }
+        return connections.Active;
+    }
+
+    private object? Convert(object? value, SimSource.Version? version = null)
+    {
+        if (version != null && value is List<object> rows)
+        {
+            // A collection change can arrive while GetAt is running. Never
+            // compact the remaining entries into a new set of SIM positions.
+            if (!version.Current || !SettingValues.CompleteRows(rows))
+            {
+                SettingValues.ReleaseRows(rows);
+                return new List<object>();
+            }
+        }
         return value switch
         {
             SettingItem setting => Wrap(setting),
             List<object> list => list.Select(
                     (element, position) =>
                         element is SettingItem setting
-                            ? Wrap(setting, (position, list.Count))
+                            ? Wrap(setting, version, position, list.Count)
                             : element
                 )
                 .ToList(),
@@ -193,21 +247,58 @@ public sealed partial class SettingNode : INotifyPropertyChanged
         };
     }
 
-    private SettingNode Wrap(SettingItem setting, (int, int)? place = null)
+    private bool SameRow(SettingItem original, int position, int count)
+    {
+        // Use the original observable vector. New GetSetting calls can create
+        // entirely new native rows for the same SIM, including on 18362.
+        if (closed || item?.ReadListAgain("Value") is not List<object> rows)
+        {
+            return false;
+        }
+        try
+        {
+            return rows.Count == count && position >= 0 && position < count
+                && SettingValues.CompleteRows(rows)
+                && original.SameRow((SettingItem)rows[position]);
+        }
+        finally
+        {
+            SettingValues.ReleaseRows(rows);
+        }
+    }
+
+    private SettingNode Wrap(SettingItem setting, SimSource.Version? version = null,
+        int position = 0, int count = 0)
     {
         setting.GetId(out string id);
-        var node = new SettingNode(new Entry(id), dispatcher)
+        SimScope? scope = Scope;
+        if (version != null)
         {
-            sim = Entry.Id == "SystemSettings_Mobile_Cellular_Connections" ? place : null,
-        };
+            scope = new SimScope(version, () => SameRow(setting, position, count),
+                () => QueueListRead("Value"));
+        }
+        var node = new SettingNode(new Entry(id), dispatcher, scope);
+        if (version != null)
+        {
+            node.sim = SimLocation.Capture(setting, position, count, scope);
+        }
         node.Attach(setting, 0);
         children.Add(node);
         return node;
     }
 
-    private void OnSettingChanged(string name) =>
+    private void OnSettingChanged(string name)
+    {
+        // This runs on the notification thread. Invalidate before posting UI
+        // work, even if nobody is bound to the dynamic database property.
+        connections?.Changed(name);
+        sim?.Scope?.Changed(name);
         dispatcher.TryEnqueue(() =>
         {
+            if (!Current)
+            {
+                return;
+            }
             // Handlers name a value, or nothing when everything may be different. Several leave out that their state changed.
             // One that names a state is taken at its word: the list of SIMs reports IsEnabled each time IsApplicable is read,
             // and reading all states again would never end.
@@ -220,9 +311,16 @@ public sealed partial class SettingNode : INotifyPropertyChanged
                 }
             }
         });
+    }
 
     // A list that is being filled reports each entry. One that is no longer shown is not read.
-    private void OnListChanged(string name) =>
+    private void OnListChanged(string name)
+    {
+        connections?.Changed(name);
+        QueueListRead(name);
+    }
+
+    private void QueueListRead(string name) =>
         dispatcher.TryEnqueue(() =>
         {
             string key = name + " entries";
@@ -243,11 +341,17 @@ public sealed partial class SettingNode : INotifyPropertyChanged
                 {
                     waiting.Remove(key);
                 }
-                if (closed || item == null)
+                if (!Current || item == null)
                 {
                     return;
                 }
-                object? value = Convert(item.ReadListAgain(name));
+                var version = StartSimRead(name);
+                object? value = Convert(item.ReadListAgain(name), version);
+                if (version != null && value == null)
+                {
+                    // This refresh already retired the old SIM controls.
+                    value = new List<object>();
+                }
                 if (value != null)
                 {
                     dispatcher.TryEnqueue(() => Store(name, value));
@@ -258,7 +362,7 @@ public sealed partial class SettingNode : INotifyPropertyChanged
     internal Task<SettingsDatabase?> GetDatabaseAsync(string name) =>
         SettingsThread.Run(() =>
         {
-            if (closed || item == null)
+            if (item == null || !CanAct())
             {
                 return null;
             }
@@ -267,15 +371,21 @@ public sealed partial class SettingNode : INotifyPropertyChanged
             if (
                 database == null
                 && name == "DynamicSettingsDatabaseValue"
-                && sim is (int position, int count)
+                && sim is { } location
             )
             {
-                SettingsLibrary.GetSimDatabase(position, count, out database);
+                SettingsLibrary.GetSimDatabase(location, out database);
             }
             if (database == null)
             {
                 return null;
             }
+            if (!CanAct())
+            {
+                database.Close();
+                return null;
+            }
+            database.Scope = Scope;
             if (name == "DynamicSettingsDatabaseValue")
             {
                 database.Sim = sim;
@@ -324,7 +434,7 @@ public sealed partial class SettingNode : INotifyPropertyChanged
         {
             // Controls write null or -1 while their list is being replaced.
             if (
-                value is null or int and < 0
+                !Current || value is null or int and < 0
                 || !values.TryGetValue(name, out object? old)
                 || Equals(old, value)
             )
@@ -400,7 +510,7 @@ public sealed partial class SettingNode : INotifyPropertyChanged
     private void Change(Func<SettingItem, int> change, string? name, object? wanted = null) =>
         SettingsThread.Post(() =>
         {
-            if (closed || item == null)
+            if (item == null || !CanAct())
             {
                 return;
             }

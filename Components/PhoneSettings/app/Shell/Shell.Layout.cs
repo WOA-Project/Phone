@@ -2,7 +2,7 @@
 
 Module Name:
 
-    MainWindow.Layout.cs
+    Shell.Layout.cs
 
 Abstract:
 
@@ -10,19 +10,19 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
-public sealed partial class MainWindow
+public sealed partial class Shell
 {
     private bool IsNarrow => Root.ActualWidth <= (Appearance.IsWindows11 ? NarrowNew : Narrow);
 
@@ -41,20 +41,8 @@ public sealed partial class MainWindow
         string home = Texts.Find("HomeLabel/Text") ?? "";
         AutomationProperties.SetName(HomeButton, home);
         // The names that the WinUI pane has for its own buttons.
-        var names =
-            new Microsoft.Windows.ApplicationModel.Resources.ResourceManager().MainResourceMap;
-        AutomationProperties.SetName(
-            BackButton,
-            names.TryGetValue("Microsoft.UI.Xaml/Resources/NavigationBackButtonName")?.ValueAsString
-                ?? ""
-        );
-        AutomationProperties.SetName(
-            PaneButton,
-            names
-                .TryGetValue("Microsoft.UI.Xaml/Resources/NavigationButtonClosedName")
-                ?.ValueAsString
-                ?? ""
-        );
+        AutomationProperties.SetName(BackButton, WindowsAssets.ControlText("NavigationBackButtonName"));
+        AutomationProperties.SetName(PaneButton, WindowsAssets.ControlText("NavigationButtonClosedName"));
         if (Appearance.IsWindows11)
         {
             void Add(string title, string glyph, string icon, Category? category)
@@ -98,7 +86,7 @@ public sealed partial class MainWindow
         var button = new Button
         {
             Content = row,
-            Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent),
+            Background = new SolidColorBrush(Windows.UI.Colors.Transparent),
             BorderThickness = default,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             HorizontalContentAlignment = HorizontalAlignment.Left,
@@ -123,41 +111,24 @@ public sealed partial class MainWindow
     /// <summary>The user above the categories. Leads to the accounts in the Settings app.</summary>
     private static Button MakeUser()
     {
-        string name = WindowsAssets.UserName();
-        string? address = WindowsAssets.UserAddress();
-        var picture = new PersonPicture
+        var picture = new PersonPicture { Width = 60, Height = 60 };
+        var name = new TextBlock
         {
-            Width = 60,
-            Height = 60,
-            DisplayName = name,
+            FontWeight = Windows.UI.Text.FontWeights.SemiBold,
+            TextTrimming = TextTrimming.CharacterEllipsis,
         };
-        async void Show() => picture.ProfilePicture = await WindowsAssets.PictureAsync();
-        Show();
+        var address = new TextBlock
+        {
+            FontSize = 12,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+            Visibility = Visibility.Collapsed,
+        };
         var text = new StackPanel
         {
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(12, 0, 0, 0),
-            Children =
-            {
-                new TextBlock
-                {
-                    Text = name,
-                    FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
-                    TextTrimming = TextTrimming.CharacterEllipsis,
-                },
-            },
+            Children = { name, address },
         };
-        if (address != null)
-        {
-            text.Children.Add(
-                new TextBlock
-                {
-                    Text = address,
-                    FontSize = 12,
-                    TextTrimming = TextTrimming.CharacterEllipsis,
-                }
-            );
-        }
         Grid.SetColumn(text, 1);
         var button = new Button
         {
@@ -172,7 +143,19 @@ public sealed partial class MainWindow
             },
             Style = Appearance.Style("UserButton"),
         };
-        AutomationProperties.SetName(button, address == null ? name : name + " " + address);
+        async void Show()
+        {
+            var user = await WindowsAssets.UserAsync();
+            picture.DisplayName = name.Text = user.Name;
+            picture.ProfilePicture = user.Picture;
+            address.Text = user.Address;
+            if (user.Address.Length != 0)
+            {
+                address.Visibility = Visibility.Visible;
+            }
+            AutomationProperties.SetName(button, (user.Name + " " + user.Address).Trim());
+        }
+        Show();
         AutomationProperties.SetAutomationId(button, "UserButton");
         button.Click += async (_, _) =>
             await Windows.System.Launcher.LaunchUriAsync(new Uri("ms-settings:yourinfo"));
@@ -181,6 +164,7 @@ public sealed partial class MainWindow
 
     private void ShowTop()
     {
+        ++NavigationVersion;
         View view = Top;
         PageContent.Content = view.Content;
         Arrange();
@@ -379,7 +363,7 @@ public sealed partial class MainWindow
                     list.Category.Pages[0].Name,
                     Texts.Find(PageCatalog.Get(list.Category.Pages[0].Name).Title!) ?? "",
                     null,
-                    DispatcherQueue,
+                    queue,
                     options.ShowAll
                 )
             );
@@ -388,7 +372,7 @@ public sealed partial class MainWindow
         // Only the pages of a category have the pane; the others have a button to the home page before their title.
         bool pane = !narrow && Top == MainPage;
         showPane = pane;
-        DispatcherQueue.TryEnqueue(ShowPane);
+        queue.TryEnqueue(ShowPane);
         TitlePanel.Visibility = Top is HomeView or CategoryView
             ? Visibility.Collapsed
             : Visibility.Visible;

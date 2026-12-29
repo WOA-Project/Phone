@@ -10,13 +10,13 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
 using System.Runtime.InteropServices;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 internal static unsafe partial class SettingsLibrary
 {

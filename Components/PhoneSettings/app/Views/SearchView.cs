@@ -10,15 +10,15 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
-using Microsoft.UI.Xaml.Controls;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
+using Windows.UI.Xaml.Controls;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>The results of a search on a page of their own.</summary>
 internal sealed class SearchView : View
@@ -34,7 +34,7 @@ internal sealed class SearchView : View
         this.open = open;
         AutomationProperties.SetLiveSetting(
             status,
-            Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite
+            Windows.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite
         );
         if (search != null)
         {

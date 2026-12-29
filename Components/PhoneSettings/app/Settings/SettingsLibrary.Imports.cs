@@ -10,24 +10,32 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
 using System.Runtime.InteropServices;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 internal static unsafe partial class SettingsLibrary
 {
-    // phone: the PhoneOm.dll for a module that would only look for it by name later, when there are two of that name.
-    // modem: the module shows the state of the modem, see CellularModem.
-    private static void PatchImports(
-        nint module,
-        bool texts = true,
-        nint phone = 0,
-        bool modem = false
-    )
+    /// <summary>Puts our own functions in the place of some that a module imports.</summary>
+    private static void PatchImports(nint module, bool texts = true) =>
+        PatchImports(module, (_, function) => Replacement(function, texts));
+
+    /// <summary>Binds what a module imports from a DLL to one certain copy of it.</summary>
+    private static void Bind(nint module, string dll, nint target) =>
+        PatchImports(
+            module,
+            (name, function) =>
+                dll.Equals(name, StringComparison.OrdinalIgnoreCase)
+                && NativeLibrary.TryGetExport(target, function, out nint address)
+                    ? address
+                    : 0
+        );
+
+    private static void PatchImports(nint module, Func<string, string, nint> find)
     {
         byte* image = (byte*)module;
         byte* headers = image + *(int*)(image + 0x3C);
@@ -46,15 +54,10 @@ internal static unsafe partial class SettingsLibrary
                 {
                     break;
                 }
+                string dll = Marshal.PtrToStringAnsi(
+                    (nint)(image + *(uint*)(entry + (directory == 1 ? 12 : 4)))
+                )!;
                 ulong* name = (ulong*)(image + names);
-                bool bind =
-                    phone != 0
-                    && "PhoneOm.dll".Equals(
-                        Marshal.PtrToStringAnsi(
-                            (nint)(image + *(uint*)(entry + (directory == 1 ? 12 : 4)))
-                        ),
-                        StringComparison.OrdinalIgnoreCase
-                    );
                 nint* slot = (nint*)(image + slots);
                 for (; *name != 0; name++, slot++)
                 {
@@ -62,17 +65,10 @@ internal static unsafe partial class SettingsLibrary
                     {
                         continue; // by ordinal
                     }
-                    string function = Marshal.PtrToStringAnsi((nint)(image + (uint)*name + 2))!;
-                    nint target =
-                        modem && function == "CoCreateInstance"
-                            ? (nint)
-                                (delegate* unmanaged<Guid*, nint, uint, Guid*, nint*, int>)
-                                    &CreateModemInstance
-                            : Replacement(function, texts);
-                    if (target == 0 && bind)
-                    {
-                        NativeLibrary.TryGetExport(phone, function, out target);
-                    }
+                    nint target = find(
+                        dll,
+                        Marshal.PtrToStringAnsi((nint)(image + (uint)*name + 2))!
+                    );
                     if (target == 0)
                     {
                         continue;
@@ -90,10 +86,6 @@ internal static unsafe partial class SettingsLibrary
 
     private static nint Replacement(string function, bool texts)
     {
-        if (function == "CoCreateInstance")
-        {
-            return (nint)(delegate* unmanaged<Guid*, nint, uint, Guid*, nint*, int>)&CreateInstance;
-        }
         if (function == "CellMessagingHelper_CreateInstance")
         {
             return (nint)(delegate* unmanaged<nint, nint, nint*, int>)&CreateMessagingHelper;
@@ -101,6 +93,14 @@ internal static unsafe partial class SettingsLibrary
         if (texts && function == "RoGetActivationFactory")
         {
             return (nint)(delegate* unmanaged<nint, Guid*, nint*, int>)&GetFactory;
+        }
+        if (
+            texts
+            && function == "CoCreateInstance"
+            && Environment.OSVersion.Version.Build >= FirstBuildWithEsimSlots
+        )
+        {
+            return (nint)(delegate* unmanaged<Guid*, nint, uint, Guid*, nint*, int>)&CreateInstance;
         }
         if (AllowChanges)
         {
@@ -141,74 +141,31 @@ internal static unsafe partial class SettingsLibrary
             : 0;
     }
 
+    /// <summary>
+    /// The eSIM server of Windows (MbaeApi.dll). Its reports got a SIM slot between 22499 and 22518 under the same interface
+    /// ids, so NetworkMobileSettings.dll would take the slot for a text and crash. In all builds looked at (18908 to 29728) the
+    /// eSIM service only lets the apps of Windows in, so this gives the answer that it would give. The SIM is then shown
+    /// without the link to its eSIM.
+    /// </summary>
+    private static readonly Guid EsimServer = new("25D7BAFF-F559-4D0E-9EA4-B48F936956AA");
+    private const int FirstBuildWithEsimSlots = 22500;
+
+    [UnmanagedCallersOnly]
+    private static int CreateInstance(Guid* type, nint outer, uint context, Guid* id, nint* result)
+    {
+        if (*type != EsimServer)
+        {
+            return CoCreateInstance(type, outer, context, id, result);
+        }
+        *result = 0;
+        return E_ACCESSDENIED;
+    }
+
     [UnmanagedCallersOnly]
     private static int Refuse() => E_ACCESSDENIED;
 
     [UnmanagedCallersOnly]
     private static int RefuseWin32() => AccessDenied;
-
-    private static readonly Guid CellularApi = new("3f9a55b0-8355-4ce4-b6d6-a65cac63db67"),
-        CellularApiOem = new("9d27b916-4f17-4ee8-a71c-d84222993d64");
-    private static readonly Guid ClassFactory = new("00000001-0000-0000-c000-000000000046");
-    private static nint cellularApiClass;
-
-    // A registered CellularAPI.dll comes first: it belongs to the modem driver of this machine.
-    [UnmanagedCallersOnly]
-    private static int CreateInstance(
-        Guid* type,
-        nint outer,
-        uint context,
-        Guid* id,
-        nint* result
-    ) => Create(type, outer, context, id, result);
-
-    [UnmanagedCallersOnly]
-    private static int CreateModemInstance(
-        Guid* type,
-        nint outer,
-        uint context,
-        Guid* id,
-        nint* result
-    )
-    {
-        if (*type == CellularModem.ClassId && !CellularModem.IsPublished())
-        {
-            return CellularModem.CreateInstance(id, result);
-        }
-        return Create(type, outer, context, id, result);
-    }
-
-    private static int Create(Guid* type, nint outer, uint context, Guid* id, nint* result)
-    {
-        int hr = CoCreateInstance(type, outer, context, id, result);
-        if (hr < 0 && *type == CellularModem.StatusClassId)
-        {
-            return CellularModem.CreateStatusInstance(id, result);
-        }
-        if (hr >= 0 || cellularApiClass == 0 || (*type != CellularApi && *type != CellularApiOem))
-        {
-            return hr;
-        }
-        Guid factoryId = ClassFactory;
-        nint factory = 0;
-        hr = ((delegate* unmanaged<Guid*, Guid*, nint*, int>)cellularApiClass)(
-            type,
-            &factoryId,
-            &factory
-        );
-        if (hr < 0)
-        {
-            return hr;
-        }
-        hr = ((delegate* unmanaged<nint, nint, Guid*, nint*, int>)(*(nint**)factory)[3])(
-            factory,
-            outer,
-            id,
-            result
-        );
-        Marshal.Release(factory);
-        return hr;
-    }
 
     // A missing key is not created: the closest existing parent stands in for it, so that the defaults are shown.
     [UnmanagedCallersOnly]

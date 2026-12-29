@@ -2,7 +2,7 @@
 
 Module Name:
 
-    MainWindow.Search.cs
+    Shell.Search.cs
 
 Abstract:
 
@@ -10,19 +10,19 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
-public sealed partial class MainWindow
+public sealed partial class Shell
 {
     private const int Suggestions = 5;
 
@@ -120,16 +120,16 @@ public sealed partial class MainWindow
         };
         AutomationProperties.SetAccessibilityView(
             icon,
-            Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw
+            Windows.UI.Xaml.Automation.Peers.AccessibilityView.Raw
         );
         SearchPlace.Children.Add(paneSearch);
         SearchPlace.Children.Add(icon);
         AutomationProperties.SetName(SearchButton, AutomationProperties.GetName(paneSearch));
         AutomationProperties.SetAutomationId(SearchButton, "SearchButton");
         paneSearch.LostFocus += (_, _) =>
-            DispatcherQueue.TryEnqueue(() =>
+            queue.TryEnqueue(() =>
             {
-                if (searchOpen && FocusManager.GetFocusedElement(Root.XamlRoot) is not TextBox)
+                if (searchOpen && FocusManager.GetFocusedElement() is not TextBox)
                 {
                     searchOpen = false;
                     Arrange();
@@ -159,7 +159,6 @@ public sealed partial class MainWindow
         bool title = !narrow || width >= 500 && !searchOpen;
         WindowTitle.Visibility = title ? Visibility.Visible : Visibility.Collapsed;
         SearchButton.Margin = new Thickness(title ? 150 : 96, 8, 0, 0);
-        KeepClickable();
     }
 
     private void ShowResults(string query)

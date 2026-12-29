@@ -1,9 +1,10 @@
 <!-- The templates of the original pages under their original names, with the same controls, order and value names. -->
 <ResourceDictionary
-  x:Class="CallsSettingsApp.Templates"
+  x:Class="PhoneSettings.Templates"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:l="using:CallsSettingsApp"
+  xmlns:l="using:PhoneSettings"
+  xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
 >
   <l:PageConverter x:Key="C" />
   <DataTemplate x:Key="PathPart">
@@ -93,7 +94,7 @@
         IsOn="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=True}"
         IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
       />
-      <ProgressRing
+      <muxc:ProgressRing
         Width="20"
         Height="20"
         IsActive="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=True}"
@@ -117,6 +118,23 @@
         Text="{Binding [Value], Mode=TwoWay, Converter={StaticResource C}, ConverterParameter=Text}"
         IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
         Style="{StaticResource PageBox}"
+      />
+    </l:SettingRow>
+  </DataTemplate>
+
+  <DataTemplate x:Key="LabeledStringTemplate">
+    <l:SettingRow
+      Style="{StaticResource SettingCard}"
+      Visibility="{Binding [IsApplicable], Converter={StaticResource C}, ConverterParameter=Visible}"
+    >
+      <TextBlock
+        Text="{Binding [Description], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource LabelText}"
+      />
+      <TextBlock
+        Text="{Binding [Value], Converter={StaticResource C}, ConverterParameter=Text}"
+        Style="{StaticResource ValueText}"
+        IsTextSelectionEnabled="True"
       />
     </l:SettingRow>
   </DataTemplate>
@@ -243,7 +261,7 @@
           Style="{StaticResource LabelText}"
           Visibility="{Binding [Description], Converter={StaticResource C}, ConverterParameter=HasText}"
         />
-        <ProgressRing
+        <muxc:ProgressRing
           Width="20"
           Height="20"
           IsActive="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=True}"
@@ -329,7 +347,7 @@
         IsEnabled="{Binding [IsEnabled], Converter={StaticResource C}, ConverterParameter=True}"
         Toggled="OnVideoCallingToggled"
       />
-      <ProgressRing
+      <muxc:ProgressRing
         Width="20"
         Height="20"
         IsActive="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=True}"
@@ -767,7 +785,7 @@
         Margin="0,0,0,12"
         Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Visible}"
       >
-        <ProgressRing
+        <muxc:ProgressRing
           Width="20"
           Height="20"
           IsActive="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=True}"
@@ -1416,7 +1434,7 @@
         Margin="0,0,0,12"
         Visibility="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=Visible}"
       >
-        <ProgressRing
+        <muxc:ProgressRing
           Width="20"
           Height="20"
           IsActive="{Binding [IsUpdating], Converter={StaticResource C}, ConverterParameter=True}"
@@ -1709,7 +1727,7 @@
         Style="{StaticResource PageText}"
         Visibility="{Binding [ShowInfoMessage], Converter={StaticResource C}, ConverterParameter=Visible}"
       />
-      <ProgressBar
+      <muxc:ProgressBar
         IsIndeterminate="True"
         Margin="0,12,0,5"
         Visibility="{Binding [IsImportInProgress], Converter={StaticResource C}, ConverterParameter=Visible}"
@@ -1846,7 +1864,7 @@
           Text="{Binding [WaitingMessageText], Converter={StaticResource C}, ConverterParameter=Text}"
           Style="{StaticResource PageText}"
         />
-        <ProgressBar
+        <muxc:ProgressBar
           IsIndeterminate="True"
           Visibility="{Binding [WaitingProgressBarVisibility], Converter={StaticResource C}, ConverterParameter=Visible}"
         />
@@ -2031,7 +2049,7 @@
   <DataTemplate x:Key="WiFiCallingRemoveConfigDefaultTemplate">
     <l:SettingColumn>
       <TextBlock l:Texts.Uid="WiFiCallingConfig_RemoveConfig_TextBlock" Style="{StaticResource PageText}" />
-      <ProgressBar
+      <muxc:ProgressBar
         IsIndeterminate="True"
         Visibility="{Binding [ProgressBarVisibility], Converter={StaticResource C}, ConverterParameter=Visible}"
       />
@@ -2162,11 +2180,11 @@
         Style="{StaticResource PageText}"
         Visibility="{Binding [IsBusy], Converter={StaticResource C}, ConverterParameter=Visible}"
       />
-      <ProgressBar
+      <muxc:ProgressBar
         Value="{Binding [ProgressBarValue]}"
         Visibility="{Binding [IsInstalling], Converter={StaticResource C}, ConverterParameter=Visible}"
       />
-      <ProgressBar
+      <muxc:ProgressBar
         IsIndeterminate="True"
         Visibility="{Binding [IsDownloading], Converter={StaticResource C}, ConverterParameter=Visible}"
       />
@@ -2517,7 +2535,7 @@
   <DataTemplate x:Key="ESimMemoryResetInProgress">
     <l:SettingColumn>
       <TextBlock l:Texts.Uid="ESimMemoryResetInProgressTextBlock" Style="{StaticResource PageText}" />
-      <ProgressRing IsActive="True" HorizontalAlignment="Left" />
+      <muxc:ProgressRing IsActive="True" HorizontalAlignment="Left" />
     </l:SettingColumn>
   </DataTemplate>
 </ResourceDictionary>

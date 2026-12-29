@@ -10,11 +10,11 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// The pages of the Settings app: order, groups, texts and templates as in the compiled pages of the builds.
@@ -52,7 +52,7 @@ internal static class PageCatalog
 
     /// <summary>
     /// The categories of the original app that have a page here, with their icons, in its order. All three builds agree:
-    /// Phone and Messaging are at the end of System, Cellular &amp; SIM and Wi-Fi calling in Network &amp; Internet.
+    /// Phone, Messaging and About are at the end of System, Cellular &amp; SIM and Wi-Fi calling in Network &amp; Internet.
     /// </summary>
     public static readonly Category[] Navigation =
     [
@@ -60,7 +60,7 @@ internal static class PageCatalog
             "SettingsPageGroupPCSystem",
             "\uE770",
             "System",
-            [("Phone", "\uE717"), ("Messaging", "\uE8BD")]
+            [("Phone", "\uE717"), ("Messaging", "\uE8BD"), ("About", "\uE946")]
         ),
         new(
             "SettingsPageGroupNetwork",
@@ -768,7 +768,7 @@ internal static class PageCatalog
                         ),
                         new(
                             OwnSetting.RecordingNotice,
-                            Uid: "CallsSettingsApp_RecordingNotAvailable"
+                            Uid: "PhoneSettings_RecordingNotAvailable"
                         ),
                     ]
                 ),
@@ -866,7 +866,7 @@ internal static class PageCatalog
                     "SettingsGroupMessagingRcs",
                     Collapse.All,
                     [
-                        new(OwnSetting.ChatNotice, Uid: "CallsSettingsApp_ChatNotAvailable"),
+                        new(OwnSetting.ChatNotice, Uid: "PhoneSettings_ChatNotAvailable"),
                         new(
                             "SystemSettings_Messaging_RcsEnabled1",
                             Uid: "SystemSettings_Messaging_RcsEnabled1"
@@ -1162,6 +1162,45 @@ internal static class PageCatalog
                     ]
                 ),
             ]
+        ),
+        // Only the lines about the phone. Windows has the rest of this page itself.
+        new(
+            "About",
+            "SettingsPageAbout/DisplayName",
+            [
+                new(
+                    "SettingsGroupPCSystemDeviceDetails",
+                    Collapse.All,
+                    [
+                        new(
+                            "SystemSettings_PCSystem_MobileOperatorDisplayName",
+                            Uid: "SystemSettings_PCSystem_MobileOperatorDisplayName",
+                            Template: "LabeledStringTemplate"
+                        ),
+                        new(
+                            "SystemSettings_PCSystem_Imei",
+                            Uid: "SystemSettings_PCSystem_Imei",
+                            Template: "LabeledStringTemplate"
+                        ),
+                        new(
+                            "SystemSettings_PCSystem_Ims",
+                            Uid: "SystemSettings_PCSystem_Ims",
+                            Template: "LabeledStringTemplate"
+                        ),
+                        new(
+                            "SystemSettings_PCSystem_Imsi",
+                            Uid: "SystemSettings_PCSystem_Imsi",
+                            Template: "LabeledStringTemplate"
+                        ),
+                        new(
+                            "SystemSettings_PCSystem_MsIsdn",
+                            Uid: "SystemSettings_PCSystem_MsIsdn",
+                            Template: "LabeledStringTemplate"
+                        ),
+                    ]
+                ),
+            ],
+            ["ms-settings:about"]
         ),
         new(
             "Cellular",

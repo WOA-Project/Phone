@@ -1,30 +1,30 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
+    <TargetFramework>net9.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <Platforms>ARM64</Platforms>
     <PlatformTarget>ARM64</PlatformTarget>
     <RuntimeIdentifier>win-arm64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
-    <RootNamespace>CallsSettingsApp</RootNamespace>
-    <AssemblyName>CallsSettingsApp</AssemblyName>
+    <RootNamespace>PhoneSettings</RootNamespace>
+    <AssemblyName>PhoneSettings</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <!-- PhoneOm.vcxproj has another version of the Windows SDK. -->
-    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3851</MSBuildWarningsAsMessages>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
 
   <PropertyGroup>
-    <UseWinUI>true</UseWinUI>
+    <UseUwp>true</UseUwp>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <!-- The resources of the pages. Package.ps1 makes the package itself. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
     <WindowsPackageType>None</WindowsPackageType>
-    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- Has to be the name of the package. -->
-    <ProjectPriIndexName>DuoWOA.PhoneSettings</ProjectPriIndexName>
+    <PackageName Condition="'$(PackageName)' == ''">DuoWOA.PhoneSettings</PackageName>
+    <ProjectPriIndexName>$(PackageName)</ProjectPriIndexName>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -37,16 +37,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- Only built before the app, not referenced as an assembly. -->
-    <ProjectReference Include="$(SharedDir)PhoneOm\PhoneOm.vcxproj">
-      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
-      <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
-      <UndefineProperties>TargetFramework;RuntimeIdentifier;SelfContained</UndefineProperties>
-    </ProjectReference>
+    <PackageReference Include="Microsoft.UI.Xaml" Version="2.8.7" />
   </ItemGroup>
 
   <!-- The modules folder next to the app: the original DLLs, our PhoneOm.dll and the texts -->
@@ -66,10 +57,11 @@
 
   <Target Name="CopyModules" AfterTargets="Build">
     <ItemGroup>
-      <Module Include="modules\modules.manifest" />
-      <Module Include="$(ComponentDir)native\*.dll" />
+      <!-- The combined eSIM page has no supported activation in this app. Keep its research copy out. -->
+      <Module Include="$(ComponentDir)native\*.dll" Exclude="$(ComponentDir)native\NetworkMobileSettings29708.dll" />
       <Module Include="$(SharedDir)PhoneCommon\native\Phoneutil.dll" />
-      <Module Include="$(SharedDir)PhoneOm\build\ARM64\$(Configuration)\PhoneOm.dll" />
+      <!-- CELLMANAGER-UPDATE: was CellManager\restored\PhoneOm\arm64\PhoneOm.dll. This one has the same sources and the older structures. -->
+      <Module Include="$(ComponentDir)..\..\Shared\PhoneOm\build\ARM64\Release\PhoneOm.dll" />
       <ModuleText Include="$(TextsDir)out\**\*" />
     </ItemGroup>
     <Copy SourceFiles="@(Module)" DestinationFolder="$(OutDir)modules" SkipUnchangedFiles="true" />
@@ -78,9 +70,9 @@
       DestinationFiles="@(ModuleText->'$(OutDir)modules\%(RecursiveDir)%(Filename)%(Extension)')"
       SkipUnchangedFiles="true"
     />
-    <!-- CallsSettings.dll uses the resource manager of the system, which only starts in an unpackaged app that has this file. -->
+    <!-- The name that Windows looks for in a package. -->
     <Copy
-      SourceFiles="$(OutDir)CallsSettingsApp.pri"
+      SourceFiles="$(OutDir)PhoneSettings.pri"
       DestinationFiles="$(OutDir)resources.pri"
       SkipUnchangedFiles="true"
     />

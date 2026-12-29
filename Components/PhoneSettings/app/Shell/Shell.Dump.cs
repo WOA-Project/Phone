@@ -2,7 +2,7 @@
 
 Module Name:
 
-    MainWindow.Dump.cs
+    Shell.Dump.cs
 
 Abstract:
 
@@ -10,19 +10,19 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
-public sealed partial class MainWindow
+public sealed partial class Shell
 {
     /// <summary>Opens the pages one after the other and writes down what they show.</summary>
     private async Task DumpAsync()
@@ -61,6 +61,6 @@ public sealed partial class MainWindow
             File.WriteAllLines(options.Dump!, lines);
             views.Pop().Close();
         }
-        Close();
+        Application.Current.Exit();
     }
 }

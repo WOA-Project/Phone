@@ -10,17 +10,17 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
 using System.Runtime.InteropServices;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
 using Windows.ApplicationModel.Resources.Core;
 using Windows.Storage;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// The texts of the original Settings app, in the language of Windows. SettingsText.dll has their names and
@@ -139,7 +139,7 @@ public static class Texts
         typeof(string),
         typeof(Texts),
         new PropertyMetadata(null, (target, e) =>
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(
+            Windows.UI.Xaml.Automation.AutomationProperties.SetName(
                 target,
                 Find((string)e.NewValue + "/Text") ?? ""
             )

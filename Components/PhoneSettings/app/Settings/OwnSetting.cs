@@ -10,14 +10,14 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// The settings that no DLL of a build brings along. Which app manages the recorded calls was once a setting of
@@ -27,7 +27,7 @@ namespace CallsSettingsApp;
 /// </summary>
 internal sealed unsafe class OwnSetting : SettingItem
 {
-    public const string Prefix = "CallsSettingsApp_";
+    public const string Prefix = "PhoneSettings_";
     public const string RecordingApplication =
         "SystemSettings_Calls_Other_RecordingApplicationPicker";
     public const string RecordingNotice = Prefix + "RecordingNotAvailable",

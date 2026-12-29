@@ -10,14 +10,14 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// Lets the services that the setting DLLs use call back. By default only the user, administrators and SYSTEM may call into a

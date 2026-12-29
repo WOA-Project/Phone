@@ -10,7 +10,7 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
@@ -18,7 +18,7 @@ using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>
 /// ISettingItem of SystemSettings.DataModel. The method order was read from the tables in CallsSettings.dll 19041; the DLLs of 18362 use the same.
@@ -113,8 +113,38 @@ internal unsafe class SettingItem
     /// The list that Get returned last, as it is now. Asking the setting again could make it fill the list again, which would
     /// be the next change.
     /// </summary>
-    public object? ReadListAgain(string name) =>
+    public virtual object? ReadListAgain(string name) =>
         lists.TryGetValue(name, out WatchedList? list) ? ReadObject(name, list.Object) : null;
+
+    // Both wrappers must come from the same live list on the settings thread.
+    // Other handlers and new GetSetting calls can produce unrelated objects.
+    internal bool SameRow(SettingItem other)
+    {
+        Guid unknown = new("00000000-0000-0000-C000-000000000046");
+        if (item == 0 || other.item == 0 || Marshal.QueryInterface(item, in unknown, out nint left) < 0)
+        {
+            return false;
+        }
+        try
+        {
+            if (Marshal.QueryInterface(other.item, in unknown, out nint right) < 0)
+            {
+                return false;
+            }
+            try
+            {
+                return left == right;
+            }
+            finally
+            {
+                Marshal.Release(right);
+            }
+        }
+        finally
+        {
+            Marshal.Release(left);
+        }
+    }
 
     // Settings fill some lists after they have given them out, and then only the list reports a change. The original pages
     // are bound to the list itself.
@@ -296,11 +326,11 @@ internal unsafe class SettingItem
     // GetAt and get_Size come first in both IVector and IVectorView.
     private static object ReadList(nint list, bool isText)
     {
-        List<object> values = [];
+        SettingValues values = new();
         uint count = 0;
         if (((delegate* unmanaged<nint, uint*, int>)TableOf(list)[7])(list, &count) < 0)
         {
-            count = 0;
+            return values;
         }
         for (uint i = 0; i < count; i++)
         {
@@ -326,6 +356,12 @@ internal unsafe class SettingItem
                 values.Add(value);
             }
             Marshal.Release(element);
+        }
+        if (!isText && values.Count > 0 && values[0] is SettingItem)
+        {
+            uint after = 0;
+            int hr = ((delegate* unmanaged<nint, uint*, int>)TableOf(list)[7])(list, &after);
+            values.Finish(count, after, hr >= 0);
         }
         return values;
     }

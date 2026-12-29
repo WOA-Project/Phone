@@ -10,15 +10,15 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
-using Microsoft.UI.Xaml.Controls;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
+using Windows.UI.Xaml.Controls;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>The pages of a category.</summary>
 internal sealed class CategoryView : View
@@ -39,7 +39,7 @@ internal sealed class CategoryView : View
             };
             AutomationProperties.SetHeadingLevel(
                 title,
-                Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level1
+                Windows.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level1
             );
             content.Children.Add(search);
             content.Children.Add(title);

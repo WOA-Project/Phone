@@ -10,15 +10,15 @@ Abstract:
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
-using Microsoft.UI.Xaml.Controls;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
+using Windows.UI.Xaml.Controls;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 /// <summary>What the window can show: the home page, a category, the results of a search or a page with settings.</summary>
 internal abstract class View(string title)
@@ -51,7 +51,7 @@ internal abstract class View(string title)
         }
         AutomationProperties.SetAccessibilityView(
             icon,
-            Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw
+            Windows.UI.Xaml.Automation.Peers.AccessibilityView.Raw
         );
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
         text.Children.Add(new TextBlock { Text = title, TextWrapping = TextWrapping.Wrap });

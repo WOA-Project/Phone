@@ -6,66 +6,114 @@ Module Name:
 
 Abstract:
 
-    Stands in for the messaging helper while there is no phone line, and finds the names of the apps
-    for text messages.
+    Tracks the messaging helper, handles the absence of a phone line and finds the names
+    of the apps for text messages.
 
 Environment:
 
-    WinUI 3 desktop app, .NET 9 (ARM64)
+    UWP app with WinUI 2, .NET 9 (ARM64)
 
 --*/
 
 using System.Runtime.InteropServices;
 using Windows.Management.Deployment;
 
-namespace CallsSettingsApp;
+namespace PhoneSettings;
 
 internal static unsafe partial class SettingsLibrary
 {
-    // While there is no phone line, for example without a modem, the messaging components can't tell whether it has an SMS
-    // center number, and MessagingSettingsHandlers.dll gives up everything because of that. No line has none.
+    //
+    // The adapter asks about the SMS center number before registering for changes.
+    // ShutDown marks the end of registration, including a failed attempt.
+    //
+
     private const int HelperSlots = 17,
+        ShutDown = 5,
         HasSmsCenterNumber = 14;
+
     private static nint* helperFunctions;
+    private static delegate* unmanaged<nint, void> shutDownHelper;
     private static delegate* unmanaged<nint, uint, int*, int> hasSmsCenterNumber;
 
     private static int MakeMessagingHelper(nint api, nint reserved, nint* helper)
     {
-        int hr = (
-            (delegate* unmanaged<nint, nint, nint*, int>)
-                NativeLibrary.GetExport(messagingModel, "CellMessagingHelper_CreateInstance")
-        )(api, reserved, helper);
+        if (
+            !NativeLibrary.TryGetExport(
+                messagingModel,
+                "CellMessagingHelper_CreateInstance",
+                out nint create
+            )
+        )
+        {
+            return NotFound;
+        }
+
+        int hr = ((delegate* unmanaged<nint, nint, nint*, int>)create)(api, reserved, helper);
+
         if (hr < 0 || *helper == 0)
         {
-            return hr;
+            return hr < 0 ? hr : NotFound;
         }
+
         if (helperFunctions == null)
         {
             var functions = (nint*)NativeMemory.Alloc(HelperSlots, (nuint)sizeof(nint));
+
             new ReadOnlySpan<nint>(*(nint**)*helper, HelperSlots).CopyTo(
                 new Span<nint>(functions, HelperSlots)
             );
+
+            shutDownHelper = (delegate* unmanaged<nint, void>)functions[ShutDown];
+            functions[ShutDown] = (nint)(delegate* unmanaged<nint, void>)&ShutDownMessagingHelper;
+
             hasSmsCenterNumber = (delegate* unmanaged<nint, uint, int*, int>)
                 functions[HasSmsCenterNumber];
             functions[HasSmsCenterNumber] = (nint)
                 (delegate* unmanaged<nint, uint, int*, int>)&GetHasSmsCenterNumber;
+
             helperFunctions = functions;
         }
+
         *(nint**)*helper = helperFunctions;
+
         return hr;
     }
 
     [UnmanagedCallersOnly]
-    private static int CreateMessagingHelper(nint api, nint reserved, nint* helper) =>
-        MakeMessagingHelper(api, reserved, helper);
+    private static int CreateMessagingHelper(nint api, nint reserved, nint* helper)
+    {
+        int hr = MakeMessagingHelper(api, reserved, helper);
+
+        if (hr >= 0)
+        {
+            MessagingHelperCreated(*helper);
+        }
+
+        return hr;
+    }
+
+    [UnmanagedCallersOnly]
+    private static void ShutDownMessagingHelper(nint self)
+    {
+        MessagingHelperStopped(self);
+        shutDownHelper(self);
+    }
 
     [UnmanagedCallersOnly]
     private static int GetHasSmsCenterNumber(nint self, uint provider, int* result)
     {
+        //
+        // Without a phone line the service cannot report SMS center number support.
+        // Return "unavailable" so the DLL can still initialize the other settings.
+        //
+
         if (hasSmsCenterNumber(self, provider, result) < 0)
         {
             *result = 0;
         }
+
+        MessagingHelperStarting(self, provider);
+
         return 0;
     }
 

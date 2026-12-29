@@ -1,8 +1,8 @@
-<!-- The look of the original pages, for Windows 10. -->
+<!-- The look of the original pages, for Windows 10. What a style leaves out is as in Windows itself. -->
 <ResourceDictionary
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:l="using:CallsSettingsApp"
+  xmlns:l="using:PhoneSettings"
 >
   <DataTemplate x:Key="WrappedText">
     <TextBlock Text="{Binding}" TextWrapping="Wrap" />
@@ -36,25 +36,25 @@
     <Setter Property="FontSize" Value="24" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style x:Key="PageCombo" TargetType="ComboBox" BasedOn="{StaticResource DefaultComboBoxStyle}">
+  <Style x:Key="PageCombo" TargetType="ComboBox">
     <Setter Property="l:SettingColumn.Wide" Value="280" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="Margin" Value="0,0,0,12" />
   </Style>
-  <Style x:Key="PageBox" TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+  <Style x:Key="PageBox" TargetType="TextBox">
     <Setter Property="l:SettingColumn.Wide" Value="280" />
     <Setter Property="Margin" Value="0,0,0,12" />
   </Style>
-  <Style x:Key="PagePassword" TargetType="PasswordBox" BasedOn="{StaticResource DefaultPasswordBoxStyle}">
+  <Style x:Key="PagePassword" TargetType="PasswordBox">
     <Setter Property="l:SettingColumn.Wide" Value="280" />
     <Setter Property="Margin" Value="0,0,0,12" />
   </Style>
-  <Style x:Key="PageButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+  <Style x:Key="PageButton" TargetType="Button">
     <Setter Property="ContentTemplate" Value="{StaticResource WrappedText}" />
     <Setter Property="MinWidth" Value="120" />
     <Setter Property="Margin" Value="0,0,0,12" />
   </Style>
-  <Style x:Key="EntityButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+  <Style x:Key="EntityButton" TargetType="Button">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="12,0" />
@@ -63,17 +63,17 @@
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Left" />
   </Style>
-  <Style x:Key="PageLink" TargetType="HyperlinkButton" BasedOn="{StaticResource DefaultHyperlinkButtonStyle}">
+  <Style x:Key="PageLink" TargetType="HyperlinkButton">
     <Setter Property="ContentTemplate" Value="{StaticResource WrappedText}" />
     <Setter Property="Padding" Value="0,4" />
     <Setter Property="Margin" Value="0,0,0,8" />
   </Style>
-  <Style x:Key="EntityItem" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+  <Style x:Key="EntityItem" TargetType="ListViewItem">
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="Padding" Value="12,0" />
   </Style>
   <Style x:Key="PageNavigation" TargetType="HyperlinkButton" BasedOn="{StaticResource PageLink}" />
-  <Style x:Key="PageSwitch" TargetType="ToggleSwitch" BasedOn="{StaticResource DefaultToggleSwitchStyle}" />
+  <Style x:Key="PageSwitch" TargetType="ToggleSwitch" />
   <Style x:Key="EntityList" TargetType="ListView">
     <Setter Property="Margin" Value="-12,0,0,12" />
   </Style>
@@ -103,9 +103,9 @@
   </Style>
   <Style x:Key="TileIcon" TargetType="FontIcon" BasedOn="{StaticResource IconText}">
     <Setter Property="FontSize" Value="28" />
-    <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundAccentBrush}" />
   </Style>
-  <Style x:Key="ListButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+  <Style x:Key="ListButton" TargetType="Button">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="12,8" />
