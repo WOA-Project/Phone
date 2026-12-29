@@ -1,0 +1,44 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="YellowPageUAP.Controls.PortalIconsControl">
+    <Grid x:Name="ctrl" x:ConnectionId="1" Visibility="Collapsed">
+        <Border BorderBrush="#FFD3D3D3" BorderThickness="0,1,0,1">
+            <StackPanel Margin="0,12,0,24" Orientation="Vertical">
+                <Grid Height="32">
+                    <TextBlock x:Uid="YPhotlinedet_port" Style="{StaticResource YPCaption}" />
+                </Grid>
+                <StackPanel Height="44" Orientation="Horizontal">
+                    <StackPanel.Resources>
+                        <ImageBrush
+                            x:Key="WeblinkImg"
+                            ImageSource="ms-appx:///Assets/Images/Image_weblink.png"
+                            Stretch="UniformToFill" />
+                        <ImageBrush
+                            x:Key="WechatImg"
+                            ImageSource="ms-appx:///Assets/Images/Image_wechat.png"
+                            Stretch="UniformToFill" />
+                    </StackPanel.Resources>
+                    <Button
+                        x:Name="img_Web"
+                        x:Uid="YPGo_to_website"
+                        Width="44"
+                        Height="44"
+                        x:ConnectionId="2"
+                        Background="{StaticResource WeblinkImg}" />
+                    <Button
+                        x:Name="img_Weibo"
+                        x:Uid="YPGo_to_Weibo"
+                        Width="44"
+                        Height="44"
+                        Margin="4,0,0,0"
+                        x:ConnectionId="3"
+                        Background="{StaticResource WechatImg}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

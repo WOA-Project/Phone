@@ -1,0 +1,460 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "f2af30373ad8329aba801959da4c97de8b109d01ba538a55d8478cd176c823c6",
+  "Expected": "a7a2357dbe3fa3b2df9dbbd5cdf3caaecd48b125888116c7c23e67709ac27caf",
+  "SourceStamp": "36003000370039004500350037003600310045004300440038003200380044003300440045004100460031003600420043003600380036003700360044004100",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      27,
+      5,
+      6,
+      9,
+      13,
+      12,
+      10,
+      16,
+      21,
+      22,
+      26
+    ],
+    "Assemblies": [],
+    "TypeNamespaces": [],
+    "Types": [],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 424,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        42,
+        53,
+        56,
+        62,
+        66,
+        70,
+        73,
+        79,
+        83,
+        91,
+        99,
+        107,
+        110,
+        113,
+        119,
+        123,
+        126,
+        132,
+        138,
+        139,
+        142,
+        148,
+        156,
+        162,
+        163,
+        164,
+        167,
+        175,
+        178,
+        184,
+        190,
+        191,
+        194,
+        204,
+        205,
+        206,
+        209,
+        217,
+        225,
+        226,
+        227,
+        230,
+        250,
+        253,
+        256,
+        259,
+        262,
+        265,
+        271,
+        277,
+        278,
+        281,
+        289,
+        299,
+        309,
+        310,
+        311,
+        314,
+        317,
+        323,
+        329,
+        330,
+        333,
+        341,
+        351,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        369,
+        375,
+        383,
+        393,
+        403,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        423
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        {
+          "Opcode": "PushConstant",
+          "Constant": [
+            "SharedString",
+            5
+          ]
+        },
+        7,
+        9,
+        13,
+        10,
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33415,
+          "Constant": [
+            "Color",
+            4294967295
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            124
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            124
+          ]
+        },
+        15,
+        16,
+        18,
+        17,
+        22,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33258,
+          "Constant": [
+            "SharedString",
+            6
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33261,
+          "Constant": [
+            "SharedString",
+            9
+          ]
+        },
+        25,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33623
+        },
+        21,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33620,
+          "Constant": [
+            "Float",
+            64
+          ]
+        },
+        19,
+        27,
+        28,
+        31,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        34,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33258,
+          "Constant": [
+            "SharedString",
+            6
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33261,
+          "Constant": [
+            "SharedString",
+            12
+          ]
+        },
+        37,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33356
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32774,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 572,
+              "Value": 0
+            }
+          ]
+        },
+        39,
+        40,
+        43,
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33271,
+          "Constant": [
+            "Color",
+            4278190080
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33071,
+          "Constant": [
+            "Float",
+            0.6
+          ]
+        },
+        46,
+        47,
+        50,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 8,
+              "Top": 8,
+              "Right": 8,
+              "Bottom": 8
+            }
+          ]
+        },
+        30,
+        53,
+        42,
+        55,
+        59,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33258,
+          "Constant": [
+            "SharedString",
+            6
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33261,
+          "Constant": [
+            "SharedString",
+            13
+          ]
+        },
+        62,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33568
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33556,
+          "Constant": [
+            "Color",
+            4294967295
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33574,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 679,
+              "Value": 2
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32774,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 572,
+              "Value": 0
+            }
+          ]
+        },
+        64,
+        65,
+        68,
+        72,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33258,
+          "Constant": [
+            "SharedString",
+            6
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33261,
+          "Constant": [
+            "SharedString",
+            14
+          ]
+        },
+        75,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33568
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33556,
+          "Constant": [
+            "Color",
+            4294967295
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33574,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 679,
+              "Value": 2
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32774,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 572,
+              "Value": 0
+            }
+          ]
+        },
+        77,
+        78,
+        29,
+        80,
+        81,
+        84,
+        89,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            24
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33176,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 684,
+              "Value": 2
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33162,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 624,
+              "Value": 2
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32774,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 572,
+              "Value": 0
+            }
+          ]
+        },
+        90,
+        91,
+        41,
+        93,
+        94,
+        48,
+        96,
+        97,
+        98
+      ]
+    }
+  ]
+}

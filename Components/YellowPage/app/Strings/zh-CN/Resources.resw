@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter</value></resheader>
+  <data name="asbSearch.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>在本应用内进行全局搜索</value></data>
+  <data name="asbSearch.PlaceholderText" xml:space="preserve"><value>在本应用内进行全局搜索</value></data>
+  <data name="NearbyDetailButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>显示详细信息</value></data>
+  <data name="NullPromotTextblock.Text" xml:space="preserve"><value>搜索结果为空。</value></data>
+  <data name="PinAppBarBtn.Label" xml:space="preserve"><value>固定</value></data>
+  <data name="ShareAppBarBtn.Label" xml:space="preserve"><value>共享</value></data>
+  <data name="UnPinAppBarBtn.Label" xml:space="preserve"><value>取消固定</value></data>
+  <data name="YPabout_BingMapTOU.Text" xml:space="preserve"><value>必应地图 API 使用条款</value></data>
+  <data name="YPabout_company.Text" xml:space="preserve"><value>©2015 Microsoft Corporation</value></data>
+  <data name="YPabout_copyright.Text" xml:space="preserve"><value>保留所有权利</value></data>
+  <data name="YPabout_desc.Text" xml:space="preserve"><value>此应用中提供的电话号码和网站信息是由 Best Tone Information Service Co., Ltd. 提供的，Microsoft 不对此类信息的准确性负责。</value></data>
+  <data name="YPabout_link.Content" xml:space="preserve"><value>关于此应用</value></data>
+  <data name="YPabout_link_innerText.Text" xml:space="preserve"><value>关于此应用</value></data>
+  <data name="YPabout_map.Text" xml:space="preserve"><value>约束你对提供给此软件的 Microsoft 必应地图服务的使用。</value></data>
+  <data name="YPabout_name.Text" xml:space="preserve"><value>114 查号</value></data>
+  <data name="YPabout_service.Text" xml:space="preserve"><value>约束你对提供给此软件的 Microsoft 服务的使用。</value></data>
+  <data name="YPabout_title.Text" xml:space="preserve"><value>关于本应用</value></data>
+  <data name="YPabout_TOU.Text" xml:space="preserve"><value>使用条款</value></data>
+  <data name="YPapp_about.Text" xml:space="preserve"><value>关于</value></data>
+  <data name="YPapp_brandingCT.Text" xml:space="preserve"><value>数据来自: 中国电信。</value></data>
+  <data name="YPapp_header.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>114 查号</value></data>
+  <data name="YPapp_header.Text" xml:space="preserve"><value>114 查号</value></data>
+  <data name="YPCall_now.AutomationProperties.Name" xml:space="preserve"><value>立即呼叫</value></data>
+  <data name="YPcar_cancel.Content" xml:space="preserve"><value>取消</value></data>
+  <data name="YPcar_citycode.Header" xml:space="preserve"><value>城市代码</value></data>
+  <data name="YPcar_cityname.Header" xml:space="preserve"><value>城市名称</value></data>
+  <data name="YPcar_getloc.Content" xml:space="preserve"><value>获取位置</value></data>
+  <data name="YPcar_mobile.Header" xml:space="preserve"><value>手机号码</value></data>
+  <data name="YPcar_mobile.PlaceholderText" xml:space="preserve"><value>用于联系你的手机号码</value></data>
+  <data name="YPcar_ok.Content" xml:space="preserve"><value>确定</value></data>
+  <data name="YPcar_position.Header" xml:space="preserve"><value>位置</value></data>
+  <data name="YPChange_location.AutomationProperties.Name" xml:space="preserve"><value>更改位置</value></data>
+  <data name="YPdetail_location.Text" xml:space="preserve"><value>地址</value></data>
+  <data name="YPform_cancel.Label" xml:space="preserve"><value>取消</value></data>
+  <data name="YPform_repadd.Header" xml:space="preserve"><value>地址</value></data>
+  <data name="YPform_repadd.PlaceholderText" xml:space="preserve"><value>输入地址</value></data>
+  <data name="YPform_repname.Header" xml:space="preserve"><value>名称</value></data>
+  <data name="YPform_repname.PlaceholderText" xml:space="preserve"><value>输入地点名称</value></data>
+  <data name="YPform_repnum.Header" xml:space="preserve"><value>手机</value></data>
+  <data name="YPform_repnum.PlaceholderText" xml:space="preserve"><value>输入手机号码</value></data>
+  <data name="YPform_reporter.Header" xml:space="preserve"><value>你的联系信息(可选)</value></data>
+  <data name="YPform_reporter.PlaceholderText" xml:space="preserve"><value>如果你愿意，请输入你的联系信息。</value></data>
+  <data name="YPform_repother.Header" xml:space="preserve"><value>提供更多信息</value></data>
+  <data name="YPform_repother.PlaceholderText" xml:space="preserve"><value>添加更多可能对我们有帮助的信息。</value></data>
+  <data name="YPform_title.Text" xml:space="preserve"><value>报告问题</value></data>
+  <data name="YPform_upload.Label" xml:space="preserve"><value>提交</value></data>
+  <data name="YPftu_page0_entered_number.Text" xml:space="preserve"><value>266</value></data>
+  <data name="YPftu_page0_mapping_result.Text" xml:space="preserve"><value>Contoso</value></data>
+  <data name="YPftu_page0_search_promotion.Text" xml:space="preserve"><value>使用“114 查号”搜索</value></data>
+  <data name="YPftu_page1_entered_text.Text" xml:space="preserve"><value>Contoso</value></data>
+  <data name="YPftu_page1_no_results.Text" xml:space="preserve"><value>没有结果</value></data>
+  <data name="YPftu_page1_search_promotion.Text" xml:space="preserve"><value>使用“114 查号”搜索</value></data>
+  <data name="YPftu_page2_line2.Content" xml:space="preserve"><value>入门</value></data>
+  <data name="YPftu_page2_location.Text" xml:space="preserve"><value>我的位置</value></data>
+  <data name="YPGo_to_website.AutomationProperties.Name" xml:space="preserve"><value>访问网站</value></data>
+  <data name="YPGo_to_Weibo.AutomationProperties.Name" xml:space="preserve"><value>访问微博</value></data>
+  <data name="YPHotlineCallButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>呼叫热线</value></data>
+  <data name="YPhotlinedet_alln.Text" xml:space="preserve"><value>查看更多附近地点的电话号码</value></data>
+  <data name="YPhotlinedet_call.Text" xml:space="preserve"><value>拨打热线</value></data>
+  <data name="YPhotlinedet_port.Text" xml:space="preserve"><value>访问网站</value></data>
+  <data name="YPhotlinedet_report.Content" xml:space="preserve"><value>报告问题</value></data>
+  <data name="YPlocation_header.Text" xml:space="preserve"><value>更改位置</value></data>
+  <data name="YPlocation_locateme.Label" xml:space="preserve"><value>查找我的位置</value></data>
+  <data name="YPlocation_setting.Label" xml:space="preserve"><value>更改位置隐私设置</value></data>
+  <data name="YPmsg_getmore.Text" xml:space="preserve"><value>获取更多数据</value></data>
+  <data name="YPmsg_networkerror.Text" xml:space="preserve"><value>搜索服务不可用。请检查你的数据连接，然后重试。</value></data>
+  <data name="YPSearch.AutomationProperties.Name" xml:space="preserve"><value>搜索</value></data>
+  <data name="YPSearchButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>在本应用内进行全局搜索</value></data>
+  <data name="YPSearchResultItemButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>显示详细信息</value></data>
+  <data name="YPSee_details.AutomationProperties.Name" xml:space="preserve"><value>查看详细信息</value></data>
+  <data name="YPZoom_in.AutomationProperties.Name" xml:space="preserve"><value>放大</value></data>
+  <data name="YPZoom_out.AutomationProperties.Name" xml:space="preserve"><value>缩小</value></data>
+  <data name="TopCategory_Hotline" xml:space="preserve"><value>热线</value></data>
+  <data name="TopCategory_Nearby" xml:space="preserve"><value>附近</value></data>
+  <data name="TopCategory_Service" xml:space="preserve"><value>服务</value></data>
+  <data name="YPapp_desc" xml:space="preserve"><value>“114 查号”是一款黄页应用</value></data>
+  <data name="YPapp_name" xml:space="preserve"><value>114 查号</value></data>
+  <data name="YPcar_fail" xml:space="preserve"><value>请求提交失败</value></data>
+  <data name="YPcar_succ" xml:space="preserve"><value>请求提交成功</value></data>
+  <data name="YPcommand_cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="YPcommand_ok" xml:space="preserve"><value>确定</value></data>
+  <data name="YPdefault_city" xml:space="preserve"><value>北京</value></data>
+  <data name="YPform_confirm" xml:space="preserve"><value>要立即提交报告吗?</value></data>
+  <data name="YPform_error" xml:space="preserve"><value>服务不可用</value></data>
+  <data name="YPform_submitted" xml:space="preserve"><value>报告已提交</value></data>
+  <data name="YPftu_page0_line0" xml:space="preserve"><value>知道地点，
+但不知道电话号码?</value></data>
+  <data name="YPftu_page0_line1" xml:space="preserve"><value>只需在拨号键盘输入商户的首字母，然后选择“使用‘114 查号’搜索”。</value></data>
+  <data name="YPftu_page1_line0" xml:space="preserve"><value>没有结果? 没有问题</value></data>
+  <data name="YPftu_page1_line1" xml:space="preserve"><value>如果你在通话记录中没有获得任何搜索结果，请选择“使用‘114 查号’搜索”进行联机搜索。</value></data>
+  <data name="YPftu_page2_line0" xml:space="preserve"><value>114 提供超过
+8000 万个号码</value></data>
+  <data name="YPlocation_change" xml:space="preserve"><value>要将你当前的位置更改为 {0} 吗?</value></data>
+  <data name="YPlocation_gps" xml:space="preserve"><value>我的位置(GPS)</value></data>
+  <data name="YPlocation_hot" xml:space="preserve"><value>热门城市</value></data>
+  <data name="YPMapControl_DefaultPointName" xml:space="preserve"><value>“114 查号”应用的选定点</value></data>
+  <data name="YPmsg_location" xml:space="preserve"><value>无法获取位置信息。现在就启用该功能吗?</value></data>
+  <data name="YPmsg_nomore" xml:space="preserve"><value>找不到更多数据</value></data>
+  <data name="YPmsg_switch" xml:space="preserve"><value>要切换到你当前的 GPS 位置吗?</value></data>
+</root>

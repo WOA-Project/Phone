@@ -1,0 +1,21 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="YellowPageUAP.Controls.MyLocationOnMapControl">
+    <Grid
+        x:Name="grid"
+        Width="30"
+        Height="30">
+        <Ellipse Fill="#441DAAEF" />
+        <Ellipse
+            Width="10"
+            Height="10"
+            Fill="#FFFFFFFF"
+            Stroke="#FF000000"
+            StrokeThickness="1" />
+        <Ellipse Width="6" Height="6" Fill="#FF1DAAEF" />
+    </Grid>
+</UserControl>

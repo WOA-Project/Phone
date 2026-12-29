@@ -1,0 +1,340 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:Controls="using:YellowPageUAP.Controls"
+    x:Class="YellowPageUAP.MainPage"
+    x:ConnectionId="1"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.DataContext>
+        <Binding Path="DefaultViewModel">
+            <Binding.RelativeSource>
+                <RelativeSource Mode="Self" />
+            </Binding.RelativeSource>
+        </Binding>
+    </Page.DataContext>
+    <Page.Resources>
+        <CollectionViewSource
+            x:Key="cvsGroups"
+            x:Name="cvsGroups"
+            x:ConnectionId="2"
+            IsSourceGrouped="True"
+            ItemsPath="Items" />
+        <Style x:Key="ListViewStyle" TargetType="ListView">
+            <Setter Property="Background" Value="{ThemeResource PageBackgroundBrush}" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="TabNavigation" Value="Once" />
+            <Setter Property="IsSwipeEnabled" Value="True" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+            <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled" />
+            <Setter Property="ScrollViewer.IsHorizontalRailEnabled" Value="False" />
+            <Setter Property="ScrollViewer.VerticalScrollMode" Value="Enabled" />
+            <Setter Property="ScrollViewer.IsVerticalRailEnabled" Value="True" />
+            <Setter Property="ScrollViewer.ZoomMode" Value="Disabled" />
+            <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="False" />
+            <Setter Property="ScrollViewer.BringIntoViewOnFocusChange" Value="True" />
+            <Setter Property="ItemContainerTransitions">
+                <Setter.Value>
+                    <TransitionCollection>
+                        <AddDeleteThemeTransition />
+                        <ContentThemeTransition />
+                        <ReorderThemeTransition />
+                        <EntranceThemeTransition IsStaggeringEnabled="False" />
+                    </TransitionCollection>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListView">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <ScrollViewer
+                                x:Name="svContent"
+                                x:ConnectionId="3"
+                                AutomationProperties.AccessibilityView="Raw"
+                                ScrollViewer.BringIntoViewOnFocusChange="{TemplateBinding ScrollViewer.BringIntoViewOnFocusChange}"
+                                ScrollViewer.HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                ScrollViewer.HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}"
+                                ScrollViewer.IsDeferredScrollingEnabled="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                                ScrollViewer.IsHorizontalRailEnabled="{TemplateBinding ScrollViewer.IsHorizontalRailEnabled}"
+                                ScrollViewer.IsHorizontalScrollChainingEnabled="{TemplateBinding ScrollViewer.IsHorizontalScrollChainingEnabled}"
+                                ScrollViewer.IsVerticalRailEnabled="{TemplateBinding ScrollViewer.IsVerticalRailEnabled}"
+                                ScrollViewer.IsVerticalScrollChainingEnabled="{TemplateBinding ScrollViewer.IsVerticalScrollChainingEnabled}"
+                                ScrollViewer.VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
+                                ScrollViewer.VerticalScrollMode="{TemplateBinding ScrollViewer.VerticalScrollMode}"
+                                ScrollViewer.ZoomMode="{TemplateBinding ScrollViewer.ZoomMode}"
+                                TabNavigation="{TemplateBinding TabNavigation}">
+                                <ItemsPresenter
+                                    Padding="{TemplateBinding Padding}"
+                                    Footer="{TemplateBinding Footer}"
+                                    FooterTemplate="{TemplateBinding FooterTemplate}"
+                                    FooterTransitions="{TemplateBinding FooterTransitions}"
+                                    Header="{TemplateBinding Header}"
+                                    HeaderTemplate="{TemplateBinding HeaderTemplate}"
+                                    HeaderTransitions="{TemplateBinding HeaderTransitions}" />
+                            </ScrollViewer>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ListViewItemStyle" TargetType="ListViewItem">
+            <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+            <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+            <Setter Property="Background" Value="#00FFFFFF" />
+            <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+            <Setter Property="TabNavigation" Value="Local" />
+            <Setter Property="IsHoldingEnabled" Value="True" />
+            <Setter Property="Margin" Value="0,0,4,8" />
+            <Setter Property="Padding" Value="0,0,0,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="MinWidth" Value="{ThemeResource ListViewItemMinWidth}" />
+            <Setter Property="MinHeight" Value="{ThemeResource ListViewItemMinHeight}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <ListViewItemPresenter
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            CheckBoxBrush="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
+                            CheckBrush="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
+                            CheckMode="Inline"
+                            ContentMargin="{TemplateBinding Padding}"
+                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                            DisabledOpacity="{ThemeResource ListViewItemDisabledThemeOpacity}"
+                            DragBackground="{ThemeResource ListViewItemDragBackgroundThemeBrush}"
+                            DragForeground="{ThemeResource ListViewItemDragForegroundThemeBrush}"
+                            DragOpacity="{ThemeResource ListViewItemDragThemeOpacity}"
+                            FocusBorderBrush="{ThemeResource SystemControlForegroundAltHighBrush}"
+                            FocusSecondaryBorderBrush="{ThemeResource SystemControlForegroundBaseHighBrush}"
+                            PlaceholderBackground="{ThemeResource ListViewItemPlaceholderBackgroundThemeBrush}"
+                            PointerOverBackground="{ThemeResource SystemControlHighlightListLowBrush}"
+                            PointerOverForeground="{ThemeResource SystemControlHighlightAltBaseHighBrush}"
+                            PressedBackground="{ThemeResource SystemControlHighlightListMediumBrush}"
+                            ReorderHintOffset="{ThemeResource ListViewItemReorderHintThemeOffset}"
+                            SelectedBackground="{ThemeResource SystemControlHighlightListAccentLowBrush}"
+                            SelectedForeground="{ThemeResource SystemControlHighlightAltBaseHighBrush}"
+                            SelectedPointerOverBackground="{ThemeResource SystemControlHighlightListAccentMediumBrush}"
+                            SelectedPressedBackground="{ThemeResource SystemControlHighlightListAccentHighBrush}"
+                            SelectionCheckMarkVisualEnabled="True" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+    <Grid x:Name="grdRoot" x:ConnectionId="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <ProgressBar
+            x:Name="pb"
+            Grid.Row="0"
+            VerticalAlignment="Top"
+            x:ConnectionId="5"
+            IsIndeterminate="False"
+            Visibility="Collapsed" />
+        <Grid
+            x:Name="grdHeader"
+            Grid.Row="0"
+            x:ConnectionId="6"
+            Style="{StaticResource HeaderStyle}">
+            <Grid x:Name="grdBackgroundCharacters" x:ConnectionId="11">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="100" />
+                    <RowDefinition Height="100" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    x:Name="txtCityNameLarge"
+                    Grid.Row="0"
+                    Grid.RowSpan="2"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    x:ConnectionId="12"
+                    Style="{StaticResource SingleCityNameLargeTextStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="CityName" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock
+                    x:Name="txtCityNameLarge1"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    x:ConnectionId="13"
+                    Style="{StaticResource UpperCityNameLargeTextStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="CityName" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock
+                    x:Name="txtCityNameLarge2"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    x:ConnectionId="14"
+                    Style="{StaticResource UpperCityNameLargeTextStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="CityName" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock
+                    x:Name="txtCityNameLarge3"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    x:ConnectionId="15"
+                    Style="{StaticResource LowerCityNameLargeTextStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="CityName" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock
+                    x:Name="txtCityNameLarge4"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    x:ConnectionId="16"
+                    Style="{StaticResource LowerCityNameLargeTextStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="CityName" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <Grid
+                    x:Name="grdHeaderText"
+                    Grid.Row="0"
+                    Grid.RowSpan="2"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    x:ConnectionId="17"
+                    Style="{StaticResource GridHeaderTextStyle}">
+                    <Viewbox
+                        x:Name="vbHeaderText"
+                        x:ConnectionId="18"
+                        Style="{StaticResource ViewboxHeaderTextStyle}">
+                        <TextBlock
+                            x:Name="txtCityNameMedium"
+                            x:ConnectionId="19"
+                            Style="{StaticResource CityNameMediumTextStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="CityName" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </Viewbox>
+                </Grid>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="0" Margin="12,0,12,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock
+                x:Name="txtCityNameSmall"
+                Grid.Row="0"
+                x:ConnectionId="8"
+                Style="{StaticResource CityNameSmallTextStyle}">
+                <TextBlock.Text>
+                    <Binding ElementName="txtCityNameMedium" Path="Text" />
+                </TextBlock.Text>
+            </TextBlock>
+            <StackPanel
+                Grid.Row="0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Orientation="Horizontal">
+                <Button
+                    x:Name="btnLocation"
+                    x:Uid="YPChange_location"
+                    x:ConnectionId="9"
+                    Style="{StaticResource HeaderButtonStyle}" />
+                <Controls:SearchBoxControl
+                    x:Name="ctrl_Search"
+                    Margin="0,23,0,0"
+                    x:ConnectionId="10"
+                    Foreground="{ThemeResource WhiteTextBrush}" />
+            </StackPanel>
+        </Grid>
+        <ListView
+            x:Name="grdHomePage"
+            Grid.Row="1"
+            x:ConnectionId="7"
+            IsItemClickEnabled="True"
+            ItemContainerStyle="{StaticResource ListViewItemStyle}"
+            SelectionMode="None"
+            Style="{StaticResource ListViewStyle}">
+            <ListView.ItemsSource>
+                <Binding Mode="OneWay" Source="{StaticResource cvsGroups}" />
+            </ListView.ItemsSource>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.Width>
+                            <Binding Path="Size" />
+                        </Grid.Width>
+                        <Grid.Height>
+                            <Binding Path="Size" />
+                        </Grid.Height>
+                        <StackPanel Style="{StaticResource StackPanelStyle}">
+                            <FontIcon
+                                FontFamily="{StaticResource NearbyFontFamily}"
+                                FontSize="36"
+                                Style="{StaticResource GlyphIconStyle}">
+                                <FontIcon.Glyph>
+                                    <Binding Path="GlyphIcon" />
+                                </FontIcon.Glyph>
+                            </FontIcon>
+                            <TextBlock Style="{StaticResource GlyphTextStyle}">
+                                <TextBlock.Text>
+                                    <Binding Path="GlyphText" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ItemsWrapGrid Style="{StaticResource ItemsWrapGridStyle_listView}" />
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+            <ListView.GroupStyle>
+                <GroupStyle>
+                    <GroupStyle.HeaderContainerStyle>
+                        <Style TargetType="ListViewHeaderItem">
+                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="Height" Value="55" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListViewHeaderItem">
+                                        <ContentPresenter
+                                            Margin="0,5,0,0"
+                                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </GroupStyle.HeaderContainerStyle>
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <TextBlock Style="{StaticResource GroupNameStyle}">
+                                    <TextBlock.Text>
+                                        <Binding Path="GroupName" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </Grid>
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                </GroupStyle>
+            </ListView.GroupStyle>
+        </ListView>
+    </Grid>
+</Page>

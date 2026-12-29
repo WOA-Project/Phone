@@ -1,0 +1,98 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "4c8bc4c31144258dd362cea04f1e286c4b210af1c9a7155cff7e63503e94de6e",
+  "Expected": "037ee4b1af316c269c8e594e1b11df86b4b8604eceefe38ff273e88e7955fa2a",
+  "SourceStamp": "36004600320038004600430042003100410043003000410034004200380046003100420037004500310046004600300033003200460039003700450046003500",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      6
+    ],
+    "Assemblies": [],
+    "TypeNamespaces": [],
+    "Types": [],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 205,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        42,
+        53,
+        158,
+        161,
+        164,
+        172,
+        175,
+        178,
+        181,
+        187,
+        188,
+        191,
+        197,
+        198,
+        199,
+        200,
+        201,
+        204
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            44
+          ]
+        },
+        9,
+        10,
+        12,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33261,
+          "Constant": [
+            "SharedString",
+            5
+          ]
+        },
+        14,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33568
+        },
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    }
+  ]
+}

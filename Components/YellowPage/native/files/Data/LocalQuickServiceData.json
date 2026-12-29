@@ -1,0 +1,70 @@
+﻿{
+  "data": [
+    {
+      "CODE1": "Q50002",
+      "NAME1": "快递收发",
+      "LOGO": "\ue7b8",
+      "data": [
+        {
+          "classCode2": "Q52002",
+          "classname2": "查快递",
+          "website2": "http://m.kuaidi100.com/114/"
+        },
+        {
+          "classCode2": "Q52003",
+          "classname2": "查快递员",
+          "website2": "http://m.kuaidi100.com/courier/114/search.jsp?latitude={0}&longitude={1}"
+        },
+        {
+          "classCode2": "Q52004",
+          "classname2": "快递网点",
+          "website2": "http://m.kuaidi100.com/114/network.html?latitude={0}&longitude={1}"
+        },
+        {
+          "classCode2": "Q52001",
+          "classname2": "快递管家",
+          "website2": "http://kd.jsailing.cn/mobile/app-forward.v?app=hbwinmo&username={0}&token=asdfasdf&target=create"
+        }
+      ]
+    },
+    {
+      "CODE1": "Q50004",
+      "NAME1": "同城生活",
+      "LOGO": "\ue719",
+      "data": [
+        {
+          "classCode2": "Q54001",
+          "classname2": "同城房产",
+          "website2": "http://i.58.com/Lq0?lat={0}&lon={1}"
+        },
+        {
+          "classCode2": "Q54002",
+          "classname2": "同城家政",
+          "website2": "http://i.58.com/Lq2?lat={0}&lon={1}"
+        },
+        {
+          "classCode2": "Q54003",
+          "classname2": "同城招聘",
+          "website2": "http://i.58.com/LpU?lat={0}&lon={1}"
+        },
+        {
+          "classCode2": "Q54004",
+          "classname2": "同城服务",
+          "website2": "http://i.58.com/Lq6?lat={0}&lon={1}"
+        }
+      ]
+    },
+    {
+      "CODE1": "Q50001",
+      "NAME1": "租车代驾",
+      "LOGO": "\ue7ec",
+      "data": [
+        {
+          "classCode2": "Q51001",
+          "classname2": "爱代驾",
+          "website2": "http://h.aidaijia.com/redirect?s=964957cf1f620bb37d04a79e81f5d3e7&lat={0}&lon={1}&coordtype=1&phone={2}"
+        }
+      ]
+    }
+  ]
+}

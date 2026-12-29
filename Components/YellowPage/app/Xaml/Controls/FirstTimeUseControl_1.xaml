@@ -1,0 +1,126 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="YellowPageUAP.Controls.FirstTimeUseControl_1">
+    <Grid Width="186" Height="333" VerticalAlignment="Bottom">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="27" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border
+            Grid.Row="1"
+            Width="186"
+            Height="306"
+            BorderBrush="{StaticResource GrayBrush}"
+            BorderThickness="1,1,1,1">
+            <Grid Margin="10,6,10,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Orientation="Horizontal">
+                        <Grid Margin="0,0,15,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Width="24"
+                                Height="24"
+                                Fill="{StaticResource GrayBackgroundBrush}"
+                                StrokeThickness="0" />
+                            <FontIcon
+                                FontFamily="{StaticResource CallingFontFamily}"
+                                Foreground="{StaticResource AccentBrush}"
+                                Glyph="&#xE81C;"
+                                Style="{StaticResource LargeFontIconRestStyle}" />
+                        </Grid>
+                        <FontIcon
+                            FontFamily="{StaticResource CallingFontFamily}"
+                            Glyph="&#xE734;"
+                            Style="{StaticResource LargeFontIconRestStyle}" />
+                        <FontIcon
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Margin="15,0,0,0"
+                            FontFamily="{StaticResource CallingFontFamily}"
+                            Glyph="&#xE75F;"
+                            Style="{StaticResource LargeFontIconRestStyle}" />
+                    </StackPanel>
+                    <Grid Grid.Row="1" Margin="0,15,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="15" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Uid="YPftu_page1_entered_text"
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Margin="4,0,0,0"
+                            FontSize="10"
+                            Style="{StaticResource TextStringStyle}" />
+                        <FontIcon
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            Width="15"
+                            Height="15"
+                            FontFamily="{StaticResource NearbyFontFamily}"
+                            FontSize="10"
+                            Glyph="&#xE721;"
+                            Style="{StaticResource FontIconRestStyle}" />
+                        <Rectangle
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Fill="#00FFFFFF"
+                            Stroke="{StaticResource GrayBrush}"
+                            StrokeThickness="1" />
+                    </Grid>
+                    <TextBlock
+                        x:Uid="YPftu_page1_no_results"
+                        Grid.Row="2"
+                        Margin="4,9,0,0"
+                        Style="{StaticResource TextStringStyle}" />
+                </Grid>
+                <Grid Margin="0,105,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Rectangle
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Width="165"
+                        Height="18"
+                        Fill="{StaticResource GrayBackgroundBrush}"
+                        StrokeThickness="0" />
+                    <TextBlock
+                        x:Uid="YPftu_page1_search_promotion"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Margin="4,0,0,0"
+                        Foreground="{StaticResource AccentBrush}"
+                        Style="{StaticResource TextStringStyle}" />
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

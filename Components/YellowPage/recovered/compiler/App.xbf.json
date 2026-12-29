@@ -1,0 +1,77 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "e282025ce2d77aab8414b50ee688d3b62e0025fc31bdedabe12f088d0e3dea05",
+  "Expected": "64ddd1ac18aea1ecc7357b1870d169a39b1feb37ca137e1b970ef4a37e80dbe6",
+  "SourceStamp": "30004300300041004600340045003100450041003000300037003700310043003800440042004500350035004600440035004300360041003400440038004400",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "Assemblies": [],
+    "TypeNamespaces": [],
+    "Types": [],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 108,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        72,
+        75,
+        85,
+        88,
+        91,
+        94,
+        100,
+        101,
+        102,
+        103,
+        104,
+        107
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32840,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 578,
+              "Value": 0
+            }
+          ]
+        },
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 32841
+        },
+        17
+      ]
+    }
+  ]
+}

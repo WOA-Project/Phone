@@ -1,0 +1,44 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:common="using:YellowPageUAP.Common"
+    x:Class="YellowPageUAP.Controls.AddressControl"
+    x:Name="root">
+    <UserControl.Resources>
+        <common:DistanceConverter x:Key="DisConverter" />
+    </UserControl.Resources>
+    <Grid Height="60">
+        <StackPanel VerticalAlignment="Center" Orientation="Vertical">
+            <TextBlock x:Uid="YPdetail_location" Style="{StaticResource YPBody}" />
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource YPCaption}">
+                    <TextBlock.Text>
+                        <Binding ElementName="root" Path="Address" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock
+                    x:Name="tb_distance"
+                    Foreground="{StaticResource AccentBrush}"
+                    Style="{StaticResource YPCaption}">
+                    <TextBlock.Visibility>
+                        <Binding
+                            Converter="{StaticResource boolToVisibleConverters}"
+                            ElementName="root"
+                            Path="IsDistanceShown" />
+                    </TextBlock.Visibility>
+                    <Run Text="(" />&#x20;<Run>
+                        <Run.Text>
+                            <Binding
+                                Converter="{StaticResource DisConverter}"
+                                ElementName="root"
+                                Path="Distance" />
+                        </Run.Text>
+                    </Run>&#x20;<Run Text=")" />
+                </TextBlock>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

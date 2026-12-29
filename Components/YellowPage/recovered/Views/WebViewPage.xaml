@@ -1,0 +1,35 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP.Views"
+    xmlns:common="using:YellowPageUAP.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="YellowPageUAP.Views.WebViewPage"
+    x:Name="pageRoot"
+    x:ConnectionId="1"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.DataContext>
+        <Binding Path="DefaultViewModel">
+            <Binding.RelativeSource>
+                <RelativeSource Mode="Self" />
+            </Binding.RelativeSource>
+        </Binding>
+    </Page.DataContext>
+    <Grid Style="{StaticResource ContentGridStyle}">
+        <ProgressBar
+            x:Name="pb"
+            VerticalAlignment="Top"
+            x:ConnectionId="2"
+            IsIndeterminate="False"
+            Visibility="Collapsed" />
+        <TextBlock
+            x:Name="lv_Header"
+            x:Uid="YPmsg_networkerror"
+            Margin="12,0,12,0"
+            x:ConnectionId="3"
+            Style="{StaticResource YPBody}"
+            Visibility="Collapsed" />
+        <WebView x:Name="webview" x:ConnectionId="4" />
+    </Grid>
+</Page>

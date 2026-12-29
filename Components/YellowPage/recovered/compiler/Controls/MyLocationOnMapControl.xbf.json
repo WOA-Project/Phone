@@ -1,0 +1,183 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "520e45e8ac291f44e7ed401826a0ed6e08865d28e2da2c9d4b53fe762fabe673",
+  "Expected": "e546402b459640a7a5c3787916bfffadb574fd76a1151eb9ea0b2c933f19084e",
+  "SourceStamp": "45004100340033003300430043003200300037003300430038003700380031003700310042003700320031003800330045003000370034003000410041003900",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "Assemblies": [],
+    "TypeNamespaces": [],
+    "Types": [],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 276,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        42,
+        53,
+        148,
+        151,
+        154,
+        160,
+        164,
+        172,
+        180,
+        183,
+        186,
+        194,
+        195,
+        196,
+        199,
+        207,
+        215,
+        223,
+        231,
+        239,
+        240,
+        241,
+        244,
+        252,
+        260,
+        268,
+        269,
+        270,
+        271,
+        272,
+        275
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7,
+        11,
+        8,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            30
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            30
+          ]
+        },
+        12,
+        13,
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33501,
+          "Constant": [
+            "Color",
+            1142794991
+          ]
+        },
+        15,
+        16,
+        19,
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33504,
+          "Constant": [
+            "Color",
+            4278190080
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            10
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            10
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33512,
+          "Constant": [
+            "Float",
+            1
+          ]
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33501,
+          "Constant": [
+            "Color",
+            4294967295
+          ]
+        },
+        25,
+        26,
+        29,
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33501,
+          "Constant": [
+            "Color",
+            4280134383
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            6
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            6
+          ]
+        },
+        33,
+        34,
+        17,
+        36,
+        37,
+        38
+      ]
+    }
+  ]
+}

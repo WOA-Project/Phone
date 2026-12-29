@@ -1,0 +1,126 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP.Views"
+    xmlns:Controls="using:YellowPageUAP.Controls"
+    xmlns:common="using:YellowPageUAP.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="YellowPageUAP.Views.LocationSelectorPage"
+    x:Name="pageRoot"
+    x:ConnectionId="1"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.DataContext>
+        <Binding Path="DefaultViewModel">
+            <Binding.RelativeSource>
+                <RelativeSource Mode="Self" />
+            </Binding.RelativeSource>
+        </Binding>
+    </Page.DataContext>
+    <Page.Resources>
+        <CollectionViewSource
+            x:Key="cvs_Pinyin"
+            x:Name="cvs_Pinyin"
+            x:ConnectionId="2"
+            IsSourceGrouped="True"
+            ItemsPath="Cities" />
+        <common:LocationNameConverter x:Key="NameConverter" />
+        <common:GPSConverter x:Key="GPSConverter" />
+    </Page.Resources>
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Minimal">
+            <CommandBar.SecondaryCommands>
+                <AppBarButton x:Name="btn_LocateMe" x:Uid="YPlocation_locateme" x:ConnectionId="8" />
+                <AppBarButton x:Name="btn_ChangeSetting" x:Uid="YPlocation_setting" x:ConnectionId="9" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+    <Grid x:Name="grid" x:ConnectionId="3" Style="{StaticResource ContentGridStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Height="48">
+            <Grid.Visibility>
+                <Binding ElementName="lv_Pinyin" Path="Visibility" />
+            </Grid.Visibility>
+            <ProgressBar
+                x:Name="pb"
+                VerticalAlignment="Top"
+                x:ConnectionId="7"
+                IsIndeterminate="False"
+                Visibility="Collapsed" />
+            <TextBlock x:Uid="YPlocation_header" Margin="12,0,12,0" Style="{StaticResource YPTitle}" />
+        </Grid>
+        <SemanticZoom Grid.Row="1" x:ConnectionId="4">
+            <SemanticZoom.ZoomedInView>
+                <ListView
+                    x:Name="lv_Pinyin"
+                    x:ConnectionId="5"
+                    IsItemClickEnabled="True"
+                    ScrollViewer.IsVerticalScrollChainingEnabled="False"
+                    SelectionMode="None">
+                    <ListView.ItemsSource>
+                        <Binding Source="{StaticResource cvs_Pinyin}" />
+                    </ListView.ItemsSource>
+                    <ListView.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate>
+                                    <TextBlock Style="{StaticResource YPAccent}">
+                                        <TextBlock.Text>
+                                            <Binding
+                                                Converter="{StaticResource NameConverter}"
+                                                Path="CityPinyinGroup" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ListView.GroupStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource YPBody}">
+                                <TextBlock.Text>
+                                    <Binding Converter="{StaticResource GPSConverter}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </SemanticZoom.ZoomedInView>
+            <SemanticZoom.ZoomedOutView>
+                <GridView
+                    x:Name="lv_PinyinGroup"
+                    Margin="12,0,12,0"
+                    x:ConnectionId="6"
+                    ScrollViewer.IsVerticalScrollChainingEnabled="False">
+                    <GridView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                MaximumRowsOrColumns="5"
+                                Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </GridView.ItemsPanel>
+                    <GridView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="60" Height="60">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    FontFamily="Segoe UI Symbol"
+                                    FontSize="24"
+                                    Style="{StaticResource YPAccent}">
+                                    <TextBlock.Text>
+                                        <Binding Path="Group.CityPinyinGroup" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </Border>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+            </SemanticZoom.ZoomedOutView>
+        </SemanticZoom>
+    </Grid>
+</Page>

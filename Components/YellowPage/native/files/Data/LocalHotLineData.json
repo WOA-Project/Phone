@@ -1,0 +1,236 @@
+﻿{
+  "data": [
+    {
+      "CODE1": "K50001",
+      "NAME1": "订餐美食",
+      "LOGO": "\ue807",
+      "data": [
+        {
+          "classCode2": "501001",
+          "classname2": "外卖订餐"
+        },
+        {
+          "classCode2": "501002",
+          "classname2": "连锁餐饮"
+        },
+        {
+          "classCode2": "501003",
+          "classname2": "美食查询"
+        },
+        {
+          "classCode2": "501004",
+          "classname2": "蛋糕小食"
+        }
+      ]
+
+    },
+    {
+      "CODE1": "K50002",
+      "NAME1": "机票车票",
+      "LOGO": "\ueb54",
+      "data": [
+        {
+          "classCode2": "502001",
+          "classname2": "综合订票"
+        },
+        {
+          "classCode2": "502002",
+          "classname2": "航空公司"
+        },
+        {
+          "classCode2": "502003",
+          "classname2": "火车票"
+        },
+        {
+          "classCode2": "502004",
+          "classname2": "汽车票"
+        }
+      ]
+    },
+    {
+      "CODE1": "K50003",
+      "NAME1": "酒店查询",
+      "LOGO": "\ue824",
+      "data": [
+        {
+          "classCode2": "503001",
+          "classname2": "综合预订"
+        },
+        {
+          "classCode2": "503002",
+          "classname2": "快捷酒店"
+        },
+        {
+          "classCode2": "503003",
+          "classname2": "星级酒店"
+        }
+      ]
+    },
+    {
+      "CODE1": "K50004",
+      "NAME1": "生活服务",
+      "LOGO": "\uec04",
+      "data": [
+
+        { "classCode2": "504001", "classname2": "快递" },
+        { "classCode2": "504002", "classname2": "家政" },
+        { "classCode2": "504003", "classname2": "报修" },
+        { "classCode2": "504004", "classname2": "送水" },
+        { "classCode2": "504005", "classname2": "订牛奶" },
+        { "classCode2": "504006", "classname2": "洗衣" },
+        { "classCode2": "504007", "classname2": "搬家" },
+        {"classCode2":"504009","classname2":"汽车美容"}
+
+      ]
+    },
+    {
+      "CODE1": "K50005",
+      "NAME1": "租车代驾",
+      "LOGO": "\ue811",
+      "data": [
+        {
+          "classCode2": "505001",
+          "classname2": "叫出租"
+        },
+        {
+          "classCode2": "505002",
+          "classname2": "找代驾"
+        },
+        {
+          "classCode2": "505003",
+          "classname2": "租车公司"
+        }
+      ]
+    },
+    {
+      "CODE1": "K50006",
+      "NAME1": "文娱演艺",
+      "LOGO": "\ue8b2",
+      "data": [
+        {
+          "classCode2": "506001",
+          "classname2": "演出票务"
+        },
+        {
+          "classCode2": "506002",
+          "classname2": "博物馆"
+        },
+        {
+          "classCode2": "506003",
+          "classname2": "图书馆"
+        },
+        {
+          "classCode2": "506004",
+          "classname2": "KTV"
+        }
+      ]
+    },
+    {
+      "CODE1": "K50007",
+      "NAME1": "医疗健康",
+      "LOGO": "\ue95e",
+      "data": [
+        {
+          "classCode2": "507001",
+          "classname2": "挂号"
+        },
+        {
+          "classCode2": "507002",
+          "classname2": "医院"
+        },
+        {
+          "classCode2": "507003",
+          "classname2": "药店"
+        },
+        {
+          "classCode2": "507004",
+          "classname2": "体检"
+        },
+        {
+          "classCode2": "507005",
+          "classname2": "牙科防治"
+        }
+      ]
+    },
+    {
+      "CODE1": "K50008",
+      "NAME1": "品牌服务",
+      "LOGO": "\ue8ec",
+      "data": [
+        {
+          "classCode2": "508001",
+          "classname2": "电商服务"
+        },
+        {
+          "classCode2": "508002",
+          "classname2": "家电服务"
+        },
+        {
+          "classCode2": "508003",
+          "classname2": "手机服务"
+        },
+        {
+          "classCode2": "508004",
+          "classname2": "车辆4S"
+        }
+      ]
+    },
+    {
+      "CODE1": "K50009",
+      "NAME1": "金融保险",
+      "LOGO": "\ue7bb",
+      "data": [
+        {
+          "classCode2": "509001",
+          "classname2": "银行"
+        },
+        {
+          "classCode2": "509002",
+          "classname2": "保险"
+        },
+        {
+          "classCode2": "509003",
+          "classname2": "证券"
+        },
+        {
+          "classCode2": "509004",
+          "classname2": "理财"
+        }
+      ]
+    },
+    {
+      "CODE1": "K50010",
+      "NAME1": "公共服务",
+      "LOGO": "\uec1b",
+      "data": [
+        {
+          "classCode2": "510001",
+          "classname2": "监督投诉"
+        },
+        {
+          "classCode2": "510002",
+          "classname2": "紧急服务"
+        },
+        {
+          "classCode2": "510003",
+          "classname2": "便民热线"
+        },
+        {
+          "classCode2": "510004",
+          "classname2": "地方热线"
+        }
+      ]
+    },
+    {
+      "CODE1": "K50011",
+      "NAME1": "电信服务",
+      "LOGO": "\ue7b9",
+      "data": [
+
+        { "classCode2": "511001", "classname2": "运营商" },
+        { "classCode2": "508003", "classname2": "手机厂商" }
+
+      ]
+    }
+  ]
+}

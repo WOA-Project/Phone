@@ -1,0 +1,810 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "5d331635f866ea6422fcd8f0b9e240d4d9a44a985e62b1860c52e626765c41ec",
+  "Expected": "e63291dd572e2c4511f18523ad34d6a861916c261012cbc140532911014c3b6c",
+  "SourceStamp": "32003600410044003100340036003900390043003900440038003600440032003000310033003900340045004100360044003500390039004100460034003300",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      27,
+      "System.Windows",
+      "YellowPageUAP.Controls",
+      5,
+      9,
+      18,
+      22,
+      23,
+      19,
+      24,
+      25,
+      6,
+      7,
+      8,
+      10,
+      12,
+      13,
+      14,
+      38,
+      30,
+      32,
+      33,
+      37,
+      36,
+      "YellowPageUAP.Controls.MapZoomButtonControl",
+      "YellowPageUAP.Controls.TabItemControl"
+    ],
+    "Assemblies": [
+      {
+        "ProviderKind": 1,
+        "NameStringId": 4
+      }
+    ],
+    "TypeNamespaces": [
+      {
+        "AssemblyId": 0,
+        "NameStringId": 5
+      }
+    ],
+    "Types": [
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 3
+      },
+      {
+        "Flags": "None",
+        "NamespaceId": 0,
+        "NameStringId": 21
+      }
+    ],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 64,
+      "Offsets": [
+        0,
+        7,
+        16,
+        39,
+        42,
+        63
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        3,
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 1,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Dictionary",
+              "Resources": [],
+              "ImplicitResources": [
+                {
+                  "Key": {
+                    "String": 27
+                  },
+                  "Tokens": [
+                    3
+                  ]
+                },
+                {
+                  "Key": {
+                    "String": 28
+                  },
+                  "Tokens": [
+                    22
+                  ]
+                }
+              ],
+              "ResourcesWithNames": [],
+              "ConditionalResources": [],
+              "ConditionalImplicitResources": [],
+              "LegacyImplicitDataTemplateKeys": [],
+              "LegacyImplicitStyleKeys": [
+                27,
+                28
+              ],
+              "ConditionalObjects": [],
+              "Type": "ResourceDictionaryV1"
+            }
+          }
+        },
+        5
+      ]
+    },
+    {
+      "NodeLength": 41,
+      "Offsets": [
+        0,
+        3,
+        6,
+        11,
+        21,
+        22,
+        25,
+        30,
+        40
+      ],
+      "Instructions": [
+        {
+          "Opcode": "PushScopeCreateTypeBeginInit",
+          "TypeReference": 33139
+        },
+        6,
+        {
+          "Opcode": "SetValueTypeConvertedResolvedType",
+          "TypeReference": 0,
+          "PropertyReference": 33015
+        },
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 2,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Style",
+              "Setters": [
+                {
+                  "Flags": "HasObjectValue, IsPropertyResolved",
+                  "Property": 33328,
+                  "Token": 1
+                }
+              ],
+              "ConditionalObjects": [],
+              "Type": "StyleV1"
+            }
+          }
+        },
+        9,
+        10,
+        {
+          "Opcode": "SetValueTypeConvertedResolvedType",
+          "TypeReference": 1,
+          "PropertyReference": 33015
+        },
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 5,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "Style",
+              "Setters": [
+                {
+                  "Flags": "HasObjectValue, IsPropertyResolved",
+                  "Property": 33328,
+                  "Token": 1
+                }
+              ],
+              "ConditionalObjects": [],
+              "Type": "StyleV1"
+            }
+          }
+        },
+        13
+      ]
+    },
+    {
+      "NodeLength": 28,
+      "Offsets": [
+        0,
+        1,
+        4,
+        9,
+        23,
+        24,
+        27
+      ],
+      "Instructions": [
+        {
+          "Opcode": "PushScope"
+        },
+        16,
+        {
+          "Opcode": "SetValueTypeConvertedResolvedType",
+          "TypeReference": 0,
+          "PropertyReference": 33127
+        },
+        {
+          "Opcode": "SetDeferredProperty",
+          "PropertyReference": 32885,
+          "Segment": {
+            "TargetSubstream": 3,
+            "StaticResources": [
+              10,
+              11,
+              10,
+              11
+            ],
+            "ThemeResources": []
+          }
+        },
+        19,
+        20,
+        34
+      ]
+    },
+    {
+      "NodeLength": 209,
+      "Offsets": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        17,
+        25,
+        33,
+        41,
+        49,
+        50,
+        51,
+        54,
+        58,
+        64,
+        70,
+        78,
+        86,
+        92,
+        93,
+        94,
+        97,
+        101,
+        107,
+        113,
+        121,
+        129,
+        135,
+        145,
+        146,
+        147,
+        148,
+        151,
+        207,
+        208
+      ],
+      "Instructions": [
+        22,
+        23,
+        25,
+        26,
+        27,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            32
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            32
+          ]
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33504,
+          "Constant": [
+            "Color",
+            4292072403
+          ]
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33501,
+          "Constant": [
+            "Color",
+            4294967295
+          ]
+        },
+        21,
+        33,
+        36,
+        37,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33623,
+          "Constant": [
+            "SharedString",
+            9
+          ]
+        },
+        42,
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33352,
+          "Constant": [
+            "Color",
+            4286611584
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33620,
+          "Constant": [
+            "Float",
+            20
+          ]
+        },
+        38,
+        32,
+        44,
+        47,
+        48,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33623,
+          "Constant": [
+            "SharedString",
+            13
+          ]
+        },
+        53,
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33352,
+          "Constant": [
+            "Color",
+            4286611584
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33620,
+          "Constant": [
+            "Float",
+            20
+          ]
+        },
+        49,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33080,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 688,
+              "Value": 1
+            }
+          ]
+        },
+        43,
+        56,
+        45,
+        59,
+        {
+          "Opcode": "SetCustomRuntimeData",
+          "Segment": {
+            "TargetSubstream": 4,
+            "StaticResources": [],
+            "ThemeResources": [],
+            "RuntimeData": {
+              "$type": "VisualStates",
+              "StateToGroupMap": [
+                0,
+                0,
+                0
+              ],
+              "States": [
+                {
+                  "Name": 15,
+                  "StoryboardToken": 1,
+                  "HasStoryboard": false,
+                  "DeferredSetterTokens": [],
+                  "StateTriggerValues": [],
+                  "ExtensibleTriggerTokens": [],
+                  "TriggerCollectionTokens": [],
+                  "StaticResourceTriggerTokens": []
+                },
+                {
+                  "Name": 16,
+                  "StoryboardToken": 30,
+                  "HasStoryboard": true,
+                  "DeferredSetterTokens": [],
+                  "StateTriggerValues": [],
+                  "ExtensibleTriggerTokens": [],
+                  "TriggerCollectionTokens": [],
+                  "StaticResourceTriggerTokens": []
+                },
+                {
+                  "Name": 19,
+                  "StoryboardToken": 90,
+                  "HasStoryboard": true,
+                  "DeferredSetterTokens": [],
+                  "StateTriggerValues": [],
+                  "ExtensibleTriggerTokens": [],
+                  "TriggerCollectionTokens": [],
+                  "StaticResourceTriggerTokens": []
+                }
+              ],
+              "Groups": [
+                {
+                  "Name": 14,
+                  "HasDynamicTimelines": false,
+                  "DeferredSelfToken": 4
+                }
+              ],
+              "Transitions": [],
+              "UnexpectedTokens": false,
+              "TransitionLookup": [],
+              "DefaultTransitionsByGroup": [],
+              "EntireCollectionToken": 1,
+              "SeenNameDirectives": [
+                14,
+                15,
+                16,
+                19
+              ],
+              "Type": "VisualStateGroupCollectionV5"
+            }
+          }
+        },
+        57,
+        55
+      ]
+    },
+    {
+      "NodeLength": 147,
+      "Offsets": [
+        0,
+        1,
+        4,
+        7,
+        11,
+        14,
+        17,
+        21,
+        22,
+        23,
+        26,
+        30,
+        33,
+        36,
+        39,
+        45,
+        51,
+        54,
+        57,
+        65,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        81,
+        82,
+        83,
+        86,
+        90,
+        93,
+        96,
+        99,
+        105,
+        111,
+        114,
+        117,
+        125,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146
+      ],
+      "Instructions": [
+        {
+          "Opcode": "PushScope"
+        },
+        {
+          "Opcode": "PushScopeGetValue",
+          "PropertyReference": 33094
+        },
+        60,
+        61,
+        62,
+        63,
+        64,
+        58,
+        66,
+        69,
+        70,
+        72,
+        73,
+        74,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33542,
+          "Constant": [
+            "SharedString",
+            7
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33543,
+          "Constant": [
+            "SharedString",
+            17
+          ]
+        },
+        77,
+        78,
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 32951,
+          "Constant": [
+            "Float",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32952,
+          "Constant": [
+            "SharedString",
+            18
+          ]
+        },
+        65,
+        82,
+        67,
+        81,
+        85,
+        83,
+        84,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33090
+        },
+        87,
+        88,
+        94,
+        95,
+        97,
+        98,
+        99,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33542,
+          "Constant": [
+            "SharedString",
+            7
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33543,
+          "Constant": [
+            "SharedString",
+            17
+          ]
+        },
+        102,
+        103,
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 32951,
+          "Constant": [
+            "Float",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32952,
+          "Constant": [
+            "SharedString",
+            20
+          ]
+        },
+        90,
+        91,
+        86,
+        106,
+        107,
+        89,
+        109,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33090
+        },
+        112,
+        110,
+        92,
+        115,
+        113,
+        108
+      ]
+    },
+    {
+      "NodeLength": 24,
+      "Offsets": [
+        0,
+        1,
+        4,
+        9,
+        19,
+        20,
+        23
+      ],
+      "Instructions": [
+        {
+          "Opcode": "PushScope"
+        },
+        123,
+        {
+          "Opcode": "SetValueTypeConvertedResolvedType",
+          "TypeReference": 1,
+          "PropertyReference": 33127
+        },
+        {
+          "Opcode": "SetDeferredProperty",
+          "PropertyReference": 32885,
+          "Segment": {
+            "TargetSubstream": 6,
+            "StaticResources": [
+              11,
+              26
+            ],
+            "ThemeResources": []
+          }
+        },
+        118,
+        127,
+        111
+      ]
+    },
+    {
+      "NodeLength": 128,
+      "Offsets": [
+        0,
+        3,
+        13,
+        16,
+        19,
+        23,
+        26,
+        32,
+        33,
+        36,
+        44,
+        52,
+        58,
+        59,
+        60,
+        63,
+        67,
+        70,
+        76,
+        77,
+        80,
+        86,
+        96,
+        104,
+        124,
+        125,
+        126,
+        127
+      ],
+      "Instructions": [
+        129,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33730,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 641,
+              "Value": 0
+            }
+          ]
+        },
+        35,
+        132,
+        133,
+        137,
+        138,
+        126,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33623
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33620,
+          "Constant": [
+            "Float",
+            20
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33071,
+          "Constant": [
+            "Float",
+            0.6
+          ]
+        },
+        134,
+        128,
+        116,
+        145,
+        146,
+        151,
+        152,
+        139,
+        {
+          "Opcode": "SetValueFromMarkupExtension",
+          "PropertyReference": 33568
+        },
+        150,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33162,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 624,
+              "Value": 1
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33071,
+          "Constant": [
+            "Float",
+            0.6
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 4
+            }
+          ]
+        },
+        141,
+        119,
+        114,
+        153
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="YellowPageUAP.Controls.SearchBoxControl"
+    x:Name="SearchBoxControlContainer"
+    x:ConnectionId="1">
+    <UserControl.Resources>
+        <Storyboard x:Key="sbExpandSearch" x:Name="sbExpandSearch" x:ConnectionId="2">
+            <DoubleAnimationUsingKeyFrames
+                EnableDependentAnimation="True"
+                Storyboard.TargetName="asbSearch"
+                Storyboard.TargetProperty="(FrameworkElement.Width)">
+                <DoubleAnimationUsingKeyFrames.KeyFrames>
+                    <EasingDoubleKeyFrame
+                        x:Name="sbExpandSearchKeyFrame"
+                        x:ConnectionId="5"
+                        KeyTime="0.25"
+                        Value="50">
+                        <EasingDoubleKeyFrame.EasingFunction>
+                            <CubicEase EasingMode="EaseOut" />
+                        </EasingDoubleKeyFrame.EasingFunction>
+                    </EasingDoubleKeyFrame>
+                </DoubleAnimationUsingKeyFrames.KeyFrames>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+        <Storyboard x:Key="sbCollapseSearch" x:Name="sbCollapseSearch" x:ConnectionId="3">
+            <DoubleAnimationUsingKeyFrames
+                EnableDependentAnimation="True"
+                Storyboard.TargetName="asbSearch"
+                Storyboard.TargetProperty="(FrameworkElement.Width)">
+                <DoubleAnimationUsingKeyFrames.KeyFrames>
+                    <EasingDoubleKeyFrame
+                        x:Name="sbCollapseSearchKeyFrame"
+                        x:ConnectionId="4"
+                        KeyTime="0"
+                        Value="50">
+                        <EasingDoubleKeyFrame.EasingFunction>
+                            <CubicEase EasingMode="EaseOut" />
+                        </EasingDoubleKeyFrame.EasingFunction>
+                    </EasingDoubleKeyFrame>
+                    <EasingDoubleKeyFrame KeyTime="0.25" Value="32">
+                        <EasingDoubleKeyFrame.EasingFunction>
+                            <CubicEase EasingMode="EaseOut" />
+                        </EasingDoubleKeyFrame.EasingFunction>
+                    </EasingDoubleKeyFrame>
+                </DoubleAnimationUsingKeyFrames.KeyFrames>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames
+                EnableDependentAnimation="True"
+                Storyboard.TargetName="asbSearch"
+                Storyboard.TargetProperty="(UIElement.Opacity)">
+                <DoubleAnimationUsingKeyFrames.KeyFrames>
+                    <EasingDoubleKeyFrame KeyTime="0.15" Value="1" />
+                    <EasingDoubleKeyFrame KeyTime="0.2" Value="0.5" />
+                    <EasingDoubleKeyFrame KeyTime="0.25" Value="0" />
+                </DoubleAnimationUsingKeyFrames.KeyFrames>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+    <Grid Style="{StaticResource SearchBoxControlStyle}">
+        <Button
+            x:Name="btnSearch"
+            x:Uid="YPSearch"
+            x:ConnectionId="6"
+            Content="&#xE721;"
+            Style="{StaticResource SearchButtonStyle}">
+            <Button.Foreground>
+                <Binding ElementName="SearchBoxControlContainer" Path="Foreground" />
+            </Button.Foreground>
+        </Button>
+        <Popup x:Name="pppSearchPanel" x:ConnectionId="7">
+            <Grid>
+                <Grid x:Name="grdOverlay" x:ConnectionId="8" />
+                <AutoSuggestBox x:Name="asbSearch" x:Uid="asbSearch" x:ConnectionId="9">
+                    <AutoSuggestBox.ItemsSource>
+                        <Binding />
+                    </AutoSuggestBox.ItemsSource>
+                    <AutoSuggestBox.QueryIcon>
+                        <FontIcon
+                            FontFamily="{StaticResource NearbyFontFamily}"
+                            FontSize="16"
+                            Glyph="&#xE721;"
+                            Style="{StaticResource YPIcon}" />
+                    </AutoSuggestBox.QueryIcon>
+                </AutoSuggestBox>
+            </Grid>
+        </Popup>
+    </Grid>
+</UserControl>

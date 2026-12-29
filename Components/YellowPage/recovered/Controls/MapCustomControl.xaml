@@ -1,0 +1,37 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Controls="using:YellowPageUAP.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:Maps="using:Windows.UI.Xaml.Controls.Maps"
+    x:Class="YellowPageUAP.Controls.MapCustomControl">
+    <Grid>
+        <Maps:MapControl
+            x:Name="map"
+            Height="140"
+            x:ConnectionId="1"
+            AutomationProperties.AccessibilityView="Raw"
+            Background="#FFFFFFFF"
+            ZoomLevel="14" />
+        <Rectangle x:Name="rect" x:ConnectionId="2" Fill="#00FFFFFF" />
+        <Grid>
+            <Controls:MapZoomButtonControl
+                x:Name="ZoomInButton"
+                x:Uid="YPZoom_in"
+                Margin="12,12,12,12"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                x:ConnectionId="3"
+                Visibility="Collapsed" />
+            <Controls:MapZoomButtonControl
+                x:Name="ZoomOutButton"
+                x:Uid="YPZoom_out"
+                Margin="12,12,12,12"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                x:ConnectionId="4"
+                Visibility="Visible" />
+        </Grid>
+    </Grid>
+</UserControl>

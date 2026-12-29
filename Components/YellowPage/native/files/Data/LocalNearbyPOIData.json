@@ -1,0 +1,278 @@
+﻿{
+  "data": [
+    {
+      "CODE1": "K80010",
+      "NAME1": "旅游餐饮",
+      "LOGO": "\ueac3",
+      "data": [
+
+        { "classCode2": "810001", "classname2": "旅游、宾馆" },
+        { "classCode2": "810002", "classname2": "餐饮" },
+        { "classCode2": "810003", "classname2": "休闲娱乐" },
+        { "classCode2": "810004", "classname2": "宠物、花鸟" }
+
+      ]
+    },
+    {
+      "CODE1": "K80011",
+      "NAME1": "医药保健",
+      "LOGO": "\ue91d",
+      "data": [
+
+        { "classCode2": "811001", "classname2": "医疗卫生" },
+        { "classCode2": "811002", "classname2": "医疗器械" },
+        { "classCode2": "811003", "classname2": "药品保健品" }
+
+      ]
+    },
+
+    {
+      "CODE1": "K80012",
+      "NAME1": "日常服务",
+      "LOGO": "\ueada",
+      "data": [
+
+        { "classCode2": "812001", "classname2": "净水" },
+        { "classCode2": "812002", "classname2": "生活服务" },
+        { "classCode2": "812003", "classname2": "喜庆服务" },
+        { "classCode2": "812004", "classname2": "家政服务" },
+        { "classCode2": "812005", "classname2": "清洗服务" },
+        { "classCode2": "812007", "classname2": "老年服务业" },
+        { "classCode2": "812009", "classname2": "社会福利保障" },
+        { "classCode2": "812010", "classname2": "殡葬业" },
+        { "classCode2": "812011", "classname2": "车辆服务" }
+
+      ]
+    },
+
+    {
+      "CODE1": "K80007",
+      "NAME1": "城建房产",
+      "LOGO": "\uec1c",
+      "data": [
+
+        { "classCode2": "807001", "classname2": "园林绿化" },
+        { "classCode2": "807002", "classname2": "市容环境" },
+        { "classCode2": "807003", "classname2": "环境保护" },
+        { "classCode2": "807004", "classname2": "水务" },
+        { "classCode2": "807005", "classname2": "水、电、煤" },
+        { "classCode2": "807006", "classname2": "能源" },
+        { "classCode2": "807007", "classname2": "房地产业" },
+        { "classCode2": "807008", "classname2": "建筑工程" },
+        { "classCode2": "807009", "classname2": "安装" },
+        { "classCode2": "807010", "classname2": "建筑装潢" },
+        { "classCode2": "807011", "classname2": "建筑材料" }
+
+      ]
+    },
+
+    {
+      "CODE1": "K80003",
+      "NAME1": "金融开发",
+      "LOGO": "\ue7bb",
+      "data": [
+
+        { "classCode2": "803001", "classname2": "银行" },
+        { "classCode2": "803002", "classname2": "保险" },
+        { "classCode2": "803003", "classname2": "拍卖" },
+        { "classCode2": "803004", "classname2": "典当" },
+        { "classCode2": "803005", "classname2": "汽车贷款" },
+        { "classCode2": "803006", "classname2": "其他金融服务" },
+        { "classCode2": "803009", "classname2": "贸易" },
+        { "classCode2": "803010", "classname2": "进出口贸易" },
+        { "classCode2": "803011", "classname2": "报关业" },
+        { "classCode2": "803012", "classname2": "企业管理" },
+        { "classCode2": "803013", "classname2": "特殊经济区" },
+        { "classCode2": "803014", "classname2": "商业驻沪" },
+        { "classCode2": "803015", "classname2": "外事服务" },
+        { "classCode2": "803016", "classname2": "证券" }
+
+      ]
+    },
+
+    {
+      "CODE1": "K80002",
+      "NAME1": "新闻科教",
+      "LOGO": "\ue900",
+      "data": [
+
+        { "classCode2": "802001", "classname2": "新闻出版" },
+        { "classCode2": "802003", "classname2": "广播影视" },
+        { "classCode2": "802005", "classname2": "科研技术" },
+        { "classCode2": "802009", "classname2": "高等教育" },
+        { "classCode2": "802010", "classname2": "初中等教育" },
+        { "classCode2": "802011", "classname2": "学前教育" },
+        { "classCode2": "802012", "classname2": "专业技能教育" },
+        { "classCode2": "802013", "classname2": "特殊教育" },
+        { "classCode2": "802014", "classname2": "函授教育" },
+        { "classCode2": "802017", "classname2": "政治教育" },
+        { "classCode2": "802018", "classname2": "老年大学" },
+        { "classCode2": "802019", "classname2": "文体艺术" },
+        { "classCode2": "802020", "classname2": "公众文化" },
+        { "classCode2": "802021", "classname2": "中小学" }
+      ]
+    },
+
+    {
+      "CODE1": "K80005",
+      "NAME1": "通信互联网",
+      "LOGO": "\uec05",
+      "data": [
+
+        { "classCode2": "805001", "classname2": "邮政" },
+        { "classCode2": "805002", "classname2": "运营商" },
+        { "classCode2": "805003", "classname2": "网络通讯" },
+        { "classCode2": "805004", "classname2": "计算机硬件" },
+        { "classCode2": "805005", "classname2": "计算机软件" },
+        { "classCode2": "805006", "classname2": "互联网" }
+
+      ]
+    },
+
+    {
+      "CODE1": "K80009",
+      "NAME1": "日用百货",
+      "LOGO": "\ue719",
+      "data": [
+
+        { "classCode2": "809001", "classname2": "家用电器" },
+        { "classCode2": "809002", "classname2": "图书音像" },
+        { "classCode2": "809004", "classname2": "文体用品" },
+        { "classCode2": "809006", "classname2": "工艺品礼品" },
+        { "classCode2": "809007", "classname2": "家居用品" },
+        { "classCode2": "809010", "classname2": "百货购物" },
+        { "classCode2": "809011", "classname2": "服装鞋帽" },
+        { "classCode2": "809015", "classname2": "日用化学品" },
+        { "classCode2": "809016", "classname2": "日用五金" },
+        { "classCode2": "809017", "classname2": "非机动车" },
+        { "classCode2": "809018", "classname2": "照相摄像" },
+        { "classCode2": "809019", "classname2": "钟表、眼镜" },
+        { "classCode2": "809021", "classname2": "烟酒特产" },
+        { "classCode2": "809022", "classname2": "食品粮油" },
+        { "classCode2": "809023", "classname2": "车辆销售" },
+        { "classCode2": "809024", "classname2": "市场" },
+        { "classCode2": "809025", "classname2": "二手车" },
+        { "classCode2": "809026", "classname2": "手机数码" }
+
+      ]
+    },
+
+    {
+      "CODE1": "K80001",
+      "NAME1": "党政团体",
+      "LOGO": "\ue825",
+      "data": [
+
+        { "classCode2": "801001", "classname2": "中共党委" },
+        { "classCode2": "801002", "classname2": "人大常委" },
+        { "classCode2": "801008", "classname2": "劳动保障" },
+        { "classCode2": "801010", "classname2": "政法系统" },
+        { "classCode2": "801021", "classname2": "政协党派" },
+        { "classCode2": "801022", "classname2": "社会团体" },
+        { "classCode2": "801024", "classname2": "基层组织" },
+        { "classCode2": "801025", "classname2": "监督热线" },
+        { "classCode2": "801029", "classname2": "共产党机构" },
+        { "classCode2": "801026", "classname2": "人民政府" },
+        { "classCode2": "801027", "classname2": "政府机构" },
+        { "classCode2": "801028", "classname2": "使(领)馆" }
+
+      ]
+    },
+
+    {
+      "CODE1": "K80013",
+      "NAME1": "农林牧渔业",
+      "LOGO": "\ueb17",
+      "data": [
+
+        { "classCode2": "813001", "classname2": "农业" },
+        { "classCode2": "813002", "classname2": "林业" },
+        { "classCode2": "813003", "classname2": "畜牧业" },
+        { "classCode2": "813004", "classname2": "渔业" },
+        { "classCode2": "813005", "classname2": "花木培植" },
+        { "classCode2": "813006", "classname2": "水利" },
+        { "classCode2": "813007", "classname2": "农林牧渔" },
+        { "classCode2": "813008", "classname2": "兽医兽药、饲料" },
+        { "classCode2": "813011", "classname2": "收奶站" },
+        { "classCode2": "813012", "classname2": "采矿、矿产品" }
+
+      ]
+    },
+
+    {
+      "CODE1": "K80008",
+      "NAME1": "工业品",
+      "LOGO": "\ue99c",
+      "data": [
+
+        { "classCode2": "808001", "classname2": "纺织业" },
+        { "classCode2": "808002", "classname2": "印刷制版装订" },
+        { "classCode2": "808004", "classname2": "化学化工" },
+        { "classCode2": "808005", "classname2": "塑料及制品" },
+        { "classCode2": "808006", "classname2": "非金属制品" },
+        { "classCode2": "808007", "classname2": "冶金冶炼业" },
+        { "classCode2": "808008", "classname2": "金属制品" },
+        { "classCode2": "808009", "classname2": "金属及招牌" },
+        { "classCode2": "808010", "classname2": "机械设备业" },
+        { "classCode2": "808011", "classname2": "通用零部件" },
+        { "classCode2": "808012", "classname2": "机电设备" },
+        { "classCode2": "808013", "classname2": "电气及器材" },
+        { "classCode2": "808014", "classname2": "仪器衡量器" },
+        { "classCode2": "808015", "classname2": "航天工业" },
+        { "classCode2": "808016", "classname2": "工业加工" },
+        { "classCode2": "808017", "classname2": "汽车业" },
+        { "classCode2": "808018", "classname2": "工具模具磨料" },
+        { "classCode2": "808019", "classname2": "安全消防净化" },
+        { "classCode2": "808020", "classname2": "酒店、厨房设备" }
+
+      ]
+
+    },
+
+    {
+      "CODE1": "K80006",
+      "NAME1": "交通物流",
+      "LOGO": "\uebf1",
+      "data": [
+
+        { "classCode2": "806001", "classname2": "市内交通" },
+        { "classCode2": "806002", "classname2": "航空" },
+        { "classCode2": "806003", "classname2": "铁路" },
+        { "classCode2": "806004", "classname2": "公路" },
+        { "classCode2": "806005", "classname2": "航运" },
+        { "classCode2": "806006", "classname2": "速递" },
+        { "classCode2": "806007", "classname2": "物流" },
+        { "classCode2": "806008", "classname2": "交通服务" }
+
+      ]
+    },
+
+    {
+      "CODE1": "K80004",
+      "NAME1": "广告会展",
+      "LOGO": "\ue789",
+      "data": [
+
+        { "classCode2": "804001", "classname2": "广告" },
+        { "classCode2": "804002", "classname2": "策划、设计" },
+        { "classCode2": "804004", "classname2": "会展服务" },
+        { "classCode2": "804005", "classname2": "商务服务" },
+        { "classCode2": "804007", "classname2": "经纪、评估" },
+        { "classCode2": "804008", "classname2": "人力资源" },
+        { "classCode2": "804009", "classname2": "咨询服务" }
+
+      ]
+    },
+
+    {
+      "CODE1": "K80099",
+      "NAME1": "其他",
+      "LOGO": "\uea42",
+      "data": [
+
+        { "classCode2": "899002", "classname2": "其他分类" }
+
+      ]
+    }
+  ]
+}

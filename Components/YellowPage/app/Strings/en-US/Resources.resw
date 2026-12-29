@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter</value></resheader>
+  <data name="asbSearch.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Search everywhere in Nearby Numbers</value></data>
+  <data name="asbSearch.PlaceholderText" xml:space="preserve"><value>Search everywhere in Nearby Numbers</value></data>
+  <data name="NearbyDetailButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Show details</value></data>
+  <data name="NullPromotTextblock.Text" xml:space="preserve"><value>Search result is null.</value></data>
+  <data name="PinAppBarBtn.Label" xml:space="preserve"><value>Pin</value></data>
+  <data name="ShareAppBarBtn.Label" xml:space="preserve"><value>Share</value></data>
+  <data name="UnPinAppBarBtn.Label" xml:space="preserve"><value>UnPin</value></data>
+  <data name="YPabout_BingMapTOU.Text" xml:space="preserve"><value>Bing Maps APIs Term of Use</value></data>
+  <data name="YPabout_company.Text" xml:space="preserve"><value>©2015 Microsoft Corporation</value></data>
+  <data name="YPabout_copyright.Text" xml:space="preserve"><value>All rights reserved</value></data>
+  <data name="YPabout_desc.Text" xml:space="preserve"><value>The phone number and website information provided in this app are provided by Best Tone Information Service Co., Ltd., Microsoft is not liable for accuracy of such information.</value></data>
+  <data name="YPabout_link.Content" xml:space="preserve"><value>About this app</value></data>
+  <data name="YPabout_link_innerText.Text" xml:space="preserve"><value>About this app</value></data>
+  <data name="YPabout_map.Text" xml:space="preserve"><value>governs use of Microsoft Bing Map services provided to this software.</value></data>
+  <data name="YPabout_name.Text" xml:space="preserve"><value>Nearby Numbers</value></data>
+  <data name="YPabout_service.Text" xml:space="preserve"><value>governs use of Microsoft services provided to this software.</value></data>
+  <data name="YPabout_title.Text" xml:space="preserve"><value>About this app</value></data>
+  <data name="YPabout_TOU.Text" xml:space="preserve"><value>Term of Use</value></data>
+  <data name="YPapp_about.Text" xml:space="preserve"><value>About</value></data>
+  <data name="YPapp_brandingCT.Text" xml:space="preserve"><value>Data from: China Telecom.</value></data>
+  <data name="YPapp_header.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>NEARBY NUMBERS</value></data>
+  <data name="YPapp_header.Text" xml:space="preserve"><value>NEARBY NUMBERS</value></data>
+  <data name="YPCall_now.AutomationProperties.Name" xml:space="preserve"><value>Call now</value></data>
+  <data name="YPcar_cancel.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="YPcar_citycode.Header" xml:space="preserve"><value>City Code</value></data>
+  <data name="YPcar_cityname.Header" xml:space="preserve"><value>City Name</value></data>
+  <data name="YPcar_getloc.Content" xml:space="preserve"><value>Get Location</value></data>
+  <data name="YPcar_mobile.Header" xml:space="preserve"><value>Mobile Number</value></data>
+  <data name="YPcar_mobile.PlaceholderText" xml:space="preserve"><value>Mobile phone number to contact you</value></data>
+  <data name="YPcar_ok.Content" xml:space="preserve"><value>OK</value></data>
+  <data name="YPcar_position.Header" xml:space="preserve"><value>Position</value></data>
+  <data name="YPChange_location.AutomationProperties.Name" xml:space="preserve"><value>Change location</value></data>
+  <data name="YPdetail_location.Text" xml:space="preserve"><value>Address</value></data>
+  <data name="YPform_cancel.Label" xml:space="preserve"><value>Cancel</value></data>
+  <data name="YPform_repadd.Header" xml:space="preserve"><value>Address</value></data>
+  <data name="YPform_repadd.PlaceholderText" xml:space="preserve"><value>Enter the address</value></data>
+  <data name="YPform_repname.Header" xml:space="preserve"><value>Name</value></data>
+  <data name="YPform_repname.PlaceholderText" xml:space="preserve"><value>Enter the name of the place</value></data>
+  <data name="YPform_repnum.Header" xml:space="preserve"><value>Phone</value></data>
+  <data name="YPform_repnum.PlaceholderText" xml:space="preserve"><value>Enter the phone number</value></data>
+  <data name="YPform_reporter.Header" xml:space="preserve"><value>You contact info (optional)</value></data>
+  <data name="YPform_reporter.PlaceholderText" xml:space="preserve"><value>Enter your contract info if you like.</value></data>
+  <data name="YPform_repother.Header" xml:space="preserve"><value>Tell us more</value></data>
+  <data name="YPform_repother.PlaceholderText" xml:space="preserve"><value>Add any more information that might help us.</value></data>
+  <data name="YPform_title.Text" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="YPform_upload.Label" xml:space="preserve"><value>Submit</value></data>
+  <data name="YPftu_page0_entered_number.Text" xml:space="preserve"><value>266</value></data>
+  <data name="YPftu_page0_mapping_result.Text" xml:space="preserve"><value>Contoso</value></data>
+  <data name="YPftu_page0_search_promotion.Text" xml:space="preserve"><value>Search with Nearby Numbers</value></data>
+  <data name="YPftu_page1_entered_text.Text" xml:space="preserve"><value>Contoso</value></data>
+  <data name="YPftu_page1_no_results.Text" xml:space="preserve"><value>No results</value></data>
+  <data name="YPftu_page1_search_promotion.Text" xml:space="preserve"><value>Search with Nearby Numbers</value></data>
+  <data name="YPftu_page2_line2.Content" xml:space="preserve"><value>Get Started</value></data>
+  <data name="YPftu_page2_location.Text" xml:space="preserve"><value>My location</value></data>
+  <data name="YPGo_to_website.AutomationProperties.Name" xml:space="preserve"><value>Go to website</value></data>
+  <data name="YPGo_to_Weibo.AutomationProperties.Name" xml:space="preserve"><value>Go to Weibo</value></data>
+  <data name="YPHotlineCallButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Call hotline</value></data>
+  <data name="YPhotlinedet_alln.Text" xml:space="preserve"><value>View numbers for more places nearby</value></data>
+  <data name="YPhotlinedet_call.Text" xml:space="preserve"><value>Call hotline</value></data>
+  <data name="YPhotlinedet_port.Text" xml:space="preserve"><value>Visit website</value></data>
+  <data name="YPhotlinedet_report.Content" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="YPlocation_header.Text" xml:space="preserve"><value>CHANGE LOCATION</value></data>
+  <data name="YPlocation_locateme.Label" xml:space="preserve"><value>Locate Me</value></data>
+  <data name="YPlocation_setting.Label" xml:space="preserve"><value>Change Location Privacy Setting</value></data>
+  <data name="YPmsg_getmore.Text" xml:space="preserve"><value>Get More Data</value></data>
+  <data name="YPmsg_networkerror.Text" xml:space="preserve"><value>The search service isn't available. Check your data connection, then try again.</value></data>
+  <data name="YPSearch.AutomationProperties.Name" xml:space="preserve"><value>Search</value></data>
+  <data name="YPSearchButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Search everywhere in Nearby Numbers</value></data>
+  <data name="YPSearchResultItemButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Show details</value></data>
+  <data name="YPSee_details.AutomationProperties.Name" xml:space="preserve"><value>See details</value></data>
+  <data name="YPZoom_in.AutomationProperties.Name" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="YPZoom_out.AutomationProperties.Name" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="TopCategory_Hotline" xml:space="preserve"><value>Hotline</value></data>
+  <data name="TopCategory_Nearby" xml:space="preserve"><value>Nearby</value></data>
+  <data name="TopCategory_Service" xml:space="preserve"><value>Service</value></data>
+  <data name="YPapp_desc" xml:space="preserve"><value>Nearby Numbers is a yellow page app</value></data>
+  <data name="YPapp_name" xml:space="preserve"><value>Nearby Numbers</value></data>
+  <data name="YPcar_fail" xml:space="preserve"><value>Request submit failed</value></data>
+  <data name="YPcar_succ" xml:space="preserve"><value>Request Submit Successful</value></data>
+  <data name="YPcommand_cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="YPcommand_ok" xml:space="preserve"><value>OK</value></data>
+  <data name="YPdefault_city" xml:space="preserve"><value>Beijing</value></data>
+  <data name="YPform_confirm" xml:space="preserve"><value>Do you want to submit the report now?</value></data>
+  <data name="YPform_error" xml:space="preserve"><value>Service unavailable</value></data>
+  <data name="YPform_submitted" xml:space="preserve"><value>Report submitted</value></data>
+  <data name="YPftu_page0_line0" xml:space="preserve"><value>Know the place, 
+but not the number?</value></data>
+  <data name="YPftu_page0_line1" xml:space="preserve"><value>Just enter the first few characters of the place's name, and then select Search with Nearby Numbers.</value></data>
+  <data name="YPftu_page1_line0" xml:space="preserve"><value>No results, no problem</value></data>
+  <data name="YPftu_page1_line1" xml:space="preserve"><value>If you don't get any search results in call history, select Search with Nearby Numbers to search online.</value></data>
+  <data name="YPftu_page2_line0" xml:space="preserve"><value>Over 80 million numbers
+from 114</value></data>
+  <data name="YPlocation_change" xml:space="preserve"><value>Do you want to change your current location to {0}?</value></data>
+  <data name="YPlocation_gps" xml:space="preserve"><value>My location (GPS)</value></data>
+  <data name="YPlocation_hot" xml:space="preserve"><value>Popular locations</value></data>
+  <data name="YPMapControl_DefaultPointName" xml:space="preserve"><value>Selected point of Nearby Numbers app</value></data>
+  <data name="YPmsg_location" xml:space="preserve"><value>Cannot get location. Enable it now?</value></data>
+  <data name="YPmsg_nomore" xml:space="preserve"><value>No More Data Found</value></data>
+  <data name="YPmsg_switch" xml:space="preserve"><value>Do you want to switch to your current GPS location?</value></data>
+</root>

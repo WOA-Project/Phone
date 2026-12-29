@@ -1,0 +1,81 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP.Views"
+    xmlns:common="using:YellowPageUAP.Common"
+    xmlns:Controls="using:YellowPageUAP.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="YellowPageUAP.Views.HotLine_3_ListPage"
+    x:Name="pageRoot"
+    x:ConnectionId="1"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.DataContext>
+        <Binding Path="DefaultViewModel">
+            <Binding.RelativeSource>
+                <RelativeSource Mode="Self" />
+            </Binding.RelativeSource>
+        </Binding>
+    </Page.DataContext>
+    <Grid Style="{StaticResource ContentGridStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Controls:PageTitleControl x:Name="ctrl_Title" x:ConnectionId="2" />
+        <Grid Grid.Row="1" Margin="12,12,12,12">
+            <TextBlock
+                x:Name="lv_Header"
+                x:Uid="YPmsg_networkerror"
+                x:ConnectionId="5"
+                Style="{StaticResource YPBody}">
+                <TextBlock.Visibility>
+                    <Binding
+                        Converter="{StaticResource boolToVisibleConverters}"
+                        Path="IsFirstPageLoadFailed" />
+                </TextBlock.Visibility>
+            </TextBlock>
+            <TextBlock
+                x:Name="tb_nullPromot"
+                x:Uid="NullPromotTextblock"
+                x:ConnectionId="6"
+                Style="{StaticResource YPBodyPromotTextStyle}">
+                <TextBlock.Visibility>
+                    <Binding Converter="{StaticResource boolToVisibleConverters}" Path="IsServerEmpty" />
+                </TextBlock.Visibility>
+            </TextBlock>
+        </Grid>
+        <ListView
+            x:Name="lv"
+            Grid.Row="1"
+            Margin="0,0,0,0"
+            Padding="0,0,0,0"
+            x:ConnectionId="3"
+            IsItemClickEnabled="False"
+            ItemContainerStyle="{StaticResource ListViewItemStyle_withoutPadding}"
+            SelectionMode="None">
+            <ListView.ItemsSource>
+                <Binding Path="Result" />
+            </ListView.ItemsSource>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Controls:ListItemControl x:ConnectionId="4" IsDistanceShown="False" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            <ListView.Footer>
+                <Grid>
+                    <TextBlock
+                        x:Uid="YPmsg_networkerror"
+                        Margin="12,12,12,12"
+                        Style="{StaticResource YPBody}">
+                        <TextBlock.Visibility>
+                            <Binding
+                                Converter="{StaticResource boolToVisibleConverters}"
+                                Path="IsLoadMoreFailed" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                </Grid>
+            </ListView.Footer>
+        </ListView>
+    </Grid>
+</Page>

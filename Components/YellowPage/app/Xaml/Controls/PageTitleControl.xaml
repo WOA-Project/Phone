@@ -1,0 +1,30 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="YellowPageUAP.Controls.PageTitleControl"
+    x:Name="root">
+    <Grid Height="48" Margin="12,0,0,0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <ProgressBar
+            x:Name="pb"
+            Grid.ColumnSpan="2"
+            VerticalAlignment="Top"
+            IsIndeterminate="False"
+            Visibility="Collapsed" />
+        <TextBlock Grid.Column="0" Style="{StaticResource YPTitle}">
+            <TextBlock.Text>
+                <Binding ElementName="root" Path="TitleText" />
+            </TextBlock.Text>
+        </TextBlock>
+        <local:SearchBoxControl
+            x:Name="ctrl_Search"
+            Grid.Column="1"
+            Foreground="{StaticResource SystemControlForegroundAccentBrush}" />
+    </Grid>
+</UserControl>

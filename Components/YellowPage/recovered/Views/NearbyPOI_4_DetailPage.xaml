@@ -1,0 +1,108 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YellowPageUAP.Views"
+    xmlns:common="using:YellowPageUAP.Common"
+    xmlns:Controls="using:YellowPageUAP.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:Maps="using:Windows.UI.Xaml.Controls.Maps"
+    x:Class="YellowPageUAP.Views.NearbyPOI_4_DetailPage"
+    x:Name="pageRoot"
+    x:ConnectionId="1"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.DataContext>
+        <Binding Path="DefaultViewModel">
+            <Binding.RelativeSource>
+                <RelativeSource Mode="Self" />
+            </Binding.RelativeSource>
+        </Binding>
+    </Page.DataContext>
+    <Page.BottomAppBar>
+        <CommandBar>
+            <CommandBar.PrimaryCommands>
+                <AppBarButton
+                    x:Name="appBtn_pin"
+                    x:Uid="PinAppBarBtn"
+                    Grid.Column="1"
+                    x:ConnectionId="2"
+                    Icon="Pin"
+                    Label="Pin" />
+                <AppBarButton
+                    x:Name="appBtn_unPin"
+                    x:Uid="UnPinAppBarBtn"
+                    Grid.Column="1"
+                    x:ConnectionId="3"
+                    Icon="UnPin"
+                    Label="UnPin"
+                    Visibility="Collapsed" />
+                <AppBarButton
+                    x:Uid="ShareAppBarBtn"
+                    Grid.Column="2"
+                    x:ConnectionId="4"
+                    Label="Share">
+                    <AppBarButton.Icon>
+                        <FontIcon FontFamily="{StaticResource NearbyFontFamily}" Glyph="&#xE72D;" />
+                    </AppBarButton.Icon>
+                </AppBarButton>
+            </CommandBar.PrimaryCommands>
+            <Grid />
+        </CommandBar>
+    </Page.BottomAppBar>
+    <Grid Style="{StaticResource ContentGridStyle}">
+        <ProgressBar x:Name="pb" VerticalAlignment="Top" x:ConnectionId="5" />
+        <TextBlock
+            x:Name="lv_Header"
+            x:Uid="YPmsg_networkerror"
+            Margin="12,0,12,0"
+            x:ConnectionId="6"
+            Style="{StaticResource YPBody}"
+            Visibility="Collapsed" />
+        <ScrollViewer
+            x:Name="sv_Content"
+            x:ConnectionId="7"
+            ScrollViewer.VerticalScrollBarVisibility="Hidden"
+            Visibility="Collapsed">
+            <StackPanel Orientation="Vertical">
+                <Controls:HeroHeaderControl x:Name="heroControl" Margin="12,24,12,0" x:ConnectionId="8">
+                    <Controls:HeroHeaderControl.GlyphValue>
+                        <Binding Path="POI.BasicInfo.GlyphValue" />
+                    </Controls:HeroHeaderControl.GlyphValue>
+                    <Controls:HeroHeaderControl.LogoUrl>
+                        <Binding Path="POI.BasicInfo.Logo" />
+                    </Controls:HeroHeaderControl.LogoUrl>
+                    <Controls:HeroHeaderControl.PoiName>
+                        <Binding Path="POI.BasicInfo.Name" />
+                    </Controls:HeroHeaderControl.PoiName>
+                    <Controls:HeroHeaderControl.PhoneNumber>
+                        <Binding Path="POI.BasicInfo.Tel" />
+                    </Controls:HeroHeaderControl.PhoneNumber>
+                    <Controls:HeroHeaderControl.PoiClass1>
+                        <Binding Path="POI.LevelInfo.ClassName1" />
+                    </Controls:HeroHeaderControl.PoiClass1>
+                    <Controls:HeroHeaderControl.PoiClass2>
+                        <Binding Path="POI.LevelInfo.ClassName2" />
+                    </Controls:HeroHeaderControl.PoiClass2>
+                </Controls:HeroHeaderControl>
+                <Controls:CallHotlineControl Margin="12,0,12,0" x:ConnectionId="9">
+                    <Controls:CallHotlineControl.TelNumber>
+                        <Binding Path="POI.BasicInfo.Tel" />
+                    </Controls:CallHotlineControl.TelNumber>
+                </Controls:CallHotlineControl>
+                <Controls:AddressControl x:Name="custom_address" Margin="12,0,12,0" x:ConnectionId="10">
+                    <Controls:AddressControl.Address>
+                        <Binding Path="POI.BasicInfo.Address" />
+                    </Controls:AddressControl.Address>
+                </Controls:AddressControl>
+                <Controls:MapCustomControl x:Name="map" Margin="0,12,0,0" x:ConnectionId="11" />
+                <HyperlinkButton
+                    x:Uid="YPhotlinedet_report"
+                    Margin="12,12,12,0"
+                    x:ConnectionId="12"
+                    Foreground="{ThemeResource YPThemeColorBrush}" />
+                <Controls:AboutButtonControl Margin="12,12,12,0" />
+                <Controls:PoweredByControl Margin="12,24,12,12" HorizontalAlignment="Right" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

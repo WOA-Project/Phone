@@ -1,0 +1,1027 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "76b3f1c33662266169cad673a5787c7e660720fd7788f786d1faed09f3eebd59",
+  "Expected": "417e55c82c928a45ec5be412072d6ce6c805a6212a1df941be0c7061cec685ae",
+  "SourceStamp": "36004200450044004500460030003300320033004500440035004600330033004200440046003600460033003400450031004300330041003700370044004300",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      12,
+      22,
+      25,
+      26,
+      23,
+      24,
+      27,
+      29,
+      32,
+      35,
+      38,
+      39,
+      37,
+      42,
+      47
+    ],
+    "Assemblies": [],
+    "TypeNamespaces": [],
+    "Types": [],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 1155,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        42,
+        53,
+        146,
+        149,
+        152,
+        160,
+        168,
+        178,
+        181,
+        184,
+        196,
+        197,
+        198,
+        201,
+        213,
+        214,
+        215,
+        216,
+        219,
+        222,
+        230,
+        236,
+        256,
+        264,
+        272,
+        275,
+        295,
+        298,
+        301,
+        304,
+        307,
+        319,
+        320,
+        321,
+        324,
+        336,
+        337,
+        338,
+        341,
+        353,
+        354,
+        355,
+        356,
+        359,
+        362,
+        372,
+        382,
+        392,
+        395,
+        398,
+        418,
+        421,
+        424,
+        436,
+        437,
+        438,
+        439,
+        442,
+        445,
+        457,
+        458,
+        459,
+        460,
+        463,
+        466,
+        472,
+        480,
+        488,
+        496,
+        504,
+        512,
+        513,
+        514,
+        517,
+        523,
+        529,
+        535,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        549,
+        555,
+        561,
+        567,
+        568,
+        569,
+        572,
+        578,
+        586,
+        594,
+        600,
+        606,
+        626,
+        627,
+        628,
+        629,
+        630,
+        631,
+        634,
+        642,
+        662,
+        665,
+        668,
+        680,
+        681,
+        682,
+        683,
+        686,
+        689,
+        701,
+        702,
+        703,
+        706,
+        718,
+        719,
+        720,
+        723,
+        735,
+        736,
+        737,
+        738,
+        741,
+        744,
+        748,
+        756,
+        764,
+        770,
+        778,
+        798,
+        799,
+        800,
+        803,
+        809,
+        817,
+        825,
+        831,
+        837,
+        845,
+        853,
+        861,
+        862,
+        863,
+        866,
+        874,
+        882,
+        890,
+        898,
+        904,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        920,
+        924,
+        932,
+        938,
+        958,
+        959,
+        960,
+        961,
+        962,
+        963,
+        966,
+        986,
+        989,
+        992,
+        1004,
+        1005,
+        1006,
+        1007,
+        1010,
+        1013,
+        1025,
+        1026,
+        1027,
+        1028,
+        1031,
+        1034,
+        1040,
+        1048,
+        1056,
+        1064,
+        1072,
+        1080,
+        1081,
+        1082,
+        1085,
+        1089,
+        1097,
+        1105,
+        1111,
+        1117,
+        1137,
+        1138,
+        1139,
+        1140,
+        1141,
+        1142,
+        1143,
+        1144,
+        1147,
+        1148,
+        1149,
+        1150,
+        1151,
+        1154
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            186
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            333
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33176,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 684,
+              "Value": 2
+            }
+          ]
+        },
+        11,
+        12,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32995,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 1,
+              "Value": 27
+            }
+          ]
+        },
+        14,
+        15,
+        16,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32995,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 2,
+              "Value": 1
+            }
+          ]
+        },
+        18,
+        19,
+        20,
+        21,
+        22,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33628,
+          "Constant": [
+            "Signed",
+            1
+          ]
+        },
+        26,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33273,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 1,
+              "Top": 1,
+              "Right": 1,
+              "Bottom": 1
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            186
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            306
+          ]
+        },
+        29,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 10,
+              "Top": 6,
+              "Right": 10,
+              "Bottom": 0
+            }
+          ]
+        },
+        31,
+        32,
+        33,
+        34,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32995,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 1,
+              "Value": 24
+            }
+          ]
+        },
+        36,
+        37,
+        38,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32995,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        40,
+        41,
+        42,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32995,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        44,
+        45,
+        46,
+        47,
+        48,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33730,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 641,
+              "Value": 1
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33162,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 624,
+              "Value": 1
+            }
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33176,
+          "Constant": [
+            "Enum",
+            {
+              "StableTypeId": 684,
+              "Value": 0
+            }
+          ]
+        },
+        52,
+        53,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 0,
+              "Top": 0,
+              "Right": 15,
+              "Bottom": 0
+            }
+          ]
+        },
+        55,
+        56,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32995,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        58,
+        59,
+        60,
+        61,
+        62,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32863,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        64,
+        65,
+        66,
+        67,
+        68,
+        73,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33512,
+          "Constant": [
+            "Float",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33628,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            24
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            24
+          ]
+        },
+        75,
+        76,
+        79,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33623,
+          "Constant": [
+            "SharedString",
+            7
+          ]
+        },
+        83,
+        80,
+        81,
+        84,
+        85,
+        77,
+        87,
+        88,
+        91,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33623,
+          "Constant": [
+            "SharedString",
+            11
+          ]
+        },
+        94,
+        92,
+        95,
+        96,
+        99,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33623,
+          "Constant": [
+            "SharedString",
+            12
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33628,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        105,
+        103,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 15,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            }
+          ]
+        },
+        106,
+        107,
+        86,
+        109,
+        110,
+        113,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33628,
+          "Constant": [
+            "Signed",
+            1
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 0,
+              "Top": 15,
+              "Right": 0,
+              "Bottom": 0
+            }
+          ]
+        },
+        116,
+        117,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32995,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 1,
+              "Value": 15
+            }
+          ]
+        },
+        119,
+        120,
+        89,
+        122,
+        123,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32863,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        125,
+        126,
+        127,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32863,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 2,
+              "Value": 1
+            }
+          ]
+        },
+        129,
+        130,
+        131,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32863,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        133,
+        134,
+        97,
+        78,
+        137,
+        138,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33628,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        143,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33552,
+          "Constant": [
+            "Float",
+            10
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 4,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            }
+          ]
+        },
+        144,
+        145,
+        148,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33623,
+          "Constant": [
+            "SharedString",
+            15
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33628,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            2
+          ]
+        },
+        156,
+        153,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            15
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            15
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33620,
+          "Constant": [
+            "Float",
+            10
+          ]
+        },
+        157,
+        158,
+        161,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33628,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33627,
+          "Constant": [
+            "Signed",
+            3
+          ]
+        },
+        {
+          "Opcode": "SetValueTypeConvertedConstant",
+          "PropertyReference": 33501,
+          "Constant": [
+            "Color",
+            16777215
+          ]
+        },
+        166,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33512,
+          "Constant": [
+            "Float",
+            1
+          ]
+        },
+        168,
+        169,
+        108,
+        171,
+        172,
+        175,
+        176,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33628,
+          "Constant": [
+            "Signed",
+            2
+          ]
+        },
+        179,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 4,
+              "Top": 9,
+              "Right": 0,
+              "Bottom": 0
+            }
+          ]
+        },
+        180,
+        181,
+        111,
+        183,
+        184,
+        187,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 0,
+              "Top": 105,
+              "Right": 0,
+              "Bottom": 0
+            }
+          ]
+        },
+        189,
+        190,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32995,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        192,
+        193,
+        121,
+        195,
+        196,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 32863,
+          "Constant": [
+            "GridLength",
+            {
+              "UnitType": 0,
+              "Value": 1
+            }
+          ]
+        },
+        198,
+        199,
+        135,
+        90,
+        202,
+        207,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33512,
+          "Constant": [
+            "Float",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33628,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33177,
+          "Constant": [
+            "Float",
+            165
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            18
+          ]
+        },
+        209,
+        210,
+        213,
+        214,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33628,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33625,
+          "Constant": [
+            "Signed",
+            0
+          ]
+        },
+        219,
+        218,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33165,
+          "Constant": [
+            "Thickness",
+            {
+              "Left": 4,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            }
+          ]
+        },
+        220,
+        221,
+        146,
+        223,
+        224,
+        159,
+        226,
+        {
+          "Opcode": "SetValue",
+          "PropertyReference": 33274
+        },
+        229,
+        227,
+        170,
+        232,
+        233,
+        234
+      ]
+    }
+  ]
+}

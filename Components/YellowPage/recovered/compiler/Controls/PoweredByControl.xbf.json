@@ -1,0 +1,82 @@
+{
+  "Compiler": "XbfKit-0.4.0-WUX-2.1",
+  "Xaml": "907694db57607b4206f9086eabb55f17fb7f2c4537c0bdd11df3626329bce5a2",
+  "Expected": "fd3fe644fb9f93bc00c5f031444f58ba1dc6b55641d0eb1aeb2e46237782dbbc",
+  "SourceStamp": "41003300310030003800450034003700350044004300460044003800360035004300360035003600440034003300340033004200320042003600450036004100",
+  "Metadata": {
+    "Strings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "Assemblies": [],
+    "TypeNamespaces": [],
+    "Types": [],
+    "Properties": [],
+    "XmlNamespaces": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "Streams": [
+    {
+      "NodeLength": 174,
+      "Offsets": [
+        0,
+        7,
+        16,
+        33,
+        42,
+        53,
+        136,
+        139,
+        142,
+        150,
+        153,
+        156,
+        160,
+        166,
+        167,
+        168,
+        169,
+        170,
+        173
+      ],
+      "Instructions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7,
+        {
+          "Opcode": "SetValueConstant",
+          "PropertyReference": 33161,
+          "Constant": [
+            "Float",
+            32
+          ]
+        },
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    }
+  ]
+}
